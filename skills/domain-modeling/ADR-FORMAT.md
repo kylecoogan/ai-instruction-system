@@ -9,7 +9,7 @@ Create the `docs/adr/` directory lazily: only when the first ADR is needed.
 ```md
 # {Short title of the decision}
 
-{1-3 sentences: what's the context, what did we decide, and why.}
+{Describe the context and decision. Name the credible alternatives, the decisive trade-off and why each competing approach was rejected. A few sentences usually suffice.}
 ```
 
 That's it. An ADR can be a single paragraph. The value is in recording *that* a decision was made and *why*, not in filling out sections.
@@ -18,7 +18,7 @@ That's it. An ADR can be a single paragraph. The value is in recording *that* a 
 
 Only include these when they add genuine value. Most ADRs won't need them.
 
-- **Considered Options**: only when the rejected alternatives are worth remembering
+- **Considered Options**: give alternatives their own section when the short decision paragraph cannot carry their reasoning clearly
 - **Consequences**: only when non-obvious downstream effects need to be called out
 
 ## When a decision changes

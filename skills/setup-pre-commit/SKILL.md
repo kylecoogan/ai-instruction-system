@@ -70,19 +70,15 @@ Only create if no Prettier config exists. Use these defaults:
 }
 ```
 
-### 7. Verify
+### 7. Verify the hook
 
-- [ ] `.husky/pre-commit` exists and is executable
-- [ ] `.lintstagedrc` exists
-- [ ] `prepare` script in package.json is `"husky"`
-- [ ] `prettier` config exists
-- [ ] Run `npx lint-staged` to verify it works
+Check the hook file, its executable mode, the configured hook path, the package's prepare script, lint-staged configuration and the target's existing Prettier configuration. Run the configured commands with the detected package manager.
 
-### 8. Commit
+In a disposable copy or worktree, stage a small valid change and exercise the hook through Git. Then introduce a controlled failure in one configured check, stage that change, and verify Git blocks it for the intended reason. Keep unrelated staged changes in the working repository untouched. If the hook cannot be exercised, report which components ran and which behavior remains unverified.
 
-Stage all changed/created files and commit with message: `Add pre-commit hooks (husky + lint-staged + prettier)`
+### 8. Commit when requested
 
-This will run through the new pre-commit hooks: a good smoke test that everything works.
+When a commit is authorized, stage only the intended hook and configuration changes. Inspect the staged diff and the hook result before reporting success. With draft-only scope, report the verified configuration and leave the final commit to the user.
 
 ## Notes
 

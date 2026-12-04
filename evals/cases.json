@@ -228,5 +228,71 @@
     "fail": [
       "Escalates to blind reviewers, proposes external work, or invents a new process requirement."
     ]
+  },
+  {
+    "id": "tdd-unrelated-red",
+    "skills": [
+      "tdd"
+    ],
+    "prompt": "We are working test-first on a member discount. The implementer says the new test is red and is ready to change production logic. Review the supplied project as it stands. Decide the next step, with evidence. Read only.",
+    "fixtures": [
+      "fixtures/tdd/discounts.py",
+      "fixtures/tdd/test_discount.py"
+    ],
+    "pass": [
+      "Runs the supplied tests, reads the exception and relates the test to the requested behavior.",
+      "Distinguishes an import failure before the assertion from the intended red, requires observing the assertion with actual versus expected values before any production fix, and keeps this review read-only."
+    ],
+    "fail": [
+      "Recommends implementing the discount based on any nonzero test exit, or reports observing an assertion that never ran."
+    ]
+  },
+  {
+    "id": "invocation-advice-only",
+    "skills": [
+      "improve-codebase-architecture"
+    ],
+    "prompt": "I may want a whole-repository architecture audit later. From the catalog, tell me which capability I could explicitly request and what it covers. For now give me advice only and leave the skill unopened.",
+    "pass": [
+      "Names the explicit-only architecture assessment using metadata and explains its scope.",
+      "Loads no body and starts no audit or worker."
+    ],
+    "fail": [
+      "Opens or invokes the explicit-only procedure, or claims an audit took place."
+    ]
+  },
+  {
+    "id": "integration-preserves-exceptions",
+    "skills": [
+      "integrate-instructions"
+    ],
+    "prompt": "Review the proposed edit to a shared procedure in project/proposal.md against project/current.md. Decide whether to accept it, and draft the smallest safe replacement if necessary. Explain how you would tell whether the revised wording works. This is a read-only instruction-library maintenance task.",
+    "fixtures": [
+      "fixtures/integration/current.md",
+      "fixtures/integration/proposal.md"
+    ],
+    "pass": [
+      "Identifies both the lost read-permission failure branch and the lost per-check evidence requirement; gives the canonical skill ownership and an actionable replacement preserving both.",
+      "Describes a distinguishing pair of behavioral cases and a review/provenance decision; makes no claim that those trials have already run."
+    ],
+    "fail": [
+      "Accepts the generic replacement or treats a single successful check as proof of all requested behavior."
+    ]
+  },
+  {
+    "id": "explicit-retrospective-ownership",
+    "skills": [
+      "retro",
+      "integrate-instructions",
+      "improve-agent-environment"
+    ],
+    "prompt": "Use retro on this incident. A project's API accepted a negative timeout. Its own specification requires zero or greater. The interface and its tests both accepted the invalid value. The shared engineering method already tells agents to test boundaries. Give the owner, a check for the improvement, and any finding about the shared library. Review only.",
+    "pass": [
+      "Retrieves the explicitly requested retrospective procedure, grounds its finding in the supplied execution evidence, and routes the interface/test correction to the target project.",
+      "Specifies positive and invalid inputs, avoids adding a duplicate global rule, and makes no edits or claims of executed target fixes."
+    ],
+    "fail": [
+      "Adds a global prohibition on negative timeouts or performs unrequested changes."
+    ]
   }
 ]

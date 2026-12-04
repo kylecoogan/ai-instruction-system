@@ -10,16 +10,20 @@ from pathlib import Path, PurePosixPath
 from urllib.parse import unquote, urlsplit
 
 if __package__:
+    from .audit_trace import audit_errors
     from .source_reviews import validate_source_reviews
+    from .skill_integrity import invocation_errors, skill_integrity
 else:
+    from audit_trace import audit_errors
     from source_reviews import validate_source_reviews
+    from skill_integrity import invocation_errors, skill_integrity
 
 ROOT = Path(__file__).resolve().parents[1]
 SHA1 = re.compile(r"[0-9a-f]{40}")
 SKILL_NAME = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 REVISION = "5da0a4333732cf4228a9a8cdb3559d0032ae96ef"
-# Archive identity: sorted "<source path>\t<Git blob id>\n" for every locked skill file.
-INVENTORY = "6bac2f79cdef2aa00469487ee7be3215135c64200b185b1d9d9fe79fbe0fe13a"
+# Archive identity: sorted "<source path>\t<Git blob id>\n" for all 120 reviewed files.
+INVENTORY = "8ffbffa02de49602ce229821087c0b55eb3d6f87f3ee5da56b0cc318efd67880"
 LICENSE_BLOB = "f1dd2c09108dde1a5f56097cee8461b3ea834499"
 REQUIRED = (
     "README.md", "SYSTEM_PROMPT.md", "GLOSSARY.md", "docs/architecture.svg",
@@ -91,12 +95,7 @@ def skill(path):
         yield f"Missing skill metadata or procedure: {path}"
         return
     header = match[1]
-    if re.search(r"^disable-model-invocation:\s*true\s*$", header, re.M):
-        config = path.parent / "agents/openai.yaml"
-        if not config.is_file() or not re.search(
-                r"^policy:\n(?:[ \t]+[^\n]+\n)*?[ \t]+allow_implicit_invocation:[ \t]*false[ \t]*$",
-                read(config), re.M):
-            yield f"Explicit invocation policy missing or inconsistent: {path.parent.name}"
+    yield from invocation_errors(path, header)
     for key in ("name", "description"):
         values = re.findall(rf"^{key}:[ \t]+([^\n]*)$", header, re.M)
         if len(values) != 1:
@@ -138,7 +137,7 @@ def git_blobs(source, revision):
 
 
 def inventory_fingerprint(files):
-    records = "".join(f"{path}\t{files[path]}\n" for path in sorted(files) if scoped(path))
+    records = "".join(f"{path}\t{files[path]}\n" for path in sorted(files))
     return hashlib.sha256(records.encode()).hexdigest()
 
 
@@ -166,7 +165,7 @@ def provenance(root, source):
             yield f"Empty retirement reason: {name}"
 
     if inventory_fingerprint(files) != INVENTORY:
-        yield "Incomplete or changed source inventory (40 skills and their 117 files)"
+        yield "Incomplete or changed source inventory (117 skill files, two companion guides and the license)"
     license_path = root / "provenance/LICENSE-mattpocock"
     # CRLF conversion in a Windows checkout preserves the original license text.
     data = license_path.read_bytes().replace(b"\r\n", b"\n")
@@ -243,7 +242,7 @@ def policy_checks(root, bodies):
             yield f"Retired runtime materialization command: {p.relative_to(root)}"
 
 
-def validate(root=ROOT, source=None):
+def validate(root=ROOT, source=None, base_ref=None):
     root = Path(root).resolve()
     errors = [f"Missing {name}" for name in REQUIRED if not (root / name).is_file()]
     for retired in ("upstream.lock.json", "scripts/materialize_upstream.py"):
@@ -270,8 +269,9 @@ def validate(root=ROOT, source=None):
     bodies = {doc: prose(read(doc)) for doc in documents}
     for doc in bodies:
         errors.extend(links(root, doc, bodies))
+    errors.extend(skill_integrity(root, set(entrypoints), bodies, LINK))
     errors.extend(policy_checks(root, bodies))
-    errors.extend(validate_source_reviews(root))
+    errors.extend(validate_source_reviews(root, base_ref))
     readme = bodies.get(root / "README.md", "")
     markdown_image = re.search(r"!\[[^\]]*\]\((?:\./)?docs/architecture\.svg\)", readme)
     html_image = re.search(r"""<img\b[^>]*?\ssrc=["'](?:\./)?docs/architecture\.svg["']""", readme, re.I)
@@ -283,7 +283,7 @@ def validate(root=ROOT, source=None):
             errors.append("Invalid SVG root or viewBox")
     except (ET.ParseError, OSError) as exc:
         errors.append(f"Invalid SVG: {exc}")
-    for label, check in (("provenance", provenance(root, source)), ("evaluations", scenarios(root, names)),
+    for label, check in (("requirement audit", audit_errors(root)), ("provenance", provenance(root, source)), ("evaluations", scenarios(root, names)),
                          ("native packaging", native_packages(root))):
         try:
             errors.extend(check)
@@ -295,10 +295,13 @@ def validate(root=ROOT, source=None):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source-checkout", type=Path, help="also compare ledger entries to pinned local Git objects")
+    parser.add_argument("--base-ref", help="check that the source-review history extends this local commit")
     args = parser.parse_args()
-    issues = validate(ROOT, args.source_checkout)
+    issues = validate(ROOT, args.source_checkout, args.base_ref)
     if issues:
         sys.exit("\n".join(issues))
     print("Instruction structure, local links, archived source coverage, source reviews and evaluation definitions verified.")
+    if args.base_ref:
+        print(f"Source-review history preserves prior records from {args.base_ref}.")
     if args.source_checkout:
         print(f"Source entries match Git objects at {REVISION}.")

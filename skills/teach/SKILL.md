@@ -90,7 +90,7 @@ The user may specify an exact thing they want to learn. If they don't, figure ou
 
 ## Knowledge
 
-Lessons should be designed around a skill the user is going to learn. The knowledge in the lesson should be only what's required to acquire that skill. You teach the knowledge first, then get the user to practice the skills via an interactive feedback loop.
+Lessons should be designed around a skill the user is going to learn. The knowledge in the lesson should be only what's required to acquire that skill. Order the concepts as a learning graph: identify which idea each step depends on, check the learnerâ€™s starting knowledge, and teach missing prerequisites before using them. Where the learner already has a prerequisite, move to the dependent idea. Follow the explanation with practice and feedback on the target skill.
 
 Knowledge should first be gathered from trusted resources. Use `RESOURCES.md` to keep track of them. Lessons should be littered with citations - links to external resources to back up any claim made. This increases the trustworthiness of the lesson.
 
@@ -133,7 +133,7 @@ Some learning topics lend themselves to reference:
 - Exercises and routines for fitness
 - Glossaries for any topic with its own nomenclature
 
-Glossaries, in particular, are an essential reference. Once one is created, it should be adhered to in every lesson.
+When a lesson introduces terms that readers will reuse, use the [teaching glossary format](GLOSSARY-FORMAT.md) for the reference document. Reuse the agreed terms in subsequent lessons.
 
 ## `NOTES.md`
 

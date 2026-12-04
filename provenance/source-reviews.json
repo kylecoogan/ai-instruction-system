@@ -22,6 +22,59 @@
           "destination": "skills/pr/LICENSE-humanlayer"
         }
       ]
+    },
+    {
+      "id": "pocock-experimental-methods-reassessment",
+      "source": "https://github.com/mattpocock/skills",
+      "revision": "5da0a4333732cf4228a9a8cdb3559d0032ae96ef",
+      "license": "MIT",
+      "decision": "accept",
+      "reason": "Accept the import contract and ratchet, decision-ready checkpoints, event-driven resumption, and durable memory methods at existing local owners. Narrow the retained pre-commit procedure to verified hook behavior and authorized Git scope. The historical inventory remains unchanged; the linked audit records the disposition of every other source file considered.",
+      "evidence": "docs/audit/upstream-decisions.md",
+      "items": [
+        {
+          "path": "skills/in-progress/setup-ts-deep-modules/SKILL.md",
+          "blob": "7e30047eaeda175de5d93886596a37baf365bb90",
+          "use": "reference",
+          "destination": "skills/codebase-design/DEEPENING.md"
+        },
+        {
+          "path": "skills/in-progress/setup-ts-deep-modules/dependency-cruiser.config.cjs",
+          "blob": "54030ede7d36b7f72fc0f645fa414efa9b6f63ed",
+          "use": "reference",
+          "destination": "skills/codebase-design/DEEPENING.md"
+        },
+        {
+          "path": "skills/in-progress/software-factory/EXAMPLE-TASKS.md",
+          "blob": "acb0f2b72d7075be4910b27733b788229c756d55",
+          "use": "reference",
+          "destination": "skills/codebase-design/DEEPENING.md"
+        },
+        {
+          "path": "skills/in-progress/loop-me/SKILL.md",
+          "blob": "e58a474ca80feffdeb28842bc3bdee37da6510e7",
+          "use": "reference",
+          "destination": "skills/orchestrate-agents/SKILL.md"
+        },
+        {
+          "path": "skills/in-progress/software-factory/SKILL.md",
+          "blob": "ba4adc45935e8c24d6bed9b869792e4436ad5979",
+          "use": "reference",
+          "destination": "skills/orchestrate-agents/SKILL.md"
+        },
+        {
+          "path": "skills/in-progress/chief-of-staff/SKILL.md",
+          "blob": "d823bf86956c570f74545e93b77b25338b437671",
+          "use": "reference",
+          "destination": "skills/maintain-project-memory/SKILL.md"
+        },
+        {
+          "path": "skills/misc/setup-pre-commit/SKILL.md",
+          "blob": "1b9708168263067adb4684d06ebb8f4ccfe9682c",
+          "use": "adapt",
+          "destination": "skills/setup-pre-commit/SKILL.md"
+        }
+      ]
     }
   ]
 }

@@ -4,7 +4,7 @@ description: Investigate technical questions against primary sources, gather cit
 ---
 # Research and assess evidence
 
-Frame a neutral question about the underlying problem. Check its premises, separate compound questions, and identify what evidence could change the answer. If someone holds necessary context or decision authority, ask for that gap. Use [to-questionnaire](../to-questionnaire/SKILL.md) for a structured inquiry.
+Frame a neutral question about the underlying problem. Check its premises, separate compound questions, and identify what evidence could change the answer. Choose sources by relevance to that question, including plausible contrary records. Report any selection or access limit that might bias the result. If someone holds necessary context or decision authority, ask for that gap. Use [to-questionnaire](../to-questionnaire/SKILL.md) for a structured inquiry.
 
 **To gather evidence**, give a fresh background worker the question, scope and source criteria where workers are supported and permitted. Continue independent work while it reads. Otherwise investigate directly and describe who performed the research. Follow claims and quotations to the source that owns them: official documentation, source code, a specification, a first-party API, an experiment or original data. For a research deliverable, produce one Markdown note where the project keeps research, or choose and report a sensible location. Respect the requested format and write scope. Cite each substantive claim near its source.
 

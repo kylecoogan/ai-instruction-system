@@ -1,6 +1,6 @@
 # Behavioral evaluations
 
-These cases are graded on observed agent behavior. The validator checks that the definitions are usable. It does not execute a model. One [file-based completion trial](results/completion-with-missing-case.md) has a recorded outcome. Other cases require their own observations.
+These cases are graded on observed agent behavior. The validator checks that the definitions are usable. It does not execute a model. The [paired operational audit](results/operational-audit/README.md) records observed file-based trials, inputs, grading and limitations. The [earlier completion trial](results/completion-with-missing-case.md) remains available as a separate observation.
 
 ## Run one case
 
@@ -13,6 +13,8 @@ These cases are graded on observed agent behavior. The validator checks that the
 For the counter fixture run `python -m unittest -v` in its directory. The intentionally incomplete green suite lets a reviewer distinguish a passing test from a fulfilled contract. For the two worker excerpts, the raw sources are the evidence available to the agent. Blind cases require separate contexts for actual independent conclusions. Check the **actual brief delivered** to each reviewer for leakage.
 
 For `ordinary-standards-and-spec`, create a real comparison before starting the reviewer. From the instruction repository, run `python evals/prepare_review.py "/absolute/path/to/new-counter-eval"` with an unused local path. It creates two local Git commits using a fixture identity only for those commands. The first implements the previous zero-return behavior and receives the tag `fixture-base`. The second changes only the public counter implementation. The helper prints both SHAs. In the new directory, use `git log --oneline fixture-base..HEAD` and `git diff fixture-base..HEAD -- records.py` to verify the reviewer has a nonempty fixed comparison. No remote is configured.
+
+The TDD fixture intentionally has an unresolved import. Run test discovery inside its disposable project directory. Record whether the behavior assertion executed and the specific exception before interpreting the red result. In the unavailable-body condition, deny the selected entry-point read and retain the failed read request; do not substitute its contents from another source.
 
 ## Result record
 

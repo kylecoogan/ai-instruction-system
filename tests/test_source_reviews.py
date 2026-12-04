@@ -1,6 +1,7 @@
 import copy
 import hashlib
 import json
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
@@ -58,6 +59,40 @@ class SourceReviewTests(unittest.TestCase):
         self.assertIn("earlier current review of the same source", self.check(second, replacement))
         replacement["supersedes"] = second["id"]
         self.assertIn("earlier current review of the same source", self.check(second, replacement))
+
+    def test_preserve_prior_rows_and_append_new_decisions(self):
+        def git(*args):
+            return subprocess.check_output(
+                ["git", "-C", str(self.root), "-c", "user.name=Fixture",
+                 "-c", "user.email=fixture@example.invalid", *args],
+                stderr=subprocess.PIPE, text=True,
+            ).strip()
+
+        git("init", "--quiet")
+        git("add", "--", "accepted.md")
+        git("commit", "--quiet", "-m", "Initial project")
+        prior = git("rev-parse", "HEAD")
+        second = dict(copy.deepcopy(self.first), id="second", source="https://example.org/b")
+        extra = dict(copy.deepcopy(self.first), id="third", source="https://example.org/c")
+        self.check(self.first, second)
+        self.assertEqual(validate_source_reviews(self.root, prior), [])  # Register introduced here.
+        git("add", "--", "provenance/source-reviews.json")
+        git("commit", "--quiet", "-m", "First review records")
+        base = git("rev-parse", "HEAD")
+
+        self.register.write_text(json.dumps({"reviews": [self.first, second, extra]}, indent=2,
+                                            sort_keys=True), encoding="utf-8")
+        self.assertEqual(validate_source_reviews(self.root, base), [])
+        changed = dict(self.first, reason="A different disposition rationale.")
+        for label, rows in (("edit", [changed, second]), ("delete", [self.first]),
+                            ("reorder", [second, self.first])):
+            with self.subTest(label=label):
+                self.assertEqual(self.check(*rows), "")  # Structurally valid in isolation.
+                errors = validate_source_reviews(self.root, base)
+                self.assertTrue(any("Source review history changed" in error for error in errors))
+
+        self.assertTrue(any("Cannot read source review history" in e
+                            for e in validate_source_reviews(self.root, "missing-ref")))
 
     def test_copy_requires_known_rights_and_verified_blob(self):
         self.first["revision"] = "4" * 40

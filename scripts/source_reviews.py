@@ -2,6 +2,7 @@
 import hashlib
 import json
 import re
+import subprocess
 from datetime import date
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -127,12 +128,44 @@ def review_errors(root, rows):
             yield f"{ident}: {error}"
 
 
-def validate_source_reviews(root):
+REGISTER = "provenance/source-reviews.json"
+
+
+def historical_reviews(root, ref):
+    """Use a resolved commit ID so a ref cannot be interpreted as an option or object path."""
+    commit = subprocess.check_output(
+        ["git", "-C", str(root), "rev-parse", "--verify", "--end-of-options", f"{ref}^{{commit}}"],
+        stderr=subprocess.PIPE, text=True,
+    ).strip()
+    tree_entry = subprocess.check_output(["git", "-C", str(root), "ls-tree", commit, "--", REGISTER],
+                                         stderr=subprocess.PIPE)
+    if not tree_entry:
+        return []  # This commit predates the register.
+    raw = subprocess.check_output(["git", "-C", str(root), "show", f"{commit}:{REGISTER}"],
+                                  stderr=subprocess.PIPE)
+    old = json.loads(raw.decode("utf-8-sig"))
+    if not isinstance(old, dict) or not isinstance(old.get("reviews"), list):
+        raise ValueError(f"invalid review register at {commit}")
+    return old["reviews"]
+
+
+def validate_source_reviews(root, base_ref=None):
     root = Path(root).resolve()
     try:
-        document = json.loads((root / "provenance/source-reviews.json").read_text(encoding="utf-8-sig"))
+        document = json.loads((root / REGISTER).read_text(encoding="utf-8-sig"))
         if not isinstance(document, dict) or not isinstance(document.get("reviews"), list):
             return ["Invalid source review register: expected a reviews list"]
-        return [f"Invalid source review register: {error}" for error in review_errors(root, document["reviews"])]
+        rows = document["reviews"]
+        errors = [f"Invalid source review register: {error}" for error in review_errors(root, rows)]
+        if base_ref is not None:
+            try:
+                old = historical_reviews(root, base_ref)
+            except (OSError, ValueError, subprocess.CalledProcessError) as exc:
+                return [*errors, f"Cannot read source review history at {base_ref}: {exc}"]
+            # Compare JSON values with types preserved; whitespace and object key order may vary.
+            if json.dumps(rows[:len(old)], sort_keys=True) != json.dumps(old, sort_keys=True):
+                errors.append(f"Source review history changed since {base_ref}: restore earlier rows in order "
+                              "and append new decisions, using supersedes when appropriate.")
+        return errors
     except (OSError, ValueError) as exc:
         return [f"Invalid source review register: {exc}"]

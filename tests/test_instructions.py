@@ -84,6 +84,14 @@ class InstructionTests(unittest.TestCase):
         self.write_json("provenance/upstream.json", omit_resource)
         self.errors_include("source inventory")
 
+    def test_outside_skill_companions_are_part_of_the_frozen_inventory(self):
+        def change_companions(ledger):
+            ledger["files"] = [row for row in ledger["files"] if row["source"] != "docs/engineering/ask-matt.md"]
+            next(row for row in ledger["files"] if row["source"] == "docs/productivity/handoff.md")["blob"] = "a" * 40
+
+        self.write_json("provenance/upstream.json", change_companions)
+        self.errors_include("source inventory")
+
     def test_missing_migration_destination(self):
         def replace_destination(ledger):
             row = next(r for r in ledger["files"] if "destination" in r)

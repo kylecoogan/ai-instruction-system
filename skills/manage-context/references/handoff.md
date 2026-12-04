@@ -2,7 +2,7 @@
 
 On a requested transfer, tailor one short Markdown document to the destination and next phase. Ask about the recipient's next task only when it is unclear.
 
-- State the objective, scope, constraints, decisions and their reasons, relevant rejected alternatives, and blockers. Distinguish observations from assumptions.
+- State the objective, scope, constraints, decisions and their reasons, rejected alternatives, blockers and unresolved questions, including questions that do not yet block progress. Distinguish observations from assumptions.
 - Point to the actual spec, plan, issue, commits/diff, ADRs and evidence by path or URL. Include relevant revisions and environments. Explain what to read first and what check to run next.
 - Include a **Suggested skills** section naming relevant native skills and their triggers. For an independent blind review, supply only a separate, sanitized blind brief.
 - Remove credentials, personal data and sensitive details the recipient does not need. Use an authorized temporary directory by default (OS temp on Windows, the system temporary directory on Unix). For a delayed or cross-environment handoff, check that the file and its pointers will be accessible. Arrange a durable location within the authorized scope if necessary.

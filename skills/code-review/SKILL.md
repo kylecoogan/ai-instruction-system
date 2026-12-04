@@ -88,8 +88,12 @@ A change can pass one axis and fail the other:
 
 Reporting them separately stops one axis from masking the other.
 
+## Focused refactoring at review
+
+For a read-only review, describe the change and its rationale as a finding. When the review includes authorized implementation, first establish a passing characterization of the affected public behavior at its existing test seam. Make a focused structural change and repeat the same public checks. Resolve any changed behavior against the agreed requirements before integrating. This is the review-stage refactoring step after red–green work.
+
 ## Consequential decisions and integration
 
 Two reviewers with different rubrics do not establish an informed/blind pair. For consequential or difficult-to-reverse choices follow [blind-review](../blind-review/SKILL.md) for separate informed and blind opinions. Withhold the favored outcome, earlier findings and revealing memory from the blind brief. Include the fixed point, raw diff, requirements and applicable documented standards. Keep results isolated until both are submitted.
 
-Classify one-way and two-way doors by real effects such as externally consumed contracts, migrated data, or irreversible effects on users. Cite the requirement and code location for each finding. Before an authorized merge, require applicable automated checks, independent review and the recorded [completion evidence](../verify-outcome/SKILL.md). Report missing checks and unresolved consequential disagreements to the decision maker.
+Use reversibility, blast radius and uncertainty to scale review depth. Trace affected consumers, migrated data and user-visible side effects. For a one-way door or wide impact, examine recovery evidence and involve the relevant independent reviewers. A small reversible change warrants a narrower inspection. Classify the door by the real effects of undoing the change. Cite the requirement and code location for each finding. Before an authorized merge, require applicable automated checks, independent review and the recorded completion evidence from [verify-outcome](../verify-outcome/SKILL.md). Report missing checks and unresolved consequential disagreements to the decision maker.

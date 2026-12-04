@@ -18,7 +18,7 @@ Keep the durable spec separate from temporary implementation tickets. Preserve n
 
 Check with the user that these seams match their expectations.
 
-3. Write the spec using the template below, then publish it to the project issue tracker. Apply the `ready-for-agent` triage label - no need for additional triage.
+3. Write the spec using the template below. When publication is authorized, publish to the agreed project issue tracker and apply its `ready-for-agent` triage label. Otherwise return the draft.
 
 <spec-template>
 

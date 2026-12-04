@@ -4,4 +4,4 @@ description: "Stop. That last message did not land: re-pitch it."
 disable-model-invocation: true
 ---
 
-Wait, I don't understand where you've got to here. Re-pitch that: give me a little bit of context, talk in ASD-STE100 Simplified Technical English, and use the ubiquitous language from `GLOSSARY.md` (follow `GLOSSARY-MAP.md` to the right one if the repo has more than one).
+Locate the first step in the prior explanation that assumes something the reader has not learned. Use the readerâ€™s question or example to identify the missing prerequisite. If two gaps are equally plausible, ask one specific question to distinguish them. Explain the prerequisite with a concrete example, then reconnect it to the original step. Use ASD-STE100 Simplified Technical English and the projectâ€™s ubiquitous language from `GLOSSARY.md` (use `GLOSSARY-MAP.md` to select the relevant context when present).

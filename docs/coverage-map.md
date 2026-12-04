@@ -1,5 +1,7 @@
 # Coverage of the original engineering policies
 
+For the requirement-level assessment, follow the [operational audit](audit/README.md).
+
 The [standing policies](../SYSTEM_PROMPT.md) and the following native procedures own the original 26 sections. This index is for migration review. An agent reaches each rule from its standing instructions or the applicable skill.
 
 | Original section | Operative owner or complementary procedure |

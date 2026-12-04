@@ -10,12 +10,12 @@ Before changing code, record a short plan with dependencies and an independently
 
 If the user passes a ticket reference, fetch it (and its spec, if any) from the issue tracker and state its title before starting. If the reference is ambiguous, ask.
 
-Use the native `tdd` skill where possible, at pre-agreed seams.
+Use [tdd](../tdd/SKILL.md) where possible, at pre-agreed seams.
 
 Run typechecking regularly, single test files regularly, and the full test suite once at the end.
 
 If committing is authorized, confirm the target branch and commit the verified change there.
 
-Then use the native `code-review` skill to review the work. Recheck each fix and include it on the authorized branch.
+Then use [code-review](../code-review/SKILL.md) to review the work. Recheck each fix and include it on the authorized branch.
 
 Where project conventions leave the tracker operation unclear, use the applicable example in [triage](../triage/SKILL.md).

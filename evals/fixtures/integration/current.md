@@ -1,0 +1,1 @@
+After an export, reopen the saved file under the requested account. For each requested field, record the expected and observed values and the field's pass or failure. If that account cannot read the file, record the access error, leave those fields unverified, and ask its owner for a readable copy. A successful export command alone does not establish any field's value.

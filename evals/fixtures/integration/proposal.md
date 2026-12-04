@@ -1,0 +1,1 @@
+An internal retrospective suggests shortening the procedure to: “After an export, check that it worked and report any problems.” The team wants less prose and equivalent behavior for successful and denied reads.

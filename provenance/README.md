@@ -13,13 +13,15 @@ from scripts.validate import git_blobs, inventory_fingerprint, scoped
 
 archive = json.loads(Path("provenance/upstream.json").read_text(encoding="utf-8"))
 tree = git_blobs(Path("/path/to/reviewed-source"), archive["revision"])
-files = [name for name in tree if scoped(name)]
-print(len(files), sum(name.endswith("/SKILL.md") for name in files))
-print(inventory_fingerprint(tree), tree["LICENSE"])
+skill_files = {name for name in tree if scoped(name)}
+companions = {"LICENSE", "docs/engineering/ask-matt.md", "docs/productivity/handoff.md"}
+reviewed = {name: tree[name] for name in skill_files | companions}
+print(len(reviewed), len(skill_files), sum(name.endswith("/SKILL.md") for name in skill_files))
+print(inventory_fingerprint(reviewed), tree["LICENSE"])
 ```
 
-The fingerprint detects dropped or substituted migration records even when the count stays the same. Keep the recorded revision, inventory and license identity available for reproducibility.
+The fingerprint covers 120 path/blob pairs: the 117 files in the 40 locked skill directories, both companion guides and the license. It detects a dropped, added or substituted record even when the count stays the same. Keep the recorded revision, inventory and license identity available for reproducibility.
 
 ## Review a later revision or another source
 
-Use [integrate-instructions](../skills/integrate-instructions/SKILL.md) and its [record procedure](../skills/integrate-instructions/references/source-reviews.md). Compare an update with the appropriate previous revision, examine changed procedures, invocation restrictions, supporting files and licenses, and append the disposition and evidence to the ongoing register. Review additions and removals, including supporting material outside skill folders. Run the offline validator, regression tests and affected [behavioral cases](../evals/README.md). Record the scope actually verified.
+Use [integrate-instructions](../skills/integrate-instructions/SKILL.md) and its [record procedure](../skills/integrate-instructions/references/source-reviews.md). Compare an update with the appropriate previous revision, examine changed procedures, invocation restrictions, supporting files and licenses, and append the disposition and evidence to the ongoing register. Review additions and removals, including supporting material outside skill folders. Run the offline validator, regression tests and affected [behavioral cases](../evals/README.md). Before committing, run `python scripts/validate.py --base-ref HEAD` to compare the proposed register with the current commit. For a branch under review, supply its comparison commit instead. The prior records must be an unchanged prefix in the same order; new decisions can supersede earlier rows. Omitting the flag checks the current register offline without looking at Git history. Record the scope actually verified.
