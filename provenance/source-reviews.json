@@ -1,0 +1,27 @@
+{
+  "reviews": [
+    {
+      "id": "humanlayer-show-me-attribution",
+      "source": "https://github.com/humanlayer/skills",
+      "revision": "4d69d20f6e9b57b4fcf0d501ccfb1be961f0f329",
+      "license": "MIT",
+      "decision": "accept",
+      "reason": "Retain the credited visual guidance already incorporated into the locally maintained PR procedure. This revision identifies the attribution and license check.",
+      "evidence": "skills/pr/CREDITS.md",
+      "items": [
+        {
+          "path": "plugins/show-me/skills/show-me/SKILL.md",
+          "blob": "f0ccd047c136d7b702b385e0ecad775ccb773eae",
+          "use": "adapt",
+          "destination": "skills/pr/SKILL.md"
+        },
+        {
+          "path": "LICENSE",
+          "blob": "f7ad6f4a1d5ed9bbf0589c172c6360587d1530e3",
+          "use": "copy",
+          "destination": "skills/pr/LICENSE-humanlayer"
+        }
+      ]
+    }
+  ]
+}

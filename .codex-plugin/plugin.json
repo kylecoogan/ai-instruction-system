@@ -1,0 +1,6 @@
+{
+  "name": "ai-instruction-system",
+  "version": "1.0.0",
+  "description": "Engineering policies and capability-based skills for development, verification, and instruction maintenance.",
+  "skills": "./skills/"
+}

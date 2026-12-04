@@ -1,40 +1,36 @@
-# Migration coverage map
+# Coverage of the original engineering policies
 
-This maps the 26 sections of the prior comprehensive prompt to standing policy, custom procedures and pinned upstream skill names. It is a section-level traceability map, not evidence of behavioral equivalence or a line-by-line proof. Review upstream changes and representative tasks before deleting further details.
+The [standing policies](../SYSTEM_PROMPT.md) and the following native procedures own the original 26 sections. This index is for migration review. An agent reaches each rule from its standing instructions or the applicable skill.
 
-| Original section | Canonical destination |
-|---|---|
-| 1 Engineering philosophy | SYSTEM_PROMPT; improve-agent-environment |
-| 2 Architecture | SYSTEM_PROMPT; codebase-design; improve-codebase-architecture |
-| 3 Domain modeling | SYSTEM_PROMPT; domain-modeling; verify-outcome feature map |
-| 4 ADRs | domain-modeling; grill-with-docs; blind-review |
-| 5 Requirements | SYSTEM_PROMPT; grilling; grill-me; grill-with-docs; evidence-based-reasoning |
-| 6 Planning | SYSTEM_PROMPT; to-spec; to-tickets; implement-spec; orchestrate-agents |
-| 7 Completion evidence | SYSTEM_PROMPT; verify-outcome |
-| 8 Skill selection | SYSTEM_PROMPT; skill-routing; ask-matt |
-| 9 Verification | verify-outcome; runtime/formal reference; testing-methods |
-| 10 TDD | tdd; testing-methods; implement; code-review |
-| 11 Testing methods | testing-methods/references/methods.md |
-| 12 Debugging | diagnosing-bugs; blind-review; verify-outcome |
-| 13 Blind verification | SYSTEM_PROMPT; blind-review |
-| 14 Prototyping | prototype; verify-outcome |
-| 15 Code review | code-review; pr; blind-review; SYSTEM_PROMPT |
-| 16 Production | production-reliability/references/deployment.md |
-| 17 Context | manage-context; ask-matt; handoff |
-| 18 Instruction design | SYSTEM_PROMPT; writing-for-agents |
-| 19 Retrospective | retro; improve-agent-environment |
-| 20 Research | research; evidence-based-reasoning; to-questionnaire; blind-review |
-| 21 Triage | triage; wayfinder; orchestrate-agents |
-| 22 Orchestration | SYSTEM_PROMPT; orchestrate-agents |
-| 23 Memory | maintain-project-memory |
-| 24 Tooling | wizard; SYSTEM_PROMPT; improve-agent-environment |
-| 25 Documentation | technical-documentation |
-| 26 Communication and learning | SYSTEM_PROMPT; teach; wait-what; technical-documentation |
+| Original section | Operative owner or complementary procedure |
+| --- | --- |
+| 1. Engineering philosophy | [improve-agent-environment](../skills/improve-agent-environment/SKILL.md) |
+| 2. Architecture | [codebase-design](../skills/codebase-design/SKILL.md) · [improve-codebase-architecture](../skills/improve-codebase-architecture/SKILL.md) |
+| 3. Domain modeling | [domain-modeling](../skills/domain-modeling/SKILL.md) · [verify-outcome](../skills/verify-outcome/SKILL.md) |
+| 4. Architecture decision records | [domain-modeling](../skills/domain-modeling/SKILL.md) · [grill-with-docs](../skills/grill-with-docs/SKILL.md) · [blind-review](../skills/blind-review/SKILL.md) |
+| 5. Requirements | [grilling](../skills/grilling/SKILL.md) · [grill-with-docs](../skills/grill-with-docs/SKILL.md) · [research](../skills/research/SKILL.md) |
+| 6. Planning and decomposition | [to-spec](../skills/to-spec/SKILL.md) · [to-tickets](../skills/to-tickets/SKILL.md) · [implement](../skills/implement/SKILL.md) · [implement-spec](../skills/implement-spec/SKILL.md) · [orchestrate-agents](../skills/orchestrate-agents/SKILL.md) |
+| 7. Completion evidence | [verify-outcome](../skills/verify-outcome/SKILL.md) |
+| 8. Skill selection and phase choice | [manage-context](../skills/manage-context/SKILL.md) |
+| 9. Verification | [verify-outcome](../skills/verify-outcome/SKILL.md) |
+| 10. Test-driven development | [tdd](../skills/tdd/SKILL.md) · [implement](../skills/implement/SKILL.md) · [code-review](../skills/code-review/SKILL.md) |
+| 11. Testing methods | [verify-outcome](../skills/verify-outcome/SKILL.md) |
+| 12. Debugging | [diagnosing-bugs](../skills/diagnosing-bugs/SKILL.md) · [blind-review](../skills/blind-review/SKILL.md) · [verify-outcome](../skills/verify-outcome/SKILL.md) |
+| 13. Blind verification | [blind-review](../skills/blind-review/SKILL.md) |
+| 14. Prototyping | [prototype](../skills/prototype/SKILL.md) · [verify-outcome](../skills/verify-outcome/SKILL.md) |
+| 15. Code and integration review | [code-review](../skills/code-review/SKILL.md) · [pr](../skills/pr/SKILL.md) · [blind-review](../skills/blind-review/SKILL.md) |
+| 16. Production | [production-reliability](../skills/production-reliability/SKILL.md) |
+| 17. Context and transfer | [manage-context](../skills/manage-context/SKILL.md) |
+| 18. Instruction design | [writing-for-agents](../skills/writing-for-agents/SKILL.md) · [integrate-instructions](../skills/integrate-instructions/SKILL.md) |
+| 19. Retrospective | [retro](../skills/retro/SKILL.md) · [improve-agent-environment](../skills/improve-agent-environment/SKILL.md) · [integrate-instructions](../skills/integrate-instructions/SKILL.md) |
+| 20. Research | [research](../skills/research/SKILL.md) · [to-questionnaire](../skills/to-questionnaire/SKILL.md) · [blind-review](../skills/blind-review/SKILL.md) |
+| 21. Triage | [triage](../skills/triage/SKILL.md) · [wayfinder](../skills/wayfinder/SKILL.md) |
+| 22. Orchestration | [orchestrate-agents](../skills/orchestrate-agents/SKILL.md) |
+| 23. Project memory | [maintain-project-memory](../skills/maintain-project-memory/SKILL.md) |
+| 24. Tooling and human setup | [wizard](../skills/wizard/SKILL.md) · [improve-agent-environment](../skills/improve-agent-environment/SKILL.md) |
+| 25. Technical documentation | [technical-documentation](../skills/technical-documentation/SKILL.md) |
+| 26. Communication and learning | [teach](../skills/teach/SKILL.md) · [wait-what](../skills/wait-what/SKILL.md) · [technical-documentation](../skills/technical-documentation/SKILL.md) |
 
-## Supplemental requirements not delegated implicitly
-- ADRs: preserve context, alternatives, rejected approaches and trade-offs where likely relevant; reconsider when evidence invalidates assumptions. Record consequential, hard-to-reverse, surprising decisions with meaningful trade-offs rather than routine choices.
-- Planning: use a short plan even when formal specs/tickets are unnecessary; preserve all requirements, negative requirements, rejected alternatives and out-of-scope decisions. Keep temporary tickets separate from durable specs, decision tickets separate from implementation tickets. Reopen decisions rather than silently redesigning.
-- Prototypes: define the decision before building; use representative data and distinct alternatives; preserve useful experiments on separate branches, separate reusable logic where beneficial, record question/decision/reference; do not treat prototype as production evidence.
-- Review: use separate reviewers for Standards and Spec, cite code locations and requirements; avoid mechanical checks already enforced; classify one-way/two-way doors by real-world reversibility, not Git revert alone. Require applicable checks, review and completion evidence before authorized merge.
-- Human setup: inspect current configuration first, verify current third-party instructions, collect secrets via secure runtime input, use idempotent scripts; preserve reusable setup and remove disposable scripts when authorized.
-- Skill updates: review changes to triggers, procedures, exceptions and evidence requirements before updating lock; run structural validation and representative behavioral evaluations. No claim of equivalence from structural checks alone.
+## Review trail
+
+The previous [source lock and policy index](https://github.com/kylecoogan/ai-instruction-system/tree/8c3cb26720c674cadcdbadd936525d059b4a3397) establish the baseline. The [file ledger](../provenance/upstream.json) records the pinned source paths, original Git blob IDs and canonical destinations or exclusion reasons. The [architecture decision](adr/0001-native-capabilities.md) records why the main boundaries changed. Use the [evaluation scenarios](../evals/) to assess what an agent actually does with these instructions.

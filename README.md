@@ -1,20 +1,20 @@
-# AI Engineering Instruction System
+# AI Instruction System
 
-![AI Engineering Instruction System — standing rules, skill selection, Matt Pocock and custom skills, references, deterministic enforcement, completion gate, feedback loop](docs/architecture.svg)
+<a href="docs/architecture.svg">
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="docs/architecture-light-theme.svg">
+    <img src="docs/architecture.svg" width="1080" alt="AI Instruction System: knowledge sources and maintenance, canonical repository, native agent context, target repository, evidence, and retrospective feedback">
+  </picture>
+</a>
 
-A portable instruction library: standing decision rules select procedures on demand; procedures select reference material and tools; verification establishes what can actually be claimed.
+The instruction repository owns [standing policies](SYSTEM_PROMPT.md) and a flat [skill library](skills/). A host exposes the available skills. The working agent chooses a procedure, retrieves project knowledge, acts in the target repository and compares actual results with the original request. Open the diagram for a full-size view.
 
-## Start here
+| If you are… | Start here |
+| --- | --- |
+| Using the library in a project | [Native setup and verification](docs/setup.md) |
+| Checking why a skill is selected or what enters context | [How routing works](docs/skill-routing.md) · [Glossary](GLOSSARY.md) |
+| Evaluating an external source or a retrospective lesson | [Integrate instructions](skills/integrate-instructions/SKILL.md) · [External review decisions](provenance/source-reviews.json) · [Pinned migration inventory](provenance/upstream.json) |
+| Reviewing the migration and its trade-offs | [Capability decision](docs/adr/0001-native-capabilities.md) · [Policy coverage](docs/coverage-map.md) · [Upstream MIT notice](provenance/LICENSE-mattpocock) |
+| Checking a change before distribution | [Evaluation scenarios](evals/) · [Deterministic validation](scripts/validate.py) |
 
-- [System prompt](SYSTEM_PROMPT.md) — canonical, always-loaded obligations.
-- [Skill routing](docs/skill-routing.md) — when to load each official or custom skill.
-- [Custom skills](skills/) — procedures beyond the upstream collection.
-- [Coverage map](docs/coverage-map.md) — where the original requirements live.
-- [Upstream lock](upstream.lock.json) — reviewed source identity and skill paths.
-- [Setup and validation](docs/setup.md) — materialize and check the instruction system.
-
-The instruction library does not by itself enforce another repository's architecture or install a model provider's system prompt. Use target-project checks and a host-supported instruction mechanism. Do not claim cross-agent behavioral equivalence without testing it.
-
-## Validate
-
-From the repository root, run `python3 -m unittest discover -s tests -v` and `python3 scripts/validate.py`. To make upstream skills available, follow the setup instructions. All paths in the system prompt are relative to the installed instruction root.
+From a clean checkout, run `python scripts/validate.py` and `python -m unittest discover -s tests -v`. Neither command requires an upstream download.

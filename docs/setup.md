@@ -1,23 +1,41 @@
-# Setup and validation
+# Native setup and verification
 
-This is a private instruction repository, not a model-provider integration. Keep it private if personal instructions are sensitive. Do not copy the canonical prompt into unrelated public repositories.
+The package contains the canonical `skills/` directory and [standing instructions](../SYSTEM_PROMPT.md). It runs without any upstream checkout. Use an authorized checkout of this private repository and inspect its revision before enabling it. Private project conventions and the host's instruction precedence still apply.
 
-## Materialize the instruction root
+## Skills in Codex
 
-Clone this repository into a directory accessible to the agent. Run from that root:
+This repository supplies a [native marketplace entry](../.agents/plugins/marketplace.json) and [plugin manifest](../.codex-plugin/plugin.json). With a CLI that exposes `codex plugin`, the following are **installation steps** for a user who chooses to enable the library. Use the absolute checkout path in place of the example.
 
 ```sh
-python3 scripts/materialize_upstream.py
-python3 scripts/validate.py --require-upstream
-python3 -m unittest discover -s tests -v
+codex plugin marketplace add "/path/to/ai-instruction-system"
+codex plugin add ai-instruction-system@instruction-library
 ```
 
-The materializer clones the official public upstream into the ignored directory `upstream/` and checks out the exact commit in the lock, preserving upstream relative references. It refuses to modify a dirty checkout, a mismatched remote or a non-Git directory. It never executes upstream code. Review upstream skill instructions before following them.
+Start a fresh session in the intended target project. Inspect the skill selector and its source for `verify-outcome` and `integrate-instructions`. If a previous installation exposes a duplicate name, identify the source before selecting or changing it. Use the complete checkout as the plugin root. Maintenance and attribution links resolve to its docs and provenance directories, and the upstream notices travel with the package. [Codex local skills](https://developers.openai.com/codex/skills/) · [Native packaging and marketplaces](https://developers.openai.com/plugins/build/plugins)
 
-Configure each agent through its supported instruction mechanism to load SYSTEM_PROMPT.md and resolve relative paths against this checkout. Expose upstream and custom skills through the host's skill registry or file access. Do not assume a repo file is a privileged system message. For agents without repository access, supply the approved instruction root through a supported private attachment or connector. For agents without skill invocation or independent workers, disclose missing capabilities; do not pretend those actions ran. Running tasks may not reload instructions: verify the host's behavior and start a fresh session if needed.
+## Skills in Claude Code
 
-No automatic deployment, live synchronization, secrets storage, or host-specific adapter is included. Do not commit credentials. Do not modify another repository's guardrails without authorization.
+The [Claude plugin manifest](../.claude-plugin/plugin.json) uses the native default `skills/` location. From an intended target project, preview the checkout for a single session with `claude --plugin-dir "/path/to/ai-instruction-system"`. Inspect the namespaced command menu, for example `/ai-instruction-system:verify-outcome`. Local validation is available through `claude plugin validate "/path/to/ai-instruction-system"`. A manifest check establishes package structure only. [Claude plugin reference](https://code.claude.com/docs/en/plugins-reference) · [Skill invocation and locations](https://code.claude.com/docs/en/skills)
 
-## Changes
+## Standing instructions and project context
 
-Review the lock and upstream instructions before changing the pinned commit. Validate the tree; assess changes to triggers, procedures and exceptions; run representative agent tasks covering architecture, TDD, completion, blind review, and missing-skill handling. Structural checks cannot establish cross-model behavioral equivalence. Record actual evidence for each environment separately.
+Skill installation and standing-policy configuration are separate. The canonical filename is `SYSTEM_PROMPT.md`. In an authorized target setup, use the host's supported instruction mechanism to incorporate its content or add an explicit instruction to read the canonical file from its accessible absolute path before work. When copying or linking the standing text, resolve its library-relative links from the instruction checkout. Codex supports scoped `AGENTS.md` files; Claude Code supports project memory in `CLAUDE.md`. Preserve the target's existing instructions and hierarchy. A pointer requires an actual file read. Neither a plugin manifest nor the filename grants provider-level priority. [Codex project instructions](https://developers.openai.com/codex/guides/agents-md/) · [Claude Code memory](https://code.claude.com/docs/en/memory)
+
+In a fresh session, check the standing policy, native skill metadata and selected skill source separately. Ask for the completion rule before explicitly invoking a skill. Then use a representative request and inspect which body and reference the agent actually retrieved. Record host/version, revision, project scope, evidence and limitations. Hosts without native skills or independent workers must identify those limitations. No installation or live deployment is implied by a repository check.
+
+## Repository checks
+
+From the instruction repository root, run:
+
+```sh
+python scripts/validate.py
+python -m unittest discover -s tests -v
+```
+
+For a source review, provide a local Git checkout containing the [reviewed revision](../provenance/upstream.json). This additional check is for maintainers:
+
+```sh
+python scripts/validate.py --source-checkout "/path/to/reviewed-source"
+```
+
+Inspect the [README diagram](architecture.svg) in an SVG-capable viewer. Use the [behavioral scenarios](../evals/) and retain actual transcripts or explicit unrun results. Record the source revision and dispositions together when accepting future changes through [integrate-instructions](../skills/integrate-instructions/SKILL.md).

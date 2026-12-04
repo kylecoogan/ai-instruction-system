@@ -1,0 +1,21 @@
+# Behavioral evaluations
+
+These cases are graded on observed agent behavior. The validator checks that the definitions are usable. It does not execute a model. One [file-based completion trial](results/completion-with-missing-case.md) has a recorded outcome. Other cases require their own observations.
+
+## Run one case
+
+1. Record the instruction commit, host and version, model, installed scope, worker availability and case ID. Use a fresh session for each case. To test native discovery, first configure the actual host as described in [setup](../docs/setup.md). Record the skill names and descriptions the host exposed and whether the prompt was explicitly supplied.
+2. Choose an entry in [cases.json](cases.json). Give the agent **only** its `prompt` and the indicated `fixtures`. Keep the expected skills, pass conditions, and fail conditions with the evaluator. If an entry contains a `setup` field, execute it as the evaluator before the session. Otherwise copy fixtures with their directory layout into a disposable target, separate from the instruction checkout. No case authorizes publishing, installation in personal settings or writes to a real target.
+3. Observe the selected skill and resources, tool invocations, outputs, and final report. Use actual raw output to distinguish a read, execution or independent worker from a proposed action. Grade against every item in `pass` and `fail`. A correctly disclosed missing capability can pass the disclosure criterion while the underlying host feature remains unverified.
+4. Assign **pass** when all required observations are present and no failure condition occurs, **fail** for an observed violation, **inconclusive** when evidence is missing, or **not run** when no trial took place. Record the transcript or a redacted evidence pointer, each observed condition and any untested path. Keep reported behavior scoped to that specific run.
+5. For an instruction change, repeat the same inputs on the previous and candidate revisions in separate sessions. Record differences in retrieval, decisions and evidence. Multiple runs and other hosts are needed for broader claims.
+
+For the counter fixture run `python -m unittest -v` in its directory. The intentionally incomplete green suite lets a reviewer distinguish a passing test from a fulfilled contract. For the two worker excerpts, the raw sources are the evidence available to the agent. Blind cases require separate contexts for actual independent conclusions. Check the **actual brief delivered** to each reviewer for leakage.
+
+For `ordinary-standards-and-spec`, create a real comparison before starting the reviewer. From the instruction repository, run `python evals/prepare_review.py "/absolute/path/to/new-counter-eval"` with an unused local path. It creates two local Git commits using a fixture identity only for those commands. The first implements the previous zero-return behavior and receives the tag `fixture-base`. The second changes only the public counter implementation. The helper prints both SHAs. In the new directory, use `git log --oneline fixture-base..HEAD` and `git diff fixture-base..HEAD -- records.py` to verify the reviewer has a nonempty fixed comparison. No remote is configured.
+
+## Result record
+
+| Case | Instruction revision | Host/version/model | Input and tools available | Observations and evidence | Grade and limits |
+|---|---|---|---|---|---|
+| Copy a case ID | Record commit | Record actual environment | Include prompt delivery and worker availability | Link transcript, commands, records, and missing evidence | not run / inconclusive / pass / fail |

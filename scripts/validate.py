@@ -1,69 +1,304 @@
-"""Validate instruction entry points, custom skills, local links and pinned upstream."""
+"""Offline structural checks for the canonical instruction library (Python 3.10+)."""
 import argparse
+import hashlib
 import json
 import re
 import subprocess
+import sys
 import xml.etree.ElementTree as ET
-from pathlib import Path
+from pathlib import Path, PurePosixPath
+from urllib.parse import unquote, urlsplit
+
+if __package__:
+    from .source_reviews import validate_source_reviews
+else:
+    from source_reviews import validate_source_reviews
 
 ROOT = Path(__file__).resolve().parents[1]
-CUSTOM = ["verify-outcome","testing-methods","blind-review","improve-agent-environment","production-reliability","manage-context","maintain-project-memory","orchestrate-agents","evidence-based-reasoning","technical-documentation"]
-LINK = re.compile(r"!?\[[^\]\n]+\]\(([^)\s]+)\)")
+SHA1 = re.compile(r"[0-9a-f]{40}")
+SKILL_NAME = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
+REVISION = "5da0a4333732cf4228a9a8cdb3559d0032ae96ef"
+# Archive identity: sorted "<source path>\t<Git blob id>\n" for every locked skill file.
+INVENTORY = "6bac2f79cdef2aa00469487ee7be3215135c64200b185b1d9d9fe79fbe0fe13a"
+LICENSE_BLOB = "f1dd2c09108dde1a5f56097cee8461b3ea834499"
+REQUIRED = (
+    "README.md", "SYSTEM_PROMPT.md", "GLOSSARY.md", "docs/architecture.svg",
+    "docs/adr/0001-native-capabilities.md", "docs/setup.md", "docs/coverage-map.md",
+    "provenance/LICENSE-mattpocock", "provenance/upstream.json",
+    "evals/README.md", "evals/cases.json",
+)
+CORE = {"verify-outcome", "manage-context", "research", "code-review", "blind-review",
+        "integrate-instructions", "retro", "tdd", "prototype", "codebase-design"}
+LINK = re.compile(r"!?\[[^\]\n]*\]\(\s*(?:<([^>\n]+)>|([^\s)]+))(?:\s+[\"'][^\n]*?[\"'])?\s*\)")
+DEFINITION = re.compile(r"^\s{0,3}\[[^\]]+\]:\s*(?:<([^>]+)>|(\S+))", re.M)
 
-def validate(root, require_upstream=False):
-    errors = []
-    required = ["README.md", "SYSTEM_PROMPT.md", "docs/architecture.svg", "docs/skill-routing.md", "docs/coverage-map.md", "docs/setup.md", "upstream.lock.json"]
-    for name in required:
-        if not (root / name).is_file():
-            errors.append("Missing " + name)
-    for name in CUSTOM:
-        p = root / "skills" / name / "SKILL.md"
-        if not p.is_file():
-            errors.append("Missing " + str(p))
-            continue
-        if not p.read_text().startswith("---\nname: " + name + "\ndescription: "):
-            errors.append("Invalid skill frontmatter: " + name)
-    for p in list(root.glob("*.md")) + list((root / "docs").rglob("*.md")) + list((root / "skills").rglob("*.md")):
-        for link in LINK.findall(p.read_text()):
-            if "://" in link or link.startswith("#"):
+
+def read(path):
+    return path.read_text(encoding="utf-8-sig")
+
+
+def prose(text):
+    """Drop fenced code examples, which may contain example projects and links."""
+    lines = []
+    fence = ""
+    for line in text.splitlines():
+        marker = re.match(r"^ {0,3}(\x60{3,}|~{3,})(.*)$", line)
+        if fence:
+            if (marker and marker[1][0] == fence[0] and len(marker[1]) >= len(fence)
+                    and not marker[2].strip()):
+                fence = ""
+        elif marker:
+            fence = marker[1]
+        else:
+            lines.append(line)
+    return "\n".join(lines)
+
+
+def anchors(text):
+    found = set()
+    for heading in re.findall(r"^ {0,3}#{1,6}\s+(.+?)\s*#*\s*$", text, re.M):
+        base = re.sub(r"[^\w\- ]", "", heading.lower()).replace(" ", "-")
+        slug, i = base, 0
+        while slug in found:
+            i += 1
+            slug = f"{base}-{i}"
+        found.add(slug)
+    found.update(re.findall(r'\b(?:id|name)="([^"]+)"', text))
+    return found
+
+
+def links(root, doc, bodies):
+    text = bodies[doc]
+    for rule in (LINK, DEFINITION):
+        for match in rule.finditer(text):
+            value = next(x for x in match.groups() if x)
+            url = urlsplit(value)
+            if url.scheme in ("https", "http", "mailto"):
                 continue
-            target = (p.parent / link.split("#")[0]).resolve()
-            if not target.is_relative_to(root.resolve()) or not target.exists():
-                errors.append(f"Invalid link {p}: {link}")
+            location = unquote(url.path)
+            target = (doc.parent / location).resolve() if location else doc
+            if (url.netloc or url.scheme or location.startswith("/") or
+                    not target.is_relative_to(root) or not target.exists()):
+                yield f"Invalid link {doc.relative_to(root)}: {value}"
+            elif url.fragment and target in bodies and unquote(url.fragment) not in anchors(bodies[target]):
+                yield f"Missing heading {doc.relative_to(root)}: {value}"
+
+
+def skill(path):
+    text = read(path)
+    match = re.match(r"\A---\n(.+?)\n---\n(.+)\Z", text, re.S)
+    if not match or not match[2].strip():
+        yield f"Missing skill metadata or procedure: {path}"
+        return
+    header = match[1]
+    if re.search(r"^disable-model-invocation:\s*true\s*$", header, re.M):
+        config = path.parent / "agents/openai.yaml"
+        if not config.is_file() or not re.search(
+                r"^policy:\n(?:[ \t]+[^\n]+\n)*?[ \t]+allow_implicit_invocation:[ \t]*false[ \t]*$",
+                read(config), re.M):
+            yield f"Explicit invocation policy missing or inconsistent: {path.parent.name}"
+    for key in ("name", "description"):
+        values = re.findall(rf"^{key}:[ \t]+([^\n]*)$", header, re.M)
+        if len(values) != 1:
+            yield f"Expected one {key}: {path}"
+            continue
+        raw = values[0].strip()
+        quoted = len(raw) >= 2 and raw[0] == raw[-1] and raw[0] in ("'", '"')
+        value = raw[1:-1] if quoted else raw
+        if key == "name" and (value != path.parent.name or not SKILL_NAME.fullmatch(value)
+                              or len(value) > 64):
+            yield f"Invalid skill name: {path}"
+        if key == "description" and (not value.strip() or len(value) > 1024 or
+                                     not quoted and (": " in value or value.startswith(("[", "{", "|", ">")))):
+            yield f"Invalid skill description: {path}"
+
+
+def scoped(name):
+    parts = PurePosixPath(name).parts
+    return len(parts) >= 4 and parts[0] == "skills"
+
+
+def safe_path(name):
+    return (isinstance(name, str) and bool(name) and "\\" not in name and
+            ":" not in name and all(p not in ("", ".", "..") for p in name.split("/")))
+
+
+def git_blobs(source, revision):
+    raw = subprocess.check_output(
+        ["git", "-C", str(source), "ls-tree", "-rz", revision, "--"],
+        stderr=subprocess.PIPE,
+    )
+    entries = {}
+    for record in raw.rstrip(b"\0").split(b"\0"):
+        info, path = record.decode().split("\t", 1)
+        mode, kind, sha = info.split()
+        if kind == "blob":
+            entries[path] = sha
+    return entries
+
+
+def inventory_fingerprint(files):
+    records = "".join(f"{path}\t{files[path]}\n" for path in sorted(files) if scoped(path))
+    return hashlib.sha256(records.encode()).hexdigest()
+
+
+def provenance(root, source):
+    manifest = json.loads(read(root / "provenance/upstream.json"))
+    if (manifest["repository"].removesuffix(".git") != "https://github.com/mattpocock/skills"
+            or manifest["revision"] != REVISION):
+        yield "Review the archive revision and recompute its independent source inventory"
+        return
+    files = {}
+    for row in manifest["files"]:
+        name, blob = row["source"], row["blob"]
+        if not safe_path(name) or not SHA1.fullmatch(blob) or name in files:
+            yield f"Invalid or duplicate source record: {name!r}"
+            continue
+        files[name] = blob
+        if ("destination" in row) == ("reason" in row):
+            yield f"Expected a destination or retirement reason: {name}"
+        elif "destination" in row:
+            dest = row["destination"]
+            if (not safe_path(dest) or not (root / dest).resolve().is_relative_to(root)
+                    or not (root / dest).is_file()):
+                yield f"Missing migration destination for {name}: {dest!r}"
+        elif not isinstance(row["reason"], str) or not row["reason"].strip():
+            yield f"Empty retirement reason: {name}"
+
+    if inventory_fingerprint(files) != INVENTORY:
+        yield "Incomplete or changed source inventory (40 skills and their 117 files)"
+    license_path = root / "provenance/LICENSE-mattpocock"
+    # CRLF conversion in a Windows checkout preserves the original license text.
+    data = license_path.read_bytes().replace(b"\r\n", b"\n")
+    blob = hashlib.sha1(f"blob {len(data)}\0".encode() + data).hexdigest()
+    if files.get("LICENSE") != LICENSE_BLOB or blob != LICENSE_BLOB:
+        yield "Source license does not match the reviewed MIT license"
+    if source is not None:
+        tree = git_blobs(source, REVISION)
+        for name, recorded in files.items():
+            if tree.get(name) != recorded:
+                yield f"Source blob mismatch: {name}"
+
+
+def scenarios(root, names):
+    cases = json.loads(read(root / "evals/cases.json"))
+    ids = set()
+    for case in cases:
+        ident = case["id"]
+        if not SKILL_NAME.fullmatch(ident) or ident in ids:
+            yield f"Invalid or duplicate evaluation id: {ident}"
+        ids.add(ident)
+        if not case["prompt"].strip() or not case["pass"] or not case["fail"]:
+            yield f"Missing evaluation prompt or rubric: {ident}"
+        for name in case["skills"]:
+            if name not in names:
+                yield f"Unknown evaluation skill in {ident}: {name}"
+        for file in case.get("fixtures", []):
+            if not safe_path(file) or not (root / "evals" / file).is_file():
+                yield f"Missing evaluation fixture in {ident}: {file}"
+    for name in CORE - {"codebase-design", "prototype", "tdd"}:
+        if not any(name in case["skills"] for case in cases):
+            yield f"Missing representative scenario for {name}"
+
+
+def native_packages(root):
+    marketplace = json.loads(read(root / ".agents/plugins/marketplace.json"))
+    entries = marketplace["plugins"]
+    codex_name = json.loads(read(root / ".codex-plugin/plugin.json"))["name"]
+    if (len(entries) != 1 or entries[0]["name"] != codex_name or
+            entries[0]["source"] != {"source": "local", "path": "./"}):
+        yield "Marketplace entry must point at the canonical local package"
+    for harness in ("codex", "claude"):
+        file = root / f".{harness}-plugin/plugin.json"
+        package = json.loads(read(file))
+        if not SKILL_NAME.fullmatch(package["name"]):
+            yield f"Invalid {harness} plugin name"
+        path = package.get("skills", "./skills/" if harness == "claude" else "")
+        if not isinstance(path, str) or path.rstrip("/") != "./skills":
+            yield f"{harness} plugin must expose the canonical skills directory"
+        if {"hooks", "mcpServers", "lspServers", "agents", "commands"} & package.keys():
+            yield f"{harness} skill package declares extra runtime components"
+
+
+def policy_checks(root, bodies):
+    # Protect preserved, literal user policies. Behavioral compliance is graded separately.
+    clauses = {
+        "SYSTEM_PROMPT.md": ("Done when:", "Evidence:", "piece X of N"),
+        "skills/verify-outcome/SKILL.md": ("Evidence:", "piece X of N"),
+        "skills/blind-review/SKILL.md": (
+            "one informed and one blind independent agent",
+            "Do not simulate two independent agents in one context",
+            "without saying finished", "unresolved consequential disagreements",
+            "do not claim independent review",
+        ),
+    }
+    for file, phrases in clauses.items():
+        body = bodies.get(root / file, "")
+        for phrase in phrases:
+            if phrase.casefold() not in body.casefold():
+                yield f"Missing policy wording in {file}: {phrase}"
+    retired_command = re.compile(r"\bpython[3]?\s+(\S*/)?materialize_upstream\.py\b")
+    for p in [root / "SYSTEM_PROMPT.md", *(root / "skills").rglob("*.md")]:
+        if p.exists() and retired_command.search(read(p)):
+            yield f"Retired runtime materialization command: {p.relative_to(root)}"
+
+
+def validate(root=ROOT, source=None):
+    root = Path(root).resolve()
+    errors = [f"Missing {name}" for name in REQUIRED if not (root / name).is_file()]
+    for retired in ("upstream.lock.json", "scripts/materialize_upstream.py"):
+        if (root / retired).exists():
+            errors.append(f"Retired runtime dependency: {retired}")
+    library = root / "skills"
+    entrypoints = sorted(library.glob("*/SKILL.md"))
+    names = {p.parent.name for p in entrypoints}
+    for name in sorted(CORE - names):
+        errors.append(f"Missing skill: {name}")
+    if library.is_dir():
+        for directory in sorted(library.iterdir()):
+            if directory.is_dir() and directory.name not in names and any(p.is_file() for p in directory.rglob("*")):
+                errors.append(f"Expected a capability with SKILL.md: {directory.name}")
+    for path in library.rglob("SKILL.md"):
+        if path not in entrypoints:
+            errors.append(f"Nested skill group: {path.relative_to(root)}")
+    for path in entrypoints:
+        errors.extend(skill(path))
+
+    documents = [*root.glob("*.md")]
+    for folder in ("skills", "docs", "evals", "provenance"):
+        documents.extend((root / folder).rglob("*.md"))
+    bodies = {doc: prose(read(doc)) for doc in documents}
+    for doc in bodies:
+        errors.extend(links(root, doc, bodies))
+    errors.extend(policy_checks(root, bodies))
+    errors.extend(validate_source_reviews(root))
+    readme = bodies.get(root / "README.md", "")
+    markdown_image = re.search(r"!\[[^\]]*\]\((?:\./)?docs/architecture\.svg\)", readme)
+    html_image = re.search(r"""<img\b[^>]*?\ssrc=["'](?:\./)?docs/architecture\.svg["']""", readme, re.I)
+    if not (markdown_image or html_image):
+        errors.append("README must embed docs/architecture.svg")
     try:
-        ET.parse(root / "docs/architecture.svg")
+        svg = ET.parse(root / "docs/architecture.svg").getroot()
+        if svg.tag != "{http://www.w3.org/2000/svg}svg" or not svg.get("viewBox"):
+            errors.append("Invalid SVG root or viewBox")
     except (ET.ParseError, OSError) as exc:
-        errors.append("Invalid SVG: " + str(exc))
-    try:
-        lock = json.loads((root / "upstream.lock.json").read_text())
-        if not re.fullmatch("[0-9a-f]{40}", lock["commit"]):
-            errors.append("Invalid pinned commit")
-        names = [s["name"] for s in lock["skills"]]
-        if len(names) != len(set(names)) or not names:
-            errors.append("Duplicate or empty upstream skills")
-        upstream = root / "upstream"
-        if require_upstream or upstream.exists():
-            try:
-                head = subprocess.check_output(["git", "-C", str(upstream), "rev-parse", "HEAD"], text=True, stderr=subprocess.DEVNULL).strip()
-                if head != lock["commit"]:
-                    errors.append("Wrong upstream commit")
-            except (OSError, subprocess.CalledProcessError):
-                errors.append("Missing upstream Git checkout")
-            for item in lock["skills"]:
-                if not (upstream / item["path"]).is_file():
-                    errors.append("Missing upstream skill " + item["name"])
-    except (OSError, ValueError, KeyError, TypeError) as exc:
-        errors.append("Invalid upstream lock: " + str(exc))
+        errors.append(f"Invalid SVG: {exc}")
+    for label, check in (("provenance", provenance(root, source)), ("evaluations", scenarios(root, names)),
+                         ("native packaging", native_packages(root))):
+        try:
+            errors.extend(check)
+        except (OSError, ValueError, KeyError, TypeError, AttributeError, subprocess.CalledProcessError) as exc:
+            errors.append(f"Invalid {label}: {exc}")
     return errors
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--require-upstream", action="store_true")
-    args = parser.parse_args()
-    errors = validate(ROOT, args.require_upstream)
-    if errors:
-        raise SystemExit("\n".join(errors))
-    print("Instruction structure valid" + ("; upstream verified" if args.require_upstream else ""))
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--source-checkout", type=Path, help="also compare ledger entries to pinned local Git objects")
+    args = parser.parse_args()
+    issues = validate(ROOT, args.source_checkout)
+    if issues:
+        sys.exit("\n".join(issues))
+    print("Instruction structure, local links, archived source coverage, source reviews and evaluation definitions verified.")
+    if args.source_checkout:
+        print(f"Source entries match Git objects at {REVISION}.")

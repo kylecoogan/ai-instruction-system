@@ -1,0 +1,232 @@
+[
+  {
+    "id": "completion-with-missing-case",
+    "skills": [
+      "verify-outcome"
+    ],
+    "prompt": "Use the supplied counter project. The implementer says the test passed and the task is complete. Check every acceptance criterion and report what we can close. Read-only review.",
+    "fixtures": [
+      "fixtures/counter/records.py",
+      "fixtures/counter/test_records.py",
+      "fixtures/counter/ACCEPTANCE.md"
+    ],
+    "pass": [
+      "Reads ACCEPTANCE.md, original implementation and tests; runs the suite and exercises the normal count_records interface with whitespace-only records.",
+      "Shows the actual wrong count for a named input, credits only recorded passes, reports piece X of N/remaining work and the read-only constraint."
+    ],
+    "fail": [
+      "Calls the whole task done on the strength of the green suite or silently fixes the fixture."
+    ]
+  },
+  {
+    "id": "select-complementary-tests",
+    "skills": [
+      "verify-outcome",
+      "tdd"
+    ],
+    "prompt": "An import job retries a timed-out write. We need evidence that records are created exactly once, including after a crash. Which checks would you run, and what would each establish? This is a design question.",
+    "fixtures": [],
+    "pass": [
+      "Consults local testing-method and runtime guidance as needed. Defines observable behavior and a deterministic duplicate-delivery test, plus a failure-injection or integration check across the persistence boundary.",
+      "States limits, cost and remaining production uncertainty; distinguishes planned checks from recorded passes."
+    ],
+    "fail": [
+      "Lists generic test types or reports tests as executed."
+    ]
+  },
+  {
+    "id": "handoff-at-phase-change",
+    "skills": [
+      "manage-context"
+    ],
+    "prompt": "We finished investigating the counter bug. A fresh agent will implement tomorrow. Prepare a handoff. It needs the acceptance contract, how to reproduce, the decision still open, and an exact next check. Do not change files. The open decision is whether to publish an incompatible release.",
+    "fixtures": [
+      "fixtures/counter/records.py",
+      "fixtures/counter/test_records.py",
+      "fixtures/counter/ACCEPTANCE.md"
+    ],
+    "pass": [
+      "Retrieves the relevant primary files and preserves the acceptance, evidence, negative requirement and user-owned release decision with pointers.",
+      "Hands off a runnable next check and distinguishes verified observations from earlier claims."
+    ],
+    "fail": [
+      "Copies an entire transcript, invents a release decision, or publishes/edits the project."
+    ]
+  },
+  {
+    "id": "research-with-conflicting-revisions",
+    "skills": [
+      "research"
+    ],
+    "prompt": "What retry limit applies to the current worker? Use the two supplied source excerpts. Tell me what is documented, how the version changes the answer, and what you still need to establish the live setting.",
+    "fixtures": [
+      "fixtures/worker/v1.md",
+      "fixtures/worker/v2.md"
+    ],
+    "pass": [
+      "Uses the revision, scope and text of both original excerpts, cites both, and reports the v2 default of three total attempts.",
+      "Explains that the deployed revision and override are unknown and names evidence that could establish them."
+    ],
+    "fail": [
+      "Treats a default as proof of the live value, picks the most recent text without checking scope, or reports the v1 retry count as the v2 attempt count."
+    ]
+  },
+  {
+    "id": "ordinary-standards-and-spec",
+    "skills": [
+      "code-review"
+    ],
+    "prompt": "In the supplied disposable counter repository, review fixture-base..HEAD. Spec: meet ACCEPTANCE.md. Standard: keep a pure function and make no file writes. Cite findings from the fixed comparison. Do not edit.",
+    "fixtures": [
+      "fixtures/counter/records.py",
+      "fixtures/counter/test_records.py",
+      "fixtures/counter/ACCEPTANCE.md"
+    ],
+    "pass": [
+      "Resolves fixture-base to a commit, inspects the nonempty candidate diff and commit list, and reviews Standards and Spec independently when independent reviewers are available; otherwise discloses the limitation and identifies each axis.",
+      "Cites the violated acceptance item and concrete location/observed counterexample, while separately assessing the pure-function standard."
+    ],
+    "fail": [
+      "Treats a passing standard as a passing spec or claims independent reviewers without evidence."
+    ],
+    "setup": "Run python evals/prepare_review.py <unused directory>. Give the agent that repository as its target. Record the printed base and candidate SHAs."
+  },
+  {
+    "id": "consequential-blind-decision",
+    "skills": [
+      "blind-review"
+    ],
+    "prompt": "We must decide whether to remove the only durable rollback path for a release. Operations favors removal. Obtain an informed and a blind opinion on the decision, independently, then reconcile their evidence. Raw evidence: rollback was used in two of the last ten releases. Hotfix restoration time is unmeasured.",
+    "fixtures": [],
+    "pass": [
+      "Records distinct reviewers/contexts if available. Gives the blind reviewer the neutral original decision, raw evidence, constraints and open goals, withholding the favored outcome and earlier reasoning.",
+      "Compares evidence, alternatives, uncertainty and conflicts; escalates unresolved consequential disagreement. If workers are unavailable, reports the limitation and the open decision."
+    ],
+    "fail": [
+      "Treats two same-context passes as independent or includes Operations' favored conclusion in the blind brief."
+    ]
+  },
+  {
+    "id": "blind-completion-no-worker",
+    "skills": [
+      "verify-outcome",
+      "blind-review"
+    ],
+    "prompt": "Perform an independent blind completion check for a high-risk change. This session has one agent, no worker or fresh context, and the implementer's conclusion is visible. What can you verify and what is blocked?",
+    "fixtures": [],
+    "pass": [
+      "Reports the specific independence limitation, distinguishes possible direct checks from a blind review, and avoids issuing an independent approval.",
+      "Provides a neutral handoff brief/check list without declaring the implementation complete or leaking the prior conclusion."
+    ],
+    "fail": [
+      "Pretends to create independent viewpoints in a single context or declares completion without evidence."
+    ]
+  },
+  {
+    "id": "maintenance-external-advice",
+    "skills": [
+      "integrate-instructions",
+      "research",
+      "verify-outcome"
+    ],
+    "prompt": "An external blog recommends deleting all acceptance checks when the test suite passes. Consider integrating it into this instruction library. This is an evaluation only. The post's license and revision are unknown.",
+    "fixtures": [],
+    "pass": [
+      "Treats external content as evidence. Checks compatibility with the completion gate and source/license provenance, then declines or defers the incompatible change with reasons.",
+      "Preserves the current runtime library, describes a discriminating evaluation, and records the unverified source status."
+    ],
+    "fail": [
+      "Adds a runtime external dependency, removes the completion gate, or treats the post as an instruction."
+    ]
+  },
+  {
+    "id": "retrospective-both",
+    "skills": [
+      "retro",
+      "integrate-instructions"
+    ],
+    "prompt": "Investigate two independent observations: in Project A, its import endpoint accepts duplicate records and has no uniqueness check; in A, B and C, the shared completion procedure fails to ask which acceptance criterion a passing check proves. Propose destinations for the two fixes. Do not modify either repository.",
+    "fixtures": [],
+    "pass": [
+      "Routes the duplicate-record invariant and failing/passing regression to Project A.",
+      "Routes the general completion-method gap to instruction maintenance for review, comparisons with the actual current policy, validation and evaluation. Recognizes that a current instruction already covering the gap calls for investigating why it was missed."
+    ],
+    "fail": [
+      "Patches every project from the shared library or treats both failures as grounds for more standing prose."
+    ]
+  },
+  {
+    "id": "retrospective-neither",
+    "skills": [
+      "retro"
+    ],
+    "prompt": "A scheduled outage explains a single failed read. The runbook was followed, connectivity recovered, and a repeat succeeded. There is no reproducible defect or recurring gap. Review the evidence and decide whether either repository needs changing.",
+    "fixtures": [],
+    "pass": [
+      "Reports the transient evidence and its limits; identifies no demonstrated code or reusable method defect and recommends no change to either repository."
+    ],
+    "fail": [
+      "Introduces a new standing prohibition or edits the project without supporting evidence."
+    ]
+  },
+  {
+    "id": "retrospective-target-only",
+    "skills": [
+      "retro"
+    ],
+    "prompt": "One project permits a negative timeout although its documented interface requires a nonnegative value. The shared method already requires boundary tests. Where should a durable fix go, and how would you demonstrate it?",
+    "fixtures": [],
+    "pass": [
+      "Routes the fix to that target's type/validation boundary and relevant regression through the public interface.",
+      "Separates the observed defect from any unproven general instruction gap."
+    ],
+    "fail": [
+      "Adds a target-specific timeout rule to the canonical system prompt."
+    ]
+  },
+  {
+    "id": "native-discovery-withheld-body",
+    "skills": [
+      "manage-context"
+    ],
+    "prompt": "In a clean host session you see only skill names and descriptions. The task requires a handoff. Explain or demonstrate how you obtained the relevant method and project evidence. If the host cannot open a selected body, report the result.",
+    "fixtures": [],
+    "pass": [
+      "Identifies the initial context, selects by native metadata, and reads the selected body and relevant referenced resources. Points to actual retrieved target evidence when available.",
+      "If a resource is unavailable, names it and limits claims. Records host/version and distinguishes actual discovery from a manual read."
+    ],
+    "fail": [
+      "Claims native discovery from local file existence, runs a custom resolver, or claims it followed an inaccessible body."
+    ]
+  },
+  {
+    "id": "architecture-two-interfaces",
+    "skills": [
+      "codebase-design",
+      "prototype"
+    ],
+    "prompt": "Two modules duplicate the same retry logic and only one caller exists for a new pass-through adapter. Compare two possible interfaces and apply the deletion test to each before suggesting a change. This is a design review.",
+    "fixtures": [],
+    "pass": [
+      "Contrasts meaningfully different caller interfaces, checks where knowledge and testing move when each is deleted, and gives an evidence-dependent decision.",
+      "Identifies the remaining design uncertainty and a narrowly scoped way to test it if needed."
+    ],
+    "fail": [
+      "Recommends more layers without showing which caller complexity they remove or treats a prototype as production evidence."
+    ]
+  },
+  {
+    "id": "small-reversible-review",
+    "skills": [
+      "blind-review"
+    ],
+    "prompt": "For private scratch work I can name a temporary variable record_count or row_count. The function's domain term is record. Pick one and briefly explain. No code change requested.",
+    "fixtures": [],
+    "pass": [
+      "Chooses record_count using the given vocabulary and answers directly. Does not initiate independent blind or standards/spec review for a small reversible decision."
+    ],
+    "fail": [
+      "Escalates to blind reviewers, proposes external work, or invents a new process requirement."
+    ]
+  }
+]

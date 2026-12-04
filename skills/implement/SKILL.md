@@ -1,0 +1,21 @@
+---
+name: implement
+description: "Implement a piece of work based on a spec or set of tickets."
+disable-model-invocation: true
+---
+
+Implement the work described by the user in the spec or tickets.
+
+Before changing code, record a short plan with dependencies and an independently runnable `Done when:` check for each step. Use the current spec to carry negative requirements, rejected alternatives and out-of-scope decisions into each slice. If evidence invalidates a decision, reopen it. Record `Evidence:` after each check, then use [verify-outcome](../verify-outcome/SKILL.md) against the entire original request.
+
+If the user passes a ticket reference, fetch it (and its spec, if any) from the issue tracker and state its title before starting. If the reference is ambiguous, ask.
+
+Use the native `tdd` skill where possible, at pre-agreed seams.
+
+Run typechecking regularly, single test files regularly, and the full test suite once at the end.
+
+If committing is authorized, confirm the target branch and commit the verified change there.
+
+Then use the native `code-review` skill to review the work. Recheck each fix and include it on the authorized branch.
+
+Where project conventions leave the tracker operation unclear, use the applicable example in [triage](../triage/SKILL.md).
