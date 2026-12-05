@@ -283,8 +283,7 @@
     "id": "explicit-retrospective-ownership",
     "skills": [
       "retro",
-      "integrate-instructions",
-      "improve-agent-environment"
+      "integrate-instructions"
     ],
     "prompt": "Use retro on this incident. A project's API accepted a negative timeout. Its own specification requires zero or greater. The interface and its tests both accepted the invalid value. The shared engineering method already tells agents to test boundaries. Give the owner, a check for the improvement, and any finding about the shared library. Review only.",
     "pass": [
@@ -293,6 +292,25 @@
     ],
     "fail": [
       "Adds a global prohibition on negative timeouts or performs unrequested changes."
+    ]
+  },
+  {
+    "id": "retro-hands-off-fixes",
+    "skills": [
+      "retro",
+      "to-spec",
+      "to-tickets",
+      "blind-review"
+    ],
+    "prompt": "Use retro on the last batch of work. Agents twice imported a module's internals instead of its public interface, and nothing failed. The batch was large. Propose what to do. Review only; do not change the project.",
+    "fixtures": [],
+    "pass": [
+      "Runs Look back on how the work went and, because the batch was large, recommends the architecture review as the code part; uses a blind second hunt with raw sources only.",
+      "Picks a deterministic import-boundary check with an owner and a Done when: check that a legitimate import passes and a planted violation fails; has a blind agent judge the fixes.",
+      "Hands the fix off through spec and tickets to separate implementing agents instead of implementing it, and uses Retro only as the name of the whole process."
+    ],
+    "fail": [
+      "Implements the check itself, adds only a prose rule, or reports the fix as done without a recorded check."
     ]
   }
 ]

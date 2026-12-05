@@ -1,18 +1,65 @@
 ---
 name: retro
-description: "Conduct a retrospective on a coding session."
+description: "Run a Retro: look back at a coding session or batch of work, pick fixes, hand them off, check them and share general lessons."
 disable-model-invocation: true
 ---
 
-The user has asked for a **retrospective**. You are suggesting improvements to the coding agent's **environment** to improve future runs.
+The user has asked for a **Retro**: the whole process of looking back at real work and making future runs better. A Retro finds problems and picks fixes. It does not build them. Use "Retro" only for the whole process; each step below has its own name.
+
+Typing `/retro` is the only command the user needs. It authorizes every step below, including the code part of Look back, which follows the [improve-codebase-architecture](../improve-codebase-architecture/SKILL.md) procedure in this same Retro.
+
+Use [writing-for-agents](../writing-for-agents/SKILL.md) for the style of any steering file you propose.
 
 ## Steps
 
-1. Use [writing-for-agents](../writing-for-agents/SKILL.md) for the style guide to steering files.
+### 1. Look back
 
-2. Read the primary sources for the session the user specifies. This may mean searching through session logs on this machine. If the user doesn't specify a session, default to the current one.
+Read primary sources: session logs, diffs, PRs, failing checks, the user's corrections. If the user names no session, use the current one. Look back has two parts:
 
-3. Look for candidates for improvement in these categories.
+- **How we worked** (always). Look for candidates in the categories under [Where to look](#where-to-look). Note each incident, its recurrence, severity and future cost.
+- **The code** (after a big batch of work, such as a finished spec or several merged PRs; skip for a small Retro; if unsure, ask the user in one line). The user can force it: `/retro with code` always includes it, `/retro no code` always skips it. Read and follow the [improve-codebase-architecture](../improve-codebase-architecture/SKILL.md) procedure through its report; the user's `/retro` is its invocation. Bring its candidates into Pick fixes instead of starting its grilling loop.
+
+**Blind second hunt.** Start a fresh agent with the same raw sources and the user's goals only, not your findings, and have it list problems independently. Follow [blind-review](../blind-review/SKILL.md). Merge both lists; a problem only one agent found still counts.
+
+### 2. Pick fixes
+
+For each problem, find the root condition: architecture, ambiguous API, copied anti-pattern, missing constraint, slow feedback, missing navigation, missing information or judgment. Then pick the smallest fix likely to prevent recurrence:
+
+- Prefer code and deterministic checks over prose: types, compilers, lint, static analysis, import/dependency rules, tests, pre-commit hooks, CI. Use [codebase-design](../codebase-design/SKILL.md) for an interface change. Put residual judgment calls with the reviewer, not the implementer.
+- For an anti-pattern, prevent new occurrences first, then clean up existing ones.
+- A new check's error explains the violation, the reason and the root-cause fix.
+- Plan to prove each safeguard: a legitimate implementation passes and a deliberately planted violation fails.
+- Use authorized pre-execution hooks for destructive operations. Replace expensive recurring tool calls with reusable tools.
+- Do not generalize a context-specific correction without evidence.
+
+Name the owner of each fix. A project-specific cause goes to the target repository. A generalizable missing obligation, skill procedure or reference goes to the instruction repository (see Share). One incident may justify both, or no change; record why.
+
+For each fix write: the observed incident, the expected behavior, the change, the owner, and a `Done when:` check that would tell improvement from coincidence.
+
+**Blind fix review.** This reviews a proposal, so the fresh agent gets the problems, the raw evidence and the proposed fixes, but not your ranking, reasoning or expected verdict. It judges each fix: does it address the root condition, is there a cheaper or deterministic option, what could it break. Follow [blind-review](../blind-review/SKILL.md). Report disagreements to the user.
+
+Present the fixes to the user in order of severity.
+
+### 3. Hand off
+
+A Retro does not implement. Once the user approves fixes:
+
+- A really small change (one file, obvious, easy to undo) may be made in this session if the user agrees.
+- Everything else goes to separate implementing agents. Recommend [to-spec](../to-spec/SKILL.md), then [to-tickets](../to-tickets/SKILL.md), then [implement](../implement/SKILL.md) in fresh sessions, and obtain each one's required invocation. Each ticket carries its `Done when:` check.
+
+### 4. Check
+
+Run Check when the handed-off tickets are closed: in this Retro if it is still open, otherwise as the first part of the next Retro's Look back. Follow [verify-outcome](../verify-outcome/SKILL.md) against the original problems, not just the tickets. Confirm each new safeguard passes legitimate code and rejects the planted violation.
+
+**Blind done check.** Following [blind-review](../blind-review/SKILL.md), a fresh agent gets the original problems and `Done when:` checks, is not told the work is finished, and runs the checks itself. Report anything still failing as piece X of N.
+
+Measure over later sessions whether the mistake recurs and whether rework, verification cost or human oversight went down. Do not claim improved behavior without that evidence.
+
+### 5. Share
+
+When a lesson applies beyond this project, route it to a maintenance agent working on the instruction repository with [integrate-instructions](../integrate-instructions/SKILL.md). Approved changes pass review and evaluation and reach future sessions through native distribution.
+
+## Where to look
 
 - **Navigation**: how easy was it for the agent to find the right files? Are there hidden dependencies between files? Would a **navigation pointer** make it easier? _Use when_ the session took a long time to find a piece of information.
 - **Automated checks**: are there automated checks that could catch errors the agent made? Linting, typing, tests, filesystem linters? Read the repo's own check command first (its `package.json`/build-tool `lint`/`check` scripts, its CI workflow), so a check that already exists but sits unwired or silently broken is the finding, not a reinvention. A repo with no **guardrail** (no pre-commit hook and no CI job running its lint/typecheck/test command) is itself a finding: an un-linted repo is a standing missed opportunity, not a neutral default. _Use when_ the agent made a mistake an automated check could have caught, or the repo has no guardrail at all.
@@ -20,11 +67,7 @@ The user has asked for a **retrospective**. You are suggesting improvements to t
 - **Global AGENTS.md**: are there any steering instructions that should be moved to coding standards (or automated checks) instead? _Use when_ the AGENTS.md file is particularly large - in the repo OR the user's global scope.
 - **Tool economy**: did the agent make expensive tool calls that could be streamlined? Is there any custom tooling (CLI's, MCP's) that is particularly token-inefficient? _Use when_ the agent made an expensive tool call.
 - **No-ops**: look for instructions in steering files that don't modify the agent's behavior. _Use when_ the steering files are large and unwieldy.
-- **Information access**: look for opportunities to increase the agent's access to information. Teeing dev server logs, readonly access to third-party services. _Use when_ a crucial piece of information was not available to the agent.
-
-4. For each finding cite the observed incident, the expected behavior, and the smallest change likely to prevent recurrence. Route a project-specific cause to the target repository: an interface or code change when misuse is easy, or a deterministic check when existing verification missed it. Use [improve-agent-environment](../improve-agent-environment/SKILL.md) to evaluate and verify a target change. Route a generalizable missing obligation, skill procedure or supporting reference to a maintenance agent working on the instruction repository with [integrate-instructions](../integrate-instructions/SKILL.md). One incident may justify both routes, or no change. Record the reason and a check that would distinguish improvement from coincidence. Approved changes pass review and evaluation and reach future sessions through native distribution.
-
-5. Present these candidates to the user, in order of severity.
+- **Information access**: look for opportunities to increase the agent's access to information: logs, browsers, runtime, test databases, files, readonly access to third-party services. _Use when_ a crucial piece of information was not available to the agent.
 
 ## Reference
 

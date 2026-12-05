@@ -1,5 +1,5 @@
 interface:
   display_name: "Retro"
-  short_description: "Conduct a retrospective on a coding session."
+  short_description: "Look back at real work, pick fixes, hand them off, check and share lessons."
 policy:
   allow_implicit_invocation: false

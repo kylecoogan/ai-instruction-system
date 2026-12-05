@@ -1,6 +1,6 @@
 ---
 name: integrate-instructions
-description: Evaluate a proposed change to the canonical instruction library from a source revision, external research, or a retrospective. Use when maintaining shared policies, skills, or their distribution.
+description: Evaluate a proposed change to the canonical instruction library from a source revision, external research, or a Retro. Use when maintaining shared policies, skills, or their distribution.
 ---
 
 # Integrate instructions
