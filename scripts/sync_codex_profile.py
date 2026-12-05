@@ -105,6 +105,8 @@ def windows_sharing_conflict(exc):
 
 
 def sync(home, source, command, sample=None):
+    # Different spellings of one source (including Windows short paths) share ownership.
+    source = source.resolve()
     deadline = time.monotonic() + 2
     while True:
         try:

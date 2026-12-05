@@ -66,6 +66,8 @@ class ProfileDelivery(unittest.TestCase):
 
     def test_wrong_checkout_shadow_and_link(self):
         self.run_sync("apply")
+        alias = self.home / ".." / self.source.name
+        self.assertEqual(sync(self.home, alias, "check"), "current")
         delivered = self.profile.read_bytes()
         other = self.source.with_name("Other.md")
         other.write_bytes(self.source.read_bytes())
