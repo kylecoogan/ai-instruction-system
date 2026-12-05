@@ -6,7 +6,9 @@ import sys
 import tempfile
 import time
 import unittest
+from unittest.mock import patch
 
+from scripts import sync_codex_profile
 from scripts.sync_codex_profile import BEGIN, sync
 
 
@@ -92,16 +94,66 @@ class ProfileDelivery(unittest.TestCase):
                     staged.write_bytes(expected)
                     staged.replace(self.source)
                 deadline = time.monotonic() + 12
-                while expected not in self.profile.read_bytes():
+                while self.run_sync("check") != "current":
                     self.assertIsNone(watcher.poll(), "watcher stopped")
                     self.assertLess(time.monotonic(), deadline, "source edit was not delivered")
                     time.sleep(.05)
+                self.assertIn(expected, self.profile.read_bytes())
         finally:
             watcher.terminate()
             watcher.wait(timeout=10)
         self.assertEqual(self.source.read_bytes(), b"New editor save")
         self.run_sync("remove")
         self.assertEqual(self.profile.read_bytes(), self.original)
+
+    def test_retry_uses_current_personal_and_source_bytes(self):
+        publish = sync_codex_profile.atomic_update
+        failures = []
+
+        def contend_once(target, old, data):
+            if not failures:
+                failures.append(True)
+                target.write_bytes(self.original + b" Personal edit.")
+                self.source.write_bytes(b"New revision.")
+                error = PermissionError("reader holds the destination")
+                error.winerror = 32
+                raise error
+            publish(target, old, data)
+
+        with patch.object(sync_codex_profile, "atomic_update", side_effect=contend_once) as attempt:
+            self.assertEqual(self.run_sync("apply"), "updated")
+            self.assertEqual(attempt.call_count, 2)
+        result = self.profile.read_bytes()
+        self.assertIn(b"New revision.", result)
+        self.assertTrue(result.endswith(b" Personal edit."))
+
+    def test_persistent_denial_is_reported(self):
+        error = PermissionError("access denied")
+        error.winerror = 5
+        with patch.object(sync_codex_profile, "atomic_update", side_effect=error) as attempt:
+            with self.assertRaises(PermissionError):
+                self.run_sync("apply")
+            attempt.assert_called_once()
+        self.assertEqual(self.profile.read_bytes(), self.original)
+
+    @unittest.skipUnless(os.name == "nt", "requires native Windows file sharing")
+    def test_profile_held_by_reader_then_released(self):
+        publish = sync_codex_profile.atomic_update
+        conflicts = []
+        with self.profile.open("rb") as reader:
+            def publish_during_read(target, old, data):
+                try:
+                    publish(target, old, data)
+                except OSError as exc:
+                    conflicts.append(exc.winerror)
+                    reader.close()
+                    raise
+
+            with patch.object(sync_codex_profile, "atomic_update", side_effect=publish_during_read):
+                self.assertEqual(self.run_sync("apply"), "updated")
+        self.assertTrue(conflicts)
+        self.assertIn(conflicts[0], (32, 33))
+        self.assertEqual(self.run_sync("check"), "current")
 
 
 if __name__ == "__main__":

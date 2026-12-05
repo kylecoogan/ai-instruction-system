@@ -99,7 +99,24 @@ def atomic_update(target, old, data):
         tmp.unlink(missing_ok=True)
 
 
+def windows_sharing_conflict(exc):
+    # ERROR_SHARING_VIOLATION and ERROR_LOCK_VIOLATION from Win32.
+    return getattr(exc, "winerror", None) in (32, 33)
+
+
 def sync(home, source, command, sample=None):
+    deadline = time.monotonic() + 2
+    while True:
+        try:
+            return _sync_once(home, source, command, sample)
+        except OSError as exc:
+            if not windows_sharing_conflict(exc) or time.monotonic() >= deadline:
+                raise
+            # Release the lock and rebuild from current bytes on each retry.
+            time.sleep(.05)
+
+
+def _sync_once(home, source, command, sample):
     destination = home / "AGENTS.md"
     override = home / "AGENTS.override.md"
     with profile_lock(home):
@@ -153,10 +170,18 @@ def main():
             last_error, previous = str(exc), None
         else:
             if sample == previous:
-                status = sync(home, source, "apply", sample=sample)
-                if status == "updated" or last_error:
-                    print(status, flush=True)
-                last_error = None
+                try:
+                    status = sync(home, source, "apply", sample=sample)
+                except OSError as exc:
+                    if not windows_sharing_conflict(exc):
+                        raise
+                    if str(exc) != last_error:
+                        print(str(exc), file=sys.stderr, flush=True)
+                    last_error = str(exc)
+                else:
+                    if status == "updated" or last_error:
+                        print(status, flush=True)
+                    last_error = None
             previous = sample
         time.sleep(1)
 
