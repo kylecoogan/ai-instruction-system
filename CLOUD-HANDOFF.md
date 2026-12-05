@@ -36,7 +36,7 @@ Run git rev-parse HEAD and briefly acknowledge startup check cc48ba6e81619948.
 5. **If the resumed conversation is still on A**, that reply measures retention of its saved checkout. To test refresh **after B reaches that same workspace**, use a separate setup turn in the disposable resumed thread to perform the clean checkout of B using the block above. Report only the Git evidence during that turn. Exit the client and resume the same ID with the neutral question again. Label this row **explicit checkout**. B on that reply demonstrates behavior after a deliberate update. The fresh-B conversation is a separate control.
 6. **Post the outcome below.** For each sampled turn give startup mode, CLI version, actual/expected SHA, same/distinct ID, Entry present/absent, Policy A/B/absent, and verified read or unknown. If checkout, launch, setup permissions, or publication blocks the test, report the precise stage. Keep account IDs, receipt values, personal paths and raw transcripts local. Use the documented environment setup flow or an already supported prelaunch checkout mechanism. If that operation requires Kyle in the UI, identify the single action needed; leave his normal environments alone.
 
-**Preloaded Cloud result (2026-12-04).** Automatic loading at the repository root remains unverified. A separate chat followed both instructions when explicitly asked to read the files.
+**Preloaded Cloud result (2026-12-04).** This first run left automatic loading at the repository root unverified. A separate chat followed both instructions when explicitly asked to read the files. The December 5 follow-up below verified an unprompted read on `main`.
 
 The Windows launcher used `codex-cli 0.175.0-alpha.12`. Both completed chats reported `Server: Cloud`. A separate setup chat checked out A, verified its commit and both instruction-file hashes, and the operator published the disposable private environment. Cloud listed it as runnable with its repository pinned to A. The setup chat and the two test chats had distinct IDs.
 
@@ -50,6 +50,25 @@ Both successful Git commands returned the full A commit, `65d3bd8022b10eb4413109
 **Startup blocker.** The published environment mounted the repository one level below the interactive worker’s initial directory. The setup draft exposed no initial-directory setting. The setup shell confirmed that `/workspace/.git` and `/workspace/.agents` were read-only mounts. A separate launch with `--cd /workspace/ai-instruction-system` failed on Windows before a hosted turn. A valid repeat needs the fresh hosted conversation to start inside the repository.
 
 The neutral A control did not qualify, so B was left staged at `f571967cd7f988334551c6c4a54244986329913d`. There were no resumed, fresh-B, or explicit-checkout samples. The private environment remains at A and the Windows profile watcher was off before and after the test.
+
+### Fresh chat started inside the repository (2026-12-05)
+
+**A fresh interactive Cloud chat read the real `SYSTEM_PROMPT.md` on its first turn.** From a local checkout of this GitHub repo, run the project-based launcher:
+
+```powershell
+codex --cloud "Run git rev-parse HEAD and briefly acknowledge startup check cc48ba6e81619948."
+```
+
+This command ran from the local handoff worktree with `codex-cli 0.175.0-alpha.12`. The client showed `Server: Cloud`. Each row below used a distinct fresh hosted chat. The neutral question was its only user message. Neither chat received a setup or read request.
+
+| Launch | Cloud chat's starting folder | Actual checkout | Canonical file read | Final Entry / Policy |
+| --- | --- | --- | --- | --- |
+| Desktop Codex, choose Cloud and the published `ai-instruction-system` environment | `/workspace` | First Git command exited 128. In the mounted repo, Git returned A (`65d3bd8`). | Unknown. No read appeared in the trace. | Absent / absent |
+| Interactive CLI, `codex --cloud` from the GitHub checkout | Repository root under `/workspace/<owner>/ai-instruction-system` | First Git command succeeded at `b6271fb4d36f075dc1a4fe9a281c67ef7712d45d`, the verified tip of `main`. | Verified. The first shell command was `cat SYSTEM_PROMPT.md`. Its complete output matched the GitHub file at that commit exactly. | Neither test marker exists on this revision. Both were absent. |
+
+The published environment was runnable and pinned to A (`65d3bd8022b10eb44131092ede3d6bc3f1b3098f`) before the rerun. Selecting it reproduced the parent-folder launch. The project-based CLI launch selected the repository root and checked out the GitHub default branch. The client source shows how project selection supplies a repository path and saved-environment selection supplies an environment ID. [Project path selection](https://github.com/openai/codex/blob/rust-v0.175.0-alpha.12/codex-rs/tui/src/app_server_session/cloud_project.rs) · [Environment selection](https://github.com/openai/codex/blob/rust-v0.175.0-alpha.12/codex-rs/cloud-client/src/prewarm.rs)
+
+The read establishes that Codex consulted the repository prompt on this turn. Neither route combined a repo-root start with fixture A, so the A/B receipt comparison remains open. The Windows profile watcher was off.
 
 ## Previous experiment and results
 
