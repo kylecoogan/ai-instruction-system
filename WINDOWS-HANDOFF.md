@@ -26,7 +26,7 @@ Kyle wants the local Codex thread to own the Windows checks for his instruction 
 
 ## Windows result
 
-Pending. The local thread has reported the bug-catching behavior. No A/B observations have been relayed yet.
+2026-12-04 — Windows, existing profile, `codex-cli 0.175.0-alpha.12`, checkout `d8e1885`. All three replies completed. The initial chat returned A. After the project’s `AGENTS.md` changed to B, the resumed chat returned B with the original session ID. A fresh chat returned B with a different session ID. In this run, the resumed chat followed the updated project instruction on its next reply. The separate skill check read `verify-outcome` by file path, observed 5 where the test expected 2, and correctly reported that the requirement was unmet. The fixture stayed clean. No blockers.
 
 ## Suggested skills
 
