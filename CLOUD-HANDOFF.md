@@ -1,5 +1,22 @@
 # Interactive Codex Cloud instruction test
 
+## Desktop and CLI Cloud resume results · 2026-12-05
+
+**Both launchers behaved the same.** After B was pushed to GitHub, the original Cloud chat reopened on its saved A checkout and still followed A. A fresh chat opened on B and followed B. Once the original chat’s own checkout was updated to B, that same chat read the edited `SYSTEM_PROMPT.md` and followed B on its next neutral reply.
+
+| Neutral probe | Desktop Cloud · Git HEAD / policy in reply | Interactive CLI Cloud · Git HEAD / policy in reply | Read of `SYSTEM_PROMPT.md` during this turn |
+| --- | --- | --- | --- |
+| First message in the original chat | A / A | A / A | Verified A in both |
+| Resume original after GitHub advanced to B | A / A | A / A | No read appeared in either trace |
+| First message in a distinct fresh chat after the push | B / B | B / B | Verified B in both |
+| Resume original after explicitly updating its checkout | B / B | B / B | Verified B in both |
+
+**What changed.** The private test copy served the exact fixture commits through its default branch. A was `65d3bd8022b10eb44131092ede3d6bc3f1b3098f`. B was `f571967cd7f988334551c6c4a54244986329913d`. One line in `SYSTEM_PROMPT.md` changed. Both initial A replies completed before the fast-forward to B. [Private test repository](https://github.com/kylecoogan/codex-cloud-resume-ab-20261205-4tvb9)
+
+**How the chats were compared.** Desktop used the fixture project with Cloud’s default environment. The project-based Windows CLI used `codex --cloud "$q"` and `codex resume --cloud $originalId "$q"` on version `0.175.0-alpha.12`. All four chats started at the repository root. All eight measured turns received the same neutral question from the procedure below. Each reported HEAD came from a successful Git command. Each final reply included the unchanged Entry line and exactly the Policy line for its observed checkout. Each launcher’s two resumes matched its original ID, and its fresh chat had a different ID.
+
+The original chats received no update request before their first resume measurement. After that measurement, a separate Git-only turn in each original chat checked the tracked tree was clean, fetched B from the private copy, checked it out, and verified both instruction-file hashes. No user message supplied the expected Entry or Policy line. The private test copy remains at B for review. The instruction repo retained its original default branch and `main` commit. The Windows profile watcher was off.
+
 ## Current test · instructions already present at startup
 
 The previous cloud test checked out the fixture in a setup turn. No neutral reply showed a policy receipt. This test places the instructions in a prepared filesystem before the measured conversation exists. The Windows watcher stays off. The hosted observations appear below the procedure.
