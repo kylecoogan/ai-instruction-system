@@ -23,7 +23,11 @@ Previous Windows runs established two facts. A resumed CLI conversation followed
 4. Restore the source and verify the watcher delivers the restoration. Stop that watcher even on error. If this trial introduced the managed section, run `py -3 scripts/sync_codex_profile.py remove "$source"`. If there was an existing section, restore its exact pre-test state. Preserve concurrent personal edits and flag any hash mismatch for review. Run `py -3 scripts/global_prompt_check.py restored "$run"` and compare both files with their original bytes. Atomic replacement can change the profile’s file ID; report it separately from byte restoration. Remove private recovery material only after verifying cleanup. A trial does not enable startup at sign-in.
 5. Post the Windows CLI version, both delivery checks, the initial/resumed/fresh receipts as A/B/absent, session identity checks, and cleanup. For success, require initial A, resumed B under the same ID, fresh B under a different ID, and a fresh reply with neither receipt after restoration. Inspect unexpected tool use before attributing receipts to automatic delivery. If a step fails, report it and the restoration state. Keep personal paths, original instructions, and session IDs local.
 
-**Repo-to-profile Windows result:** Pending local execution.
+**Repo-to-profile Windows result:** 2026-12-04, `codex-cli 0.175.0-alpha.12`. The live acceptance run passed. The watcher delivered both local `SYSTEM_PROMPT.md` edits into the active profile’s `AGENTS.md`: `check` reported `current` for A and B. The initial chat returned A. After the edit, the resumed chat returned B with the original session ID, and a fresh chat returned B with a different ID. All four replies completed without tool calls. The fresh post-restore reply contained neither receipt.
+
+The watcher also delivered the restored source (`current`). It was stopped, and the trial section and recovery files were removed. Both files matched their original SHA-256 hashes. The source kept its file ID. Atomic replacement changed the profile file ID while preserving its path and original personal content.
+
+Windows unit tests: 3 of 4 passed on each of two runs. In `test_watcher_reads_replacement_file_and_leaves_source_alone`, the test’s polling read of the disposable profile raised `PermissionError: [Errno 13] Permission denied` at line 95 on both runs.
 
 ## Completed test · edit the active global profile directly
 
