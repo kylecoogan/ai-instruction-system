@@ -6,6 +6,8 @@ disable-model-invocation: true
 
 The user has asked for a **Retro**: the whole process of looking back at real work and making future runs better. A Retro finds problems and picks fixes. It does not build them. Use "Retro" only for the whole process; each step below has its own name.
 
+Typing `/retro` is the only command the user needs. It authorizes every step below, including the code part of Look back, which follows the [improve-codebase-architecture](../improve-codebase-architecture/SKILL.md) procedure in this same Retro.
+
 Use [writing-for-agents](../writing-for-agents/SKILL.md) for the style of any steering file you propose.
 
 ## Steps
@@ -15,7 +17,7 @@ Use [writing-for-agents](../writing-for-agents/SKILL.md) for the style of any st
 Read primary sources: session logs, diffs, PRs, failing checks, the user's corrections. If the user names no session, use the current one. Look back has two parts:
 
 - **How we worked** (always). Look for candidates in the categories under [Where to look](#where-to-look). Note each incident, its recurrence, severity and future cost.
-- **The code** (after a big batch of work; skip for a small Retro). Recommend [improve-codebase-architecture](../improve-codebase-architecture/SKILL.md) and obtain its required invocation. Bring its candidates into Pick fixes.
+- **The code** (after a big batch of work, such as a finished spec or several merged PRs; skip for a small Retro; if unsure, ask the user in one line). Read and follow the [improve-codebase-architecture](../improve-codebase-architecture/SKILL.md) procedure through its report; the user's `/retro` is its invocation. Bring its candidates into Pick fixes instead of starting its grilling loop.
 
 **Blind second hunt.** Start a fresh agent with the same raw sources and the user's goals only, not your findings, and have it list problems independently. Follow [blind-review](../blind-review/SKILL.md). Merge both lists; a problem only one agent found still counts.
 
@@ -34,7 +36,7 @@ Name the owner of each fix. A project-specific cause goes to the target reposito
 
 For each fix write: the observed incident, the expected behavior, the change, the owner, and a `Done when:` check that would tell improvement from coincidence.
 
-**Blind fix check.** Give a fresh agent the problems, the raw evidence and the proposed fixes, without your ranking or reasoning, and ask it to judge each fix: does it address the root condition, is there a cheaper or deterministic option, what could it break. Report disagreements to the user.
+**Blind fix review.** This reviews a proposal, so the fresh agent gets the problems, the raw evidence and the proposed fixes, but not your ranking, reasoning or expected verdict. It judges each fix: does it address the root condition, is there a cheaper or deterministic option, what could it break. Follow [blind-review](../blind-review/SKILL.md). Report disagreements to the user.
 
 Present the fixes to the user in order of severity.
 
@@ -42,14 +44,14 @@ Present the fixes to the user in order of severity.
 
 A Retro does not implement. Once the user approves fixes:
 
-- A really small change (one file, obvious, easy to undo) may be done directly.
-- Everything else goes to separate implementing agents: [to-spec](../to-spec/SKILL.md), then [to-tickets](../to-tickets/SKILL.md), then [implement](../implement/SKILL.md). Each ticket carries its `Done when:` check.
+- A really small change (one file, obvious, easy to undo) may be made in this session if the user agrees.
+- Everything else goes to separate implementing agents. Recommend [to-spec](../to-spec/SKILL.md), then [to-tickets](../to-tickets/SKILL.md), then [implement](../implement/SKILL.md) in fresh sessions, and obtain each one's required invocation. Each ticket carries its `Done when:` check.
 
 ### 4. Check
 
-When the fixes land, follow [verify-outcome](../verify-outcome/SKILL.md) against the original problems, not just the tickets. Confirm each new safeguard passes legitimate code and rejects the planted violation.
+Run Check when the handed-off tickets are closed: in this Retro if it is still open, otherwise as the first part of the next Retro's Look back. Follow [verify-outcome](../verify-outcome/SKILL.md) against the original problems, not just the tickets. Confirm each new safeguard passes legitimate code and rejects the planted violation.
 
-**Blind done check.** A fresh agent gets the original problems and `Done when:` checks, is not told the work is finished, and runs the checks itself. Report anything still failing as piece X of N.
+**Blind done check.** Following [blind-review](../blind-review/SKILL.md), a fresh agent gets the original problems and `Done when:` checks, is not told the work is finished, and runs the checks itself. Report anything still failing as piece X of N.
 
 Measure over later sessions whether the mistake recurs and whether rework, verification cost or human oversight went down. Do not claim improved behavior without that evidence.
 

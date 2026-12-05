@@ -5,10 +5,11 @@
 ## Decision
 
 - **Retro** names the whole process and only the whole process. [retro](../../skills/retro/SKILL.md) owns it, with five steps: **Look back**, **Pick fixes**, **Hand off**, **Check**, **Share**.
-- **Look back** has two parts: how we worked (always) and the code via [improve-codebase-architecture](../../skills/improve-codebase-architecture/SKILL.md) (after a big batch of work only).
+- **Look back** has two parts: how we worked (always) and the code via [improve-codebase-architecture](../../skills/improve-codebase-architecture/SKILL.md) (after a big batch of work only). The user types only `/retro`; that invokes the architecture procedure as a step, so it stays explicit-only on its own.
 - A Retro finds problems and picks fixes but does not build them. Most fixes go through spec and tickets to separate implementing agents; only a really small change is done directly.
 - Blind agents run at three points: a second hunt in Look back, a judgment of each fix in Pick fixes, and an unprompted run of the `Done when:` checks in Check.
 - `improve-agent-environment` is removed. Its fix-picking rules moved into Pick fixes. Its two always-on rules (actionable check errors; prove a safeguard with a legitimate case and a planted violation) moved into the standing policy, because `retro` is explicit-only.
+- This widens ADR 0001's "**Retro** identifies a cause": Retro now also picks fixes, hands them off, checks and shares.
 - `improve-codebase-architecture`, `blind-review`, `verify-outcome` and `integrate-instructions` stay separate capabilities with their own callers, as in [ADR 0001](0001-native-capabilities.md).
 
 ## Alternatives
