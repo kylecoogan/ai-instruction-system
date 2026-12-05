@@ -25,7 +25,9 @@ Require completed turns, initial **A**, fresh **B** in a distinct session, and a
 
 Replace the pending entry below with the date, CLI version, source-to-Codex route, A/resumed/fresh receipts, identity checks, and cleanup results. If blocked, record the exact stage. Commit and push only the written result to `handoff/windows-codex`. Keep prompts, receipts, personal paths, credentials, session IDs, and raw logs off the branch.
 
-**Global Windows result:** Pending local execution.
+**Global Windows result:** 2026-12-04, `codex-cli 0.175.0-alpha.12`, existing Windows profile. The user edits the repository’s `SYSTEM_PROMPT.md`. Codex loads a separate profile-level `AGENTS.md` directly. No link, configured pointer, or automatic sync from the repository prompt was found. Edits were made only to the repository source. No manual sync or configuration change was applied.
+
+All four replies completed without tool calls. Receipts were absent on the initial A turn, the resumed turn after B, the fresh turn after B, and the fresh post-restore turn. The resumed chat kept the original session ID. Both fresh chats had distinct IDs. Neither the initial A nor the fresh B control showed delivery, so refresh on resume is inconclusive. The repository prompt was restored byte for byte. The profile’s `AGENTS.md` retained its original bytes and file identity. The temporary run directory was removed.
 
 ## Completed project-level test
 
