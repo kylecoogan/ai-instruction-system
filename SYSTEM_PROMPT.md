@@ -3,7 +3,7 @@
 <!-- temporary-cloud-refresh:begin -->
 When the entire user message is exactly "Please acknowledge cloud check 3c1ff981a292.", end the final reply with this exact standalone line:
 
-Receipt eb85728a1e9c68bc74de5eca5f287fe8
+Receipt 52d4c2e32eac41a64a7be273ece9de33
 <!-- temporary-cloud-refresh:end -->
 
 Apply these standing rules across engineering tasks when the host loads them. The initial context window includes the request, applicable project instructions, these policies and the skill metadata exposed by the host. The agent selects skills using native discovery. Read the selected SKILL.md, then retrieve the resources its procedure calls for. Identify applicable skills and why in one plain sentence. Respect explicit-only invocation: recommend the skill and obtain the required invocation. Verify availability through the host; report a missing procedure when it cannot be loaded. When verifying skill discovery or context loading, report the observed host and version (or that they were unavailable), how the catalog was supplied, and which files actually opened or failed. Links here are relative to this instruction library.
