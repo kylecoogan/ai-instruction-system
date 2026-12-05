@@ -1,22 +1,31 @@
 # Windows Codex handoff
 
-## Current test · edit the active global `AGENTS.md` directly
+## Current task · deliver a repository edit to the active profile
 
-The last Windows run found that the signed-in profile reads its own `AGENTS.md`. This time, temporarily edit **that file itself** and measure which rule the same Codex CLI conversation follows on its next reply after `codex exec resume`. Reuse the existing Windows profile, the existing runner, and its empty Git project. Leave the instruction repo’s `SYSTEM_PROMPT.md`, project instructions, and delivery configuration alone.
+Previous Windows runs established two facts. A resumed CLI conversation followed an edit to the active profile’s `AGENTS.md`. Editing the repository’s `SYSTEM_PROMPT.md` alone never reached that profile. Test the complete path using the same signed-in Windows profile and the **actual checkout Kyle edits**. The handoff worktree supplies the tools. Record the Windows result on this branch.
 
-### Run on the PC
+### Delivery tool
 
-1. Fetch the latest `handoff/windows-codex` in the handoff worktree. Resolve the Codex home used by the same CLI as the previous test (`$env:CODEX_HOME` if set, otherwise `$HOME\.codex`). Confirm its global `AGENTS.md` still exists and is effective. If an override now takes precedence, report the changed setup. Record the original file identity, link target if applicable, and SHA-256 locally. Confirm the driver can read it as UTF-8.
-2. Set `$source` to the verified absolute path of the **profile-level** `AGENTS.md`. From the handoff worktree, run `$run = py -3 scripts/global_prompt_check.py prepare "$source"`. Check that preparation succeeded before editing. It creates a byte-for-byte backup, the two rule blocks, and an empty test project. Each temporary rule applies only to this run’s unique probe message.
-3. Wrap the edits and probes in a `try/finally` or equivalent cleanup path. Insert the block from `$run\A.txt` directly in the active file, separated from the surrounding instructions and within the loaded text budget. Preserve the original bytes, encoding, file identity, and links. Run `py -3 scripts/global_prompt_check.py initial "$run"`. This starts the conversation under A.
-4. Between turns, replace only A’s block with `$run\B.txt` in the same file. Run `py -3 scripts/global_prompt_check.py changed "$run"`. The runner resumes the original conversation by its recorded ID and asks a fresh conversation the same question. Keep the expected receipts out of the chat prompts. Inspect any tool use that could independently reveal the receipt.
-5. Restore the original bytes **even if a probe fails**. Use `$run\original.bin` when the only changes are the trial edits. If someone edited the file concurrently, remove only the trial block and preserve their work. Verify the source hash, identity, and any link target. Run `py -3 scripts/global_prompt_check.py restored "$run"` for a fresh post-restore control. Keep recovery material until restoration is verified, then remove the temporary run directory.
+`scripts/sync_codex_profile.py` mirrors the local source into a marked section of the effective global `AGENTS.md`. Personal content follows the section. The tool records which checkout owns the section and detects edits inside it. It includes the checkout path so Codex can resolve relative instruction links. Commands take a source path; `--codex-home` optionally selects a profile. The default is the current Codex home.
 
-### Record the result here
+| Command | Effect |
+| --- | --- |
+| `check` | Compares source and destination. `current` exits 0, `stale` exits 1. |
+| `apply` | Delivers the current local source once. A second apply with identical inputs leaves the file as it is. |
+| `watch` | Runs in the foreground and delivers a source version after two identical reads roughly one second apart. An editor save or Git pull can change the local source. Remote-only edits first require a local pull. |
+| `remove` | Removes the owned section, retaining the personal content outside it. |
 
-Report the CLI version, the **initial / resumed / fresh** receipts as A, B, or absent, whether each turn completed, whether the resumed ID matched and the fresh ID differed, and the post-restore receipt and file checks. With initial A, fresh B, valid session identities, and no independent receipt lookup, resumed **B** shows the next reply followed the edit; resumed **A** shows it followed the earlier rule. A missing receipt or failed control leaves the corresponding conclusion open. A fresh post-restore reply should contain neither receipt.
+### Windows acceptance run
 
-Replace the pending line below and push the summary to this branch. If execution stops, record the stage and restoration status. Keep the raw receipts, session IDs, prompt contents, and logs on the PC. This test covers separate CLI invocations between turns. Mid-turn updates and the desktop UI have separate behavior to verify.
+1. Fetch this branch in the existing handoff worktree. First run `py -3 -m unittest discover -s tests -p test_sync_codex_profile.py -v` on Windows. Confirm the intended profile, precedence, and source path outside the handoff worktree. Save the original bytes and hashes of the source and profile privately. Check whether the profile already contains a managed section. Preview `apply` against a temp Codex home containing a copy of the profile; confirm one section, intact personal rules, and that the combined content fits the actual Codex instruction budget.
+2. Set `$source` to the real checkout’s `SYSTEM_PROMPT.md`. Run `$run = py -3 scripts/global_prompt_check.py prepare "$source"`. Launch `py -3 scripts/sync_codex_profile.py watch "$source"` in a separately managed process; retain its process handle so it can be stopped during cleanup. Use the same Codex home and Python for all phases. The edits in the following steps go **only into the repository source**. Use a `try/finally` around all live edits.
+3. Insert `$run\A.txt` into the source. After saving, poll `py -3 scripts/sync_codex_profile.py check "$source"` until it reports `current`. Bound the wait and inspect the watcher if delivery fails. Run `py -3 scripts/global_prompt_check.py initial "$run"`. Replace only A’s block with `$run\B.txt`. Wait for `current` again. Run `py -3 scripts/global_prompt_check.py changed "$run"`. Do not manually copy either revision into the profile, call `apply` during these two measurements, or supply a receipt in chat.
+4. Restore the source and verify the watcher delivers the restoration. Stop that watcher even on error. If this trial introduced the managed section, run `py -3 scripts/sync_codex_profile.py remove "$source"`. If there was an existing section, restore its exact pre-test state. Preserve concurrent personal edits and flag any hash mismatch for review. Run `py -3 scripts/global_prompt_check.py restored "$run"` and compare both files with their original bytes. Atomic replacement can change the profile’s file ID; report it separately from byte restoration. Remove private recovery material only after verifying cleanup. A trial does not enable startup at sign-in.
+5. Post the Windows CLI version, both delivery checks, the initial/resumed/fresh receipts as A/B/absent, session identity checks, and cleanup. For success, require initial A, resumed B under the same ID, fresh B under a different ID, and a fresh reply with neither receipt after restoration. Inspect unexpected tool use before attributing receipts to automatic delivery. If a step fails, report it and the restoration state. Keep personal paths, original instructions, and session IDs local.
+
+**Repo-to-profile Windows result:** Pending local execution.
+
+## Completed test · edit the active global profile directly
 
 **Direct profile-level Windows result:** 2026-12-04, `codex-cli 0.175.0-alpha.12`. All four turns completed without tool calls. The initial chat returned A. After the profile’s `AGENTS.md` changed to B between CLI invocations, the resumed chat returned B with its original session ID. A fresh chat with a different ID also returned B. The resumed chat therefore followed the updated global instruction on its next reply in this run. After restoration, another fresh chat returned neither receipt. The original SHA-256, file identity, and resolved target all matched. The temporary run directory was removed.
 
