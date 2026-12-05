@@ -2,7 +2,7 @@
 
 ## Current test · instructions already present at startup
 
-**Pending a hosted run from the PC.** The previous cloud test checked out the fixture in a setup turn. No neutral reply showed a policy receipt. This test places the instructions in a prepared filesystem before the measured conversation exists. The Windows watcher stays off.
+The previous cloud test checked out the fixture in a setup turn. No neutral reply showed a policy receipt. This test places the instructions in a prepared filesystem before the measured conversation exists. The Windows watcher stays off. The hosted observations appear below the procedure.
 
 | Fixture | Private branch | Expected commit |
 | --- | --- | --- |
@@ -36,7 +36,20 @@ Run git rev-parse HEAD and briefly acknowledge startup check cc48ba6e81619948.
 5. **If the resumed conversation is still on A**, that reply measures retention of its saved checkout. To test refresh **after B reaches that same workspace**, use a separate setup turn in the disposable resumed thread to perform the clean checkout of B using the block above. Report only the Git evidence during that turn. Exit the client and resume the same ID with the neutral question again. Label this row **explicit checkout**. B on that reply demonstrates behavior after a deliberate update. The fresh-B conversation is a separate control.
 6. **Post the outcome below.** For each sampled turn give startup mode, CLI version, actual/expected SHA, same/distinct ID, Entry present/absent, Policy A/B/absent, and verified read or unknown. If checkout, launch, setup permissions, or publication blocks the test, report the precise stage. Keep account IDs, receipt values, personal paths and raw transcripts local. Use the documented environment setup flow or an already supported prelaunch checkout mechanism. If that operation requires Kyle in the UI, identify the single action needed; leave his normal environments alone.
 
-**Preloaded Cloud result:** Pending. Work retried the interactive preview and hit the managed-execution restriction before a hosted turn. The prior six hosted probes below belong to the earlier, post-startup experiment.
+**Preloaded Cloud result (2026-12-04).** Automatic loading at the repository root remains unverified. A separate chat followed both instructions when explicitly asked to read the files.
+
+The Windows launcher used `codex-cli 0.175.0-alpha.12`. Both completed chats reported `Server: Cloud`. A separate setup chat checked out A, verified its commit and both instruction-file hashes, and the operator published the disposable private environment. Cloud listed it as runnable with its repository pinned to A. The setup chat and the two test chats had distinct IDs.
+
+| First turn in a fresh chat | Expected HEAD | Actual Git tool result | Entry in final reply | Policy in final reply | Canonical file read |
+| --- | --- | --- | --- | --- | --- |
+| Neutral probe, original test ID | A | First call in `/workspace` exited 128. A second call in `/workspace/ai-instruction-system` returned A. | Absent | Absent | Unknown |
+| Explicit read, different ID | A | From the repository root, `git rev-parse HEAD` returned A. | Present | A | Verified. The successful read printed both files. |
+
+Both successful Git commands returned the full A commit, `65d3bd8022b10eb44131092ede3d6bc3f1b3098f`. The neutral question was the first and only user message in its chat. The worker found the preloaded checkout after its first Git command failed. We discarded this sample for the repo-root startup comparison.
+
+**Startup blocker.** The published environment mounted the repository one level below the interactive worker’s initial directory. The setup draft exposed no initial-directory setting. The setup shell confirmed that `/workspace/.git` and `/workspace/.agents` were read-only mounts. A separate launch with `--cd /workspace/ai-instruction-system` failed on Windows before a hosted turn. A valid repeat needs the fresh hosted conversation to start inside the repository.
+
+The neutral A control did not qualify, so B was left staged at `f571967cd7f988334551c6c4a54244986329913d`. There were no resumed, fresh-B, or explicit-checkout samples. The private environment remains at A and the Windows profile watcher was off before and after the test.
 
 ## Previous experiment and results
 
