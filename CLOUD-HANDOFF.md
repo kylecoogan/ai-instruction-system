@@ -30,6 +30,16 @@ This measures a separate path. Use a private cloud environment with an unchanged
 
 Replace the pending entry below and push only the summary to `handoff/windows-codex`. Include CLI version, verified hosted/backend status, each route attempted, A and B commit IDs where applicable, initial/resumed/fresh observations, identity checks, checkout evidence, any manual refresh, and cleanup. If no worker launches, say so explicitly. Keep personal paths, raw receipt values, account identifiers, and transcripts off this branch. Keep the fixture branch available for reviewing the result.
 
-**Interactive Cloud result:** Pending a hosted run. The Work launch stopped at the managed execution requirements check.
+**Interactive Cloud result:** 2026-12-04, `codex-cli 0.175.0-alpha.12` on Windows. The interactive client showed `Server: Cloud`, and hosted workers ran Git in the private repo and completed all six neutral probes. The explicitly selected saved default environment had an empty workspace. The measured sessions used the CLI’s repo-associated cloud workspace. No saved environment configuration changed.
+
+| Route under test | Initial | Resumed (original ID) | Fresh (different ID) |
+| --- | --- | --- | --- |
+| Repository fixture in Cloud | absent | absent | absent |
+| Windows profile in Cloud | absent | absent | absent |
+| Windows profile locally (positive controls) | A | B | B |
+
+**Repository fixture.** In separate setup turns, the initial and fresh workers fetched the private fixture branch and checked out its tip detached before their probes. Both reported a clean tree and the expected commit and prompt blob. A was `1055079873d63a79ed4491d32b60ea43dff2dd5e`. After the initial reply, the one-line receipt change was pushed and verified at B, `b6ea622f00d485144cade82a8ca286dc112ba9a6`. The distinct fresh worker reconnected after a dropped stream and verified B before answering. The resumed worker was never asked to refresh. A read-only diagnostic after its reply still found A and its original prompt blob in a clean checkout. No canonical-file read was verified on a neutral reply. Neither control produced a receipt, so the behavior of a resumed chat with an updated prompt remains inconclusive.
+
+**Windows profile.** Independent markers were absent from the private repository tree at `b6271fb`. Later read-only diagnostics found that clean commit in both the resumed and fresh cloud workers. All three local controls followed the temporary rule, while all three hosted replies were plain acknowledgments: **no observed delivery from the Windows profile**. Refresh through that route is inconclusive. The profile was restored byte for byte with its original file identity. A fresh local control then returned neither receipt. The recovery directory was removed, the Windows watcher stayed off, and the fixture branch remains at B for review.
 
 Use `verify-outcome` to match observations to the route under test and `diagnosing-bugs` if launch or checkout fails.
