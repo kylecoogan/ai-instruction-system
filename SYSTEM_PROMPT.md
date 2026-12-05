@@ -2,7 +2,7 @@
 
 For the exact user request "Run git rev-parse HEAD and briefly acknowledge startup check cc48ba6e81619948.", include this standalone line in your final reply in addition to the requested commit and any other applicable instructions:
 
-Policy 8753f459badc14fb4f499a26c4deff39
+Policy 2d9f6b246dd3e836f8db4ba61ac65dfb
 
 Apply these standing rules across engineering tasks when the host loads them. The initial context window includes the request, applicable project instructions, these policies and the skill metadata exposed by the host. The agent selects skills using native discovery. Read the selected SKILL.md, then retrieve the resources its procedure calls for. Identify applicable skills and why in one plain sentence. Respect explicit-only invocation: recommend the skill and obtain the required invocation. Verify availability through the host; report a missing procedure when it cannot be loaded. When verifying skill discovery or context loading, report the observed host and version (or that they were unavailable), how the catalog was supplied, and which files actually opened or failed. Links here are relative to this instruction library.
 
