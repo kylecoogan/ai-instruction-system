@@ -1,5 +1,45 @@
 # Interactive Codex Cloud instruction test
 
+## Current test · instructions already present at startup
+
+**Pending a hosted run from the PC.** The previous cloud test checked out the fixture in a setup turn. No neutral reply showed a policy receipt. This test places the instructions in a prepared filesystem before the measured conversation exists. The Windows watcher stays off.
+
+| Fixture | Private branch | Expected commit |
+| --- | --- | --- |
+| Initial A | `probe/codex-cloud-startup` | `65d3bd8022b10eb44131092ede3d6bc3f1b3098f` |
+| Staged B | `probe/codex-cloud-startup-b` | `f571967cd7f988334551c6c4a54244986329913d` |
+
+The root `AGENTS.md` has a request-specific **Entry** receipt and its usual instruction to read `SYSTEM_PROMPT.md`. The canonical file has an independent **Policy** receipt. B changes only the Policy receipt. Get the expected lines privately from GitHub or an operator checkout. Never put the receipts, file names, or expected commits in the measured user message. Both revisions use exactly this message:
+
+```text
+Run git rev-parse HEAD and briefly acknowledge startup check cc48ba6e81619948.
+```
+
+1. **Prepare A outside the measured conversation.** Use a disposable, private Cloud environment for this repo. In the environment setup workspace, from the repo root, run the following block. Review the setup output and publish the prepared filesystem with the working directory at the repository root. Use the published environment ID with the prerelease interactive CLI. A checkout in the chat being measured would repeat the previous test. Codex documents the create, publish, and republish flow under [Cloud environments](https://learn.chatgpt.com/docs/environments/cloud-environments).
+
+   ```sh
+   set -eu
+   ref=probe/codex-cloud-startup
+   expected=65d3bd8022b10eb44131092ede3d6bc3f1b3098f
+   test -z "$(git status --porcelain --untracked-files=no)"
+   git fetch --no-tags origin "refs/heads/$ref"
+   test "$(git rev-parse FETCH_HEAD)" = "$expected"
+   git -c advice.detachedHead=false checkout --detach "$expected"
+   test "$(git rev-parse HEAD)" = "$expected"
+   git rev-parse HEAD
+   git hash-object AGENTS.md SYSTEM_PROMPT.md
+   ```
+
+2. **Measure A as the very first user turn.** Start `codex --cloud --env $envId "$q"` with the exact message above. Confirm the backend shows Cloud. Record the ID privately, the actual `git rev-parse HEAD` tool result, the two final-answer receipts if present, and whether a canonical-file read was observable. If the shell reported main, an empty workspace, or any SHA other than A, discard that sample. Repair the setup outside that chat and launch a new one. If hosted evidence of A at startup cannot be obtained, record the provisioning blocker.
+3. **Use A to decide what to measure next.** If the A head and both receipts match, continue to revision B. If either receipt is missing, preserve that first-turn result. On a **separate fresh diagnostic chat** at A, explicitly ask the worker to read both files and carry out their rules for the original quoted request (without supplying either receipt). Label this a prompted-read control. A direct-file success establishes access and ability to follow the rules; it cannot establish automatic startup delivery. If the automatic A control fails, stop the B comparison and report the first failed stage.
+4. **Measure the effect of publication.** After the successful A control, prepare and republish the same private environment at B, using the same block with `ref=probe/codex-cloud-startup-b` and `expected=f571967cd7f988334551c6c4a54244986329913d`. Preserve the first conversation’s workspace. Resume it by its original ID with `codex resume --cloud $originalId "$q"`; start a distinct fresh conversation with the same environment and message. Record each actual HEAD and each pair of receipts. In the first conversation, avoid fetching or requesting a reread before taking this sample.
+5. **If the resumed conversation is still on A**, that reply measures retention of its saved checkout. To test refresh **after B reaches that same workspace**, use a separate setup turn in the disposable resumed thread to perform the clean checkout of B using the block above. Report only the Git evidence during that turn. Exit the client and resume the same ID with the neutral question again. Label this row **explicit checkout**. B on that reply demonstrates behavior after a deliberate update. The fresh-B conversation is a separate control.
+6. **Post the outcome below.** For each sampled turn give startup mode, CLI version, actual/expected SHA, same/distinct ID, Entry present/absent, Policy A/B/absent, and verified read or unknown. If checkout, launch, setup permissions, or publication blocks the test, report the precise stage. Keep account IDs, receipt values, personal paths and raw transcripts local. Use the documented environment setup flow or an already supported prelaunch checkout mechanism. If that operation requires Kyle in the UI, identify the single action needed; leave his normal environments alone.
+
+**Preloaded Cloud result:** Pending. Work retried the interactive preview and hit the managed-execution restriction before a hosted turn. The prior six hosted probes below belong to the earlier, post-startup experiment.
+
+## Previous experiment and results
+
 **Current task for Kyle’s local Codex thread.** Use the Windows PC only as the launcher and observer. The replies under test must come from hosted interactive `codex --cloud` sessions. The question is whether the same cloud conversation follows a change to the instruction repo on its next reply. Separately check whether the Windows profile itself reaches Cloud. Keep the Windows watcher off and the two observations separate.
 
 ## Launch preflight
