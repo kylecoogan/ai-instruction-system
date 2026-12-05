@@ -18,7 +18,7 @@ Report the CLI version, the **initial / resumed / fresh** receipts as A, B, or a
 
 Replace the pending line below and push the summary to this branch. If execution stops, record the stage and restoration status. Keep the raw receipts, session IDs, prompt contents, and logs on the PC. This test covers separate CLI invocations between turns. Mid-turn updates and the desktop UI have separate behavior to verify.
 
-**Direct profile-level Windows result:** Pending local execution.
+**Direct profile-level Windows result:** 2026-12-04, `codex-cli 0.175.0-alpha.12`. All four turns completed without tool calls. The initial chat returned A. After the profile’s `AGENTS.md` changed to B between CLI invocations, the resumed chat returned B with its original session ID. A fresh chat with a different ID also returned B. The resumed chat therefore followed the updated global instruction on its next reply in this run. After restoration, another fresh chat returned neither receipt. The original SHA-256, file identity, and resolved target all matched. The temporary run directory was removed.
 
 ## Completed test · edit the repository’s global prompt source
 
