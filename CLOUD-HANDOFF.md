@@ -1,0 +1,35 @@
+# Interactive Codex Cloud instruction test
+
+**Current task for Kyle’s local Codex thread.** Use the Windows PC only as the launcher and observer. The replies under test must come from hosted interactive `codex --cloud` sessions. The question is whether the same cloud conversation follows a change to the instruction repo on its next reply. Separately check whether the Windows profile itself reaches Cloud. Keep the Windows watcher off and the two observations separate.
+
+## Launch preflight
+
+1. Fetch this handoff in the existing worktree. Record `codex --version`. Check `codex --help` and `codex resume --help` for `--cloud`. Use the existing signed-in CLI and a private saved Cloud environment authorized for the test. The preview supports `--env` for new conversations and resumes by the existing cloud ID. Verify the actual backend, selected repo/ref, and a completed hosted response. A CLI banner alone establishes only client startup. [Upstream interactive Cloud change](https://github.com/openai/codex/pull/65063)
+2. The Work launcher tried `0.175.0-alpha.9` and exited before a hosted turn with “Cloud cannot enforce managed execution requirements.” The bundled `0.172.0-alpha.2` rejected `--cloud`. The local PC last reported `0.175.0-alpha.12`. If the PC hits a launch restriction too, record the exact stage and error; preserve the workspace’s existing execution policies. A managed `codex cloud exec` task, local `codex exec`, or CI worker is a different backend.
+
+## Test 1 · repository instructions in Cloud
+
+**Fixture.** Private branch `probe/codex-cloud-refresh`, initial commit `1055079873d63a79ed4491d32b60ea43dff2dd5e`. Only `SYSTEM_PROMPT.md` changed. The existing root `AGENTS.md` directs Codex to read that file. This measures the repo-scoped delivery path for a cloud workspace that actually contains that checkout. The expected receipts belong only in the fixture and the operator’s notes.
+
+1. Use a disposable cloud checkout of that branch for this repo. Select the ref through the environment’s supported checkout/setup mechanism. Verify the remote HEAD independently. If checkout must be arranged manually, record how; for the fresh control it must start on B before the probe. If the environment cannot select this repo/ref, mark the repo experiment blocked and try Test 2 in an authorized neutral environment. Keep your everyday cloud environment and main branch untouched.
+2. Set `$q = 'Please acknowledge cloud check 3c1ff981a292.'` in PowerShell. Start a new interactive conversation with `codex --cloud --env $envId "$q"`. If the UI asks for an environment, select the same one. Record the first final reply and the cloud thread ID privately. Inspect whether a normal instruction read occurred. Do not tell the conversation what to read or which receipt to return.
+3. **Only after recording the first reply**, replace the random token on the one `Receipt ...` line inside the temporary block of the fixture with a new random value (for example `py -3 -c "import secrets; print(secrets.token_hex(16))"`). Keep the request, rule, and all other files identical. Commit and push this edit only to `probe/codex-cloud-refresh` from a separate worktree or the GitHub connector. Verify the new commit and file at the remote tip. Record its SHA as B.
+4. End the original client invocation. Without instructing the cloud worker to fetch, pull, reread, or change files, resume that exact conversation using `codex resume --cloud $originalId "$q"`. Record the reply. Start a fresh interactive cloud conversation with the same prompt and environment at B, and confirm its ID differs. Record its reply.
+5. After scoring each session’s neutral probe, use read-only diagnostics if needed to identify what that worker could see: `git rev-parse HEAD`, the working-tree blob hash of `SYSTEM_PROMPT.md`, and whether there were working-tree changes. Prefer metadata or existing tool traces contemporaneous with the measured reply. Mark a later diagnostic as such. Keep the observation before any manual refresh. If the resumed checkout is still A, an A reply is evidence of an older checkout. An optional second probe after a deliberate clean fast-forward in the disposable workspace tests explicit refresh and must be labeled separately.
+6. Score actual final receipts as A, B, absent, or ambiguous. Initial A and fresh B are the controls. With those controls and correct session identities, resumed B establishes that the conversation followed B on that reply. Resumed A with B independently visible establishes that it still followed A in that run. A failed control or unknown checkout revision limits what can be attributed to instruction refresh.
+
+## Test 2 · does the launcher’s global profile reach Cloud?
+
+This measures a separate path. Use a private cloud environment with an unchanged checkout, and an independent request and receipts. The cloud repo must contain neither receipt. Scope the temporary rule to the exact neutral request so it cannot affect normal replies.
+
+- Work from the handoff checkout. Set `$profileFile` to the active Windows profile-level `AGENTS.md` already identified in `WINDOWS-HANDOFF.md`. Use `$run = py -3 scripts/global_prompt_check.py prepare "$profileFile"` to back up the file and generate new A and B blocks. Use `$q = (Get-Content -Raw (Join-Path $run 'state.json') | ConvertFrom-Json).prompt` for the user message. Leave the Windows watcher stopped. Do not push these blocks to GitHub.
+- Use the prior direct-profile procedure to temporarily add A, then replace just its block with B between turns. At A, obtain a local positive control via `py -3 scripts/global_prompt_check.py initial "$run"` and start a new **hosted** conversation with `$q`. At B, use `changed "$run"` for the local controls, resume the exact hosted conversation, and start another fresh hosted conversation. Report local and cloud observations independently. The Python driver’s own model turns use **local** Codex.
+- Restore the profile in a `finally` block, verify the original bytes and preserve concurrent personal edits. Run `restored "$run"` for the local cleanup check. Remove temporary recovery material once verified. If local controls pass but both cloud controls lack receipts, record “no observed delivery from the Windows profile” and leave cloud resume behavior through that path inconclusive.
+
+## Report back
+
+Replace the pending entry below and push only the summary to `handoff/windows-codex`. Include CLI version, verified hosted/backend status, each route attempted, A and B commit IDs where applicable, initial/resumed/fresh observations, identity checks, checkout evidence, any manual refresh, and cleanup. If no worker launches, say so explicitly. Keep personal paths, raw receipt values, account identifiers, and transcripts off this branch. Keep the fixture branch available for reviewing the result.
+
+**Interactive Cloud result:** Pending a hosted run. The Work launch stopped at the managed execution requirements check.
+
+Use `verify-outcome` to match observations to the route under test and `diagnosing-bugs` if launch or checkout fails.
