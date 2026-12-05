@@ -6,7 +6,7 @@ The [standing policies](../SYSTEM_PROMPT.md) and the following native procedures
 
 | Original section | Operative owner or complementary procedure |
 | --- | --- |
-| 1. Engineering philosophy | [improve-agent-environment](../skills/improve-agent-environment/SKILL.md) |
+| 1. Engineering philosophy | [standing policy](../SYSTEM_PROMPT.md) · [retro](../skills/retro/SKILL.md) |
 | 2. Architecture | [codebase-design](../skills/codebase-design/SKILL.md) · [improve-codebase-architecture](../skills/improve-codebase-architecture/SKILL.md) |
 | 3. Domain modeling | [domain-modeling](../skills/domain-modeling/SKILL.md) · [verify-outcome](../skills/verify-outcome/SKILL.md) |
 | 4. Architecture decision records | [domain-modeling](../skills/domain-modeling/SKILL.md) · [grill-with-docs](../skills/grill-with-docs/SKILL.md) · [blind-review](../skills/blind-review/SKILL.md) |
@@ -24,12 +24,12 @@ The [standing policies](../SYSTEM_PROMPT.md) and the following native procedures
 | 16. Production | [production-reliability](../skills/production-reliability/SKILL.md) |
 | 17. Context and transfer | [manage-context](../skills/manage-context/SKILL.md) |
 | 18. Instruction design | [writing-for-agents](../skills/writing-for-agents/SKILL.md) · [integrate-instructions](../skills/integrate-instructions/SKILL.md) |
-| 19. Retrospective | [retro](../skills/retro/SKILL.md) · [improve-agent-environment](../skills/improve-agent-environment/SKILL.md) · [integrate-instructions](../skills/integrate-instructions/SKILL.md) |
+| 19. Retrospective | [retro](../skills/retro/SKILL.md) · [integrate-instructions](../skills/integrate-instructions/SKILL.md) |
 | 20. Research | [research](../skills/research/SKILL.md) · [to-questionnaire](../skills/to-questionnaire/SKILL.md) · [blind-review](../skills/blind-review/SKILL.md) |
 | 21. Triage | [triage](../skills/triage/SKILL.md) · [wayfinder](../skills/wayfinder/SKILL.md) |
 | 22. Orchestration | [orchestrate-agents](../skills/orchestrate-agents/SKILL.md) |
 | 23. Project memory | [maintain-project-memory](../skills/maintain-project-memory/SKILL.md) |
-| 24. Tooling and human setup | [wizard](../skills/wizard/SKILL.md) · [improve-agent-environment](../skills/improve-agent-environment/SKILL.md) |
+| 24. Tooling and human setup | [wizard](../skills/wizard/SKILL.md) · [retro](../skills/retro/SKILL.md) |
 | 25. Technical documentation | [technical-documentation](../skills/technical-documentation/SKILL.md) |
 | 26. Communication and learning | [teach](../skills/teach/SKILL.md) · [wait-what](../skills/wait-what/SKILL.md) · [technical-documentation](../skills/technical-documentation/SKILL.md) |
 
