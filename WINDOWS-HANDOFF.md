@@ -1,6 +1,14 @@
 # Windows Codex handoff
 
-## Current task · deliver a repository edit to the active profile
+## Current status
+
+The Windows PC acceptance run below confirmed that a repository edit reached the signed-in Codex profile and the resumed conversation followed it. The trial watcher was stopped after restoration.
+
+The polling failure was reproduced at the same read on a hosted Windows runner. The regression test now waits on the synchronized `check` operation and verifies the delivered bytes once it is current. A brief Windows sharing conflict retries the full sync from the latest source and personal rules. An ordinary access denial still surfaces. Both the CLI and its checker use the resolved checkout path for section ownership.
+
+At commit `cd14aaf`, all seven profile tests passed on Windows Server 2022 in each of three consecutive runs, including a real file handle held open during replacement. Linux validation also passed. These checks used disposable profiles. [Original failing Windows job](https://github.com/kylecoogan/ai-instruction-system/actions/runs/47490989526/job/145583424306) · [Passing Windows job](https://github.com/kylecoogan/ai-instruction-system/actions/runs/47491251973/job/145584264871)
+
+## Completed test · deliver a repository edit to the active profile
 
 Previous Windows runs established two facts. A resumed CLI conversation followed an edit to the active profile’s `AGENTS.md`. Editing the repository’s `SYSTEM_PROMPT.md` alone never reached that profile. Test the complete path using the same signed-in Windows profile and the **actual checkout Kyle edits**. The handoff worktree supplies the tools. Record the Windows result on this branch.
 
