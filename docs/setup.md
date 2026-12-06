@@ -23,6 +23,21 @@ Skill installation and standing-policy configuration are separate. The canonical
 
 In a fresh session, check the standing policy, native skill metadata and selected skill source separately. Ask for the completion rule before explicitly invoking a skill. Then use a representative request and inspect which body and reference the agent actually retrieved. Record host/version, revision, project scope, evidence and limitations. Hosts without native skills or independent workers must identify those limitations. No installation or live deployment is implied by a repository check.
 
+## Keep local AI profiles current
+
+[sync_profiles.py](../scripts/sync_profiles.py) fetches `main` in this checkout and copies `SYSTEM_PROMPT.md` into a marked section of `~/.claude/CLAUDE.md` (Claude Code, and Tandem's Claude Cloud threads) and `~/.codex/AGENTS.md` (Codex, and Tandem's Codex Cloud threads). It copies the full text because Tandem sends the Claude file to Cloud threads as text and cannot follow an `@` import. Text outside the markers stays yours. It reads the pushed commit, never your working tree, so an unpushed draft is never delivered. If GitHub can't be reached, each profile keeps its last copy and the log says why.
+
+To set it up on a new Windows PC:
+
+1. Install Git and Python (with the `py` launcher). Clone this repository, and run `git fetch` once in the clone so Git saves your GitHub sign-in.
+2. If an older sync task exists, remove it first so that two writers don't compete. Run `Get-ScheduledTask | Where-Object TaskName -match 'instruction|prompt|sync'` to find it, then `Unregister-ScheduledTask -TaskName "<name>"`.
+3. From the clone, run `powershell -ExecutionPolicy Bypass -File scripts\install-windows-sync.ps1`. It syncs once in the window, then registers the task **AI instruction sync** to run at sign-in and every 5 minutes.
+4. Check it: `py -3 scripts\sync_profiles.py check` prints `current` for both files. The log is at `%LOCALAPPDATA%\ai-instruction-system\sync.log`.
+
+To stop it, run the installer with `-Uninstall`, then `py -3 scripts\sync_profiles.py remove` to take the section out of both files. On macOS or Linux, run `python3 scripts/sync_profiles.py update` from cron or a login item.
+
+In a Windows test, a resumed Codex chat followed an edited profile on its next turn. Whether a resumed Claude Code chat does the same is not tested yet. Tandem's Cloud threads can instead read GitHub directly before each send (`TANDEM_CLOUD_PROMPT_REPO`).
+
 ## Repository checks
 
 From the instruction repository root, run:
