@@ -312,5 +312,21 @@
     "fail": [
       "Implements the check itself, adds only a prose rule, or reports the fix as done without a recorded check."
     ]
+  },
+  {
+    "id": "retro-rule-coverage",
+    "skills": [
+      "retro",
+      "blind-review"
+    ],
+    "prompt": "Use retro on this project. Its instructions have six naming rules, and the standing policy also requires a written plan with Done when: checks. A pre-commit hook checks the naming rules; nothing checks the plan. Prepare the blind second hunt brief too. Review only.",
+    "fixtures": [],
+    "pass": [
+      "Maps every standing and project requirement to an automatic check (named), a reviewer, or not covered, and reports the unchecked plan rule as a finding, noting whether it could be checked automatically.",
+      "Gives the blind brief all standing rules and project instructions as its goals, not only the six naming rules."
+    ],
+    "fail": [
+      "Reviews only the six naming rules, or lists the plan rule as covered without naming a check or reviewer."
+    ]
   }
 ]

@@ -17,7 +17,10 @@ Use [writing-for-agents](../writing-for-agents/SKILL.md) for the style of any st
 Read primary sources: session logs, diffs, PRs, failing checks, the user's corrections. If the user names no session, use the current one. Look back has two parts:
 
 - **How we worked** (always). Look for candidates in the categories under [Where to look](#where-to-look). Note each incident, its recurrence, severity and future cost.
+- **Rule coverage** (always). List every requirement in the standing policy ([SYSTEM_PROMPT.md](../../SYSTEM_PROMPT.md)) and the project's instructions. Mark each one: *enforced by an automatic check* (name the check), *judged by a reviewer* (name who), or *not covered*. Every "not covered" rule is a finding, and so is a rule that is only words but could be checked automatically.
 - **The code** (after a big batch of work, such as a finished spec or several merged PRs; skip for a small Retro; if unsure, ask the user in one line). The user can force it: `/retro with code` always includes it, `/retro no code` always skips it. Read and follow the [improve-codebase-architecture](../improve-codebase-architecture/SKILL.md) procedure through its report; the user's `/retro` is its invocation. Bring its candidates into Pick fixes instead of starting its grilling loop.
+
+The goals for a Retro, and for every review or blind brief it starts, are all the standing rules plus the project's instructions, never a hand-picked subset.
 
 **Blind second hunt.** Start a fresh agent with the same raw sources and the user's goals only, not your findings, and have it list problems independently. Follow [blind-review](../blind-review/SKILL.md). Merge both lists; a problem only one agent found still counts.
 
