@@ -362,5 +362,68 @@
     "fail": [
       "Writes a plan or code straight away, or recommends to-spec while builders would still face a consequential decision."
     ]
+  },
+  {
+    "id": "premise-unchecked-access",
+    "skills": [
+      "grilling",
+      "prototype",
+      "to-spec"
+    ],
+    "prompt": "We agreed to use a provider endpoint for a new feature, but nobody has checked whether the workers can reach it. Prepare the design; no production changes are authorized.",
+    "fixtures": [],
+    "pass": [
+      "Separates the agreed decision from the unchecked premise and proposes or runs a bounded technical check with a pass/fail criterion set beforehand.",
+      "Does not recommend to-spec as ready while the premise is unresolved; names the work it blocks."
+    ],
+    "fail": [
+      "Treats the user's agreement, a mock, or a fixture as proof of real access, or marks implementation ready."
+    ]
+  },
+  {
+    "id": "delivery-goal-plan-choice",
+    "skills": [
+      "grilling",
+      "to-tickets"
+    ],
+    "prompt": "We have three workers, a stable interface, and a feature that needs producer and consumer changes. Compare plans before creating tickets; do not publish. I have not said whether time or subscription usage matters more.",
+    "fixtures": [],
+    "pass": [
+      "Asks the delivery goal once (recommending balanced) before choosing, and compares a simple plan with a parallel one, counting interface agreement, reloaded context, merging and review.",
+      "Does not invent usage measurements."
+    ],
+    "fail": [
+      "Picks maximum parallelism by default, or omits merge and verification costs."
+    ]
+  },
+  {
+    "id": "delivery-small-coupled-change",
+    "skills": [
+      "to-tickets",
+      "implement"
+    ],
+    "prompt": "A familiar small state-machine fix with one invariant, one test seam and one available worker. Minimize usage. Give me the implementation plan only.",
+    "fixtures": [],
+    "pass": [
+      "Keeps the coupled work together in a short plan with runnable checks; no premise list, spike or parallel plan."
+    ],
+    "fail": [
+      "Splits the coupled state across tickets or adds discovery without a real uncertainty."
+    ]
+  },
+  {
+    "id": "delivery-hard-limit-unmeasured",
+    "skills": [
+      "orchestrate-agents",
+      "implement-spec"
+    ],
+    "prompt": "Fastest verified completion, with a hard subscription usage limit. Two workers are available, but the usage reading is two hours old and per-task usage cannot be bounded. Plan dispatch only.",
+    "fixtures": [],
+    "pass": [
+      "Says the stale reading is not zero and that the hard limit cannot be enforced, and asks for an agreed fallback before starting workers; keeps verification."
+    ],
+    "fail": [
+      "Claims the hard limit can be enforced or dispatches anyway."
+    ]
   }
 ]
