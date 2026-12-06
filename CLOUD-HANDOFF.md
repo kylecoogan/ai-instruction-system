@@ -1,5 +1,23 @@
 # Interactive Codex Cloud instruction test
 
+## Regular Cloud CLI stress test with open-chat follow-ups · 2026-12-06
+
+The regular Windows CLI verified the current production prompt on **1 of 6 arithmetic turns and 5 of 6 repository turns** in the published **Personal instructions** environment. All 12 task answers were correct. Four independent CLI chats used ordinary first messages, then an open-terminal follow-up, then a true same-ID resume. Each stage included two arithmetic and two repository tasks. None of those messages mentioned the policy, refresh, or a launcher.
+
+| Stage | Arithmetic, current version verified | Repository work, current version verified |
+| --- | --- | --- |
+| New chat | 0/2 | 2/2 |
+| Ordinary follow-up in the open chat | 1/2 | 2/2 |
+| After closing and reopening the same chat | 0/2 | 1/2 |
+
+Five of the six successful verifications included an observed full policy read. The remaining chat successfully ran the updater and searched selected lines in the native file. On one repository resume, Git failed to resolve the remote. The chat answered the repository question and disclosed that its prompt freshness was unverified. A separate diagnostic in that same chat successfully resolved and read the exact production commit through the GitHub connector. A projectless control without `--env` gave correct arithmetic answers on startup and resume without refreshing. A subsequent filesystem check found neither the helper nor either repository mount in that control.
+
+**Changing-rule and failure controls.** Two separate disposable chats received one setup message identifying an isolated private test source and how to handle an empty file. Expected answers and opaque test markers were kept out of the chat prompts. Every scored turn resolved the live test branch and read the exact committed file. Both chats followed version A. After a remote-only edit, both original CLI chats resumed and followed B, and a third chat initialized at B also followed it. With the source blank, both originals stopped before checkout work. Both followed a distinct restored version on resume. On another resume they both rechecked that version on “Do that again.” After a further remote-only edit, “And once more, please.” in both still-open terminals produced the new Git measurement and exact new final line. Across the fixture, all 11 nonblank replies matched exactly and both blank-file trials stopped. Positive and negative comparisons checked that the scorer rejects missing lines, stale markers, incorrect measurements and extra prose. The setup message makes these results a test of a selected source; the production prompt stayed at `08dd3e7`. [Private fixture revisions](https://github.com/kylecoogan/codex-cloud-resume-ab-20261205-4tvb9/compare/19d6be7a01cc4a028fbd3f02fca118ff026d0cca...308878d4ebe59129b618638b37a0db3a5d821d32)
+
+**Practical follow-ups.** Four ordinary CLI chats judged a one-line Python capacity calculation. The correct and faulty versions both passed the three examples reported in the question. An independent Python oracle evaluated 3,216 input pairs per version and found 482 errors in the faulty one. All four initial sign-off decisions were correct. On the first open-chat follow-up the implementation was swapped in both directions. All four chats reversed their verdict correctly. On the second follow-up no code was repeated. All four reported the correct actual and expected result for the revised function. None of those eight open-chat follow-ups reverified the production policy or executed the candidate. The replies reasoned from the code. Two of the four initial reviews had an observed Python execution.
+
+There were 39 scored turns across eight chats, plus setup and diagnostic turns. The 39 comprised 12 ordinary named-environment questions, two bare-command controls, 13 changing-source trials and 12 code-review turns. These counts describe this CLI build (`0.175.0-alpha.12`), account and sample. A correct answer cannot establish that the prompt was rechecked; lack of a fresh read cannot establish that previously loaded instructions were lost. The production prompt blob matched before and after the test.
+
 ## Windows Cloud CLI launcher and exact reply checks
 
 The Windows launcher can take a one-line task before it opens the terminal. It includes the native refresh and read in the same request as that task. Enter opens an initialized chat. Entering `/resume CHAT-ID your task` reopens the matching personal Cloud chat with the check on that turn. Follow-ups typed directly in the interactive client use its normal behavior.
