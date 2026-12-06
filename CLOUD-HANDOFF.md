@@ -1,5 +1,18 @@
 # Interactive Codex Cloud instruction test
 
+## Personal instructions while working on another repository · 2026-12-05
+
+The private **Personal instructions** environment stores the full verified `main:SYSTEM_PROMPT.md` in the Cloud user's native `AGENTS.md` and in `/workspace/AGENTS.md`, outside the work repository. A private executable refreshes these managed sections. The environment's Start skill and its native guidance ask Codex to refresh on workspace activation and on later tasks. The private instruction checkout and the public Hello-World checkout remain separate.
+
+| Question | Desktop Cloud | Interactive CLI Cloud |
+| --- | --- | --- |
+| Does an ordinary question always receive the native instructions at startup? | A blind chat returned the exact temporary rule after opening the workspace. The answer appeared only in the native guidance. | A fresh chat answered the identical question incorrectly without using the workspace. |
+| Does a working chat see an actual change on GitHub? | The same chat read commits `056b4ce` and `23465d9` and returned the distinct expected result each time. | The original chat and a true CLI resume fetched the correct commits. Both replies omitted the requested formatting. |
+
+For the change test only, both chats were told once to use a separate source branch in the private fixture. Both received the same ordinary Git question before and after the edit. The production prompt stayed at commit `08dd3e7`, blob `ba55b51b21c0c988f847fb6c0e5f75582f52d01a`. The published personal environment contains the production source only. The temporary question and its reply were removed. [Private test change](https://github.com/kylecoogan/codex-cloud-resume-ab-20261205-4tvb9/compare/056b4cea3356efbfc2e7ff9f72f3821232d8807f...23465d9d6f0b259966d1cd9153ac6cc9813425e6)
+
+**Final published configuration.** A fresh desktop chat and a fresh interactive `codex --cloud` chat each started with an ordinary question about the public checkout. The desktop follow-up and the same-ID `codex resume --cloud` then asked for the latest commit's subject. All four turn records showed the private updater exiting 0 and a successful read of the effective native `AGENTS.md` before the answer. None of the four user requests mentioned instructions or a refresh. The updater resolves the live remote tip, verifies the blob from the mounted Git objects when present and leaves matching files untouched. This removed the original CLI failure when no temporary directory was writable. If the live revision is unavailable locally and native writes are restricted, the configuration directs the agent to the exact-commit GitHub reader and to disclose stale guidance. The public checkout received no instruction files.
+
 ## Automatic prompt refresh on resume · 2026-12-05
 
 **All three original Cloud chats followed the edited prompt on their next neutral turn.** One desktop chat and two independent interactive CLI chats kept their A checkouts, looked up the new commit on GitHub, read `SYSTEM_PROMPT.md` at B, and returned the B policy line. The user sent the same question each time. No setup message, pull, or checkout update occurred between those turns.
