@@ -22,7 +22,7 @@ Read primary sources: session logs, diffs, PRs, failing checks, the user's corre
 
 The goals for a Retro, and for every review or blind brief it starts, are all the standing rules plus the project's instructions, never a hand-picked subset.
 
-**Blind second hunt.** Start a fresh agent with the same raw sources and the user's goals only, not your findings, and have it list problems independently. Follow [blind-review](../blind-review/SKILL.md). Merge both lists; a problem only one agent found still counts.
+**Blind second hunt** (only when you have a named bias, for example you did the work being reviewed or a long session has anchored you; say which in one line). Start a fresh agent with the same raw sources and the user's goals only, not your findings, and have it list problems independently. Follow [blind-review](../blind-review/SKILL.md). Merge both lists; a problem only one agent found still counts.
 
 ### 2. Pick fixes
 
@@ -39,7 +39,7 @@ Name the owner of each fix. A project-specific cause goes to the target reposito
 
 For each fix write: the observed incident, the expected behavior, the change, the owner, and a `Done when:` check that would tell improvement from coincidence.
 
-**Blind fix review.** This reviews a proposal, so the fresh agent gets the problems, the raw evidence and the proposed fixes, but not your ranking, reasoning or expected verdict. It judges each fix: does it address the root condition, is there a cheaper or deterministic option, what could it break. Follow [blind-review](../blind-review/SKILL.md). Report disagreements to the user.
+**Blind fix review** (you wrote the fixes, so this bias is usually real; skip only if another agent proposed them and you have no stake). This reviews a proposal, so the fresh agent gets the problems, the raw evidence and the proposed fixes, but not your ranking, reasoning or expected verdict. It judges each fix: does it address the root condition, is there a cheaper or deterministic option, what could it break. Follow [blind-review](../blind-review/SKILL.md). Report disagreements to the user.
 
 Present the fixes to the user in order of severity.
 
@@ -54,7 +54,7 @@ A Retro does not implement. Once the user approves fixes:
 
 Run Check when the handed-off tickets are closed: in this Retro if it is still open, otherwise as the first part of the next Retro's Look back. Follow [verify-outcome](../verify-outcome/SKILL.md) against the original problems, not just the tickets. Confirm each new safeguard passes legitimate code and rejects the planted violation.
 
-**Blind done check.** Following [blind-review](../blind-review/SKILL.md), a fresh agent gets the original problems and `Done when:` checks, is not told the work is finished, and runs the checks itself. Report anything still failing as piece X of N.
+**Blind done check** (when the checker built the fixes or already believes they are done; an agent with no stake just runs the checks). Following [blind-review](../blind-review/SKILL.md), a fresh agent gets the original problems and `Done when:` checks, is not told the work is finished, and runs the checks itself. Report anything still failing as piece X of N.
 
 Measure over later sessions whether the mistake recurs and whether rework, verification cost or human oversight went down. Do not claim improved behavior without that evidence.
 
