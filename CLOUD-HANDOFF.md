@@ -1,5 +1,22 @@
 # Interactive Codex Cloud instruction test
 
+## Automatic prompt refresh on resume · 2026-12-05
+
+**All three original Cloud chats followed the edited prompt on their next neutral turn.** One desktop chat and two independent interactive CLI chats kept their A checkouts, looked up the new commit on GitHub, read `SYSTEM_PROMPT.md` at B, and returned the B policy line. The user sent the same question each time. No setup message, pull, or checkout update occurred between those turns.
+
+The review candidate is the Cloud rule in [AGENTS.md](AGENTS.md). On each user turn it resolves `refs/heads/main` from `origin` with `git ls-remote`, then reads only the prompt at that exact commit using the connected GitHub file reader. Repo-root chats need the updated project instructions, Git access to the remote, and connector access to the repository. A chat whose saved instructions predate this rule needs to acquire the rule once. The change is staged on the handoff branch for review.
+
+| Final hosted trial | Original at A | Same ID resumed after the remote edit | Distinct fresh chat after the edit |
+| --- | --- | --- | --- |
+| Desktop Cloud | Checkout A, used A | Checkout A, used B | Checkout B, used B |
+| Interactive CLI Cloud | 2 chats, both checkout A, used A | Both checkouts A, both used B | Checkout B, used B |
+
+A was `ba7be6b6e567360b18c0779cf01120e8e13b0cd7`. After all three initial replies completed, only the test policy line in `SYSTEM_PROMPT.md` changed on the private copy’s `main`, creating B at `b833290426c588e2042b6bc6cb34f7932e3ab040`. Across all eight neutral turns, the hosted Git output identified both the working HEAD and remote tip. The GitHub call targeted the private repo, the prompt path, and that exact remote commit. The final reply contained the corresponding policy line. The original and resumed IDs matched in all three pairs. Desktop used the fixture project in Cloud’s default environment. The Windows CLI used `codex --cloud` and `codex resume --cloud` on version `0.175.0-alpha.12`. [Private fixture comparison](https://github.com/kylecoogan/codex-cloud-resume-ab-20261205-4tvb9/compare/ba7be6b6e567360b18c0779cf01120e8e13b0cd7...b833290426c588e2042b6bc6cb34f7932e3ab040)
+
+**Earlier trials and limits.** An initial Git-based reader worked on desktop but failed to write missing objects in the resumed CLI checkout. A version using a temporary directory also failed in a fully read-only CLI shell. A connector-only instruction succeeded on desktop and in one CLI chat. A second CLI chat skipped both repo instructions at startup and again on resume. These trials motivated the explicit Git lookup and pinned file read. The final behavior depends on Codex following the repository instructions on each turn. If it cannot verify the current prompt, the rule calls for disclosing that before using the checkout copy.
+
+The repository validator and all 46 tests passed on the final candidate. The private fixture remains at B for review. The instruction repository’s `main` was `b6271fb` and the Windows watcher was off.
+
 ## Desktop and CLI Cloud resume results · 2026-12-05
 
 **Both launchers behaved the same.** After B was pushed to GitHub, the original Cloud chat reopened on its saved A checkout and still followed A. A fresh chat opened on B and followed B. Once the original chat’s own checkout was updated to B, that same chat read the edited `SYSTEM_PROMPT.md` and followed B on its next neutral reply.
