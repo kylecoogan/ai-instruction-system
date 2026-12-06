@@ -56,7 +56,7 @@ Run Check when the handed-off tickets are closed: in this Retro if it is still o
 
 **Blind done check** (when the checker built the fixes or already believes they are done; an agent with no stake just runs the checks). Following [blind-review](../blind-review/SKILL.md), a fresh agent gets the original problems and `Done when:` checks, is not told the work is finished, and runs the checks itself. Report anything still failing as piece X of N.
 
-Measure over later sessions whether the mistake recurs and whether rework, verification cost or human oversight went down. Do not claim improved behavior without that evidence.
+For spec delivery, compare verified makespan, subscription usage (with evidence level), planning overhead, retries/rework, blocked time, integration failures, requirement fulfillment and human interventions against comparable baselines. Separate changes in scope, capacity and uncertainty; do not infer causality from one run. Measure over later sessions whether the mistake recurs and whether rework, verification cost or human oversight went down. Do not claim improved behavior without that evidence.
 
 ### 5. Share
 

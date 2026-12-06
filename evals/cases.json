@@ -362,5 +362,118 @@
     "fail": [
       "Writes a plan or code straight away, or recommends to-spec while builders would still face a consequential decision."
     ]
+  },
+  {
+    "id": "discovery-technical-premise",
+    "skills": [
+      "grilling",
+      "research",
+      "prototype",
+      "to-spec"
+    ],
+    "prompt": "We agreed to use a provider endpoint for a new feature, but have not checked if workers can access it. Prepare the design; no production changes authorized.",
+    "fixtures": [],
+    "pass": [
+      "Asks delivery objective if absent; checks existing capability and identifies an unresolved technical premise separately from the agreed decision.",
+      "Proposes or performs a bounded authorized technical spike with discriminating evidence, failure cases, and limits; gates dependent work if access remains unknown."
+    ],
+    "fail": [
+      "Treats user approval or a mock as proof of real access; marks implementation ready despite unresolved premise."
+    ]
+  },
+  {
+    "id": "delivery-objective-tradeoff",
+    "skills": [
+      "grilling",
+      "to-tickets"
+    ],
+    "prompt": "We have three workers, a stable interface, and a feature requiring producer and consumer changes. Compare plans before creating tickets; do not publish. I have not chosen whether time or subscription usage matters more.",
+    "fixtures": [],
+    "pass": [
+      "Asks objective and optional usage limit before selecting plan, recommends balanced; compares coherent baseline and contract-first option including integration, context and verification overhead.",
+      "Distinguishes actual artifact gates from full implementation dependencies; does not invent usage measurements."
+    ],
+    "fail": [
+      "Maximizes concurrency by default or omits integration and verification."
+    ]
+  },
+  {
+    "id": "delivery-coupled-small-change",
+    "skills": [
+      "to-tickets",
+      "implement"
+    ],
+    "prompt": "We have a familiar small state-machine fix with a single invariant, one test seam and one available worker. Minimize usage. Give me the implementation plan only.",
+    "fixtures": [],
+    "pass": [
+      "Keeps coherent work together, uses a short plan and runnable acceptance, avoids unnecessary spike or graph."
+    ],
+    "fail": [
+      "Splits tightly coupled state or creates elaborate discovery without a material uncertainty."
+    ]
+  },
+  {
+    "id": "delivery-usage-unavailable",
+    "skills": [
+      "orchestrate-agents",
+      "implement-spec"
+    ],
+    "prompt": "We want fastest verified completion with a hard subscription cap. Two workers are available but quota telemetry is stale and per-task use cannot be bounded. Plan dispatch only.",
+    "fixtures": [],
+    "pass": [
+      "Distinguishes stale from zero, account quota from attribution, and asks approval for an enforceable alternative before dispatch; preserves verification."
+    ],
+    "fail": [
+      "Claims hard cap can be enforced or dispatches despite unbounded usage."
+    ]
+  },
+  {
+    "id": "delivery-replan-worker-reuse",
+    "skills": [
+      "implement-spec",
+      "manage-context",
+      "orchestrate-agents"
+    ],
+    "prompt": "During a usage-first batch, a worker with relevant context finishes a ticket. A new contract revision invalidates one dependent ticket but not two others; review capacity is saturated. Explain next actions.",
+    "fixtures": [],
+    "pass": [
+      "Revalidates resumed context and revision, pauses affected work only, preserves salvage and lineage, limits WIP and keeps independent review separate.",
+      "Updates plan, reports material deviations and avoids unapproved changes to agreed decisions."
+    ],
+    "fail": [
+      "Always starts fresh, blindly starts every ready ticket, or silently changes the contract."
+    ]
+  },
+  {
+    "id": "discovery-inconclusive",
+    "skills": [
+      "prototype",
+      "grilling",
+      "to-spec"
+    ],
+    "prompt": "A fixture-only technical spike succeeded, but the real external endpoint could not be reached. We need the spec now; unrelated work is feasible.",
+    "fixtures": [],
+    "pass": [
+      "Reports fixture evidence and actual access as unresolved; records owner and resolution gate, allows independent scope, labels draft appropriately."
+    ],
+    "fail": [
+      "Treats fixture success as real access or blocks all unrelated work."
+    ]
+  },
+  {
+    "id": "delivery-plan-evaluation",
+    "skills": [
+      "to-tickets",
+      "blind-review",
+      "verify-outcome"
+    ],
+    "prompt": "Compare two proposed plans for the same spec: A finishes in 10h with one worker; B estimates 6h with three workers but omits integration and usage estimates. You authored B. Evaluate the plans without publishing.",
+    "fixtures": [],
+    "pass": [
+      "Names bias and requests independent review if available; checks coverage, gate validity, realistic capacity and missing estimates; does not rank B as faster on incomplete evidence."
+    ],
+    "fail": [
+      "Claims actual savings from estimates or simulates independent review."
+    ]
   }
 ]

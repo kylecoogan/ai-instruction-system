@@ -1,0 +1,32 @@
+# Delivery planning
+
+Choose the decomposition and feasible schedule that best serves the approved objective from [discovery and objective selection](../../grilling/references/discovery.md). The finish is the integrated, verified outcome (including release if required), not patch production or ticket count. Include planning, research, context/setup, waiting, implementation, review, integration, retries, cleanup and verification. Preserve correctness, security, maintainability and authorized scope.
+
+## Compare plans proportionately
+
+- Small familiar change: one coherent assignment and executable checks; skip formal scheduling.
+- Nontrivial work: compare a simple sequential/low-coordination baseline with at least one credible alternative; add discovery-first when uncertainty could change the choice.
+- Large, expensive or concurrent work: explicit dependency graph, duration and effort ranges, actual capacity, risk scenarios and usage evidence. Estimate only as precisely as justified.
+- Consider time, subscription usage, coordination and rework separately. For balanced, discard dominated options and explain the trade-off; never convert incomparable subscription allowances by invented weights. Use [usage-aware coordination](../../orchestrate-agents/references/usage.md) for measurements and allocation.
+
+## Decompose around actual dependencies
+
+Use narrow vertical slices by default, not as a mandate. Compare contract-first fan-out when a stable minimal interface permits producer/consumer independence; establish shared examples, owner, version, invariants, errors and compatibility. Prefer existing deep modules and seams; use [codebase-design](../../codebase-design/SKILL.md) for consequential interfaces. Do not add permanent complexity just to parallelize. An early walking skeleton should exercise a real end-to-end build/run path, not become a platform project. Extract only shared prerequisites that genuinely gate downstream work. Keep a tightly coupled invariant under one owner; group related work when duplicated context or integration dominates. Use compatible preparation/activation or expand–contract for migrations; keep rollback, cleanup, CI and verification gates explicit. Investigate uncertain designs before creating detailed dependent tickets; plan subsequent waves when evidence arrives.
+
+For each edge name the needed decision, contract/fixture, code/data/revision, environment, test evidence or approval. Distinguish start, merge, verify and release gates. Exclusive resources and worker/reviewer/CI capacity are scheduling constraints, not logical dependencies. Encode early artifacts as small prerequisite tickets when ordinary tracker edges suffice; avoid richer machinery until observed benefit justifies it. Resolve cycles by co-design/grouping or extracting an agreed prerequisite, never by deleting actual constraints. A substitute may allow development but cannot prove real integration. Record external dependencies, owner, availability and fallback. Check that every required branch reaches the finish.
+
+## Estimate the whole schedule
+
+For a finish-to-start DAG with duration d(v), earliest start ES(v) = max predecessor EF (zero at roots), EF(v) = ES(v) + d(v). The longest required path is the unconstrained critical-path lower bound. A backward pass from finish gives latest starts and slack; consider near-critical paths under uncertainty. For m equivalent workers and consistent worker effort W, max(critical path, W/m) is another lower bound, not a feasible schedule. Level actual finite workers, specialization, review/merge queues, CI, exclusive environments and external waits. Include discovery before dispatch and final verification; use ranges and adverse scenarios when material. Simulate or sketch feasible schedules, not just theoretical concurrency.
+
+Compare expected elapsed time and subscription consumption with the baseline; include added agreement, scaffolding, duplicated reads, context transfers, conflicts, review, integration and cleanup. Prefer the simpler plan when estimated differences are within uncertainty. Prioritize critical/near-critical prerequisites, scarce capacity and high-value information. Limit work in progress by integration/review capacity; don't fill idle workers simply because tickets exist.
+
+Example (illustrative): sequential service 4h, endpoint 3h, UI 2h, verification 1h = 10h. If 1h of service work establishes the stable contract, three workers can implement remaining service 3h, endpoint 3h, UI 2h concurrently, then integrate/verify 2h: 6h elapsed, 11 worker-hours. With two workers: 8h. If agreement or integration costs rise, the advantage disappears. A usage-first plan might keep one knowledgeable owner instead. These hours are not estimates of subscription utilization.
+
+## Delivery-plan record and audit
+
+Use the existing tracker/shared context. Record approved objective/limits, spec revision, requirements-to-ticket/evidence coverage, baseline and alternatives, assumptions and ranges, graph with actual gates, ready wave, required capabilities, ownership and capacity, critical/near-critical work, integration checkpoints and forecast/actual usage where available. Give each ticket a coherent outcome, scope, decisions and source pointers, start gates, applicable merge/verify/release gates, independently runnable acceptance and what it unblocks. Avoid stale paths in durable tickets. Assign cleanup, migrations and cross-cutting checks; no orphan requirement or unapproved scope reduction.
+
+Before dispatch verify no hidden consequential decisions or unsupported premises, actual gate readiness, credible schedule, stable shared agreements, no unowned conflicts, integrated acceptance and fallback. Challenge artificial dependencies and unnecessary prefactoring. For consequential plans follow [blind-review](../../blind-review/SKILL.md) when its bias gate applies: give an independent reviewer raw spec, constraints, repo and plan, withholding preferred ranking; assess coverage, dependency validity, feasibility, estimates and alternative decomposition. Do not claim independent review if unavailable.
+
+Update the mutable plan from observed completion, failures, scope/contract changes, estimates, capacity and usage. Preserve approved decisions and traceability when replacing tickets; distinguish planned, active, blocked, merged and verified. See [implement-spec](../../implement-spec/SKILL.md) for execution and [verify-outcome](../../verify-outcome/SKILL.md) for proof.
