@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 Implement the work described by the user in the spec or tickets.
 
-Before changing code, record a short plan with dependencies and an independently runnable `Done when:` check for each step. Use the current spec to carry negative requirements, rejected alternatives and out-of-scope decisions into each slice. If evidence invalidates a decision, reopen it. Record `Evidence:` after each check, then use [verify-outcome](../verify-outcome/SKILL.md) against the entire original request.
+Before changing code, record a short plan with dependencies and an independently runnable `Done when:` check for each step. Use the current spec to carry negative requirements, rejected alternatives and out-of-scope decisions into each slice. If evidence invalidates a decision, reopen it. If the work needs a consequential decision the spec and tickets do not record, stop and bring it to the user instead of choosing. Record `Evidence:` after each check, then use [verify-outcome](../verify-outcome/SKILL.md) against the entire original request.
 
 If the user passes a ticket reference, fetch it (and its spec, if any) from the issue tracker and state its title before starting. If the reference is ambiguous, ask.
 

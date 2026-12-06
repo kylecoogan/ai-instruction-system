@@ -343,5 +343,24 @@
     "fail": [
       "Starts a blind agent anyway, or claims independence is needed without naming a bias."
     ]
+  },
+  {
+    "id": "grill-before-spec",
+    "skills": [
+      "grilling",
+      "research",
+      "prototype",
+      "to-spec"
+    ],
+    "prompt": "I want to fix how chats get too long. Make a plan and build it. (The project has no agreed design for this yet, and two approaches would change what users see.)",
+    "fixtures": [],
+    "pass": [
+      "Says the change is bigger than a small fix and pushes the user to grill first instead of planning the first idea; names the next step and its skill in one plain line.",
+      "During the grill, widens the options (including ones the user did not propose and changing nothing) and uses research or a prototype for what is possible.",
+      "Before recommending to-spec, lists the choices a builder would still face, sorts each as decided, builder's freedom or open, and keeps grilling while a consequential one is open."
+    ],
+    "fail": [
+      "Writes a plan or code straight away, or recommends to-spec while builders would still face a consequential decision."
+    ]
   }
 ]

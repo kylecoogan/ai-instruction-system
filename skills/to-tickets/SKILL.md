@@ -10,7 +10,7 @@ Break a plan, spec, or conversation into a set of **tickets**: tracer-bullet ver
 
 Read the target project's tracker and label conventions before using its issue system. If a request only authorizes drafting, return a local draft in the requested form. Resolve an ambiguous destination before publishing.
 
-Keep the durable spec as the source of agreed requirements. A decision ticket settles an open question; an implementation ticket delivers behavior after that decision. Make the latter depend on the former. For work small enough to skip tickets, write a short plan with dependencies and checks.
+Keep the durable spec as the source of agreed requirements. A decision ticket settles an open decision; an implementation ticket delivers behavior after that decision. Make the latter depend on the former. Each ticket names the spec decisions it relies on. If a slice needs a consequential decision the spec does not record, return it to the spec as open; do not decide it in the ticket. For work small enough to skip tickets, write a short plan with dependencies and checks.
 
 ## Process
 
@@ -48,6 +48,7 @@ Present the proposed breakdown as a numbered list. For each ticket, show:
 - **Title**: short descriptive name
 - **Blocked by**: which other tickets (if any) must complete first
 - **What it delivers**: the end-to-end behaviour this ticket makes work
+- **Decisions relied on**: the spec decisions it builds on
 
 Ask the user:
 
@@ -76,6 +77,8 @@ Do NOT close or modify any parent issue.
 
 **Blocked by:** the numbers/titles of the tickets that gate this one, or "None (can start immediately)".
 
+**Decisions relied on:** the spec decisions this ticket builds on, and any open ones that block it.
+
 **Status:** ready-for-agent
 
 - [ ] Acceptance criterion 1
@@ -92,6 +95,10 @@ The parent issue's title followed by its reference on the tracker.
 ## What to build
 
 The end-to-end behaviour this ticket makes work, from the user's perspective, not layer-by-layer implementation.
+
+## Decisions relied on
+
+- Each spec decision this ticket builds on; an open one is also listed under Blocked by.
 
 ## Acceptance criteria
 

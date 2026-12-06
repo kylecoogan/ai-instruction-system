@@ -4,11 +4,11 @@ description: "Turn the current conversation into a spec and publish it to the pr
 disable-model-invocation: true
 ---
 
-This skill takes the current conversation context and codebase understanding and produces a spec. Do NOT interview the user; just synthesize what you already know.
+This skill takes the current conversation context and codebase understanding and produces a spec. Do NOT interview the user; just synthesize what you already know. The one exception is step 4: put each consequential decision it finds to the user, or record it as open.
 
 Read the target project's tracker and label conventions before using its issue system. If a request only authorizes drafting, return a local draft in the requested form. Resolve an ambiguous destination before publishing.
 
-Keep the durable spec separate from temporary implementation tickets. Preserve negative requirements, constraints, rejected alternatives and their reasoning alongside positive requirements. Record open decisions as open. Reopen a decision if contradictory evidence emerges; never silently rewrite the agreement.
+Keep the durable spec separate from temporary implementation tickets. Preserve negative requirements, constraints, rejected alternatives and their reasoning alongside positive requirements. Record open decisions as open; an open consequential decision blocks every ticket that relies on it. Builders implement; they do not make consequential decisions. Reopen a decision if contradictory evidence emerges; never silently rewrite the agreement.
 
 ## Process
 
@@ -18,7 +18,11 @@ Keep the durable spec separate from temporary implementation tickets. Preserve n
 
 Check with the user that these seams match their expectations.
 
-3. Write the spec using the template below. When publication is authorized, publish to the agreed project issue tracker and apply its `ready-for-agent` triage label. Otherwise return the draft.
+3. Write the spec using the template below.
+
+4. Check it with a builder's eyes. The writer knows context the page leaves out, so follow [blind-review](../blind-review/SKILL.md): give a fresh agent only the draft spec and the repository, never the conversation, and ask: "Which choices would you still have to make to build this?" Record each consequential one in the Decisions list as decided (by the user) or open. Do not answer it yourself. Name the bias in the report. The spec is done only when this check finds no unrecorded consequential decision. If no fresh agent is available, say the check was not run; do not simulate it in this context.
+
+5. When publication is authorized, publish to the agreed project issue tracker and apply its `ready-for-agent` triage label. Otherwise return the draft.
 
 <spec-template>
 
@@ -42,9 +46,15 @@ A LONG, numbered list of user stories. Each user story should be in the format o
 
 This list of user stories should be extremely extensive and cover all aspects of the feature.
 
-## Implementation Decisions
+## Decisions
 
-A list of implementation decisions that were made. This can include:
+Every choice a builder would face, one line each, marked:
+
+- **Decided**: the answer and its reason.
+- **Builder's freedom**: left to the builder on purpose, with any limits.
+- **Open**: who decides and what work it blocks.
+
+Choices can cover:
 
 - The modules that will be built/modified
 - The interfaces of those modules that will be modified
