@@ -8,7 +8,7 @@ This skill takes the current conversation context and codebase understanding and
 
 Read the target project's tracker and label conventions before using its issue system. If a request only authorizes drafting, return a local draft in the requested form. Resolve an ambiguous destination before publishing.
 
-Keep the durable spec separate from temporary implementation tickets. Preserve negative requirements, constraints, rejected alternatives and their reasoning alongside positive requirements. Record open decisions as open. Reopen a decision if contradictory evidence emerges; never silently rewrite the agreement.
+Keep the durable spec separate from temporary implementation tickets. Preserve negative requirements, constraints, rejected alternatives and their reasoning alongside positive requirements. Record open decisions as open; an open consequential decision blocks every ticket that relies on it. Builders implement; they do not make consequential decisions. Reopen a decision if contradictory evidence emerges; never silently rewrite the agreement.
 
 ## Process
 
@@ -18,7 +18,11 @@ Keep the durable spec separate from temporary implementation tickets. Preserve n
 
 Check with the user that these seams match their expectations.
 
-3. Write the spec using the template below. When publication is authorized, publish to the agreed project issue tracker and apply its `ready-for-agent` triage label. Otherwise return the draft.
+3. Write the spec using the template below.
+
+4. Check it with a builder's eyes. The writer knows context the page leaves out, so give a fresh agent only the draft spec and the repository, never the conversation, and ask: "Which choices would you still have to make to build this?" Record each consequential one in the Decisions list as decided (with the user), or open. Do not answer it yourself. Name the bias in the report. The spec is done only when this check finds no unrecorded consequential decision. If no fresh worker is available, say the check was not run; do not simulate it in this context.
+
+5. When publication is authorized, publish to the agreed project issue tracker and apply its `ready-for-agent` triage label. Otherwise return the draft.
 
 <spec-template>
 
@@ -41,6 +45,14 @@ A LONG, numbered list of user stories. Each user story should be in the format o
 </user-story-example>
 
 This list of user stories should be extremely extensive and cover all aspects of the feature.
+
+## Decisions
+
+Every choice a builder would face, one line each, marked:
+
+- **Decided**: the answer and its reason.
+- **Builder's freedom**: left to the builder on purpose, with any limits.
+- **Open**: who decides and which tickets it blocks.
 
 ## Implementation Decisions
 
