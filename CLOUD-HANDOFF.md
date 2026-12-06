@@ -1,5 +1,18 @@
 # Interactive Codex Cloud instruction test
 
+## Windows Cloud CLI launcher and exact reply checks
+
+The Windows launcher can take a one-line task before it opens the terminal. It includes the native refresh and read in the same request as that task. Enter opens an initialized chat. Entering `/resume CHAT-ID your task` reopens the matching personal Cloud chat with the check on that turn. Follow-ups typed directly in the interactive client use its normal behavior.
+
+| Test | Observed result |
+| --- | --- |
+| Startup reminder followed by a separate arithmetic question | Startup verified the correct native blob. The next turn answered correctly without rechecking. |
+| Same arithmetic task with the refresh in the task message | Fresh Cloud ran the native updater and read the profile. On same-chat resume, Git could not resolve the remote, so the chat read the exact GitHub commit and independently hashed the native policy. Both replies gave the requested number. |
+| Fresh release check with quoted punctuation | The launcher preserved the task verbatim. The updater exited successfully, the chat read the native file, and the final reply matched exactly. |
+| Previously missed formatting rule | A general self-check reminder still missed the required line. Comparing the delivered last line with the private fixture rejected both omissions. After targeted feedback, the same chat re-read the same revision and the independent check accepted its corrected reply. The feedback did not include the expected line. |
+
+The launcher starts the native interactive client. The independent reply check ran in the test harness. An ordinary interactive reply has no automatic external validation in this setup.
+
 ## Personal instructions while working on another repository · 2026-12-05
 
 The private **Personal instructions** environment stores the full verified `main:SYSTEM_PROMPT.md` in the Cloud user's native `AGENTS.md` and in `/workspace/AGENTS.md`, outside the work repository. A private executable refreshes these managed sections. The environment's Start skill and its native guidance ask Codex to refresh on workspace activation and on later tasks. The private instruction checkout and the public Hello-World checkout remain separate.
