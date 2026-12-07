@@ -6,7 +6,7 @@ ADR 0003 made specs settle decisions, but a decision can rest on a fact nobody c
 
 ## Decision
 
-- A grill checks each consequential **premise** with the cheapest reliable evidence (source, research, or a technical prototype with a pass/fail check set beforehand) and marks it supported, contradicted or unresolved. The readiness gate becomes: no open consequential decision **and** no unresolved consequential premise. An unresolved premise blocks only the work that relies on it, through an investigation ticket.
+- A grill checks each consequential **premise** with the cheapest reliable evidence (source, research, or a technical prototype with a pass/fail check set beforehand) and marks it supported, contradicted or unresolved. The readiness gate becomes: no open consequential decision **and** no unresolved consequential premise. An unresolved premise blocks only the work that relies on it, through an investigation ticket. ([ADR 0005](0005-waiting-parts-in-one-spec.md) lets a decision or premise whose evidence cannot exist yet into the spec as a waiting part.)
 - A spec records a **delivery goal** (speed, usage or balanced; balanced recommended) and an optional soft or hard usage limit, asked once. Later skills read it from the spec instead of asking again.
 - to-tickets compares a simple plan with a more parallel one, counting the cost of parallel work, and picks the simpler one when the difference is within uncertainty. implement-spec runs only as many workers as the goal and review capacity justify, and may reuse a worker for a related ticket under a usage or balanced goal.
 - Usage is reported as measured, estimated or unknown. A hard limit that cannot be measured and bounded is disclosed before work starts.

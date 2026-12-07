@@ -10,7 +10,7 @@ Break a plan, spec, or conversation into a set of **tickets**: tracer-bullet ver
 
 Read the target project's tracker and label conventions before using its issue system. If a request only authorizes drafting, return a local draft in the requested form. Resolve an ambiguous destination before publishing.
 
-Keep the durable spec as the source of agreed requirements. A decision ticket settles an open decision; an implementation ticket delivers behavior after that decision. Make the latter depend on the former. Each ticket names the spec decisions it relies on. Treat an unresolved [premise](../../GLOSSARY.md) the same way: an investigation ticket settles it, and work that relies on it is blocked by that ticket. If a slice needs a consequential decision the spec does not record, return it to the spec as open; do not decide it in the ticket. For work small enough to skip tickets, write a short plan with dependencies and checks.
+Keep the durable spec as the source of agreed requirements. An **if-then decision** counts as ready: its ticket runs the check and does the branch the answer picks. Make implementation tickets only for **ready** parts of the spec. For each part **waiting on decision**, make only a **grill ticket**: it names the decision and the evidence it waits for, and is settled by grilling the user, not by a builder. Give it the `ready-for-human` role, never `ready-for-agent`, and start its title with "Grill:" so open grill tickets can be listed by label. The grill adds its answers to the same spec with the date and produces that part's implementation tickets; none exist before it. Whenever you make any ticket, list the open grill tickets and mark this ticket as blocking each one whose evidence it will produce. For each part **waiting on premise**, make an investigation ticket that runs the check named for that [premise](../../GLOSSARY.md); settling a fact is a builder's job, so it can be `ready-for-agent`, and the part's work is blocked by it. If the check contradicts the premise, reopen the decisions built on it with the user. Each ticket names the spec decisions it relies on. If a slice needs a consequential decision the spec does not record, return it to the spec as open; do not decide it in the ticket. For work small enough to skip tickets, write a short plan with dependencies and checks.
 
 ## Process
 
@@ -65,7 +65,7 @@ Iterate until the user approves the breakdown.
 After the user approves the breakdown, publish only if the requested scope also authorizes tracker changes. Otherwise return the agreed tickets as drafts. **How** depends on the project's tracker; the tickets are the same either way, only the shape of the blocking edges changes:
 
 - **Local files** → write one file per ticket under `.scratch/<feature-slug>/issues/<NN>-<slug>.md`, numbered from `01` in dependency order (blockers first). Each file's "Blocked by" lists the numbers/titles it depends on. Use the per-ticket file template below: one ticket per file, never a single combined file.
-- **A real issue tracker (GitHub, Linear, …)** → publish one issue per ticket in dependency order (blockers first) so each ticket's blocking edges can reference real identifiers. Use the platform's native blocking relationship where it has one; otherwise set each ticket's "Blocked by" to the blocking issues. If the source was an existing issue, make each ticket its sub-issue (tracker doc's operation). Apply the `ready-for-agent` triage label unless instructed otherwise; the tickets are agent-grabbable by construction.
+- **A real issue tracker (GitHub, Linear, …)** → publish one issue per ticket in dependency order (blockers first) so each ticket's blocking edges can reference real identifiers. Use the platform's native blocking relationship where it has one; otherwise set each ticket's "Blocked by" to the blocking issues. If the source was an existing issue, make each ticket its sub-issue (tracker doc's operation). Apply the `ready-for-agent` triage label to implementation tickets unless instructed otherwise; they are agent-grabbable by construction. Grill tickets get `ready-for-human`.
 
 Work the **frontier**: any ticket whose blockers are all done. For a purely linear chain that means top to bottom.
 
@@ -81,7 +81,7 @@ Do NOT close or modify any parent issue.
 
 **Decisions relied on:** the spec decisions this ticket builds on, and any open ones that block it.
 
-**Status:** ready-for-agent
+**Status:** ready-for-agent (a grill ticket: ready-for-human)
 
 - [ ] Acceptance criterion 1
 - [ ] Acceptance criterion 2

@@ -16,6 +16,8 @@ Run typechecking regularly, single test files regularly, and the full test suite
 
 If committing is authorized, confirm the target branch and commit the verified change there.
 
+When a ticket is finished, list the open grill tickets and say which ones now have the evidence they wait for; those are ready to grill with the user next.
+
 Then use [code-review](../code-review/SKILL.md) to review the work. Recheck each fix and include it on the authorized branch.
 
 Where project conventions leave the tracker operation unclear, use the applicable example in [triage](../triage/SKILL.md).
