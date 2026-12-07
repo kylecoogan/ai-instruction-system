@@ -132,6 +132,27 @@ class InstructionTests(unittest.TestCase):
         file.write_text(file.read_text(encoding="utf-8") + "\nGive it the `waiting-on-nothing` role.\n", encoding="utf-8")
         self.errors_include("Undefined triage role in skills/to-tickets/SKILL.md: waiting-on-nothing")
 
+    def test_bare_ledger_word(self):
+        # Near-miss forms from the PR 12 send-back: plural, emphasis, quotes, backticks.
+        for planted in ("Add it to the ledger.", "Add them to the ledgers.", "Read the _ledger_ first.",
+                        'Read the "ledger" first.', "Read the `ledger` first."):
+            with self.subTest(planted=planted):
+                file = self.root / "skills/retro/SKILL.md"
+                original = file.read_text(encoding="utf-8")
+                file.write_text(original + "\n" + planted + "\n", encoding="utf-8")
+                self.errors_include("Bare word ledger in skills/retro/SKILL.md")
+                file.write_text(original, encoding="utf-8")
+
+    def test_glossary_may_not_allow_the_bare_word(self):
+        self.replace_in("GLOSSARY.md", "is the source ledger, not this.", 'is also called the "ledger", not this.')
+        self.errors_include("Bare word ledger in GLOSSARY.md")
+
+    def test_glossary_ledger_forms_pass(self):
+        file = self.root / "skills/retro/SKILL.md"
+        file.write_text(file.read_text(encoding="utf-8")
+                        + "\nAdd a ledger entry to the failure\nledger, not the source ledger (see failure-ledger.md).\n", encoding="utf-8")
+        self.assertFalse([e for e in validate(self.root) if "Bare word ledger" in e])
+
     def test_blind_gate_removal(self):
         file = self.root / "skills/blind-review/SKILL.md"
         file.write_text(file.read_text(encoding="utf-8").replace("without saying finished", ""), encoding="utf-8")
