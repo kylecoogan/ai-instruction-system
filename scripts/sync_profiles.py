@@ -67,11 +67,6 @@ def split(content):
     return head, BEGIN + managed + END + "\n", tail.removeprefix("\n")
 
 
-def managed_commit(managed):
-    lines = managed.splitlines()
-    return lines[1].removeprefix("<!-- ").split(" ")[0] if len(lines) > 1 else ""
-
-
 def write_atomic(target, data):
     target.parent.mkdir(parents=True, exist_ok=True)
     fd, tmp = tempfile.mkstemp(dir=target.parent, prefix=".ai-instruction-sync-")
