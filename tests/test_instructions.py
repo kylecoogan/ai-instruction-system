@@ -132,6 +132,17 @@ class InstructionTests(unittest.TestCase):
         file.write_text(file.read_text(encoding="utf-8") + "\nGive it the `waiting-on-nothing` role.\n", encoding="utf-8")
         self.errors_include("Undefined triage role in skills/to-tickets/SKILL.md: waiting-on-nothing")
 
+    def test_bare_ledger_word(self):
+        file = self.root / "skills/retro/SKILL.md"
+        file.write_text(file.read_text(encoding="utf-8") + "\nAdd it to the ledger.\n", encoding="utf-8")
+        self.errors_include("Bare word ledger in skills/retro/SKILL.md")
+
+    def test_glossary_ledger_forms_pass(self):
+        file = self.root / "skills/retro/SKILL.md"
+        file.write_text(file.read_text(encoding="utf-8")
+                        + "\nAdd a ledger entry to the failure ledger, not the source ledger.\n", encoding="utf-8")
+        self.assertFalse([e for e in validate(self.root) if "Bare word ledger" in e])
+
     def test_blind_gate_removal(self):
         file = self.root / "skills/blind-review/SKILL.md"
         file.write_text(file.read_text(encoding="utf-8").replace("without saying finished", ""), encoding="utf-8")

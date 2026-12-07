@@ -247,12 +247,22 @@ def policy_checks(root, bodies):
         if p.exists():
             for name in sorted(set(role.findall(read(p))) - defined):
                 yield f"Undefined triage role in {p.relative_to(root)}: {name}"
+    # "Ledger" alone meant two things (failure ledger and the source list): only the glossary forms are allowed.
+    for p in [root / "SYSTEM_PROMPT.md", root / "GLOSSARY.md", *(root / "skills").rglob("*.md")]:
+        if p.exists():
+            for number, line in enumerate(read(p).splitlines(), 1):
+                if BARE_LEDGER.search(line):
+                    yield (f"Bare word ledger in {p.relative_to(root)}:{number}: plain \"ledger\" can mean the failure "
+                           f"ledger or the source list, so write failure ledger, ledger entry or source ledger "
+                           f"(see GLOSSARY.md)")
     retired_command = re.compile(r"\bpython[3]?\s+(\S*/)?materialize_upstream\.py\b")
     for p in [root / "SYSTEM_PROMPT.md", *(root / "skills").rglob("*.md")]:
         if p.exists() and retired_command.search(read(p)):
             yield f"Retired runtime materialization command: {p.relative_to(root)}"
 
 
+# "ledger" not inside a name (failure-ledger.md, ledger-entry), not quoted, and not a glossary form.
+BARE_LEDGER = re.compile(r'(?<![-"])(?<!failure )(?<!source )\bledger\b(?![-"])(?! entr)', re.I)
 LEDGER_FIELDS = "skills/code-review/references/failure-ledger-fields.json"
 LEDGER_KINDS = {"ledger_entry": "ledger-entry", "build_record": "build-record"}
 LEDGER_WRITERS = {"finder", "author", "retro"}
