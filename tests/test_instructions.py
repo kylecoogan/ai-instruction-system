@@ -226,6 +226,10 @@ class InstructionTests(unittest.TestCase):
         self.replace_in("skills/code-review/references/failure-ledger.md", "Nobody builds it before the user approves it", "Build it when ready")
         self.errors_include("Missing policy wording in skills/code-review/references/failure-ledger.md: Nobody builds it")
 
+    def test_rework_areas_list_must_match_everywhere(self):
+        self.replace_in("skills/code-review/references/failure-ledger.md", "shared check, process or the product's design", "shared check or process")
+        self.errors_include("Missing policy wording in skills/code-review/references/failure-ledger.md: rule, setting, gate")
+
     def test_field_with_unknown_writer(self):
         self.edit_field_list(lambda data: data["ledger_entry"][0].update(writer="reviewer"))
         self.errors_include("Invalid field 'Date'")

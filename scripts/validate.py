@@ -219,13 +219,17 @@ def native_packages(root):
             yield f"{harness} skill package declares extra runtime components"
 
 
+# The one list of areas the no-big-reworks rule covers (ADR 0006); every file states it the same way.
+REWORK_AREAS = "rule, setting, gate, verification step, shared check, process or the product's design"
+
+
 def policy_checks(root, bodies):
     # Protect preserved, literal user policies. Behavioral compliance is graded separately.
     clauses = {
         "SYSTEM_PROMPT.md": ("Done when:", "Evidence:", "piece X of N",
-                             "explicit approval before you redesign, loosen or rework"),
-        "skills/orchestrate-agents/SKILL.md": ("is HITL until the user approves it",),
-        "skills/code-review/references/failure-ledger.md": ("Nobody builds it before the user approves it",),
+                             "explicit approval before you redesign, loosen or rework", REWORK_AREAS),
+        "skills/orchestrate-agents/SKILL.md": ("is HITL until the user approves it", REWORK_AREAS),
+        "skills/code-review/references/failure-ledger.md": ("Nobody builds it before the user approves it", REWORK_AREAS),
         "skills/verify-outcome/SKILL.md": ("Evidence:", "piece X of N"),
         "skills/retro/SKILL.md": ("Look back starts with the failure ledger",),
         "skills/code-review/SKILL.md": ("Send-back", "word for word"),
