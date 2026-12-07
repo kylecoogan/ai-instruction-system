@@ -224,7 +224,7 @@ def policy_checks(root, bodies):
     clauses = {
         "SYSTEM_PROMPT.md": ("Done when:", "Evidence:", "piece X of N"),
         "skills/verify-outcome/SKILL.md": ("Evidence:", "piece X of N"),
-        "skills/retro/SKILL.md": ("Look back starts with the ledger",),
+        "skills/retro/SKILL.md": ("Look back starts with the failure ledger",),
         "skills/code-review/SKILL.md": ("Send-back", "word for word"),
         "skills/implement/SKILL.md": ("build record",),
         "skills/blind-review/SKILL.md": (
@@ -247,62 +247,81 @@ def policy_checks(root, bodies):
 
 LEDGER_FIELDS = "skills/code-review/references/failure-ledger-fields.json"
 LEDGER_KINDS = {"ledger_entry": "ledger-entry", "build_record": "build-record"}
-LEDGER_WRITERS = {"reviewer", "author", "retro"}
+LEDGER_WRITERS = {"finder", "author", "retro"}
 LEDGER_FENCE = re.compile(r"^ {0,3}(\x60{3,})(ledger-entry|build-record)[ \t]*\n(.*?)^ {0,3}\1[ \t]*$", re.M | re.S)
+# The skill whose ledger-entry block must show every field that writer fills.
+LEDGER_BLOCK_OWNERS = {"finder": "skills/code-review/SKILL.md", "retro": "skills/retro/SKILL.md"}
 SEND_BACK_EVAL = "send-back-ledger-block"
 
 
-def failure_ledger(root):
-    """One field list: every template field must be in it, and code review must keep its block."""
+def ledger_field_list(root):
+    """Read the one field list. Returns ({kind: {label: row}}, errors)."""
     data = json.loads(read(root / LEDGER_FIELDS))
-    fields = {}
+    fields, errors = {}, []
     for kind in LEDGER_KINDS:
         fields[kind] = {}
         for row in data[kind]:
-            label = row["label"]
+            label = row.get("label")
             if (not isinstance(label, str) or not label.strip() or ":" in label
-                    or row["writer"] not in LEDGER_WRITERS or not isinstance(row["required"], bool)):
-                yield (f"Invalid field {label!r} in {LEDGER_FIELDS}: each field needs a label without a colon, "
-                       f"a writer ({', '.join(sorted(LEDGER_WRITERS))}) and required true or false")
+                    or row.get("writer") not in LEDGER_WRITERS or not isinstance(row.get("required"), bool)):
+                errors.append(f"Invalid field {label!r} in {LEDGER_FIELDS}: each field needs a label without a colon, "
+                              f"a writer ({', '.join(sorted(LEDGER_WRITERS))}) and required true or false")
             elif label in fields[kind]:
-                yield f"Duplicate field {label!r} in {LEDGER_FIELDS} {kind}: keep one row per field"
-            fields[kind][label] = row
-    used = {kind: set() for kind in LEDGER_KINDS}
-    review_block = set()
+                errors.append(f"Duplicate field {label!r} in {LEDGER_FIELDS} {kind}: keep one row per field")
+            else:
+                fields[kind][label] = row
+    return fields, errors
+
+
+def ledger_blocks(root):
+    """Yield (file, kind, label) for every field line in a ledger-entry or build-record block in skills/."""
     kind_of = {fence: kind for kind, fence in LEDGER_KINDS.items()}
     for path in sorted((root / "skills").rglob("*.md")):
         for match in LEDGER_FENCE.finditer(read(path)):
-            kind = kind_of[match[2]]
             for line in match[3].splitlines():
                 label = line.partition(":")[0].strip()
-                if not label:
-                    continue
-                if label not in fields[kind]:
-                    yield (f"Field {label!r} in the {match[2]} block of {path.relative_to(root)} is missing from "
-                           f"{LEDGER_FIELDS}: every project reads that one field list, so add the field there "
-                           f"(with its writer) or rename it to an existing one")
-                used[kind].add(label)
-                if path == root / "skills/code-review/SKILL.md" and kind == "ledger_entry":
-                    review_block.add(label)
+                if label:
+                    yield path.relative_to(root).as_posix(), kind_of[match[2]], label
+
+
+def failure_ledger(root):
+    """One field list: every template field must be in it, and code review and Retro keep their blocks."""
+    fields, errors = ledger_field_list(root)
+    yield from errors
+    used = {kind: set() for kind in LEDGER_KINDS}
+    shown = {}
+    for file, kind, label in ledger_blocks(root):
+        if label not in fields[kind]:
+            yield (f"Field {label!r} in the {LEDGER_KINDS[kind]} block of {file} is missing from "
+                   f"{LEDGER_FIELDS}: every project reads that one field list, so add the field there "
+                   f"(with its writer) or rename it to an existing one")
+        used[kind].add(label)
+        if kind == "ledger_entry":
+            shown.setdefault(file, set()).add(label)
     for kind, labels in fields.items():
         for label in sorted(labels.keys() - used[kind]):
             yield (f"Field {label!r} in {LEDGER_FIELDS} appears in no {LEDGER_KINDS[kind]} block in skills/: "
                    f"show it in the format template or remove it from the field list")
-    reviewer = {label for label, row in fields["ledger_entry"].items() if row["writer"] == "reviewer"}
-    if not review_block:
-        yield ("Missing ledger block in skills/code-review/SKILL.md: its Send-back step must show the "
-               "ledger-entry block, or send-backs stop feeding the failure ledger")
-    for label in sorted(reviewer - review_block if review_block else ()):
-        yield (f"Ledger block in skills/code-review/SKILL.md lacks reviewer field {label!r}: the reviewer "
-               f"writes every reviewer field in the send-back, so add it to the block")
+    for writer, file in LEDGER_BLOCK_OWNERS.items():
+        wanted = {label for label, row in fields["ledger_entry"].items() if row["writer"] == writer}
+        if file not in shown:
+            yield (f"Missing ledger block in {file}: it must show the ledger-entry block with every {writer} "
+                   f"field, or that step stops feeding the failure ledger")
+            continue
+        for label in sorted(wanted - shown[file]):
+            yield f"Ledger block in {file} lacks {writer} field {label!r}: the {writer} fills it, so add it to the block"
+    yield from send_back_eval(root, fields)
+
+
+def send_back_eval(root, fields):
     cases = {case["id"]: case for case in json.loads(read(root / "evals/cases.json"))}
     if SEND_BACK_EVAL not in cases:
         yield f"Missing evaluation {SEND_BACK_EVAL}: a send-back must be tested for a complete ledger block"
-    else:
-        rubric = " ".join(cases[SEND_BACK_EVAL]["pass"])
-        for label in sorted(reviewer):
-            if label not in rubric:
-                yield f"Evaluation {SEND_BACK_EVAL} does not grade reviewer field {label!r}: name it in its pass list"
+        return
+    rubric = " ".join(cases[SEND_BACK_EVAL]["pass"])
+    for label, row in sorted(fields["ledger_entry"].items()):
+        if row["writer"] == "finder" and label not in rubric:
+            yield f"Evaluation {SEND_BACK_EVAL} does not grade finder field {label!r}: name it in its pass list"
 
 
 def validate(root=ROOT, source=None, base_ref=None):

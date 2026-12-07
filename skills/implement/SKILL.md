@@ -18,7 +18,7 @@ If committing is authorized, confirm the target branch and commit the verified c
 
 When a ticket is finished, list the open grill tickets and say which ones now have the evidence they wait for; those are ready to grill with the user next.
 
-Put a build record in the PR, in the [failure ledger format](../code-review/references/failure-ledger.md#build-record). When the work is sent back, copy each ledger entry's reviewer fields word for word, walk your trail to fill your own fields, and add only a check for that exact mistake on the spot. When you find a mistake yourself outside review, write its ledger entry, even if the mistake is yours.
+Put a build record in the PR, in the [failure ledger format](../code-review/references/failure-ledger.md#build-record). When the work is sent back, copy each ledger entry's finder fields word for word, walk your trail to fill your own fields, and add only a check for that exact mistake on the spot. When you find a mistake yourself outside review, write its ledger entry, even if the mistake is yours.
 
 Then use [code-review](../code-review/SKILL.md) to review the work. Recheck each fix and include it on the authorized branch.
 

@@ -1,10 +1,10 @@
 # Failure ledger and build records
 
-The **failure ledger** holds every mistake, one **ledger entry** each, as plain details: what happened, the exact evidence, a likely cause and a proposed fix. Every PR also carries a **build record** of its trail. The Retro reads both. Fields, their writers and which are required are in the one [field list](failure-ledger-fields.json); this page gives their format and rules. Each project's own rules give the exact layout (headings, where the block sits in a PR) and where the records are kept.
+The **failure ledger** holds every mistake, one **ledger entry** each, as plain details: what happened, the exact evidence, a likely cause and a proposed fix. Every PR also carries a **build record** of its trail ([pr](../../pr/SKILL.md) puts it in the PR body). The Retro reads both. Fields, their writers and which are required are in the one [field list](failure-ledger-fields.json); this page gives their format and rules. Each project's own rules give the exact layout (headings, where the block sits in a PR) and where the records are kept.
 
 ## Ledger entry
 
-The finder writes the reviewer fields. In a PR review that is the reviewer, inside its send-back comment, as a fenced box so it cannot change how the review is read. Outside review (a wrong claim, a test that lied after merge, the user's correction) the finder writes the whole entry, even about its own mistake, links the raw source, and adds it to its next PR. Write one entry per mistake and per send-back round.
+The finder writes the finder fields. In a PR review the finder is the reviewer, writing inside its send-back comment, as a fenced box so it cannot change how the review is read. Outside review (a wrong claim, a test that lied after merge, the user's correction) the finder writes the whole entry, even about its own mistake, links the raw source, and adds it to its next PR. Write one entry per mistake and per send-back round; a mistake still unfixed at the next round gets a new entry for that round.
 
 ```ledger-entry
 Date: <YYYY-MM-DD>
@@ -30,7 +30,7 @@ Check added: <empty until a check lands>
 
 Rules:
 
-- **Word for word.** The author copies the reviewer fields into its PR exactly. Only line endings and trailing spaces may differ. The author fills only its own fields and never changes the reviewer's. The reviewer does not push to the author's branch.
+- **Word for word.** The author copies the finder fields into its PR exactly. Only line endings and trailing spaces may differ. The author fills only its own fields and never changes the finder's. The reviewer does not push to the author's branch.
 - **Guesses are marked.** "Likely cause" and "Proposed fix" are the finder's guesses. The author's trail walk and the Retro test them.
 - **Specific details, no kinds.** There is no fixed list of mistake kinds. The Retro adds tags later.
 - **On-the-spot fixes** may only add a check for this exact mistake (a test case, or the sneaky code saved as a test fixture) inside the same PR. Never loosen or redesign a rule, setting, gate or shared check there. The reviewer approves it in the normal review. A bigger fix waits for the Retro, and the reviewer says so.

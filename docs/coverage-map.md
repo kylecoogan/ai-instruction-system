@@ -35,4 +35,4 @@ The [standing policies](../SYSTEM_PROMPT.md) and the following native procedures
 
 ## Review trail
 
-The previous [source lock and policy index](https://github.com/kylecoogan/ai-instruction-system/tree/8c3cb26720c674cadcdbadd936525d059b4a3397) establish the baseline. The [file ledger](../provenance/upstream.json) records the pinned source paths, original Git blob IDs and canonical destinations or exclusion reasons. The [architecture decision](adr/0001-native-capabilities.md) records why the main boundaries changed. Use the [evaluation scenarios](../evals/) to assess what an agent actually does with these instructions.
+The previous [source lock and policy index](https://github.com/kylecoogan/ai-instruction-system/tree/8c3cb26720c674cadcdbadd936525d059b4a3397) establish the baseline. The [source ledger](../provenance/upstream.json) records the pinned source paths, original Git blob IDs and canonical destinations or exclusion reasons. The [architecture decision](adr/0001-native-capabilities.md) records why the main boundaries changed. Use the [evaluation scenarios](../evals/) to assess what an agent actually does with these instructions.

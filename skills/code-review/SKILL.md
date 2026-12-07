@@ -81,7 +81,7 @@ End with a one-line summary: total findings per axis, and the worst issue _withi
 
 ### 6. Send-back
 
-When the work goes back to its author, the send-back comment carries one ledger entry per mistake, in a fenced box, with the reviewer fields filled. Follow the [failure ledger format](references/failure-ledger.md): mark "Likely cause" and "Proposed fix" as guesses, copy any sneaky code exactly, and leave the author's and Retro's fields as the template shows.
+When the work goes back to its author, the send-back comment carries one ledger entry per mistake, in a fenced box, with the finder fields filled (you are the finder). Follow the [failure ledger format](references/failure-ledger.md): mark "Likely cause" and "Proposed fix" as guesses, copy any sneaky code exactly, and leave the author's and Retro's fields as the template shows.
 
 ```ledger-entry
 Date: <YYYY-MM-DD>
@@ -96,7 +96,7 @@ Likely cause: <guess: ...>
 Proposed fix: <guess: ...>
 ```
 
-Tell the author to copy the reviewer fields word for word, walk its trail, and add only a check for this exact mistake on the spot; say when the proposed fix is too big for that and waits for the Retro. Tell the user in one line what was sent back and the proposed fix. At re-review, check that the copy matches, the on-the-spot fix only adds a check, and the trail walk's judgments hold.
+Tell the author to copy the finder fields word for word, walk its trail, and add only a check for this exact mistake on the spot; say when the proposed fix is too big for that and waits for the Retro. Tell the user in one line what was sent back and the proposed fix. At re-review, check that the copy matches, the on-the-spot fix only adds a check, and the trail walk's judgments hold.
 
 ## Why two axes
 
