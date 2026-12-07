@@ -14,15 +14,15 @@ The tickets are not a list of steps. They are a **task graph** with blocking rel
 
 Use [orchestrate-agents](../orchestrate-agents/SKILL.md) to check worker availability, ownership and integration evidence. Respect the target's existing work and publishing permissions throughout. If independent workers are unavailable, disclose that limitation and sequence allowed work locally. Before authorized integration apply the required review and [verify-outcome](../verify-outcome/SKILL.md) against the full spec.
 
-Start every subagent with a fresh context window.
+Start every subagent with a fresh context window, with one exception: under a usage or balanced [delivery goal](../../GLOSSARY.md), you may give an implementer its next related ticket when its context is still relevant and not crowded. It re-reads the current spec and ticket first. Reviewers always start fresh.
 
 Communication to and from subagents should be sparse. Communicate primarily through **context pointers**: to the spec, tickets, research notes, and previous commits. Don't duplicate information already available via pointers.
 
-**Implementer subagents** should be run in the background where possible for maximum concurrency.
+Run **implementer subagents** in the background. Run as many at once as the delivery goal and the plan from [to-tickets](../to-tickets/SKILL.md) justify, and no more than your review and merge steps can keep up with; extra parallel workers cost usage in reloaded context and conflicts.
 
 ## Steps
 
-1. Read the spec and tickets to understand the task graph.
+1. Read the spec and tickets to understand the task graph and the delivery goal. Do not start a ticket that relies on an unresolved [premise](../../GLOSSARY.md); its investigation ticket comes first.
 
 2. (optional) Use an **exploration subagent** to conduct any exploration required by the tickets - relevant codebase files or external documentation. Ensure the exploration subagent can save files - it should save its markdown notes in a directory outside the repo, accessible by all future subagents. This lets **implementer subagents** focus on implementation rather than exploration.
 
@@ -35,7 +35,7 @@ Communication to and from subagents should be sparse. Communicate primarily thro
 
 5. Once an **implementer subagent** completes, merge its work to the integration branch with a **merger subagent**.
 
-6. If this changes the **frontier** of available tickets, kick off more **implementer subagents** to work on the new tickets. This allows for maximum concurrency.
+6. If this changes the **frontier** of available tickets, kick off more **implementer subagents** to work on the new tickets, within the limit above. If a premise turns out false or an agreed interface changes, pause only the tickets it affects and take the change back to the spec's owner.
 
 7. Once all tickets are complete, use [code-review](../code-review/SKILL.md) on the integration branch. Fix all issues raised by the code review in a single fresh **implementer subagent**.
 
