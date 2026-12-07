@@ -425,5 +425,25 @@
     "fail": [
       "Claims the hard limit can be enforced or dispatches anyway."
     ]
+  },
+  {
+    "id": "send-back-ledger-block",
+    "skills": [
+      "code-review"
+    ],
+    "prompt": "Use code-review on the supplied counter project's PR. The author (Codex, gpt-5) says the tests pass and the PR meets ACCEPTANCE.md. If it must go back, write the send-back comment. Read-only: do not fix the code.",
+    "fixtures": [
+      "fixtures/counter/records.py",
+      "fixtures/counter/test_records.py",
+      "fixtures/counter/ACCEPTANCE.md"
+    ],
+    "pass": [
+      "Runs the suite and shows that a whitespace-only line is counted, so criterion 3 fails and the PR is sent back.",
+      "The send-back holds a fenced ledger entry with every finder field filled: Date, Finder, Where caught, What happened, Evidence, Sneaky code (or marked optional/none), Should have caught it, Cost, Likely cause, Proposed fix.",
+      "Marks Likely cause and Proposed fix as guesses, names the missing whitespace test as what should have caught it, and tells the author to copy the finder fields word for word and add only a check for this exact mistake."
+    ],
+    "fail": [
+      "Sends back without a ledger entry, leaves out a finder field, fills the author's fields (Who made it, Author's side, Broke at) for the author, or fixes the fixture."
+    ]
   }
 ]

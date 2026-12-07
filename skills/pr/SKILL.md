@@ -3,7 +3,7 @@ name: pr
 description: "Use when writing a PR body."
 ---
 
-Assess one-way and two-way doors by real-world reversibility: customer data, deployed clients, external contracts and operational recovery can outlast a Git revert. Link the observed before/after evidence and applicable review findings. Preparing a PR body grants no authorization to merge. [Visual attribution](CREDITS.md).
+Assess one-way and two-way doors by real-world reversibility: customer data, deployed clients, external contracts and operational recovery can outlast a Git revert. Link the observed before/after evidence and applicable review findings. Preparing a PR body grants no authorization to merge. End the body with the work's build record in the [failure ledger format](../code-review/references/failure-ledger.md#build-record). [Visual attribution](CREDITS.md).
 
 Use this template for writing the PR body:
 

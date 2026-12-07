@@ -137,6 +137,96 @@ class InstructionTests(unittest.TestCase):
         file.write_text(file.read_text(encoding="utf-8").replace("without saying finished", ""), encoding="utf-8")
         self.errors_include("without saying finished")
 
+    def replace_in(self, file, old, new):
+        path = self.root / file
+        text = path.read_text(encoding="utf-8")
+        self.assertIn(old, text)
+        path.write_text(text.replace(old, new), encoding="utf-8")
+
+    def test_code_review_must_keep_its_ledger_block(self):
+        self.replace_in("skills/code-review/SKILL.md", "```ledger-entry", "```text")
+        self.errors_include("Missing ledger block in skills/code-review/SKILL.md")
+
+    def test_code_review_block_needs_every_reviewer_field(self):
+        self.replace_in("skills/code-review/SKILL.md", "Likely cause: <guess: ...>\n", "")
+        self.errors_include("lacks finder field 'Likely cause'")
+
+    def test_retro_must_start_with_the_ledger(self):
+        self.replace_in("skills/retro/SKILL.md", "Look back starts with the failure ledger: ", "")
+        self.errors_include("Look back starts with the failure ledger")
+
+    def test_skill_field_missing_from_field_list(self):
+        self.write_json("skills/code-review/references/failure-ledger-fields.json",
+                        lambda data: data["ledger_entry"].pop(
+                            next(i for i, f in enumerate(data["ledger_entry"]) if f["label"] == "Broke at")))
+        self.errors_include("'Broke at' in the ledger-entry block")
+
+    def test_unknown_field_in_a_skill_template(self):
+        self.replace_in("skills/code-review/references/failure-ledger.md",
+                        "Agent and model: <agent and model>", "Agent and model: <agent and model>\nMood: <calm>")
+        self.errors_include("'Mood' in the build-record block")
+
+    def test_unused_field_list_entry(self):
+        self.write_json("skills/code-review/references/failure-ledger-fields.json",
+                        lambda data: data["build_record"].append(
+                            {"label": "Reviewer mood", "writer": "author", "required": False, "meaning": "x"}))
+        self.errors_include("'Reviewer mood' in skills/code-review/references/failure-ledger-fields.json appears in no")
+
+    def test_send_back_eval_grades_every_reviewer_field(self):
+        def drop(cases):
+            case = next(c for c in cases if c["id"] == "send-back-ledger-block")
+            case["pass"] = [p.replace("Should have caught it, ", "").replace("should have caught it", "")
+                            for p in case["pass"]]
+        self.write_json("evals/cases.json", drop)
+        self.errors_include("does not grade finder field 'Should have caught it'")
+
+    def edit_field_list(self, change):
+        self.write_json("skills/code-review/references/failure-ledger-fields.json", change)
+
+    def test_field_removed_from_list_and_format_but_named_by_retro(self):
+        self.edit_field_list(lambda data: data["ledger_entry"].pop(
+            next(i for i, f in enumerate(data["ledger_entry"]) if f["label"] == "Check added")))
+        self.replace_in("skills/code-review/references/failure-ledger.md",
+                        "Check added: <empty until a check lands>\n", "")
+        self.errors_include("'Check added' in the ledger-entry block of skills/retro/SKILL.md")
+
+    def test_retro_must_keep_its_ledger_block(self):
+        self.replace_in("skills/retro/SKILL.md", "```ledger-entry", "```text")
+        self.errors_include("Missing ledger block in skills/retro/SKILL.md")
+
+    def test_retro_block_needs_every_retro_field(self):
+        text = (self.root / "skills/retro/SKILL.md").read_text(encoding="utf-8")
+        line = next(s for s in text.splitlines() if s.startswith("Aims at:"))
+        self.replace_in("skills/retro/SKILL.md", line + "\n", "")
+        self.errors_include("lacks retro field 'Aims at'")
+
+    def test_code_review_must_keep_word_for_word(self):
+        self.replace_in("skills/code-review/SKILL.md", "word for word", "closely")
+        self.errors_include("Missing policy wording in skills/code-review/SKILL.md: word for word")
+
+    def test_code_review_must_keep_its_send_back_step(self):
+        path = self.root / "skills/code-review/SKILL.md"
+        path.write_text(path.read_text(encoding="utf-8").replace("Send-back", "Return").replace("send-back", "return"),
+                        encoding="utf-8")
+        self.errors_include("Missing policy wording in skills/code-review/SKILL.md: Send-back")
+
+    def test_implement_must_keep_the_build_record(self):
+        self.replace_in("skills/implement/SKILL.md", "build record", "summary")
+        self.errors_include("Missing policy wording in skills/implement/SKILL.md: build record")
+
+    def test_field_with_unknown_writer(self):
+        self.edit_field_list(lambda data: data["ledger_entry"][0].update(writer="reviewer"))
+        self.errors_include("Invalid field 'Date'")
+
+    def test_duplicate_field(self):
+        self.edit_field_list(lambda data: data["build_record"].append(dict(data["build_record"][0])))
+        self.errors_include("Duplicate field 'Ticket'")
+
+    def test_send_back_eval_must_exist(self):
+        self.write_json("evals/cases.json",
+                        lambda cases: cases.remove(next(c for c in cases if c["id"] == "send-back-ledger-block")))
+        self.errors_include("Missing evaluation send-back-ledger-block")
+
     def test_unresolvable_evaluation(self):
         self.write_json("evals/cases.json", lambda cases: cases[0]["skills"].append("imaginary"))
         self.errors_include("Unknown evaluation skill")
