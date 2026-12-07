@@ -8,7 +8,7 @@ This skill takes the current conversation context and codebase understanding and
 
 Read the target project's tracker and label conventions before using its issue system. If a request only authorizes drafting, return a local draft in the requested form. Resolve an ambiguous destination before publishing.
 
-Keep the durable spec separate from temporary implementation tickets. Preserve negative requirements, constraints, rejected alternatives and their reasoning alongside positive requirements. Record open decisions as open; an open consequential decision blocks every ticket that relies on it. Give each open decision a **grill when**: the event or date at which to grill it. Mark each part of the work **ready** or **waiting on decision: <name>**; label parts by their decision, not by number. When the grill happens, add its answers to this same spec with the date, mark the part ready, and only then make its tickets. Do not start a second spec for it. Builders implement; they do not make consequential decisions. Reopen a decision if contradictory evidence emerges; never silently rewrite the agreement.
+Keep the durable spec separate from temporary implementation tickets. Preserve negative requirements, constraints, rejected alternatives and their reasoning alongside positive requirements. Record open decisions as open; an open consequential decision blocks every ticket that relies on it. Grill an open decision now by default. Leave it open only when its answer needs evidence that does not exist yet, and name that evidence. Mark each part of the work **ready** or **waiting on decision: <name>**; label parts by their decision, not by number. When the grill happens, add its answers to this same spec with the date and mark the part ready. Do not start a second spec for it. Builders implement; they do not make consequential decisions. Reopen a decision if contradictory evidence emerges; never silently rewrite the agreement.
 
 ## Process
 
@@ -56,7 +56,7 @@ Every choice a builder would face, one line each, marked:
 
 - **Decided**: the answer and its reason.
 - **Builder's freedom**: left to the builder on purpose, with any limits.
-- **Open**: who decides, what work it blocks, and its grill when.
+- **Open**: who decides, the evidence it waits for, and what work it blocks.
 
 Choices can cover:
 
