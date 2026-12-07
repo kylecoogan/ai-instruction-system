@@ -4,9 +4,9 @@ Use this guide on an explicit request for workflow advice. Identify the current 
 
 | Situation | Next move |
 | --- | --- |
-| Anything bigger than a small change or fix, before any plan | Push for a grill first: [grilling](../../grilling/SKILL.md) explores the problem and options with research and prototypes. Recommend [to-spec](../../to-spec/SKILL.md) only once no open consequential decision is left. |
+| Anything bigger than a small change or fix, before any plan | Push for a grill first: [grilling](../../grilling/SKILL.md) explores the problem and options with research and prototypes. Recommend [to-spec](../../to-spec/SKILL.md) only once no open consequential decision or unresolved consequential premise is left, except one that waits on evidence that does not exist yet. |
 | Requirements can be settled in conversation | Use [grilling](../../grilling/SKILL.md) for an interview or [grill-with-docs](../../grill-with-docs/SKILL.md) to retain terminology and decisions. |
-| A state, logic, or UI question needs a runnable answer | Scope one [prototype](../../prototype/SKILL.md). Transfer the question if moving directories. Bring the decision and experiment reference back. |
+| A state, logic, UI, or will-it-work question needs a runnable answer | Scope one [prototype](../../prototype/SKILL.md). Transfer the question if moving directories. Bring the decision and experiment reference back. |
 | Small, agreed behavior | [implement](../../implement/SKILL.md) in context or use [tdd](../../tdd/SKILL.md) for a concrete behavior test-first. Verify the outcome and review the diff. |
 | Agreed work spans sessions | Keep the decision chain intact through [to-spec](../../to-spec/SKILL.md) and [to-tickets](../../to-tickets/SKILL.md) while capacity permits. Put blocking edges on vertical slices. Work unblocked tickets in fresh contexts with their spec, or use [implement-spec](../../implement-spec/SKILL.md) for a dependency graph, isolated workers and integration. |
 | Incoming report or known defect | [triage](../../triage/SKILL.md) raw reports. Prepared tickets already have an execution route. For a stubborn defect, [diagnosing-bugs](../../diagnosing-bugs/SKILL.md) with a tight failing feedback loop, establish the regression check, then consider a Retro ([retro](../../retro/SKILL.md)). |

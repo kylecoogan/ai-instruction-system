@@ -10,13 +10,13 @@ Break a plan, spec, or conversation into a set of **tickets**: tracer-bullet ver
 
 Read the target project's tracker and label conventions before using its issue system. If a request only authorizes drafting, return a local draft in the requested form. Resolve an ambiguous destination before publishing.
 
-Keep the durable spec as the source of agreed requirements. A decision ticket settles an open decision; an implementation ticket delivers behavior after that decision. Make the latter depend on the former. Each ticket names the spec decisions it relies on. If a slice needs a consequential decision the spec does not record, return it to the spec as open; do not decide it in the ticket. For work small enough to skip tickets, write a short plan with dependencies and checks.
+Keep the durable spec as the source of agreed requirements. An **if-then decision** counts as ready: its ticket runs the check and does the branch the answer picks. Make implementation tickets only for **ready** parts of the spec. For each part **waiting on decision**, make only a **grill ticket**: it names the decision and the evidence it waits for, and is settled by grilling the user, not by a builder. Give it the `ready-for-human` role, never `ready-for-agent`, and start its title with "Grill:" so open grill tickets can be listed by label. The grill adds its answers to the same spec with the date and produces that part's implementation tickets; none exist before it. Whenever you make any ticket, list the open grill tickets and mark this ticket as blocking each one whose evidence it will produce. For each part **waiting on premise**, make an investigation ticket that runs the check named for that [premise](../../GLOSSARY.md); settling a fact is a builder's job, so it can be `ready-for-agent`, and the part's work is blocked by it. If the check contradicts the premise, reopen the decisions built on it with the user. Each ticket names the spec decisions it relies on. If a slice needs a consequential decision the spec does not record, return it to the spec as open; do not decide it in the ticket. For work small enough to skip tickets, write a short plan with dependencies and checks.
 
 ## Process
 
 ### 1. Gather context
 
-Work from whatever is already in the conversation context. If the user passes a reference (a spec path, an issue number or URL) as an argument, fetch it and read its full body and comments.
+Work from whatever is already in the conversation context. If the user passes a reference (a spec path, an issue number or URL) as an argument, fetch it and read its full body and comments. Read the spec's [delivery goal](../../GLOSSARY.md); if it has none, ask for it once and record the answer with the tickets.
 
 ### 2. Explore the codebase (optional)
 
@@ -37,7 +37,9 @@ Break the work into **tracer bullet** tickets.
 
 </vertical-slice-rules>
 
-Give each ticket its **blocking edges**: the other tickets that must complete before it can start. A ticket with no blockers can start immediately.
+Give each ticket its **blocking edges**: the other tickets that must complete before it can start. A ticket with no blockers can start immediately. Each edge is a real prerequisite (a decision, an interface, code, or premise evidence), not a preference about who works when.
+
+**Fit the plan to the delivery goal.** For anything beyond a small change, compare a simple plan (one worker, tickets in order) with a more parallel one. Parallel work adds cost: agreeing interfaces, loading context again in each worker, merging, reviewing and fixing conflicts. Choose the more parallel plan only when, after those costs, it finishes sooner under a speed goal, or uses no more under a usage goal. When the difference is within your uncertainty, choose the simpler plan. Keep tightly coupled work in one ticket rather than splitting it to fill workers.
 
 **Wide refactors are the exception to vertical slicing.** A **wide refactor** is one mechanical change (rename a column, retype a shared symbol) whose **blast radius** fans across the whole codebase, so a single edit breaks thousands of call sites at once and no vertical slice can land green. Don't force it into a tracer bullet; sequence it as **expand–contract**. First expand: add the new form beside the old so nothing breaks. Then migrate the call sites over in batches sized by blast radius (per package, per directory), each batch its own ticket blocked by the expand, keeping CI green batch to batch because the old form still exists. Finally contract: delete the old form once no caller remains, in a ticket blocked by every migrate batch. When even the batches can't stay green alone, keep the sequence but let them share an integration branch that all block a final integrate-and-verify ticket; green is promised only there.
 
@@ -50,7 +52,7 @@ Present the proposed breakdown as a numbered list. For each ticket, show:
 - **What it delivers**: the end-to-end behaviour this ticket makes work
 - **Decisions relied on**: the spec decisions it builds on
 
-Ask the user:
+Show the simple and the parallel plan side by side, with rough time and usage reasoning, and which you recommend under the delivery goal. Ask the user:
 
 - Does the granularity feel right? (too coarse / too fine)
 - Are the blocking edges correct: does each ticket only depend on tickets that genuinely gate it?
@@ -63,7 +65,7 @@ Iterate until the user approves the breakdown.
 After the user approves the breakdown, publish only if the requested scope also authorizes tracker changes. Otherwise return the agreed tickets as drafts. **How** depends on the project's tracker; the tickets are the same either way, only the shape of the blocking edges changes:
 
 - **Local files** → write one file per ticket under `.scratch/<feature-slug>/issues/<NN>-<slug>.md`, numbered from `01` in dependency order (blockers first). Each file's "Blocked by" lists the numbers/titles it depends on. Use the per-ticket file template below: one ticket per file, never a single combined file.
-- **A real issue tracker (GitHub, Linear, …)** → publish one issue per ticket in dependency order (blockers first) so each ticket's blocking edges can reference real identifiers. Use the platform's native blocking relationship where it has one; otherwise set each ticket's "Blocked by" to the blocking issues. If the source was an existing issue, make each ticket its sub-issue (tracker doc's operation). Apply the `ready-for-agent` triage label unless instructed otherwise; the tickets are agent-grabbable by construction.
+- **A real issue tracker (GitHub, Linear, …)** → publish one issue per ticket in dependency order (blockers first) so each ticket's blocking edges can reference real identifiers. Use the platform's native blocking relationship where it has one; otherwise set each ticket's "Blocked by" to the blocking issues. If the source was an existing issue, make each ticket its sub-issue (tracker doc's operation). Apply the `ready-for-agent` triage label to implementation tickets unless instructed otherwise; they are agent-grabbable by construction. Grill tickets get `ready-for-human`.
 
 Work the **frontier**: any ticket whose blockers are all done. For a purely linear chain that means top to bottom.
 
@@ -79,7 +81,7 @@ Do NOT close or modify any parent issue.
 
 **Decisions relied on:** the spec decisions this ticket builds on, and any open ones that block it.
 
-**Status:** ready-for-agent
+**Status:** ready-for-agent (a grill ticket: ready-for-human)
 
 - [ ] Acceptance criterion 1
 - [ ] Acceptance criterion 2
