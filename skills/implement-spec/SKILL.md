@@ -8,7 +8,7 @@ You have been provided a spec. This spec should have tickets associated with it,
 
 Read the target project's tracker and label conventions before using its issue system. If a request only authorizes drafting, return a local draft in the requested form. Resolve an ambiguous destination before publishing.
 
-The goal is the entire spec implemented on a single **integration branch**, with every implementation ticket resolved the way the issue tracker closes work. Grill tickets are the user's: never give one to a subagent. Each time a ticket finishes, list the open grill tickets and tell the user which now have the evidence they wait for, and move those from blocked to `ready-for-human`. A part that waits on a grill is not part of this run; report it as waiting.
+The goal is the entire spec implemented on a single **integration branch**, with every implementation ticket resolved the way the issue tracker closes work. Grill tickets are the user's: never give one to a subagent. Each time a ticket finishes, list the open grill tickets and tell the user which now have the evidence they wait for, and move those to `ready-for-human` (evidence as the [grill ticket](../../GLOSSARY.md) defines). A part that waits on a grill is not part of this run; report it as waiting.
 
 The tickets are not a list of steps. They are a **task graph** with blocking relationships between them. This means there is always a **frontier** of tickets which are ready to be grabbed.
 
