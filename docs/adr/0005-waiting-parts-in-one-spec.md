@@ -5,6 +5,7 @@
 ## Decision
 
 - Grill an open decision now by default. Leave it open only when its answer needs evidence that doesn't exist yet, and name that evidence.
+- **If-then decisions** skip the grill (Kyle, 4:47–4:51 PM): when a check will answer the question, every answer is known, each answer leads to small work, and Kyle approves the branches up front, the spec writes "Run <check>. If <answer>, do <work>" and the ticket follows the branch. When any branch would be big or the answers aren't known, grill, because writing out several big branches costs more than one grill.
 - The spec marks each part **ready** or **waiting on decision: <name>**, labelled by decision, not "part 1 / part 2".
 - `to-tickets` makes implementation tickets only for ready parts. A waiting part gets only a **grill ticket** (the decision plus the evidence it waits for). Its implementation tickets don't exist until the grill produces them (Kyle, 4:32 PM).
 - Nothing relies on memory to notice the evidence. Whenever a ticket is **made**, the agent lists open grill tickets and marks the new ticket as blocking any whose evidence it will produce. Whenever a ticket is **finished**, the agent lists them again and says which now have their evidence. Each Retro's Look back lists them as a safety net. Projects may print the list automatically (for example at merge).
