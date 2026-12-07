@@ -1,0 +1,33 @@
+{
+  "about": "The one field list for the failure ledger and build records. Writers: reviewer = the agent that found the mistake (a reviewer, or any finder outside review); author = the agent whose work it is; retro = filled later by the Retro. Only reviewer fields are copied word for word. Formats and rules: failure-ledger.md next to this file.",
+  "ledger_entry": [
+    {"label": "Date", "writer": "reviewer", "required": true, "meaning": "Date the mistake was found."},
+    {"label": "Finder", "writer": "reviewer", "required": true, "meaning": "Who found it: agent and model, or the user."},
+    {"label": "Where caught", "writer": "reviewer", "required": true, "meaning": "PR review, test run, user's correction or after merge."},
+    {"label": "Who made it", "writer": "author", "required": true, "meaning": "The agent and model that made the mistake."},
+    {"label": "What happened", "writer": "reviewer", "required": true, "meaning": "The mistake in plain words."},
+    {"label": "Evidence", "writer": "reviewer", "required": true, "meaning": "Exact evidence: links and command output."},
+    {"label": "Sneaky code", "writer": "reviewer", "required": false, "meaning": "The exact snippet that dodged a check, when one did."},
+    {"label": "Should have caught it", "writer": "reviewer", "required": true, "meaning": "The named check that missed it, or none."},
+    {"label": "Cost", "writer": "reviewer", "required": true, "meaning": "This entry's own extra rework. Rounds per PR are counted from the number of entries."},
+    {"label": "Likely cause", "writer": "reviewer", "required": true, "meaning": "The finder's guess at the cause, marked as a guess."},
+    {"label": "Proposed fix", "writer": "reviewer", "required": true, "meaning": "The finder's proposed fix, marked as a guess."},
+    {"label": "On-the-spot fix", "writer": "author", "required": false, "meaning": "Link to a check for this exact mistake added in the same PR."},
+    {"label": "Author's side", "writer": "author", "required": true, "meaning": "The trail walk: each link quoted with its source and claim kind, the first broken link named, or log not available."},
+    {"label": "Broke at", "writer": "author", "required": true, "meaning": "Told, Planned, Did, Checked or Claimed. The Retro confirms it."},
+    {"label": "Log link", "writer": "author", "required": false, "meaning": "Link to the full session log, when one is saved."},
+    {"label": "Tags", "writer": "retro", "required": false, "meaning": "Specific pattern tags. Empty until the Retro."},
+    {"label": "Aims at", "writer": "retro", "required": false, "meaning": "The rule a sneaky code entry dodges. Empty until the Retro."},
+    {"label": "Retro result", "writer": "retro", "required": true, "meaning": "not reviewed, a ticket number, or no change and why."},
+    {"label": "Check added", "writer": "retro", "required": false, "meaning": "Date and commit link of the check that now catches this mistake. Empty until one lands."}
+  ],
+  "build_record": [
+    {"label": "Ticket", "writer": "author", "required": true, "meaning": "Link to the ticket or request."},
+    {"label": "Plan", "writer": "author", "required": true, "meaning": "Each step with its Done when and Evidence lines."},
+    {"label": "Claims", "writer": "author", "required": true, "meaning": "Claims sent to the user, copied as written with times, or none."},
+    {"label": "Commands", "writer": "author", "required": true, "meaning": "Key commands with trimmed output."},
+    {"label": "Session link", "writer": "author", "required": true, "meaning": "Link to the session that did the work."},
+    {"label": "Session cost", "writer": "author", "required": true, "meaning": "The session's cost in tokens and dollars."},
+    {"label": "Agent and model", "writer": "author", "required": true, "meaning": "The agent and model that did the work."}
+  ]
+}

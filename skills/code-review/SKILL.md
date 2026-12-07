@@ -79,6 +79,25 @@ Present the two reports under `## Standards` and `## Spec` headings, verbatim or
 
 End with a one-line summary: total findings per axis, and the worst issue _within each axis_ (if any). Don't pick a single winner across axes: that's the reranking the separation exists to prevent.
 
+### 6. Send-back
+
+When the work goes back to its author, the send-back comment carries one ledger entry per mistake, in a fenced box, with the reviewer fields filled. Follow the [failure ledger format](references/failure-ledger.md): mark "Likely cause" and "Proposed fix" as guesses, copy any sneaky code exactly, and leave the author's and Retro's fields as the template shows.
+
+```ledger-entry
+Date: <YYYY-MM-DD>
+Finder: <agent and model>
+Where caught: PR review
+What happened: <plain words>
+Evidence: <links, exact command output>
+Sneaky code: <optional: exact snippet>
+Should have caught it: <named check that missed it, or none>
+Cost: <this entry's own extra rework>
+Likely cause: <guess: ...>
+Proposed fix: <guess: ...>
+```
+
+Tell the author to copy the reviewer fields word for word, walk its trail, and add only a check for this exact mistake on the spot; say when the proposed fix is too big for that and waits for the Retro. Tell the user in one line what was sent back and the proposed fix. At re-review, check that the copy matches, the on-the-spot fix only adds a check, and the trail walk's judgments hold.
+
 ## Why two axes
 
 A change can pass one axis and fail the other:

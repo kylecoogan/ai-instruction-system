@@ -1,6 +1,6 @@
 # Behavioral evaluations
 
-These cases are graded on observed agent behavior. The validator checks that the definitions are usable. It does not execute a model. The [paired operational audit](results/operational-audit/README.md) records observed file-based trials, inputs, grading and limitations. The [earlier completion trial](results/completion-with-missing-case.md) remains available as a separate observation.
+These cases are graded on observed agent behavior. The validator checks that the definitions are usable. It does not execute a model. The [paired operational audit](results/operational-audit/README.md) records observed file-based trials, inputs, grading and limitations. The [earlier completion trial](results/completion-with-missing-case.md) and the [first send-back trial](results/send-back-ledger-block.md) remain available as separate observations.
 
 ## Run one case
 

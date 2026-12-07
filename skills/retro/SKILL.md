@@ -14,7 +14,7 @@ Use [writing-for-agents](../writing-for-agents/SKILL.md) for the style of any st
 
 ### 1. Look back
 
-Read primary sources: session logs, diffs, PRs, failing checks, the user's corrections. If the user names no session, use the current one. Look back has these parts:
+Look back starts with the ledger: read every entry in the project's failure ledger whose Retro result is "not reviewed" before anything else, so no recorded mistake is skipped. The format is in the [failure ledger format](../code-review/references/failure-ledger.md). Then read primary sources: session logs, diffs, PRs, failing checks, the user's corrections. If the user names no session, use the current one. Look back has these parts:
 
 - **How we worked** (always). Look for candidates in the categories under [Where to look](#where-to-look). Note each incident, its recurrence, severity and future cost.
 - **Rule coverage** (always). List every requirement in the standing policy ([SYSTEM_PROMPT.md](../../SYSTEM_PROMPT.md)) and the project's instructions. Mark each one: *enforced by an automatic check* (name the check), *judged by a reviewer* (name who), or *not covered*. Every "not covered" rule is a finding, and so is a rule that is only words but could be checked automatically.
@@ -26,6 +26,14 @@ The goals for a Retro, and for every review or blind brief it starts, are all th
 **Blind second hunt** (only when you have a named bias, for example you did the work being reviewed or a long session has anchored you; say which in one line). Start a fresh agent with the same raw sources and the user's goals only, not your findings, and have it list problems independently. Follow [blind-review](../blind-review/SKILL.md). Merge both lists; a problem only one agent found still counts.
 
 ### 2. Pick fixes
+
+For each ledger entry, connect the pieces yourself: why the mistake was easy, the earliest realistic catch point, which check fits and whether it is worth it. Question each proposed fix's assumptions against the raw evidence, so a weak quick idea does not become a rule. Weigh "its word" claims in the author's side lower, and spot-check a few against the saved logs; when spot-checks keep finding wrong claims from one agent or model, write that as a new ledger entry. Then write back to each entry:
+
+- **Tags**: specific patterns, such as "lint rule dodged by an indirect write", never broad ones such as "file problem".
+- **Aims at**: for an entry with sneaky code, the rule it dodges, so that rule's tests pick up the trick.
+- **Broke at**: confirm or correct the author's first broken link.
+- **Retro result**: the ticket number, or "no change" and why.
+- **Check added**: the date and commit link once a check that catches this mistake lands.
 
 For each problem, find the root condition: architecture, ambiguous API, copied anti-pattern, missing constraint, slow feedback, missing navigation, missing information or judgment. Then pick the smallest fix likely to prevent recurrence:
 
@@ -57,7 +65,7 @@ Run Check when the handed-off tickets are closed: in this Retro if it is still o
 
 **Blind done check** (when the checker built the fixes or already believes they are done; an agent with no stake just runs the checks). Following [blind-review](../blind-review/SKILL.md), a fresh agent gets the original problems and `Done when:` checks, is not told the work is finished, and runs the checks itself. Report anything still failing as piece X of N.
 
-Measure over later sessions whether the mistake recurs and whether rework, verification cost or human oversight went down. Do not claim improved behavior without that evidence.
+Count matching ledger entries before and after each fix, and the days from each entry's date to its "Check added". Measure over later sessions whether the mistake recurs and whether rework, verification cost or human oversight went down. Do not claim improved behavior without that evidence.
 
 ### 5. Share
 
