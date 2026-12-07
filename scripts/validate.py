@@ -250,19 +250,30 @@ def policy_checks(root, bodies):
     # "Ledger" alone meant two things (failure ledger and the source list): only the glossary forms are allowed.
     for p in [root / "SYSTEM_PROMPT.md", root / "GLOSSARY.md", *(root / "skills").rglob("*.md")]:
         if p.exists():
-            for number, line in enumerate(read(p).splitlines(), 1):
-                if BARE_LEDGER.search(line):
-                    yield (f"Bare word ledger in {p.relative_to(root)}:{number}: plain \"ledger\" can mean the failure "
-                           f"ledger or the source list, so write failure ledger, ledger entry or source ledger "
-                           f"(see GLOSSARY.md)")
+            text = read(p)
+            for number in bare_ledger_lines(text):
+                yield (f"Bare word ledger in {p.relative_to(root)}:{number}: plain \"ledger\" can mean the failure "
+                       f"ledger or the source list, so write failure ledger, ledger entry or source ledger "
+                       f"(see GLOSSARY.md)")
     retired_command = re.compile(r"\bpython[3]?\s+(\S*/)?materialize_upstream\.py\b")
     for p in [root / "SYSTEM_PROMPT.md", *(root / "skills").rglob("*.md")]:
         if p.exists() and retired_command.search(read(p)):
             yield f"Retired runtime materialization command: {p.relative_to(root)}"
 
 
-# "ledger" not inside a name (failure-ledger.md, ledger-entry), not quoted, and not a glossary form.
-BARE_LEDGER = re.compile(r'(?<![-"])(?<!failure )(?<!source )\bledger\b(?![-"])(?! entr)', re.I)
+# "ledger"/"ledgers" anywhere (quotes, backticks and _emphasis_ included) except inside a file or block name
+# (failure-ledger.md, ledger-entry) and the glossary forms, which may wrap across lines.
+LEDGER_WORD = re.compile(r"(?<![A-Za-z0-9-])ledgers?(?![A-Za-z0-9-])", re.I)
+LEDGER_BEFORE = re.compile(r"\b(failure|source)\s+$", re.I)
+LEDGER_AFTER = re.compile(r"^\s+entr", re.I)
+
+
+def bare_ledger_lines(text):
+    """Line numbers where the word ledger stands alone instead of a glossary form."""
+    for match in LEDGER_WORD.finditer(text):
+        if not (LEDGER_BEFORE.search(text[max(0, match.start() - 40):match.start()])
+                or LEDGER_AFTER.match(text[match.end():match.end() + 40])):
+            yield text.count("\n", 0, match.start()) + 1
 LEDGER_FIELDS = "skills/code-review/references/failure-ledger-fields.json"
 LEDGER_KINDS = {"ledger_entry": "ledger-entry", "build_record": "build-record"}
 LEDGER_WRITERS = {"finder", "author", "retro"}
