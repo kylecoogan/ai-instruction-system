@@ -16,7 +16,7 @@ Run typechecking regularly, single test files regularly, and the full test suite
 
 If committing is authorized, confirm the target branch and commit the verified change there.
 
-When a ticket is finished, list the open grill tickets and say which ones now have the evidence they wait for; those are ready to grill with the user next.
+When a ticket is finished, list the open grill tickets and say which ones now have the evidence they wait for; move those to `ready-for-human` (evidence as the [grill ticket](../../GLOSSARY.md) defines); they are ready to grill with the user next.
 
 Then use [code-review](../code-review/SKILL.md) to review the work. Recheck each fix and include it on the authorized branch.
 
