@@ -239,6 +239,14 @@ def policy_checks(root, bodies):
         for phrase in phrases:
             if phrase.casefold() not in body.casefold():
                 yield f"Missing policy wording in {file}: {phrase}"
+    # Every triage state role a skill or the glossary names must be defined in the label roles table.
+    role = re.compile(r"`((?:ready-for|needs|waiting-on)-[a-z-]+|wontfix)`")
+    table = bodies.get(root / "skills/triage/references/triage-labels.md", "")
+    defined = set(re.findall(r"^\|\s*`([a-z-]+)`", table, re.M))
+    for p in [root / "GLOSSARY.md", *(root / "skills").rglob("*.md")]:
+        if p.exists():
+            for name in sorted(set(role.findall(read(p))) - defined):
+                yield f"Undefined triage role in {p.relative_to(root)}: {name}"
     retired_command = re.compile(r"\bpython[3]?\s+(\S*/)?materialize_upstream\.py\b")
     for p in [root / "SYSTEM_PROMPT.md", *(root / "skills").rglob("*.md")]:
         if p.exists() and retired_command.search(read(p)):

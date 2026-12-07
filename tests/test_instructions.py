@@ -127,6 +127,11 @@ class InstructionTests(unittest.TestCase):
         (self.root / "docs/architecture.svg").write_text("<svg>", encoding="utf-8")
         self.errors_include("Invalid SVG")
 
+    def test_undefined_triage_role(self):
+        file = self.root / "skills/to-tickets/SKILL.md"
+        file.write_text(file.read_text(encoding="utf-8") + "\nGive it the `waiting-on-nothing` role.\n", encoding="utf-8")
+        self.errors_include("Undefined triage role in skills/to-tickets/SKILL.md: waiting-on-nothing")
+
     def test_blind_gate_removal(self):
         file = self.root / "skills/blind-review/SKILL.md"
         file.write_text(file.read_text(encoding="utf-8").replace("without saying finished", ""), encoding="utf-8")
