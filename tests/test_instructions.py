@@ -235,6 +235,22 @@ class InstructionTests(unittest.TestCase):
         self.replace_in("skills/implement/SKILL.md", "build record", "summary")
         self.errors_include("Missing policy wording in skills/implement/SKILL.md: build record")
 
+    def test_system_prompt_must_keep_the_no_big_reworks_rule(self):
+        self.replace_in("SYSTEM_PROMPT.md", "explicit approval before you redesign", "approval before you redesign")
+        self.errors_include("Missing policy wording in SYSTEM_PROMPT.md: explicit approval before you redesign, loosen or rework")
+
+    def test_orchestrate_agents_must_keep_reworks_hitl(self):
+        self.replace_in("skills/orchestrate-agents/SKILL.md", "is HITL until the user approves it", "is AFK")
+        self.errors_include("Missing policy wording in skills/orchestrate-agents/SKILL.md: is HITL until the user approves it")
+
+    def test_ledger_must_keep_big_fixes_waiting_for_the_user(self):
+        self.replace_in("skills/code-review/references/failure-ledger.md", "Nobody builds it before the user approves it", "Build it when ready")
+        self.errors_include("Missing policy wording in skills/code-review/references/failure-ledger.md: Nobody builds it")
+
+    def test_rework_areas_list_must_match_everywhere(self):
+        self.replace_in("skills/code-review/references/failure-ledger.md", "shared check, process or the product's design", "shared check or process")
+        self.errors_include("Missing policy wording in skills/code-review/references/failure-ledger.md: rule, setting, gate")
+
     def test_field_with_unknown_writer(self):
         self.edit_field_list(lambda data: data["ledger_entry"][0].update(writer="reviewer"))
         self.errors_include("Invalid field 'Date'")
