@@ -222,7 +222,10 @@ def native_packages(root):
 def policy_checks(root, bodies):
     # Protect preserved, literal user policies. Behavioral compliance is graded separately.
     clauses = {
-        "SYSTEM_PROMPT.md": ("Done when:", "Evidence:", "piece X of N"),
+        "SYSTEM_PROMPT.md": ("Done when:", "Evidence:", "piece X of N",
+                             "explicit approval before you redesign, loosen or rework"),
+        "skills/orchestrate-agents/SKILL.md": ("is HITL until the user approves it",),
+        "skills/code-review/references/failure-ledger.md": ("Nobody builds it before the user approves it",),
         "skills/verify-outcome/SKILL.md": ("Evidence:", "piece X of N"),
         "skills/retro/SKILL.md": ("Look back starts with the failure ledger",),
         "skills/code-review/SKILL.md": ("Send-back", "word for word"),

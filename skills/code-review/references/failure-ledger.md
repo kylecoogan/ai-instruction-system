@@ -33,7 +33,7 @@ Rules:
 - **Word for word.** The author copies the finder fields into its PR exactly. Only line endings and trailing spaces may differ. The author fills only its own fields and never changes the finder's. The reviewer does not push to the author's branch.
 - **Guesses are marked.** "Likely cause" and "Proposed fix" are the finder's guesses. The author's trail walk and the Retro test them.
 - **Specific details, no kinds.** There is no fixed list of mistake kinds. The Retro adds tags later.
-- **On-the-spot fixes** may only add a check for this exact mistake (a test case, or the sneaky code saved as a test fixture) inside the same PR. Never loosen or redesign a rule, setting, gate or shared check there. The reviewer approves it in the normal review. A bigger fix waits for the Retro, and the reviewer says so.
+- **On-the-spot fixes** may only add a check for this exact mistake (a test case, or the sneaky code saved as a test fixture) inside the same PR. Never loosen or redesign a rule, setting, gate or shared check there. The reviewer approves it in the normal review. A bigger fix (one that loosens, redesigns or reworks a rule, gate, verification step, shared check or process) waits for the Retro and the user's explicit approval, and the reviewer says so. Nobody builds it before the user approves it, even as a safeguard.
 
 ## Trail walk
 
