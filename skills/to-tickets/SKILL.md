@@ -10,7 +10,7 @@ Break a plan, spec, or conversation into a set of **tickets**: tracer-bullet ver
 
 Read the target project's tracker and label conventions before using its issue system. If a request only authorizes drafting, return a local draft in the requested form. Resolve an ambiguous destination before publishing.
 
-Keep the durable spec as the source of agreed requirements. A decision ticket settles an open decision; an implementation ticket delivers behavior after that decision. Make the latter depend on the former. Each ticket names the spec decisions it relies on. If a slice needs a consequential decision the spec does not record, return it to the spec as open; do not decide it in the ticket. For work small enough to skip tickets, write a short plan with dependencies and checks.
+Keep the durable spec as the source of agreed requirements. Make implementation tickets only for **ready** parts of the spec. For each part **waiting on decision**, make one decision ticket that names the decision and its grill when; it is settled by grilling with the user, and its answers are added to the same spec with the date. Make that part's implementation tickets after the spec records the answer. Each ticket names the spec decisions it relies on. If a slice needs a consequential decision the spec does not record, return it to the spec as open; do not decide it in the ticket. For work small enough to skip tickets, write a short plan with dependencies and checks.
 
 ## Process
 
