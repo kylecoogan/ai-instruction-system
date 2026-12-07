@@ -4,7 +4,7 @@ Use this guide on an explicit request for workflow advice. Identify the current 
 
 | Situation | Next move |
 | --- | --- |
-| Anything bigger than a small change or fix, before any plan | Push for a grill first: [grilling](../../grilling/SKILL.md) explores the problem and options with research and prototypes. Recommend [to-spec](../../to-spec/SKILL.md) only once no open consequential decision is left. |
+| Anything bigger than a small change or fix, before any plan | Push for a grill first: [grilling](../../grilling/SKILL.md) explores the problem and options with research and prototypes. Recommend [to-spec](../../to-spec/SKILL.md) only once no open consequential decision is left, except one that waits on evidence that does not exist yet. |
 | Requirements can be settled in conversation | Use [grilling](../../grilling/SKILL.md) for an interview or [grill-with-docs](../../grill-with-docs/SKILL.md) to retain terminology and decisions. |
 | A state, logic, or UI question needs a runnable answer | Scope one [prototype](../../prototype/SKILL.md). Transfer the question if moving directories. Bring the decision and experiment reference back. |
 | Small, agreed behavior | [implement](../../implement/SKILL.md) in context or use [tdd](../../tdd/SKILL.md) for a concrete behavior test-first. Verify the outcome and review the diff. |

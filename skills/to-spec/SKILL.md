@@ -4,11 +4,11 @@ description: "Turn the current conversation into a spec and publish it to the pr
 disable-model-invocation: true
 ---
 
-This skill takes the current conversation context and codebase understanding and produces a spec. Do NOT interview the user; just synthesize what you already know. The one exception is step 4: put each consequential decision it finds to the user, or record it as open.
+This skill takes the current conversation context and codebase understanding and produces a spec. Do NOT interview the user; just synthesize what you already know. The one exception is an open consequential decision, whether the conversation left it or step 4 finds it: put it to the user now, or record it as open under the rules below.
 
 Read the target project's tracker and label conventions before using its issue system. If a request only authorizes drafting, return a local draft in the requested form. Resolve an ambiguous destination before publishing.
 
-Keep the durable spec separate from temporary implementation tickets. Preserve negative requirements, constraints, rejected alternatives and their reasoning alongside positive requirements. Record open decisions as open; an open consequential decision blocks every ticket that relies on it. Builders implement; they do not make consequential decisions. Reopen a decision if contradictory evidence emerges; never silently rewrite the agreement.
+Keep the durable spec separate from temporary implementation tickets. Preserve negative requirements, constraints, rejected alternatives and their reasoning alongside positive requirements. Record open decisions as open; an open consequential decision blocks every ticket that relies on it. Put an open decision to the user now by default, as a grill would. Leave it open only when its answer needs evidence that does not exist yet, and name that evidence. Write it as an **if-then decision** instead, with no grill, when all four hold: a check (something run or looked up, not a judgment) will answer it; every possible answer is known now; each answer leads to small work that fits in a line or two; and the user approves the branches now. Record it as "Run <check>. If <answer>, do <work>." for each answer. Otherwise it stays open. Mark each part of the work **ready** or **waiting on decision: <name>**; label parts by their decision, not by number. When the grill happens, add its answers to this same spec with the date and mark the part ready. Do not start a second spec for it. Builders implement; they do not make consequential decisions. Reopen a decision if contradictory evidence emerges; never silently rewrite the agreement.
 
 ## Process
 
@@ -34,6 +34,10 @@ The problem that the user is facing, from the user's perspective.
 
 The solution to the problem, from the user's perspective.
 
+## Parts
+
+Each part of the work, one line each: **ready**, or **waiting on decision: <name>** (from the Decisions list).
+
 ## User Stories
 
 A LONG, numbered list of user stories. Each user story should be in the format of:
@@ -51,8 +55,9 @@ This list of user stories should be extremely extensive and cover all aspects of
 Every choice a builder would face, one line each, marked:
 
 - **Decided**: the answer and its reason.
+- **If-then**: the check, each possible answer and its work, approved by the user.
 - **Builder's freedom**: left to the builder on purpose, with any limits.
-- **Open**: who decides and what work it blocks.
+- **Open**: who decides, the evidence it waits for, and what work it blocks.
 
 Choices can cover:
 
