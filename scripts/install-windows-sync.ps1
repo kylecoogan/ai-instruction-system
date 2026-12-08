@@ -23,13 +23,17 @@ if (-not $pythonw) { throw 'pyw.exe (the Python launcher) was not found. Install
 # Codex skills: install the plugin from GitHub main. The task's update keeps it current.
 $codex = (Get-Command codex -ErrorAction SilentlyContinue).Source
 if ($codex) {
+  # Codex prints warnings on stderr; in Windows PowerShell 5.1 'Stop' would turn them into errors.
+  $ErrorActionPreference = 'Continue'
   $marketplaces = codex plugin marketplace list 2>&1 | Out-String
+  if ($LASTEXITCODE -ne 0) { throw "codex plugin marketplace list failed (exit $LASTEXITCODE): $marketplaces Update the Codex CLI (npm i -g @openai/codex), then run this again." }
   if ($marketplaces -notmatch 'instruction-library') {
     codex plugin marketplace add kylecoogan/ai-instruction-system --ref main
     if ($LASTEXITCODE -ne 0) { throw 'Adding the Codex marketplace failed. Run "git ls-remote https://github.com/kylecoogan/ai-instruction-system" to check your GitHub sign-in, then run this again.' }
   }
   codex plugin add ai-instruction-system@instruction-library
-  if ($LASTEXITCODE -ne 0) { throw 'Installing the Codex plugin failed (see above).' }
+  if ($LASTEXITCODE -ne 0) { throw 'Installing the Codex plugin failed (see the message above). Run "codex plugin marketplace upgrade instruction-library", then run this again.' }
+  $ErrorActionPreference = 'Stop'
 } else {
   Write-Warning 'codex was not found on PATH, so the Codex skills plugin was not installed. Install the Codex CLI, then run this again.'
 }
@@ -42,7 +46,7 @@ $action = New-ScheduledTaskAction -Execute $pythonw -Argument "-3 `"$script`" up
 $atLogon = New-ScheduledTaskTrigger -AtLogOn -User "$env:USERDOMAIN\$env:USERNAME"
 $every5 = New-ScheduledTaskTrigger -Once -At (Get-Date) -RepetitionInterval (New-TimeSpan -Minutes 5)
 $settings = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -StartWhenAvailable `
-  -ExecutionTimeLimit (New-TimeSpan -Minutes 2) -MultipleInstances IgnoreNew
+  -ExecutionTimeLimit (New-TimeSpan -Minutes 4) -MultipleInstances IgnoreNew
 Register-ScheduledTask -TaskName $TaskName -Action $action -Trigger @($atLogon, $every5) -Settings $settings `
   -Description 'Copies SYSTEM_PROMPT.md from GitHub main into ~/.claude/CLAUDE.md and ~/.codex/AGENTS.md, and refreshes the Codex skills plugin (ai-instruction-system).' -Force | Out-Null
 Write-Output "Registered '$TaskName': at sign-in and every 5 minutes. Log: $log"

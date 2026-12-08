@@ -209,11 +209,12 @@ def native_packages(root):
         yield "Marketplace entry must point at the canonical local package"
     claude_market = json.loads(read(root / ".claude-plugin/marketplace.json"))
     claude_name = json.loads(read(root / ".claude-plugin/plugin.json"))["name"]
-    if (claude_market.get("name") != marketplace["name"] or len(claude_market["plugins"]) != 1 or
-            claude_market["plugins"][0]["name"] != claude_name or claude_market["plugins"][0]["source"] != "./"):
+    claude_entries = claude_market.get("plugins") or []
+    if (claude_market.get("name") != marketplace["name"] or len(claude_entries) != 1 or
+            claude_entries[0].get("name") != claude_name or claude_entries[0].get("source") != "./"):
         yield ("Claude marketplace must list only the canonical package at ./ under the Codex marketplace name, "
                "so both hosts install the same skills as <name>@instruction-library")
-    if "version" in claude_market["plugins"][0]:
+    if any("version" in entry for entry in claude_entries):
         yield "Claude marketplace entry pins a version: remove it so installs follow each commit on main"
     for harness in ("codex", "claude"):
         file = root / f".{harness}-plugin/plugin.json"

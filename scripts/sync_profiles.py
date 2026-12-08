@@ -116,7 +116,11 @@ def sync_file(path, wanted, command):
 def refresh_codex_plugin(codex_home):
     """Pull GitHub main into Codex's copy of the skills. Never stops the profile sync."""
     config = codex_home / "config.toml"
-    if not config.is_file() or f"[marketplaces.{MARKETPLACE}]" not in config.read_text(encoding="utf-8-sig"):
+    try:
+        installed = config.is_file() and f"[marketplaces.{MARKETPLACE}]" in config.read_text(encoding="utf-8-sig")
+    except (OSError, ValueError) as exc:
+        return f"error: cannot read {config} ({exc}); skills keep their last copy"
+    if not installed:
         return "skipped: plugin not installed (run install-windows-sync.ps1)"
     codex = shutil.which("codex")
     if not codex:

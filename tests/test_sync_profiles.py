@@ -1,5 +1,6 @@
 import io
 import os
+import shutil
 import subprocess
 import tempfile
 from contextlib import redirect_stdout
@@ -103,7 +104,7 @@ class CodexPluginRefresh(ProfileSync):
         self.calls = self.claude.parent / "codex-calls.txt"
         self.exit = self.claude.parent / "codex-exit.txt"
         self.exit.write_text("0")
-        stub = bin_dir / "codex"
+        stub = self.stub = bin_dir / "codex"
         stub.write_text(f'#!/bin/sh\necho "$CODEX_HOME $*" >> "{self.calls}"\n'
                         f'[ "$(cat "{self.exit}")" = 0 ] || {{ echo "fatal: could not read Username" >&2; exit 1; }}\n')
         stub.chmod(0o755)
@@ -139,6 +140,42 @@ class CodexPluginRefresh(ProfileSync):
         code, out = self.update()
         self.assertEqual(code, 0)
         self.assertIn("error: fatal: could not read Username; skills keep their last copy", out)
+        for text in self.files():
+            self.assertIn("Rule A", text)
+
+    def test_a_config_without_the_marketplace_means_no_codex_call(self):
+        (self.codex / "config.toml").write_text('[marketplaces.someone-else]\nsource_type = "git"\n', encoding="utf-8")
+        code, out = self.update()
+        self.assertEqual(code, 0)
+        self.assertIn("skipped: plugin not installed", out)
+        self.assertFalse(self.calls.exists())
+
+    def test_an_unreadable_config_is_logged_and_the_profiles_still_update(self):
+        (self.codex / "config.toml").write_bytes(b"# caf\xe9 saved by Notepad\n[marketplaces.instruction-library]\n")
+        code, out = self.update()
+        self.assertEqual(code, 0)
+        self.assertIn("error: cannot read", out)
+        self.assertNotIn("profiles keep their last copy", out)
+        for text in self.files():
+            self.assertIn("Rule A", text)
+
+    def test_missing_codex_is_logged_and_the_profiles_still_update(self):
+        self.install_plugin()
+        self.stub.unlink()
+        # Only git stays reachable, so no other codex install can stand in.
+        os.environ["PATH"] = os.pathsep.join([str(self.stub.parent), os.path.dirname(shutil.which("git"))])
+        code, out = self.update()
+        self.assertEqual(code, 0)
+        self.assertIn("error: codex is not on PATH", out)
+        for text in self.files():
+            self.assertIn("Rule A", text)
+
+    def test_a_codex_that_cannot_start_is_logged_and_the_profiles_still_update(self):
+        self.install_plugin()
+        self.stub.write_text("#!/nonexistent/interpreter\n")
+        code, out = self.update()
+        self.assertEqual(code, 0)
+        self.assertIn("skills keep their last copy", out)
         for text in self.files():
             self.assertIn("Rule A", text)
 
