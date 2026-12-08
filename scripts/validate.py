@@ -238,8 +238,7 @@ def policy_checks(root, bodies):
     # Protect preserved, literal user policies. Behavioral compliance is graded separately.
     clauses = {
         "SYSTEM_PROMPT.md": ("Done when:", "Evidence:", "piece X of N",
-                             "explicit approval before you redesign, loosen or rework", REWORK_AREAS,
-                             "use this library's copy"),
+                             "explicit approval before you redesign, loosen or rework", REWORK_AREAS),
         "skills/orchestrate-agents/SKILL.md": ("is HITL until the user approves it", REWORK_AREAS),
         "skills/code-review/references/failure-ledger.md": ("Nobody builds it before the user approves it", REWORK_AREAS),
         "skills/verify-outcome/SKILL.md": ("Evidence:", "piece X of N"),

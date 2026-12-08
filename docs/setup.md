@@ -4,7 +4,7 @@ The package contains the canonical `skills/` directory and [standing instruction
 
 ## Skills
 
-The repository is one plugin, `ai-instruction-system`, listed in the marketplace `instruction-library` for both hosts: [Claude marketplace](../.claude-plugin/marketplace.json) and [Codex marketplace](../.agents/plugins/marketplace.json). A plugin carries each skill's whole folder, so its references, scripts and other files arrive with it. Skills appear as `ai-instruction-system:<name>`. When another plugin, such as `mattpocock-skills`, has a skill with the same name, the [standing instructions](../SYSTEM_PROMPT.md) tell agents to use this library's copy.
+The repository is one plugin, `ai-instruction-system`, listed in the marketplace `instruction-library` for both hosts: [Claude marketplace](../.claude-plugin/marketplace.json) and [Codex marketplace](../.agents/plugins/marketplace.json). A plugin carries each skill's whole folder, so its references, scripts and other files arrive with it. Skills appear as `ai-instruction-system:<name>`. Don't keep another plugin that has skills with the same names (such as `mattpocock-skills`) turned on beside it: agents see both and may pick either.
 
 ### Claude (claude.ai, Claude Code on your PC, Claude Code cloud sessions)
 
