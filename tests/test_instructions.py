@@ -112,6 +112,34 @@ class InstructionTests(unittest.TestCase):
                         lambda m: m["plugins"][0]["source"].update(path="../other"))
         self.errors_include("Marketplace entry")
 
+    def test_claude_manifest_cannot_pin_a_version(self):
+        self.write_json(".claude-plugin/plugin.json", lambda p: p.update(version="1.0.0"))
+        self.errors_include("Claude plugin.json pins a version")
+
+    def test_claude_marketplace_must_list_the_canonical_package(self):
+        self.write_json(".claude-plugin/marketplace.json", lambda m: m["plugins"][0].update(source="./skills"))
+        self.errors_include("Claude marketplace must list only the canonical package")
+
+    def test_claude_marketplace_needs_the_codex_marketplace_name(self):
+        self.write_json(".claude-plugin/marketplace.json", lambda m: m.update(name="other-library"))
+        self.errors_include("Claude marketplace must list only the canonical package")
+
+    def test_claude_marketplace_lists_exactly_one_plugin(self):
+        self.write_json(".claude-plugin/marketplace.json", lambda m: m["plugins"].append(dict(m["plugins"][0])))
+        self.errors_include("Claude marketplace must list only the canonical package")
+
+    def test_claude_marketplace_entry_matches_the_plugin_name(self):
+        self.write_json(".claude-plugin/marketplace.json", lambda m: m["plugins"][0].update(name="other-plugin"))
+        self.errors_include("Claude marketplace must list only the canonical package")
+
+    def test_empty_claude_marketplace_is_a_message_not_a_crash(self):
+        self.write_json(".claude-plugin/marketplace.json", lambda m: m.update(plugins=[]))
+        self.errors_include("Claude marketplace must list only the canonical package")
+
+    def test_claude_marketplace_entry_cannot_pin_a_version(self):
+        self.write_json(".claude-plugin/marketplace.json", lambda m: m["plugins"][0].update(version="1.0.0"))
+        self.errors_include("Claude marketplace entry pins a version")
+
     def test_user_invocation_policy_survives_packaging(self):
         file = self.root / "skills/implement/agents/openai.yaml"
         file.write_text("policy:\n  allow_implicit_invocation: true\n", encoding="utf-8")

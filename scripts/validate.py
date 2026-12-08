@@ -207,6 +207,15 @@ def native_packages(root):
     if (len(entries) != 1 or entries[0]["name"] != codex_name or
             entries[0]["source"] != {"source": "local", "path": "./"}):
         yield "Marketplace entry must point at the canonical local package"
+    claude_market = json.loads(read(root / ".claude-plugin/marketplace.json"))
+    claude_name = json.loads(read(root / ".claude-plugin/plugin.json"))["name"]
+    claude_entries = claude_market.get("plugins") or []
+    if (claude_market.get("name") != marketplace["name"] or len(claude_entries) != 1 or
+            claude_entries[0].get("name") != claude_name or claude_entries[0].get("source") != "./"):
+        yield ("Claude marketplace must list only the canonical package at ./ under the Codex marketplace name, "
+               "so both hosts install the same skills as <name>@instruction-library")
+    if any("version" in entry for entry in claude_entries):
+        yield "Claude marketplace entry pins a version: remove it so installs follow each commit on main"
     for harness in ("codex", "claude"):
         file = root / f".{harness}-plugin/plugin.json"
         package = json.loads(read(file))
@@ -215,6 +224,9 @@ def native_packages(root):
         path = package.get("skills", "./skills/" if harness == "claude" else "")
         if not isinstance(path, str) or path.rstrip("/") != "./skills":
             yield f"{harness} plugin must expose the canonical skills directory"
+        if harness == "claude" and "version" in package:
+            yield ("Claude plugin.json pins a version, so Claude installs never receive new commits. "
+                   "Remove the version field; Claude then tracks the commit on main")
         if {"hooks", "mcpServers", "lspServers", "agents", "commands"} & package.keys():
             yield f"{harness} skill package declares extra runtime components"
 
