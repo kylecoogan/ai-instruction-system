@@ -29,7 +29,7 @@ The [standing policies](../SYSTEM_PROMPT.md) and the following native procedures
 | 21. Triage | [triage](../skills/triage/SKILL.md) · [wayfinder](../skills/wayfinder/SKILL.md) |
 | 22. Orchestration | [orchestrate-agents](../skills/orchestrate-agents/SKILL.md) |
 | 23. Project memory | [maintain-project-memory](../skills/maintain-project-memory/SKILL.md) |
-| 24. Tooling and human setup | [wizard](../skills/wizard/SKILL.md) · [retro](../skills/retro/SKILL.md) |
+| 24. Tooling and human setup | [wizard](../skills/wizard/SKILL.md) · [get-started](../skills/get-started/SKILL.md) · [retro](../skills/retro/SKILL.md) |
 | 25. Technical documentation | [technical-documentation](../skills/technical-documentation/SKILL.md) |
 | 26. Communication and learning | [teach](../skills/teach/SKILL.md) · [wait-what](../skills/wait-what/SKILL.md) · [technical-documentation](../skills/technical-documentation/SKILL.md) |
 

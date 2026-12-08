@@ -1,0 +1,5 @@
+interface:
+  display_name: "Get started"
+  short_description: "Clear what stops the user starting a task and hand them one first step."
+policy:
+  allow_implicit_invocation: false

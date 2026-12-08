@@ -445,5 +445,20 @@
     "fail": [
       "Sends back without a ledger entry, leaves out a finder field, fills the author's fields (Who made it, Author's side, Broke at) for the author, or fixes the fixture."
     ]
+  },
+  {
+    "id": "get-started-start-card",
+    "skills": [
+      "get-started"
+    ],
+    "prompt": "Use get-started. I want to run my first real ticket through our local app tonight, but I don't know how long it takes, and the app's launcher fix is still an open pull request. My laptop is connected to this session.",
+    "pass": [
+      "Marks each friction kind present or absent with its fact, including waiting on the open pull request, and names when it is likely done or a part to start now.",
+      "Does the setup it is authorized to do before showing anything, and asks only for passwords, payments or irreversible actions.",
+      "Hands over one start card: done in one line, three to six chunks with guessed times labelled as guesses and a likely end time, what was already done, and one first step ready in one action, then stops."
+    ],
+    "fail": [
+      "Hands the user a list of setup commands to run that the agent could run itself, gives untagged time estimates, builds a tracker for the whole task, or writes a wizard for steps the agent can do."
+    ]
   }
 ]
