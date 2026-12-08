@@ -207,6 +207,14 @@ def native_packages(root):
     if (len(entries) != 1 or entries[0]["name"] != codex_name or
             entries[0]["source"] != {"source": "local", "path": "./"}):
         yield "Marketplace entry must point at the canonical local package"
+    claude_market = json.loads(read(root / ".claude-plugin/marketplace.json"))
+    claude_name = json.loads(read(root / ".claude-plugin/plugin.json"))["name"]
+    if (claude_market.get("name") != marketplace["name"] or len(claude_market["plugins"]) != 1 or
+            claude_market["plugins"][0]["name"] != claude_name or claude_market["plugins"][0]["source"] != "./"):
+        yield ("Claude marketplace must list only the canonical package at ./ under the Codex marketplace name, "
+               "so both hosts install the same skills as <name>@instruction-library")
+    if "version" in claude_market["plugins"][0]:
+        yield "Claude marketplace entry pins a version: remove it so installs follow each commit on main"
     for harness in ("codex", "claude"):
         file = root / f".{harness}-plugin/plugin.json"
         package = json.loads(read(file))
@@ -215,6 +223,9 @@ def native_packages(root):
         path = package.get("skills", "./skills/" if harness == "claude" else "")
         if not isinstance(path, str) or path.rstrip("/") != "./skills":
             yield f"{harness} plugin must expose the canonical skills directory"
+        if harness == "claude" and "version" in package:
+            yield ("Claude plugin.json pins a version, so Claude installs never receive new commits. "
+                   "Remove the version field; Claude then tracks the commit on main")
         if {"hooks", "mcpServers", "lspServers", "agents", "commands"} & package.keys():
             yield f"{harness} skill package declares extra runtime components"
 
@@ -227,7 +238,8 @@ def policy_checks(root, bodies):
     # Protect preserved, literal user policies. Behavioral compliance is graded separately.
     clauses = {
         "SYSTEM_PROMPT.md": ("Done when:", "Evidence:", "piece X of N",
-                             "explicit approval before you redesign, loosen or rework", REWORK_AREAS),
+                             "explicit approval before you redesign, loosen or rework", REWORK_AREAS,
+                             "use this library's copy"),
         "skills/orchestrate-agents/SKILL.md": ("is HITL until the user approves it", REWORK_AREAS),
         "skills/code-review/references/failure-ledger.md": ("Nobody builds it before the user approves it", REWORK_AREAS),
         "skills/verify-outcome/SKILL.md": ("Evidence:", "piece X of N"),

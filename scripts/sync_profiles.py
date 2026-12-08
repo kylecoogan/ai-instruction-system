@@ -6,6 +6,10 @@ check   reports whether each profile holds the version currently at origin/main
         (no fetch); exits 1 when one is stale.
 remove  takes the marked section out of each profile, keeping everything else.
 
+update also refreshes the Codex plugin when it is installed: Codex keeps its own copy of
+the skills and only reloads them after `codex plugin marketplace upgrade`. Claude needs no
+step here: the plugin installed on your claude.ai account syncs to Claude Code by itself.
+
 The section is a full copy, not a pointer, because Tandem sends the Claude file to
 Cloud threads as text and cannot follow an @import. Text outside the markers is
 yours and is never changed. The checkout's working tree and local edits are never
@@ -16,6 +20,7 @@ import datetime
 import hashlib
 import os
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -24,6 +29,7 @@ import time
 BEGIN = "<!-- ai-instruction-system:begin -->"
 END = "<!-- ai-instruction-system:end -->"
 REF = "origin/main"
+MARKETPLACE = "instruction-library"
 
 
 def profiles(claude_dir, codex_home):
@@ -107,6 +113,26 @@ def sync_file(path, wanted, command):
     return "updated"
 
 
+def refresh_codex_plugin(codex_home):
+    """Pull GitHub main into Codex's copy of the skills. Never stops the profile sync."""
+    config = codex_home / "config.toml"
+    if not config.is_file() or f"[marketplaces.{MARKETPLACE}]" not in config.read_text(encoding="utf-8-sig"):
+        return "skipped: plugin not installed (run install-windows-sync.ps1)"
+    codex = shutil.which("codex")
+    if not codex:
+        return "error: codex is not on PATH, skills keep their last copy"
+    env = {**os.environ, "CODEX_HOME": str(codex_home), "GIT_TERMINAL_PROMPT": "0", "GCM_INTERACTIVE": "never"}
+    try:
+        done = subprocess.run([codex, "plugin", "marketplace", "upgrade", MARKETPLACE], capture_output=True,
+                              timeout=60, env=env)
+    except (OSError, subprocess.SubprocessError) as exc:
+        return f"error: {exc}; skills keep their last copy"
+    if done.returncode:
+        detail = (done.stderr or done.stdout).decode(errors="replace").strip().splitlines()
+        return f"error: {detail[0] if detail else f'exit {done.returncode}'}; skills keep their last copy"
+    return "refreshed"
+
+
 def run(command, checkout, claude_dir, codex_home):
     results = []
     wanted = ""
@@ -118,6 +144,8 @@ def run(command, checkout, claude_dir, codex_home):
         results.append((name, path, sync_file(path, wanted, command)))
     if command != "remove" and override.is_file() and override.read_text(encoding="utf-8-sig").strip():
         results.append(("Codex", override, "warning: AGENTS.override.md takes precedence over AGENTS.md"))
+    if command == "update":
+        results.append(("Codex", "plugin " + MARKETPLACE, refresh_codex_plugin(codex_home)))
     return results
 
 

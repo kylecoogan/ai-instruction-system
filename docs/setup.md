@@ -2,20 +2,34 @@
 
 The package contains the canonical `skills/` directory and [standing instructions](../SYSTEM_PROMPT.md). It runs without any upstream checkout. Use an authorized checkout of this private repository and inspect its revision before enabling it. Private project conventions and the host's instruction precedence still apply.
 
-## Skills in Codex
+## Skills
 
-This repository supplies a [native marketplace entry](../.agents/plugins/marketplace.json) and [plugin manifest](../.codex-plugin/plugin.json). With a CLI that exposes `codex plugin`, the following are **installation steps** for a user who chooses to enable the library. Use the absolute checkout path in place of the example.
+The repository is one plugin, `ai-instruction-system`, listed in the marketplace `instruction-library` for both hosts: [Claude marketplace](../.claude-plugin/marketplace.json) and [Codex marketplace](../.agents/plugins/marketplace.json). A plugin carries each skill's whole folder, so its references, scripts and other files arrive with it. Skills appear as `ai-instruction-system:<name>`. When another plugin, such as `mattpocock-skills`, has a skill with the same name, the [standing instructions](../SYSTEM_PROMPT.md) tell agents to use this library's copy.
+
+### Claude (claude.ai, Claude Code on your PC, Claude Code cloud sessions)
+
+Install it once on your claude.ai account: **Customize > Plugins > Add > Add marketplace > Add from a repository**, enter `kylecoogan/ai-instruction-system`, then install `ai-instruction-system`. A plugin on your account syncs to Claude Code on any PC where you sign in with that account (each start, v2.1.273 or later) and to cloud sessions. Don't also install it from the command line on the same PC: a local install of the same name replaces the synced copy. [Synced plugins](https://code.claude.com/docs/en/plugins/loading#plugins-synced-from-claudeai) · [Platform support](https://claude.com/docs/plugins/platform-support)
+
+The Claude manifest has no `version` field on purpose: with one, installs stay on that version whatever is pushed. `scripts/validate.py` fails if one is added.
+
+To preview a checkout for one session without installing: `claude --plugin-dir "/path/to/ai-instruction-system"`.
+
+### Codex (Codex CLI and the ChatGPT desktop app on your PC)
+
+On Windows, the installer in [Keep local AI profiles current](#keep-local-ai-profiles-current) does this for you. By hand:
 
 ```sh
-codex plugin marketplace add "/path/to/ai-instruction-system"
+codex plugin marketplace add kylecoogan/ai-instruction-system --ref main
 codex plugin add ai-instruction-system@instruction-library
 ```
 
-Start a fresh session in the intended target project. Inspect the skill selector and its source for `verify-outcome` and `integrate-instructions`. If a previous installation exposes a duplicate name, identify the source before selecting or changing it. Use the complete checkout as the plugin root. Maintenance and attribution links resolve to its docs and provenance directories, and the upstream notices travel with the package. [Codex local skills](https://developers.openai.com/codex/skills/) · [Native packaging and marketplaces](https://developers.openai.com/plugins/build/plugins)
+Codex keeps its own copy of the skills and reloads it only on `codex plugin marketplace upgrade instruction-library`. The sync task runs that every 5 minutes, so merged changes reach Codex without a version bump. Git needs a stored GitHub credential, because the task cannot answer a sign-in prompt. [Codex plugins](https://developers.openai.com/plugins/build/plugins)
 
-## Skills in Claude Code
+Codex cloud tasks use the plugins on your ChatGPT account. Whether a private repository can be added there depends on your plan; check the account's plugin settings.
 
-The [Claude plugin manifest](../.claude-plugin/plugin.json) uses the native default `skills/` location. From an intended target project, preview the checkout for a single session with `claude --plugin-dir "/path/to/ai-instruction-system"`. Inspect the namespaced command menu, for example `/ai-instruction-system:verify-outcome`. Local validation is available through `claude plugin validate "/path/to/ai-instruction-system"`. A manifest check establishes package structure only. [Claude plugin reference](https://code.claude.com/docs/en/plugins-reference) · [Skill invocation and locations](https://code.claude.com/docs/en/skills)
+### Check that an agent can use them
+
+In a fresh session in each place, ask the agent to list its `ai-instruction-system` skills and to open `skills/verify-outcome/references/methods.md` from the plugin. Record the host and version, what it listed and whether the file opened.
 
 ## Standing instructions and project context
 
@@ -25,13 +39,13 @@ In a fresh session, check the standing policy, native skill metadata and selecte
 
 ## Keep local AI profiles current
 
-[sync_profiles.py](../scripts/sync_profiles.py) fetches `main` in this checkout and copies `SYSTEM_PROMPT.md` into a marked section of `~/.claude/CLAUDE.md` (Claude Code, and Tandem's Claude Cloud threads) and `~/.codex/AGENTS.md` (Codex, and Tandem's Codex Cloud threads). It copies the full text because Tandem sends the Claude file to Cloud threads as text and cannot follow an `@` import. Text outside the markers stays yours. It reads the pushed commit, never your working tree, so an unpushed draft is never delivered. If GitHub can't be reached, each profile keeps its last copy and the log says why.
+[sync_profiles.py](../scripts/sync_profiles.py) refreshes the Codex skills plugin (see above), fetches `main` in this checkout and copies `SYSTEM_PROMPT.md` into a marked section of `~/.claude/CLAUDE.md` (Claude Code, and Tandem's Claude Cloud threads) and `~/.codex/AGENTS.md` (Codex, and Tandem's Codex Cloud threads). It copies the full text because Tandem sends the Claude file to Cloud threads as text and cannot follow an `@` import. Text outside the markers stays yours. It reads the pushed commit, never your working tree, so an unpushed draft is never delivered. If GitHub can't be reached, each profile keeps its last copy and the log says why.
 
 To set it up on a new Windows PC:
 
 1. Install Git and Python (with the `py` launcher). Clone this repository, and run `git fetch` once in the clone so Git saves your GitHub sign-in.
 2. If an older sync task exists, remove it first so that two writers don't compete. Run `Get-ScheduledTask | Where-Object TaskName -match 'instruction|prompt|sync'` to find it, then `Unregister-ScheduledTask -TaskName "<name>"`.
-3. From the clone, run `powershell -ExecutionPolicy Bypass -File scripts\install-windows-sync.ps1`. It syncs once in the window, then registers the task **AI instruction sync** to run at sign-in and every 5 minutes.
+3. From the clone, run `powershell -ExecutionPolicy Bypass -File scripts\install-windows-sync.ps1`. It installs the Codex skills plugin, syncs once in the window, then registers the task **AI instruction sync** to run at sign-in and every 5 minutes.
 4. Check it: `py -3 scripts\sync_profiles.py check` prints `current` for both files. The log is at `%LOCALAPPDATA%\ai-instruction-system\sync.log`.
 
 To stop it, run the installer with `-Uninstall`, then `py -3 scripts\sync_profiles.py remove` to take the section out of both files. On macOS or Linux, run `python3 scripts/sync_profiles.py update` from cron or a login item.
