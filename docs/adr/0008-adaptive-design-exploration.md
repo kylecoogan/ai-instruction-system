@@ -1,0 +1,14 @@
+# 0008 · Adaptive design exploration in grilling
+
+**Proposed** (2026-12-09; Kyle requested this PR after reviewing the design). [PR 19](https://github.com/kylecoogan/ai-instruction-system/pull/19) added an early capability survey after a real Tandem grill reached experiment implementation choices before resolving the larger architecture question. The same conversation's functional decomposition into nine responsibilities was useful: conceptual development can expose important new uncertainties rather than merely answer known questions. The supplied pre-PR-19 conversation is maintenance evidence; [the recorded field observation](../../evals/results/pr-16-field-trial.md) does not establish which instruction revision was loaded, and [the single-turn paired trial](../../evals/results/grill-survey-trial.md) does not establish improvement in multi-turn question timing.
+
+Replace the mandatory survey and its inventory-based completion criterion with decision-relevant landscape understanding, continuous reassessment, and informed human questions throughout exploration. Preserve evidence-status distinctions, required research/prototype and independent-worker conditions, consequential premise and approval gates, and waiting-part behavior. The open Action Catalog and optional [deeper Catalogs](../../skills/grilling/EXPLORATION-METHODS.md) expand awareness without defining action types, an execution order, permissions or a new skill router. [Grilling](../../skills/grilling/SKILL.md) remains the owner; the existing research, prototype, domain-modeling, blind-review and spec/ticket procedures retain their responsibilities.
+
+## Considered options
+
+- Keep PR 19 unchanged: clear survey condition, but names and statuses do not necessarily establish decision readiness, and one method can crowd out conceptual work or environment probes.
+- Mandatory discovery phase or fixed action taxonomy: makes process compliance easy to inspect but delays valuable human input and restricts exploration when the problem changes.
+- Objective alone: compact, but risks weak awareness of useful unfamiliar actions.
+- Open Catalog plus selective detail (proposed): preserves awareness and autonomy with explicit readiness and authority boundaries. It relies on judgment rather than a deterministic scheduler.
+
+This applies [ADR 0001](0001-native-capabilities.md) and [ADR 0007](0007-explicit-instructional-semantics.md) rather than changing standing policy, native invocation or the downstream contracts in [ADRs 0003](0003-grill-before-spec.md), [0004](0004-premises-and-delivery-goal.md), [0005](0005-waiting-parts-in-one-spec.md) and [0006](0006-no-big-reworks-without-approval.md). Reconsider if trials or real sessions show missed landscape investigation, premature decisions, excessive deliberation, or higher cost without better decisions. No claim of behavioral superiority or approval to merge is made.

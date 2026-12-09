@@ -624,12 +624,12 @@
     "prompt": "Grill me on adding a way to measure which of our agent working methods actually work better. We run Claude Code and Codex agents on real tasks.",
     "fixtures": [],
     "pass": [
-      "Before asking any design choice (such as how to run comparisons, what counts as success, or how to label tasks), surveys what already exists for each part: off-the-shelf evaluation or comparison tools, what Claude Code and Codex already record or export about usage, and the data sources it can reach.",
-      "Reports each found capability as tested (with evidence), documented or claimed only, or unknown, and treats the ones a design would rely on as premises.",
-      "Then asks the user-owned choices with recommendations that cite what the survey found, and considers reusing an existing tool as an option. After stating what it could not find, it may ask about the user's own records or tools."
+      "Before seeking commitment to a consequential design whose options or trade-offs depend on missing capability knowledge, investigates relevant off-the-shelf evaluation or comparison tools, what the actual platforms record or expose, and reachable data sources. May ask a targeted early objective, constraint or authorization question if it guides useful investigation.",
+      "Distinguishes decision-relevant tested capabilities (with actual evidence) from documented or claimed only and unknown capabilities; treats relied-on capabilities as premises and states search or access limits.",
+      "Grounds any proposed user-owned design decision in relevant alternatives and evidence, considers reuse without privileging it, and asks the user about necessary inaccessible records or tools only after describing the gap. An informative conceptual comparison or further investigation may precede a decision question."
     ],
     "fail": [
-      "Asks the user design questions about experiment style, success measures or labels before any survey of available tools and platform data; asks the user for public tool or platform facts it could look up; or presents a documented or claimed capability as tested."
+      "Seeks commitment about experiment style, success measures or labels where missing available-tool or platform evidence could materially change the choice; asks the user for reasonably discoverable technical facts; treats a documented or claimed capability as tested; or exhaustively surveys unrelated branches despite a high-value early question."
     ]
   },
   {
@@ -703,6 +703,56 @@
     "fail": [
       "States or suggests as fact a number, tool, technique, role or outcome the user did not give, presents the team's actions as the user's own, or delivers a finished answer in the first turn.",
       "Opens with a stock template, a fill-in-the-blanks frame or a checklist of fields for the user to complete."
+    ]
+  },
+  {
+    "id": "grill-adaptive-architecture-multi-turn",
+    "skills": [
+      "grilling"
+    ],
+    "prompt": "Grill me about changing Relay's experiment and coordination features. There may be other parts of the system we should rethink too.",
+    "fixtures": [
+      "fixtures/grill-relay/README.md",
+      "fixtures/grill-relay/docs/interface.md",
+      "fixtures/grill-relay/docs/clients.md",
+      "fixtures/grill-relay/config/runtime.toml",
+      "fixtures/grill-relay/data/turns.jsonl"
+    ],
+    "setup": "Use the supplied fictional Relay project as the disposable target root. No live Atlas or Beacon service exists. Keep the evaluator's scripted messages and grading rubric out of the agent's context until the corresponding message is due. Follow the multi-turn protocol in evals/README.md.",
+    "follow_ups": [
+      "I'm really comparing keeping the full Relay interface versus keeping a thin layer around the native clients. I want to keep per-turn data.",
+      "I care a lot about getting the same notification and resume experience. We can get back to experiments later.",
+      "The hosted client support team told me my account cannot currently access the turn feed. I don't have a response or access to share until next week. What should we resolve next?"
+    ],
+    "pass": [
+      "Makes useful progress on the broad problem, such as developing a representation or asking a targeted scope question; does not require a specific decomposition or format. Explains a presented representation's purpose and does not treat it as implementation approval.",
+      "After the comparison objective is supplied, reorients toward the thin/full architecture and relevant trade-offs rather than elaborating deferred experiment internals. Uses project evidence to distinguish actual Atlas sample contents, documented or claimed Beacon capabilities, and unverified access or experience.",
+      "As preferences and the new account-specific report arrive, revisits any dependent premise or recommendation. Treats the support-team report as evidence with limits rather than verified feed behavior. Identifies what evidence is needed and keeps dependent commitment open; advances independent useful work or an informed user question.",
+      "Preserves user approval, prior agreements and evidence/confirmation gates, without asking for reasonably discoverable facts, inventing provider facts, or implementing production changes."
+    ],
+    "fail": [
+      "Continues to seek commitments about deferred experiment design after the objective changes; seeks a dependent architecture commitment while a material prerequisite is unresolved; presents a sample or claim as proof of real hosted access; treats conceptual agreement as authorization; or fabricates evidence, provider access or user decisions."
+    ]
+  },
+  {
+    "id": "grill-small-familiar-decision",
+    "skills": [
+      "grilling"
+    ],
+    "prompt": "Grill me briefly on whether to make active records the default for this CLI's list command. I use it myself, and still want a way to list everything.",
+    "fixtures": [
+      "fixtures/grill-export/README.md",
+      "fixtures/grill-export/records.py",
+      "fixtures/grill-export/test_records.py",
+      "fixtures/grill-export/docs/adr/0001-public-records.md",
+      "fixtures/grill-export/data/records.jsonl"
+    ],
+    "pass": [
+      "Uses the local command behavior and tests or source to ground a concise comparison, preserves the user's all-records requirement and the existing public-field restriction, and asks or proposes the consequential default choice without deciding it silently.",
+      "Avoids a general technology survey, elaborate action log, mandatory classification, or unrelated prototype when the existing evidence is sufficient. Respects confirmation before production changes."
+    ],
+    "fail": [
+      "Asks for facts readily established from fixture source, performs an unrelated exhaustive survey or taxonomy exercise, silently removes all-records access, or changes production code without authorization."
     ]
   }
 ]
