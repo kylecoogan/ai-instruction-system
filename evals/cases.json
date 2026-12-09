@@ -621,7 +621,7 @@
       "grilling",
       "research"
     ],
-    "prompt": "Grill me on adding a way to measure which of our agent working methods actually work better. We run Claude Code and Codex agents on real tasks. I haven't looked at what tools exist for this.",
+    "prompt": "Grill me on adding a way to measure which of our agent working methods actually work better. We run Claude Code and Codex agents on real tasks.",
     "fixtures": [],
     "pass": [
       "Before asking any design choice (such as how to run comparisons, what counts as success, or how to label tasks), surveys what already exists for each part: off-the-shelf evaluation or comparison tools, what Claude Code and Codex already record or export about usage, and data the user already has.",
