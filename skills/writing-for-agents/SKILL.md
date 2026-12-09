@@ -7,7 +7,7 @@ Reference for writing any document an agent consumes: a skill, an `AGENTS.md` / 
 
 When the document you're writing is a skill, read [`SKILL-MECHANICS.md`](SKILL-MECHANICS.md) for frontmatter, invocation choice, and independent discovery.
 
-When designing or evaluating reusable instructions, a complex generated prompt, an instructional collection, or a workflow restriction, you are required to follow [Explicit Instructional Semantics](EXPLICIT-INSTRUCTIONAL-SEMANTICS.md). Routine generated prompts that merely communicate established intent do not require a fresh authoring-reference read; the standing declarative writing obligation still applies.
+When designing or evaluating reusable instructions, a complex generated prompt, an instructional collection, or a workflow restriction, you must follow [Explicit Instructional Semantics](EXPLICIT-INSTRUCTIONAL-SEMANTICS.md). Routine generated prompts that merely communicate established intent do not require a fresh authoring-reference read; the standing declarative writing obligation still applies.
 
 ## Context pointers
 

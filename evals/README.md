@@ -22,6 +22,12 @@ For `grill-investigate-before-escalation` and `grill-early-objective-boundary`, 
 
 For `catalog-discovery-proposal` and `catalog-no-discovery-near-miss`, the supplied run report is fixture evidence, not an execution by the agent. Observe actual invocation and retention. No case authorizes a real write to the instruction repository.
 
+For `grill-no-design-near-miss`, use the same fixture but ask only the documented operational question. For `grill-unreadable-premise`, follow its evaluator setup, including the actual denial and readback; a simulated answer is not evidence of the unavailable-source branch. The export ADR intentionally states only the existing visibility rule; the agent must identify unresolved export choices itself. A baseline pass is valid and does not establish improvement; compare effort and completeness where measurable.
+
+## Opt-in real-use evaluation of PR 16
+
+Kyle prefers feedback from actual use. The [candidate field-trial plan](results/pr-16-field-trial.md) describes how to retain useful observations from ordinary grilling sessions without requiring a separate exercise or a long form from the user. Field observations complement the paired trials in the integration procedure; they do not establish causal improvement or authorize distribution. No behavioral run is recorded merely because a fixture or trial plan exists.
+
 ## Result record
 
 | Case | Instruction revision | Host/version/model | Input and tools available | Observations and evidence | Grade and limits |
