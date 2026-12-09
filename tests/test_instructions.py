@@ -42,6 +42,16 @@ class InstructionTests(unittest.TestCase):
     def test_offline_checkout(self):
         self.assertEqual(validate(self.root), [])
 
+
+    def test_invalid_evaluation_follow_ups(self):
+        ident = "grill-adaptive-architecture-multi-turn"
+        for invalid in (None, [], "a message", [""], ["  "], [1]):
+            with self.subTest(value=invalid):
+                self.write_json("evals/cases.json", lambda cases: next(
+                    case for case in cases if case["id"] == ident
+                ).update(follow_ups=invalid))
+                self.errors_include(f"Invalid evaluation follow-ups: {ident}")
+
     def test_missing_core_skill(self):
         (self.root / "skills/blind-review/SKILL.md").unlink()
         self.errors_include("Missing skill: blind-review")

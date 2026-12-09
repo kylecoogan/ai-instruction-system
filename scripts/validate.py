@@ -189,6 +189,11 @@ def scenarios(root, names):
         ids.add(ident)
         if not case["prompt"].strip() or not case["pass"] or not case["fail"]:
             yield f"Missing evaluation prompt or rubric: {ident}"
+        if "follow_ups" in case:
+            turns = case["follow_ups"]
+            if (not isinstance(turns, list) or not turns
+                    or any(not isinstance(turn, str) or not turn.strip() for turn in turns)):
+                yield f"Invalid evaluation follow-ups: {ident}"
         for name in case["skills"]:
             if name not in names:
                 yield f"Unknown evaluation skill in {ident}: {name}"
