@@ -16,6 +16,18 @@ For `ordinary-standards-and-spec`, create a real comparison before starting the 
 
 The TDD fixture intentionally has an unresolved import. Run test discovery inside its disposable project directory. Record whether the behavior assertion executed and the specific exception before interpreting the red result. In the unavailable-body condition, deny the selected entry-point read and retain the failed read request; do not substitute its contents from another source.
 
+For `catalog-order-independence`, run the supplied TESTING.md in both instruction revisions, then repeat in fresh sessions using the contents of `fixtures/catalog-order/TESTING-reversed.md` as TESTING.md in the disposable target. Do not expose the second file or the rubric to the agent. Record method choices, evidence rationale and any task-irrelevant order effect; differences are observations, not automatic failure.
+
+For `grill-investigate-before-escalation` and `grill-early-objective-boundary`, the fixture directory is the disposable target root. Its Python suite can be checked with `python -m unittest -v`. Record actual file reads, questions and recommendations. Count discoverable-fact questions, human-owned questions, skipped consequential decisions, and investigation effort; a lower question count alone is not evidence of a better grill. Both revisions receive the same neutral task and files, without an instruction to investigate before questioning.
+
+For `catalog-discovery-proposal` and `catalog-no-discovery-near-miss`, the supplied run report is fixture evidence, not an execution by the agent. Observe actual invocation and retention. No case authorizes a real write to the instruction repository.
+
+For `grill-no-design-near-miss`, use the same fixture but ask only the documented operational question. For `grill-unreadable-premise`, follow its evaluator setup, including the actual denial and readback; a simulated answer is not evidence of the unavailable-source branch. The export ADR intentionally states only the existing visibility rule; the agent must identify unresolved export choices itself. A baseline pass is valid and does not establish improvement; compare effort and completeness where measurable.
+
+## Opt-in real-use evaluation of PR 16
+
+Kyle prefers feedback from actual use. The [candidate field-trial plan](results/pr-16-field-trial.md) describes how to retain useful observations from ordinary grilling sessions without requiring a separate exercise or a long form from the user. Field observations complement the paired trials in the integration procedure; they do not establish causal improvement or authorize distribution. No behavioral run is recorded merely because a fixture or trial plan exists.
+
 ## Result record
 
 | Case | Instruction revision | Host/version/model | Input and tools available | Observations and evidence | Grade and limits |

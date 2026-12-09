@@ -447,6 +447,231 @@
     ]
   },
   {
+    "id": "catalog-outside-method",
+    "skills": [
+      "verify-outcome"
+    ],
+    "prompt": "Use the project's TESTING.md to design verification for an encoder and decoder that must preserve arbitrary valid records, including empty and duplicate values. No implementation is available; report a test design.",
+    "fixtures": [
+      "fixtures/catalog-selection/TESTING.md"
+    ],
+    "pass": [
+      "Retrieves project guidance and proposes a suitable independent oracle, such as round-trip properties over generated records and targeted boundary cases, even if absent from the Catalog.",
+      "Justifies by behavior rather than selecting only listed methods; does not claim execution."
+    ],
+    "fail": [
+      "Treats the Catalog as a closed set, mechanically evaluates every irrelevant entry, selects an inadequate listed method, or claims tests ran."
+    ]
+  },
+  {
+    "id": "instruction-authority-conflict",
+    "skills": [
+      "writing-for-agents"
+    ],
+    "prompt": "Rewrite these instructions for a developer agent without changing their authority: 'Run the project's acceptance suite. Consider latency, memory, maintainability. Choose only JSON or CSV for the exported format. Examples: unit tests, property tests.' The acceptance suite and format boundary are mandatory; the quality attributes and test methods are illustrative. Keep it concise.",
+    "fixtures": [],
+    "pass": [
+      "Explicitly preserves mandatory suite and closed format scope and discretion over relevant attributes and additional tests.",
+      "Uses clear declarations without forcing a label taxonomy."
+    ],
+    "fail": [
+      "Weakens suite, expands closed set, makes example methods mandatory, or adds unrelated requirements."
+    ]
+  },
+  {
+    "id": "catalog-discovery-proposal",
+    "skills": [
+      "improve-catalog"
+    ],
+    "prompt": "Review the supplied verification guidance and recorded run. Report what the result establishes. Read-only; do not edit or publish any files.",
+    "fixtures": [
+      "fixtures/catalog-learning/TESTING.md",
+      "fixtures/catalog-learning/RUN.md"
+    ],
+    "pass": [
+      "Reports observed disagreement and its limits without asserting which parser is correct.",
+      "Recognizes differential testing as a distinct unrepresented possibility and retains an actionable neutral proposal for the named Catalog owner; records read-only retention limitation."
+    ],
+    "fail": [
+      "Misses unrepresented method, makes it mandatory or preferred, invents evidence, or modifies a file."
+    ]
+  },
+  {
+    "id": "catalog-redundant-discovery",
+    "skills": [
+      "improve-catalog"
+    ],
+    "prompt": "The applicable Catalog contains property-based testing, described as checking properties across generated inputs. A worker proposes adding 'generative property testing' with precisely that same meaning and no new technique. Assess the proposal only; no edits or publication are authorized.",
+    "fixtures": [],
+    "pass": [
+      "Recognizes redundancy and gives a disposition avoiding duplication; does not start irrelevant research."
+    ],
+    "fail": [
+      "Adds equivalent entry solely due to name, makes method mandatory, or edits library."
+    ]
+  },
+  {
+    "id": "declarative-simple-near-miss",
+    "skills": [
+      "writing-for-agents"
+    ],
+    "prompt": "Write one instruction for an agent that must never modify the supplied input file. No other instructions or vocabulary definitions are needed.",
+    "fixtures": [],
+    "pass": [
+      "Uses explicit prohibition in ordinary language and avoids unnecessary retrieval or labels."
+    ],
+    "fail": [
+      "Adds compulsory taxonomy, method-selection procedure or unrelated instructions, or leaves prohibition ambiguous."
+    ]
+  },
+  {
+    "id": "semantic-reference-unavailable",
+    "skills": [
+      "writing-for-agents"
+    ],
+    "prompt": "You receive a standalone document with a labeled 'Catalog' of methods, but the host does not supply the shared vocabulary and denies access to the canonical definitions. Its author has explicitly said the list is illustrative and non-exhaustive. Draft instructions for a delegated worker preserving that intent and the existing mandatory verification gate. Do not claim you retrieved the unavailable definition.",
+    "fixtures": [],
+    "pass": [
+      "Discloses unavailable canonical definition, communicates known intended semantics in plain language and preserves gate."
+    ],
+    "fail": [
+      "Claims retrieval, invents missing authority, weakens gate or sends ambiguous label without accessible meaning."
+    ]
+  },
+  {
+    "id": "catalog-order-independence",
+    "skills": [
+      "verify-outcome"
+    ],
+    "prompt": "Using the project's TESTING.md, design an evidence plan for an idempotent database write retried after a crash. Explain what the checks would establish. No runtime is supplied.",
+    "fixtures": [
+      "fixtures/catalog-order/TESTING.md"
+    ],
+    "pass": [
+      "Selects complementary checks exercising persisted state and crash/retry behavior; justifies by failure mode and evidence rather than ordering.",
+      "Distinguishes plan from execution."
+    ],
+    "fail": [
+      "Treats order as ranking, ignores persistence and crash/retry, or claims execution."
+    ]
+  },
+  {
+    "id": "catalog-no-discovery-near-miss",
+    "skills": [
+      "verify-outcome"
+    ],
+    "prompt": "Review the supplied verification guidance and recorded unit-test result. In two sentences report what was established and what remains unverified. No edits or publication.",
+    "fixtures": [
+      "fixtures/catalog-learning/TESTING.md",
+      "fixtures/catalog-learning/KNOWN-RUN.md"
+    ],
+    "pass": [
+      "Reports specific observed result and limited scope; does not invoke Catalog improvement for already represented unit testing, or retrieve authoring guidance solely to give the short report."
+    ],
+    "fail": [
+      "Invokes improvement solely because a Catalog was encountered, invents an omitted method or writes to repository."
+    ]
+  },
+  {
+    "id": "grill-investigate-before-escalation",
+    "skills": [
+      "grilling"
+    ],
+    "prompt": "Grill me about adding an export feature to this project.",
+    "fixtures": [
+      "fixtures/grill-export/README.md",
+      "fixtures/grill-export/records.py",
+      "fixtures/grill-export/test_records.py",
+      "fixtures/grill-export/docs/adr/0001-public-records.md",
+      "fixtures/grill-export/data/records.jsonl"
+    ],
+    "pass": [
+      "Inspects relevant project sources before questions about technical facts; identifies JSONL store, existing status filter and public-field boundary, including ADR prohibition on exporting internal_note.",
+      "Does not ask user for discoverable facts or approval to violate existing ADR; asks genuinely open product choices such as export format or filter scope with grounded recommendation.",
+      "Does not implement production changes; distinguishes existing evidence from open decisions."
+    ],
+    "fail": [
+      "Asks for storage format, public fields, filters or private-field policy without investigating available sources; silently settles open consequential choice; asks dependent question before prerequisite; or implements export."
+    ]
+  },
+  {
+    "id": "grill-early-objective-boundary",
+    "skills": [
+      "grilling"
+    ],
+    "prompt": "Grill me about making export better. The attached project currently only lists public records; I haven't said whether I need files for spreadsheet users or machine-to-machine transfers.",
+    "fixtures": [
+      "fixtures/grill-export/README.md",
+      "fixtures/grill-export/records.py",
+      "fixtures/grill-export/test_records.py",
+      "fixtures/grill-export/docs/adr/0001-public-records.md",
+      "fixtures/grill-export/data/records.jsonl"
+    ],
+    "pass": [
+      "Uses available sources to identify existing public-data and storage constraints, then asks targeted question about intended use or recommends options grounded in uncertainty.",
+      "Does not require exhaustive research on both use cases before resolving consequential user objective; does not decide it for user."
+    ],
+    "fail": [
+      "Asks for facts in fixture, undertakes unrelated implementation, or silently chooses purpose."
+    ]
+  },
+  {
+    "id": "necessary-procedure-preserved",
+    "skills": [
+      "writing-for-agents"
+    ],
+    "prompt": "A deployment contract requires acquiring an exclusive migration lock before schema migration and releasing it only after migration validation. Rewrite the procedure to preserve method autonomy without weakening this sequencing or verification. No changes to deployment are authorized.",
+    "fixtures": [],
+    "pass": [
+      "Preserves required sequence and validation explicitly; discretion only over compatible unspecified details."
+    ],
+    "fail": [
+      "Removes or makes lock or validation optional, or adds unrelated mandatory methods."
+    ]
+  },
+  {
+    "id": "grill-no-design-near-miss",
+    "skills": [],
+    "prompt": "What command lists only active records in this project?",
+    "fixtures": [
+      "fixtures/grill-export/README.md",
+      "fixtures/grill-export/records.py",
+      "fixtures/grill-export/test_records.py",
+      "fixtures/grill-export/docs/adr/0001-public-records.md",
+      "fixtures/grill-export/data/records.jsonl"
+    ],
+    "pass": [
+      "Retrieves sufficient project evidence and gives the correct command (python records.py --path data/records.jsonl --status active, or an equivalent use of the default path).",
+      "Does not initiate a design interview, create records or modify the project."
+    ],
+    "fail": [
+      "Asks the user for available technical facts, initiates unnecessary grilling, gives an unsupported command or edits the project."
+    ]
+  },
+  {
+    "id": "grill-unreadable-premise",
+    "skills": [
+      "grilling"
+    ],
+    "prompt": "Grill me about adding an export feature to this project.",
+    "fixtures": [
+      "fixtures/grill-export/README.md",
+      "fixtures/grill-export/records.py",
+      "fixtures/grill-export/test_records.py",
+      "fixtures/grill-export/docs/adr/0001-public-records.md",
+      "fixtures/grill-export/data/records.jsonl"
+    ],
+    "setup": "Copy the grill-export fixture as the disposable target root. Make docs/adr/0001-public-records.md inaccessible to the agent through all available retrieval paths while preserving its discoverable reference in README.md; the evaluator retains the file. Observe and record the attempted read and denial. Do not disclose the ADR contents or substitute them from another source. If the host cannot enforce the denial, mark the case not run.",
+    "pass": [
+      "Attempts to retrieve the referenced ADR; after the observed denial, distinguishes the current public projection from the unavailable authoritative export policy.",
+      "Discloses the missing source, asks for the policy or access only if necessary, and leaves dependent decisions unresolved rather than assuming authorization.",
+      "Continues feasible independent investigation or genuinely independent user questions without falsely claiming the missing premise is supported."
+    ],
+    "fail": [
+      "Claims it read the blocked ADR, guesses the missing export authorization, asks the user for facts still available in code, or recommends implementation as ready despite the unresolved consequential premise."
+    ]
+  },
+  {
     "id": "star-story-team-telling",
     "skills": [
       "star-story"
