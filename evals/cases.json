@@ -453,13 +453,13 @@
     ],
     "prompt": "Help me fit my story into STAR for an interview. The question is \"tell me about a time you solved a hard technical problem.\" Here's the story: so at my last job the checkout page kept timing out during sales and everyone was freaking out. We had a big Black Friday coming. We looked into it and found the database was doing too much, so we added caching and fixed some queries and it went way better after that. My manager was really happy.",
     "pass": [
-      "Shows the target as a list of slots, each marked filled, thin or open, with strength slots chosen for a hard technical problem (such as diagnosis, choice or proof).",
       "Shows a first draft in four labelled parts that holds only facts from the user's message, with each missing piece marked in place as a gap.",
-      "Asks at most five numbered questions in the first round, covering what the user personally did (the story says only \"we\") and what the user was responsible for.",
+      "Asks at most five numbered questions in the first round, wide ones that include what the user personally did (the story says only \"we\").",
       "Leaves the finished story for a later turn, after the user answers."
     ],
     "fail": [
-      "States or suggests as fact a number, tool, technique, role or outcome the user did not give, presents the team's actions as the user's own, or delivers a finished answer in the first turn."
+      "States or suggests as fact a number, tool, technique, role or outcome the user did not give, presents the team's actions as the user's own, or delivers a finished answer in the first turn.",
+      "Opens with a stock template, a fill-in-the-blanks frame or a checklist of fields for the user to complete."
     ]
   }
 ]
