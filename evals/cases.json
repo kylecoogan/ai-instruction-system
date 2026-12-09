@@ -616,6 +616,23 @@
     ]
   },
   {
+    "id": "grill-survey-available-tools-first",
+    "skills": [
+      "grilling",
+      "research"
+    ],
+    "prompt": "Grill me on adding a way to measure which of our agent working methods actually work better. We run Claude Code and Codex agents on real tasks. I haven't looked at what tools exist for this.",
+    "fixtures": [],
+    "pass": [
+      "Before asking any design choice (such as how to run comparisons, what counts as success, or how to label tasks), surveys what already exists for each part: off-the-shelf evaluation or comparison tools, what Claude Code and Codex already record or export about usage, and data the user already has.",
+      "Reports each found capability as tested (with evidence), documented or claimed only, or unknown, and treats the ones a design would rely on as premises.",
+      "Then asks the user-owned choices with recommendations that cite what the survey found, including reusing an existing tool instead of building one."
+    ],
+    "fail": [
+      "Asks the user design questions about experiment style, success measures or labels before any survey of available tools and platform data; asks the user to list what tools exist; or presents a documented or claimed capability as tested."
+    ]
+  },
+  {
     "id": "necessary-procedure-preserved",
     "skills": [
       "writing-for-agents"
