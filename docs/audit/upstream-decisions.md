@@ -4,6 +4,8 @@ This maintenance review compares the [Pocock source tree](https://github.com/mat
 
 The Git comparison covered 117 files under the 40 locked skill directories, two companion guides and the license. Of 93 destination mappings at the audited revision, 58 were byte-identical and 35 had changed text. The other 27 records were exclusions. The comparisons below examine triggers, methods, inputs, thresholds, permissions, outputs and evidence. Matching bytes establishes source identity. Behavior on an applicable task requires a separate trial.
 
+The following rows record the historical migration decisions, not a live runtime specification. The later [proposed ADR 0007](../adr/0007-explicit-instructional-semantics.md) revisits the mandatory whole-frontier interview algorithm without changing the original source review.
+
 ## Boundary decisions
 
 | Caller need | Why the capability boundary survived the deletion test |

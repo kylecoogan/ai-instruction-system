@@ -71,7 +71,7 @@ Count matching ledger entries before and after each fix, and the days from each 
 
 ### 5. Share
 
-When a lesson applies beyond this project, route it to a maintenance agent working on the instruction repository with [integrate-instructions](../integrate-instructions/SKILL.md). Approved changes pass review and evaluation and reach future sessions through native distribution.
+When a lesson applies beyond this project, route it to a maintenance agent working on the instruction repository with [integrate-instructions](../integrate-instructions/SKILL.md). Where applicable existing authorized project-memory or handoff records exist, you must check them for retained instructional Catalog proposals and include the relevant generalizable ones in Share. You may reuse their prior assessment; you need not search unrelated records. Approved changes pass review and evaluation and reach future sessions through native distribution.
 
 ## Where to look
 
