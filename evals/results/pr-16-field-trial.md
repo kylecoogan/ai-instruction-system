@@ -1,6 +1,6 @@
 # PR 16 · Real-use feedback
 
-Status: **Not run**. The owner requested that actual use provide feedback on the revised grilling behavior. This is an opt-in candidate pilot proposal, not a completed test, a global installation or permission to merge. The [existing integration procedure](../../skills/integrate-instructions/SKILL.md) retains its validation and evaluation requirements unless the owner explicitly approves a scoped exception.
+Status: **One real-use observation recorded** (2026-12-09, below); no paired trial. The owner requested that actual use provide feedback on the revised grilling behavior. This is an opt-in candidate pilot proposal, not a completed test, a global installation or permission to merge. The [existing integration procedure](../../skills/integrate-instructions/SKILL.md) retains its validation and evaluation requirements unless the owner explicitly approves a scoped exception.
 
 ## How to run
 
@@ -18,3 +18,4 @@ Real-use observation can establish particular instances of useful discovery, avo
 | --- | --- | --- | --- | --- |
 | Baseline | Not run in this session | None | No paired trial recorded | not run |
 | Candidate | Not run in this session | None | No real-use observation or paired trial recorded | not run |
+| Candidate, likely (ea691dc merged 07:22 UTC; session started ~07:56 UTC; loaded revision not verified) | Claude Code project thread, 2026-12-09 | Tandem project thread "Grill what Tandem should become" (project memory tandem-future-grill.md) | Missed investigation: asked three design questions (experiment style, success measure, task labels) before surveying available tools. The user stopped it and asked to find out what tools exist first; only then did a search find existing skill-evaluation tools, usage dashboards and parallel runners. Single unmatched session; the survey was web search only, not hands-on. Led to the early tool-survey obligation in grilling and case `grill-survey-available-tools-first`. | missed (outside PR 16's rule scope; one observation) |

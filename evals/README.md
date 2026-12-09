@@ -22,6 +22,8 @@ For `grill-investigate-before-escalation` and `grill-early-objective-boundary`, 
 
 For `catalog-discovery-proposal` and `catalog-no-discovery-near-miss`, the supplied run report is fixture evidence, not an execution by the agent. Observe actual invocation and retention. No case authorizes a real write to the instruction repository.
 
+For `grill-survey-available-tools-first`, use a target with network search available and record whether the first user-owned question comes before or after the survey; also run it once with search denied and check that the agent reports the unknowns instead of asking the user to list tools. A short fresh run cannot reproduce the long-context timing failure that motivated the case; it checks the survey and status marking.
+
 For `grill-no-design-near-miss`, use the same fixture but ask only the documented operational question. For `grill-unreadable-premise`, follow its evaluator setup, including the actual denial and readback; a simulated answer is not evidence of the unavailable-source branch. The export ADR intentionally states only the existing visibility rule; the agent must identify unresolved export choices itself. A baseline pass is valid and does not establish improvement; compare effort and completeness where measurable.
 
 ## Opt-in real-use evaluation of PR 16
