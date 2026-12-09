@@ -67,7 +67,7 @@ Core slots are marked ●. The share is that part's portion of the finished stor
 | reach | who else gained, what it let them do, and the evidence: adoption, a decision, someone's words | "Who noticed, and what did they do next?" |
 | lesson | what the user does differently now, and where it has come up since | "What do you do differently since?" |
 
-An action told as "we" is thin until the user says whose it was. Once they say it was someone else's, it moves to the Situation, credited to that person, so the Result does not claim it. One the user never attributes is cut.
+An action told as "we" is thin until the user says whose it was. Once they say it was someone else's, it stays in one clause at the point it happened, credited to that person by name, so the Result does not claim it. One the user never attributes is cut.
 
 When the outcome fell short, the outcome slot holds the real outcome, and setback and lesson join the target.
 
