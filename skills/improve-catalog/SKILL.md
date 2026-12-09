@@ -1,20 +1,16 @@
 ---
 name: improve-catalog
-description: Evaluate and preserve relevant possibilities newly encountered outside an applicable illustrative Catalog without increasing its instructional authority.
+description: Preserve relevant unrepresented possibilities for an instructional Catalog. Use when such a discovery occurs during ordinary work or a caller requests a Catalog assessment.
 ---
 
 # Catalog improvement
 
-Your objective is to expand reusable awareness of relevant possibilities without accumulating redundant knowledge, avoidable context cost or unnecessary restrictions.
+Your objective is to expand future agents' awareness without increasing a Catalog's prescriptive authority or interrupting useful work.
 
-Whenever you discover or use a relevant possibility not represented in an applicable instructional Catalog, you are required to assess it for integration. You are not required to search for opportunities or reread catalogs after every action. You may batch assessments and defer integration to avoid disrupting the primary task, provided worthwhile discoveries are retained.
+You are required to assess each relevant unrepresented possibility encountered while using an instructional Catalog. You may capture candidates during execution and assess them together at the next suitable task boundary. An already represented or assessed possibility does not trigger another assessment unless new evidence changes it. You are not required to search for omissions, reread unrelated catalogs, or invoke this skill when no relevant Catalog discovery occurred.
 
-You are required to evaluate a proposed addition for relevance to the Catalog's purpose, meaningful distinctness from existing entries, descriptive accuracy, reusable value, discoverability and context cost. You may consider other relevant dimensions. You are not required to establish that a possibility is superior or was successfully executed before adding it as a neutral illustration; you are required to distinguish untested ideas from observations when recording evidence.
+You are responsible for determining whether the proposed entry meaningfully expands the Catalog's purpose, considering descriptive accuracy, distinctness, reusable value and context cost. A concise neutral entry may describe an untested possibility. You must separate that description from any observed result or claim of effectiveness.
 
-You are responsible for deciding the appropriate canonical location and disclosure depth. You may add a concise neutral entry for a distinct possibility, consolidate redundant entries, retain explanatory mechanisms in a reference or retain attributable results and limitations as evidence. These are illustrative possibilities, not an exhaustive procedure.
+For a worthwhile discovery, you are required to retain an actionable proposal identifying the Catalog owner and location, the proposed wording or other knowledge destination, relevant source or observation, and any unresolved limitations. You may use an existing authorized project-memory or handoff record in the target repository; if no authorized durable destination exists, you are required to include the proposal in your report and disclose the retention limitation. An explicitly stateless request permits only in-conversation retention. You must not invent a retention destination or create a new project process to save the proposal.
 
-When a discovery warrants preservation, you are required to integrate it if authorized, or retain an actionable proposal through an available authorized durable mechanism otherwise. You are required to preserve the target Catalog's owner, scope, non-exhaustiveness and nonbinding semantics. You must not convert inclusion into an endorsement, ranking or mandatory method. You must support effectiveness claims with corresponding evidence.
-
-You are required to follow [integrate-instructions](../integrate-instructions/SKILL.md) before modifying the canonical instruction library. You must obtain any separately required approval before altering obligations, procedures, restrictions or decision authority. You must not modify the target project or canonical library merely because an opportunity was found. If no authorized durable destination is available, you are required to report the actionable proposal and the retention limitation rather than claim it was saved.
-
-You are not required to assess the same already assessed discovery again merely because it appears in an improvement prompt or a proposal; you are required to reassess it when new relevant evidence materially changes the assessment.
+You are required to hand off generalizable proposals to the instruction-library maintainer through [integrate-instructions](../integrate-instructions/SKILL.md) when authorized; a later Retro may share the same retained proposal. This skill assesses and preserves discoveries; it does not edit canonical instructions, publish a ticket, implement a safeguard, or authorize a change. You are responsible for ending the assessment with a disposition: retain for integration, consolidate with existing knowledge, or discard as not useful, with a concise reason.

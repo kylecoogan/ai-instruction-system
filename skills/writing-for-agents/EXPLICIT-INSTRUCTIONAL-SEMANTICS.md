@@ -4,11 +4,11 @@ Your objective is to design instructions that enable agents to achieve their und
 
 ## Declarative instructions
 
-When authoring, modifying or evaluating instructions, you are required to make the receiving agent's intended objectives, responsibilities, obligations, permissions, prohibitions and discretion explicit in clear, direct declarative statements. You are required to state material scope, conditions, dependencies, exceptions and authority rather than leave them to inference from an enumeration or its presentation. You are required to communicate the underlying purpose wherever it would materially improve adaptation or generalization.
+You are required to communicate the underlying purpose where it materially improves adaptation or generalization, and to make material scope, conditions, dependencies, exceptions and instructional authority explicit. You may use [instructional labels](../../SYSTEM_PROMPT.md#instructional-vocabulary) and [additional definitions](INSTRUCTIONAL-VOCABULARY.md) where ordinary language would be less precise or efficient. You may establish a shared declaration for multiple statements whose scope is unambiguous.
 
-You may use the shared instructional vocabulary when its definitions communicate complex or recurring semantics more efficiently than ordinary language. You may establish a declaration for multiple statements or collections when its scope is unambiguous. You are not required to label every statement, repeat definitions or adopt a fixed sentence template. If a collection's completeness, required consideration, ordering or permitted supplementation could materially change behavior, you are required to establish those properties explicitly.
+When preparing independently retrieved instructions or delegated prompts, you are responsible for ensuring the recipient can interpret designated labels: the recipient may receive the applicable definition, an accessible canonical pointer, or the equivalent plain-language meaning. If a required source is inaccessible and its meaning cannot be established from authorized information, you are required to disclose the gap rather than invent authority. You must not silently reinterpret existing obligations while clarifying their meaning.
 
-You are required to ensure that agents receiving independently retrieved content or dynamically generated instructions have access to the relevant definitions. If the standing vocabulary is absent, you are required to retrieve [the canonical definitions](../../SYSTEM_PROMPT.md#instructional-vocabulary) where accessible or communicate the intended semantics directly in plain language; you must disclose an inaccessible required source and must not guess its authority. You must not silently reinterpret legacy instructions or modify established obligations while clarifying their semantics.
+An instruction is ready for review when a reader can identify its intended outcome, applicable obligations, boundaries and discretion, and materially different interpretations of those obligations have been resolved or explicitly identified as open. For a change to a restriction, you are required to identify the objective served and the behavior that must remain protected.
 
 ## Objective-driven methodological autonomy
 
@@ -38,9 +38,9 @@ You may use the following Catalog to identify potential knowledge components: co
 
 You are required to keep descriptive knowledge, empirical evidence and instructional authority distinct. You are required to make relevant knowledge independently retrievable without imposing unnecessary prerequisite retrieval or a mandatory traversal of disclosure levels. You are encouraged to expose compact awareness before deeper detail where that improves discovery. You may retrieve deeper knowledge directly when it would improve reasoning or execution, and you may research beyond the available library. You must not require redundant retrieval unless it serves a separately justified objective. You are required to preserve the existing required retrieval and native invocation boundaries.
 
-## Illustrations
+## Examples
 
-You may use these Illustrations to understand the difference between ambiguous or unnecessarily prescriptive guidance and explicit, objective-driven guidance; you are not required to reproduce their wording.
+You may use these illustrative, nonbinding examples to understand the difference between ambiguous or unnecessarily prescriptive guidance and explicit, objective-driven guidance; you are not required to reproduce their wording.
 
 - Ambiguous: "Consider performance, scalability and maintainability." Explicit: "Your objective is to evaluate the architecture against relevant quality attributes. You may use this Catalog to expand awareness: performance, scalability, maintainability, reliability, security and interoperability."
 - Prescriptive without justification: "Investigate the source code, documentation and tests." Objective-driven: "You are required to obtain sufficient reliable evidence to resolve the uncertainty. You may use this Catalog to expand awareness: source inspection, documentation, existing tests, experiments, traces and independent investigation."
