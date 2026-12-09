@@ -4,4 +4,4 @@ turn_export = "data/turns.jsonl"
 
 [beacon]
 mode = "hosted"
-account_feed = "unverified"
+account_feed_path = ""

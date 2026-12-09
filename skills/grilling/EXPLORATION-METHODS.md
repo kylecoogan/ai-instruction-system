@@ -1,6 +1,6 @@
 # Exploration methods
 
-These Catalogs supplement the [grilling objective and obligations](SKILL.md). You may retrieve any relevant section directly, combine methods across sections, use unlisted methods, or skip this reference. The headings organize knowledge, not action types or an execution hierarchy. These possibilities neither authorize a write nor replace required peer procedures. Consult applicable existing owners for detailed procedures and evidence requirements.
+These Catalogs supplement the [grilling objective and obligations](SKILL.md). You may retrieve any relevant section directly, combine methods across sections, use unlisted methods, or skip this reference. The headings organize knowledge, not action types or an execution hierarchy. These possibilities neither authorize a write nor replace required peer procedures. You may consult the applicable existing owners for deeper procedural knowledge; required peer procedures remain binding.
 
 ## Framing and conceptual development
 

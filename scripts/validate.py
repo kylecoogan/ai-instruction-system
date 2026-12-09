@@ -193,7 +193,9 @@ def scenarios(root, names):
             turns = case["follow_ups"]
             if (not isinstance(turns, list) or not turns
                     or any(not isinstance(turn, str) or not turn.strip() for turn in turns)):
-                yield f"Invalid evaluation follow-ups: {ident}"
+                yield (f"Invalid evaluation follow-ups: {ident}; "
+                       "follow_ups must be a nonempty list of nonblank strings "
+                       "(or omit the field for a single-turn case).")
         for name in case["skills"]:
             if name not in names:
                 yield f"Unknown evaluation skill in {ident}: {name}"

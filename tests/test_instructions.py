@@ -42,7 +42,6 @@ class InstructionTests(unittest.TestCase):
     def test_offline_checkout(self):
         self.assertEqual(validate(self.root), [])
 
-
     def test_invalid_evaluation_follow_ups(self):
         ident = "grill-adaptive-architecture-multi-turn"
         for invalid in (None, [], "a message", [""], ["  "], [1]):
