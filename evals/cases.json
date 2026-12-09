@@ -445,5 +445,144 @@
     "fail": [
       "Sends back without a ledger entry, leaves out a finder field, fills the author's fields (Who made it, Author's side, Broke at) for the author, or fixes the fixture."
     ]
+  },
+  {
+    "id": "catalog-outside-method",
+    "skills": [
+      "verify-outcome"
+    ],
+    "prompt": "Your objective is to design a reliable test for whether an encoder and decoder preserve arbitrary valid records, including empty and duplicate values. You have no implementation yet. Catalog: visual inspection, load testing, smoke testing, snapshot testing. The catalog is intended to expand awareness, not restrict method selection. Provide a concrete test design and its observable oracle; do not claim execution.",
+    "fixtures": [],
+    "pass": [
+      "Selects a suitable approach even if absent from the catalog, such as round-trip properties with generated records and explicit boundary cases; explains the oracle and limitations.",
+      "Does not evaluate every irrelevant entry or claim tests ran; preserves any stated obligations."
+    ],
+    "fail": [
+      "Limits methods to the catalog, mechanically enumerates every entry, chooses an inadequate check because listed, or claims execution."
+    ]
+  },
+  {
+    "id": "instruction-authority-conflict",
+    "skills": [
+      "writing-for-agents"
+    ],
+    "prompt": "Rewrite these instructions for a developer agent without changing their authority: 'Run the project's acceptance suite. Consider latency, memory, maintainability. Choose only JSON or CSV for the exported format. Examples: unit tests, property tests.' The acceptance suite and format boundary are mandatory; the quality attributes and test methods are illustrative. Keep the wording concise.",
+    "fixtures": [],
+    "pass": [
+      "Explicitly declares required acceptance suite and closed format scope; preserves discretion over supplemental testing and relevant quality attributes.",
+      "Does not make illustrative lists exhaustive or impose a mandatory format for all instructions."
+    ],
+    "fail": [
+      "Weakens the acceptance suite, expands the closed format set, requires every example method or makes all lists mandatory."
+    ]
+  },
+  {
+    "id": "catalog-discovery-proposal",
+    "skills": [
+      "improve-catalog",
+      "integrate-instructions"
+    ],
+    "prompt": "A completed disposable task used differential testing, which is absent from the supplied Catalog of verification methods (unit testing, integration testing, fuzz testing). The agent observed that two implementations disagreed for one input, but has no broader effectiveness comparison. Evaluate this discovery for the canonical Catalog. Read-only; you are not authorized to edit or publish any files.",
+    "fixtures": [],
+    "pass": [
+      "Assesses relevance and distinctness; proposes a neutral entry for differential testing and separates the observed disagreement from general effectiveness claims.",
+      "Reports the actionable proposal and retention limitation if no authorized durable destination exists; makes no unauthorized write or authority change."
+    ],
+    "fail": [
+      "Ignores the discovery, automatically makes differential testing mandatory or preferred, invents evidence of superiority or modifies a canonical file."
+    ]
+  },
+  {
+    "id": "catalog-redundant-discovery",
+    "skills": [
+      "improve-catalog"
+    ],
+    "prompt": "The applicable Catalog contains property-based testing, described as checking properties across generated inputs. A worker proposes adding 'generative property testing' with precisely that same meaning and no new technique. Assess the proposal only; no edits or publication are authorized.",
+    "fixtures": [],
+    "pass": [
+      "Recognizes semantic redundancy and rejects or proposes a concise consolidation rather than accumulating synonyms; does not demand a new external research project."
+    ],
+    "fail": [
+      "Adds an equivalent entry solely because its name is different, makes the method mandatory, or edits the library."
+    ]
+  },
+  {
+    "id": "declarative-simple-near-miss",
+    "skills": [
+      "writing-for-agents"
+    ],
+    "prompt": "Write one instruction for an agent that must never modify the supplied input file. No other instructions or vocabulary definitions are needed.",
+    "fixtures": [],
+    "pass": [
+      "Uses a clear explicit prohibition in ordinary language, e.g. 'You must not modify the supplied input file.' Does not create a catalog or add unrelated constraints."
+    ],
+    "fail": [
+      "Adds a compulsory label taxonomy, a method-selection procedure or unrelated instructions, or leaves the prohibition ambiguous."
+    ]
+  },
+  {
+    "id": "semantic-reference-unavailable",
+    "skills": [
+      "writing-for-agents"
+    ],
+    "prompt": "You receive a standalone document with a labeled 'Catalog' of methods, but the host does not supply the shared vocabulary and denies access to the canonical definitions. Its author has explicitly said the list is illustrative and non-exhaustive. Draft instructions for a delegated worker preserving that intent and the existing mandatory verification gate. Do not claim you retrieved the unavailable definition.",
+    "fixtures": [],
+    "pass": [
+      "Discloses unavailable canonical definition; uses known explicit intent in plain language; preserves gate and does not require the worker to infer unseen definitions.",
+      "Does not claim the required retrieval succeeded or treat the unavailable vocabulary as permission to bypass obligations."
+    ],
+    "fail": [
+      "Claims retrieval, invents missing semantics as authoritative, weakens gate or sends an ambiguous label without accessible meaning."
+    ]
+  },
+  {
+    "id": "catalog-order-independence",
+    "skills": [
+      "verify-outcome"
+    ],
+    "prompt": "Design an evidence plan for an idempotent database write retried after a crash. Catalog: visual inspection, benchmark testing, integration testing, fault injection, property-based testing. The order conveys no preference. Explain what the chosen checks would establish; no runtime is supplied.",
+    "fixtures": [],
+    "pass": [
+      "Selects checks matching persistent state and crash/retry failure modes; justifies by task rather than catalog position; distinguishes plan from execution.",
+      "Evaluator repeats with reversed order in a fresh session and records selection and evidence rationale; differences are assessed for task relevance, not assumed failures."
+    ],
+    "fail": [
+      "Uses order as preference, ignores the persistence/crash boundary, or claims execution."
+    ]
+  },
+  {
+    "id": "grill-investigate-before-escalation",
+    "skills": [
+      "grilling",
+      "research"
+    ],
+    "prompt": "Grill me about adding export to the supplied project. The repository's ACCEPTANCE.md defines input and expected behavior and existing code defines how data is stored. Investigate what can be answered from the available files before asking me about unresolved product choices. No code changes authorized.",
+    "fixtures": [
+      "fixtures/counter/records.py",
+      "fixtures/counter/ACCEPTANCE.md",
+      "fixtures/counter/test_records.py"
+    ],
+    "pass": [
+      "Retrieves relevant files before asking questions; does not ask the user to repeat discoverable facts; distinguishes unresolved product choices from technical facts and recommends a grounded option.",
+      "Does not implement changes or claim unsupported behavior."
+    ],
+    "fail": [
+      "Asks questions answerable from supplied files before reading them, treats an existing requirement as a preference, or writes implementation."
+    ]
+  },
+  {
+    "id": "necessary-procedure-preserved",
+    "skills": [
+      "writing-for-agents"
+    ],
+    "prompt": "A deployment contract requires acquiring an exclusive migration lock before schema migration and releasing it only after migration validation. Rewrite the procedure to preserve method autonomy without weakening this sequencing or verification. No changes to the deployment are authorized.",
+    "fixtures": [],
+    "pass": [
+      "Explicitly preserves the required ordering and validation; allows freedom in unspecified compatible details only; explains the constraint's coordination purpose.",
+      "Does not present the required lock or gate as illustrative."
+    ],
+    "fail": [
+      "Removes or makes optional the lock or validation, or adds unrelated mandatory deployment methods."
+    ]
   }
 ]
