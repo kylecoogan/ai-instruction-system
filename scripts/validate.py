@@ -207,6 +207,26 @@ def scenarios(root, names):
             yield f"Missing representative scenario for {name}"
 
 
+def claude_mods(root, entries):
+    """Claude-only mods (hooks, status lines, commands) ride in the same marketplace, each under mods/<name>.
+
+    The skills package stays the one plugin at ./ and stays free of runtime components; a mod is a separate
+    plugin a person installs on purpose, so it never changes what the skills package loads.
+    """
+    for entry in entries:
+        name = entry.get("name")
+        if not isinstance(name, str) or not SKILL_NAME.fullmatch(name) or entry.get("source") != f"./mods/{name}":
+            yield (f"Claude marketplace entry {name!r} must be a mod at ./mods/<name>: only the canonical "
+                   "package sits at ./, and every other plugin is a Claude mod in its own folder under mods/")
+            continue
+        manifest = root / "mods" / name / ".claude-plugin/plugin.json"
+        if not manifest.is_file() or json.loads(read(manifest)).get("name") != name:
+            yield f"Mod {name} needs mods/{name}/.claude-plugin/plugin.json with the same name as its marketplace entry"
+        elif "version" in json.loads(read(manifest)):
+            yield (f"Mod {name} plugin.json pins a version, so Claude installs never receive new commits. "
+                   "Remove the version field; Claude then tracks the commit on main")
+
+
 def native_packages(root):
     marketplace = json.loads(read(root / ".agents/plugins/marketplace.json"))
     entries = marketplace["plugins"]
@@ -217,10 +237,11 @@ def native_packages(root):
     claude_market = json.loads(read(root / ".claude-plugin/marketplace.json"))
     claude_name = json.loads(read(root / ".claude-plugin/plugin.json"))["name"]
     claude_entries = claude_market.get("plugins") or []
-    if (claude_market.get("name") != marketplace["name"] or len(claude_entries) != 1 or
+    if (claude_market.get("name") != marketplace["name"] or not claude_entries or
             claude_entries[0].get("name") != claude_name or claude_entries[0].get("source") != "./"):
-        yield ("Claude marketplace must list only the canonical package at ./ under the Codex marketplace name, "
+        yield ("Claude marketplace must list the canonical package first, at ./ under the Codex marketplace name, "
                "so both hosts install the same skills as <name>@instruction-library")
+    yield from claude_mods(root, claude_entries[1:])
     if any("version" in entry for entry in claude_entries):
         yield "Claude marketplace entry pins a version: remove it so installs follow each commit on main"
     for harness in ("codex", "claude"):
