@@ -39,6 +39,8 @@ Codex cloud tasks use the plugins on your ChatGPT account. Whether a private rep
 
 ### Check that an agent can use them
 
+To check one machine, run `python scripts/skill_check.py <name>` (or `--all`, `--json`) from a checkout. It lists every installed copy of the skill for Claude and Codex, compares the copies of `ai-instruction-system` with GitHub main, names other plugins or personal skills of the same name, and prints the Skill tool name and a proof line: the first line of the skill's body that is not a heading. It exits 1 when the copy is missing or stale or another skill shares its name. It shows the skill is available, not that an agent loaded it: for that, ask the agent to quote the proof line.
+
 In a fresh session in each place, ask the agent to list its `ai-instruction-system` skills and to open `skills/verify-outcome/references/methods.md` from the plugin. Record the host and version, what it listed and whether the file opened.
 
 ## Standing instructions and project context
