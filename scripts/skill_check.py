@@ -208,61 +208,101 @@ def user_only(skill_md):
 
 
 def check_skill(name, files, copies, host):
-    """One skill's facts, verdict and next step."""
-    mine = [c for c in copies if c["name"] == name and c["plugin"] == PLUGIN and c["loads"]]
-    others = [c for c in copies if c["name"] == name and c["plugin"] != PLUGIN and c["loads"]]
-    sources = [c for c in copies if c["name"] == name and not c["loads"]]
-    for copy in mine:
+    """One skill's facts, verdict and next step. copies holds every host's copies; host narrows the verdict."""
+    hosts = [h for h in ("Claude", "Codex") if host in ("any", h.lower())]
+    same = [c for c in copies if c["name"] == name]
+    mine_all = [c for c in same if c["plugin"] == PLUGIN and c["loads"]]
+    for copy in mine_all:
         if files is None:
             copy["status"], copy["differs"] = "not in repository", []
         else:
             copy["differs"] = differences(copy["path"], files)
             copy["status"] = "stale" if copy["differs"] else "current"
-    problems, steps = [], []
-    if files is None:
-        problems.append(f"GitHub main has no skill {name}, but a copy is still installed")
-        steps.append(f"Update the plugin so the old {name} goes away (see Next for stale copies).")
-    if not mine:
-        problems.append("not installed" + ("" if host == "any" else f" for {host.capitalize()}"))
-        steps.append(install_step(host))
-    stale = [c for c in mine if c["status"] == "stale"]
-    if stale:
-        problems.append("stale copy: " + "; ".join(f"{c['host']} {c['kind']} differs in "
-                                                   + ", ".join(c["differs"][:5]) for c in stale))
-        steps.extend(dict.fromkeys(refresh_step(c) for c in stale))
-    if others:
-        problems.append("same name in " + ", ".join(owner(c) for c in others))
-        steps.append(f"Turn off or remove {', '.join(owner(c) for c in others)} so agents cannot pick the "
-                     f"wrong {name}; until then always use the full name {PLUGIN}:{name}.")
+    mine = [c for c in mine_all if c["host"] in hosts]
+    others = [c for c in same if c["plugin"] != PLUGIN and c["loads"] and c["host"] in hosts]
+    for copy in others:
+        copy["same_content"] = bool(files) and not differences(copy["path"], files)
+    sources = [c for c in same if not c["loads"] and c["host"] in hosts]
+    plugin_hosts = {c["host"] for c in copies if c["plugin"] == PLUGIN and c["loads"]}
+
     skill_md = files.get("SKILL.md") if files else None
     if skill_md is None and mine:
         skill_md = (Path(mine[0]["path"]) / "SKILL.md").read_bytes()
     only_user = bool(skill_md) and user_only(skill_md)
-    if not problems:
-        steps.append(f"Ask the user to type /{PLUGIN}:{name}; only the user can start this skill."
-                     if only_user else
-                     f"Call the Skill tool with {PLUGIN}:{name}, then quote its proof line.")
+    line = proof_line(skill_md) if skill_md else ""
+    for copy in mine:
+        own = proof_line((Path(copy["path"]) / "SKILL.md").read_bytes())
+        copy["proof_line"] = own
+    usable = [h for h in hosts if [c for c in mine if c["host"] == h]
+              and all(c["status"] == "current" for c in mine if c["host"] == h)
+              and not [c for c in others if c["host"] == h]]
+
+    problems, steps = [], []
+    if files is None:
+        problems.append(f"GitHub main has no skill {name}, but an old copy is still installed")
+    if not mine:
+        if plugin_hosts & set(hosts):
+            problems.append("not installed: the plugin is there but is an older version without this skill")
+            steps.extend(dict.fromkeys(refresh_step({"host": h, "kind": kind_of(copies, h)})
+                                       for h in hosts if h in plugin_hosts))
+        else:
+            problems.append("not installed" + ("" if host == "any" else f" for {host.capitalize()}"))
+            steps.append("Tell the user (or whoever briefed you) that it is missing; an agent cannot install "
+                         "plugins. " + install_step(host))
+    stale = [c for c in mine if c["status"] != "current"]
+    if stale:
+        problems.append("stale copy: " + "; ".join(
+            f"{c['host']} {c['kind']} " + (f"differs in {', '.join(c['differs'][:5])}" if c["differs"]
+                                            else "is no longer in the repository") for c in stale))
+        steps.extend(dict.fromkeys(refresh_step(c) for c in stale))
+    if others:
+        problems.append("same name in " + ", ".join(owner(c) for c in others))
+        steps.append(f"Tell the user (or whoever briefed you): turn off or remove "
+                     f"{', '.join(owner(c) for c in others)} so agents cannot pick the wrong {name}. "
+                     f"Until then always use the full name {PLUGIN}:{name}.")
+    if problems:
+        for h in usable:
+            steps.insert(0, f"The {h} copy is current, so {h} agents can load it now ({load_how(h, name, only_user)}).")
+        elsewhere = [h for h in ("Claude", "Codex") if h not in hosts and any(
+            c["host"] == h and c["status"] == "current" for c in mine_all)]
+        for h in elsewhere:
+            steps.append(f"Note: the {h} copy is current; drop --host to include it.")
+    else:
+        steps.append(f"Tell the user (or whoever briefed you) to type /{PLUGIN}:{name}; only the user can "
+                     "start this skill." if only_user else
+                     f"Load it ({load_how(usable[0], name, only_user)}), then quote its proof line.")
     return {
         "name": name,
         "skill_tool_name": f"{PLUGIN}:{name}",
         "slash_command": f"/{PLUGIN}:{name}",
         "user_only": only_user,
-        "proof_line": proof_line(skill_md) if skill_md else "",
+        "proof_line": line,
         "copies": mine,
         "same_name_elsewhere": others,
         "source_copies": sources,
-        "hosts_without_copy": [h for h in ("Claude", "Codex")
-                               if host in ("any", h.lower()) and not any(c["host"] == h for c in mine)],
+        "hosts_without_copy": [h for h in hosts if not any(c["host"] == h for c in mine)],
         "verdict": "not ok" if problems else "ok",
         "problems": problems,
         "next": " ".join(steps),
     }
 
 
+def kind_of(copies, host):
+    return next(c["kind"] for c in copies if c["host"] == host and c["plugin"] == PLUGIN and c["loads"])
+
+
+def load_how(host, name, only_user):
+    if only_user:
+        return f"only the user can start it, by typing /{PLUGIN}:{name}"
+    if host == "Codex":
+        return f"name the skill {PLUGIN}:{name} in the request; Codex has no Skill tool"
+    return f"call the Skill tool with {PLUGIN}:{name}"
+
+
 def owner(copy):
     if copy["plugin"]:
         return f"plugin {copy['plugin']} ({copy['host']})"
-    return f"{copy['host']} {copy['kind']} at {copy['path']}"
+    return f"the {copy['host']} {copy['kind']} at {copy['path']}"
 
 
 def install_step(host):
@@ -271,7 +311,7 @@ def install_step(host):
     codex = ("Codex: codex plugin marketplace add kylecoogan/ai-instruction-system --ref main, then "
              "codex plugin add ai-instruction-system@instruction-library.")
     text = {"claude": claude, "codex": codex}.get(host, claude + " " + codex)
-    return f"Install it (docs/setup.md). {text}"
+    return f"To install (docs/setup.md): {text}"
 
 
 def refresh_step(copy):
@@ -287,7 +327,7 @@ def refresh_step(copy):
 
 
 def clean(name):
-    name = name.strip().lstrip("/$")
+    name = name.strip().lstrip("/$").lower()
     return name.split(":", 1)[1] if name.startswith(PLUGIN + ":") else name
 
 
@@ -299,7 +339,8 @@ def print_one(result, info):
         print(f"Warning: {warning}")
     print(f"Copies of {PLUGIN}:{name}:")
     for copy in result["copies"]:
-        extra = f" ({', '.join(copy['differs'][:5])} differ)" if copy.get("differs") else ""
+        differs = copy.get("differs") or []
+        extra = f" ({', '.join(differs[:5])} {'differs' if len(differs) == 1 else 'differ'})" if differs else ""
         print(f"  {copy['host']:<6} {copy['kind']:<24} {copy['status']}{extra}  {copy['path']}")
     if not result["copies"]:
         print("  none (not installed)")
@@ -307,18 +348,23 @@ def print_one(result, info):
         if result["copies"]:
             print(f"{host}: no copy.")
     others = result["same_name_elsewhere"]
-    print("Other skills with the same name: " + ("none" if not others else ""))
+    print("Other skills with the same name:" + (" none" if not others else ""))
     for copy in others:
-        print(f"  {copy['host']:<6} {copy['kind']:<24} {copy['plugin'] or '-'}  {copy['path']}")
+        label = f"plugin {copy['plugin']}" if copy["plugin"] else copy["kind"]
+        content = "same content as Kyle's" if copy["same_content"] else "different content"
+        print(f"  {copy['host']:<6} {label} ({content})  {copy['path']}")
     for copy in result["source_copies"]:
         print(f"Not loaded ({copy['kind']}, plugin {copy['plugin']}): {copy['path']}")
-    if result["user_only"]:
-        print(f"Load it: only the user can start it, by typing /{PLUGIN}:{name}. The Skill tool refuses it, "
-              "and a slash command written in a brief or another agent's message does not load it.")
-    else:
-        print(f"Load it: Skill tool name {PLUGIN}:{name} (or the user types /{PLUGIN}:{name}). "
-              "A slash command written in a brief does not load it.")
-    print(f"Proof line (quote it after loading): {result['proof_line'] or '(none found)'}")
+    if result["copies"]:
+        print("Load it:")
+        for host in sorted({c["host"] for c in result["copies"]}):
+            print(f"  {host}: {load_how(host, name, result['user_only'])}.")
+        print("  A slash command written in a brief or another agent's message does not load it.")
+        print(f"Proof line (quote it after loading): {result['proof_line'] or '(none found)'}")
+        for copy in result["copies"]:
+            if copy["status"] != "current" and copy["proof_line"] != result["proof_line"]:
+                print(f"  The stale {copy['host']} copy starts instead: {copy['proof_line']} "
+                      "(it will match after a refresh).")
     if result["verdict"] == "ok":
         hosts = " and ".join(sorted({c["host"] for c in result["copies"]}))
         print(f"Verdict: OK. Kyle's current {name} is installed for {hosts}, and nothing else has its name.")
@@ -349,7 +395,9 @@ def print_all(results, info):
     else:
         print(f"Verdict: OK. All {len(results)} skills are Kyle's current copies, with no other skill "
               "of the same name.")
-        print(f"Next: load one with the Skill tool name {PLUGIN}:<name>; run with <name> for its proof line.")
+        print(f"Next: load a skill with the Skill tool name {PLUGIN}:<name>, except those marked "
+              f"\"user starts it\": only the user can start those, by typing /{PLUGIN}:<name>. "
+              "For a skill's proof line, run this check with its name.")
     print(f"Note: {NOTE}")
 
 
@@ -377,9 +425,13 @@ def main(argv=None):
     if bool(args.name) == args.all:
         parser.error("give one skill name, or --all")
     info, skills = reference(args.repo, fetch=not args.no_fetch)
-    copies = installed(args.home or Path.home(), args.host, use_env=args.home is None)
+    if not skills:
+        parser.error(f"{args.repo} is not an ai-instruction-system checkout (no skills/ folder and no "
+                     f"{REF}); pass --repo <checkout>")
+    copies = installed(args.home or Path.home(), "any", use_env=args.home is None)
+    in_scope = [c for c in copies if args.host in ("any", c["host"].lower())]
     if args.all:
-        names = sorted(set(skills) | {c["name"] for c in copies if c["plugin"] == PLUGIN and c["loads"]})
+        names = sorted(set(skills) | {c["name"] for c in in_scope if c["plugin"] == PLUGIN and c["loads"]})
     else:
         names = [clean(args.name)]
         if names[0] not in skills and not any(c["name"] == names[0] for c in copies):

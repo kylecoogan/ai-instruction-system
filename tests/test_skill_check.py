@@ -4,7 +4,7 @@ import shutil
 import subprocess
 import tempfile
 import unittest
-from contextlib import redirect_stdout
+from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
 
 from scripts.skill_check import main
@@ -122,7 +122,9 @@ class SkillCheck(unittest.TestCase):
         self.assertEqual(code, 1, out)
         self.assertIn("not installed", out)
         self.assertIn("Next:", out)
-        self.assertIn("First proof line of grilling.", out, "the proof line still comes from the repository")
+        self.assertNotIn("First proof line of grilling.", out, "nothing to quote when nothing can be loaded")
+        self.assertNotIn("Load it", out)
+        self.assertIn("tell the user", out.lower(), "an agent cannot install plugins itself")
 
     def test_same_named_copy_from_another_plugin_fails_as_ambiguous(self):
         self.install(self.claude_synced())
@@ -153,6 +155,41 @@ class SkillCheck(unittest.TestCase):
         code, out = self.run_check("grilling", "--host", "claude")
         self.assertEqual(code, 1, out)
         self.assertIn("not installed", out)
+
+    def test_codex_copy_gets_codex_loading_advice_not_the_skill_tool(self):
+        self.install(self.codex_cache())
+        _, out = self.run_check("grilling")
+        self.assertIn("Codex: name the skill", out)
+        self.assertNotIn("Claude: call the Skill tool", out)
+
+    def test_one_host_stale_still_says_the_other_host_can_load_now(self):
+        self.install(self.claude_synced())
+        codex = self.codex_cache()
+        self.install(codex)
+        (codex / "grilling/SKILL.md").write_text(GRILLING.replace("First proof", "Old proof"), encoding="utf-8")
+        code, out = self.run_check("grilling")
+        self.assertEqual(code, 1, out)
+        self.assertIn("Claude copy is current", out)
+        self.assertIn("Old proof line of grilling.", out, "shows the stale copy's line so a mismatch is explained")
+
+    def test_host_filter_mentions_a_current_copy_for_the_other_host(self):
+        self.install(self.claude_synced())
+        code, out = self.run_check("grilling", "--host", "codex")
+        self.assertEqual(code, 1, out)
+        self.assertIn("Claude copy is current", out)
+
+    def test_plugin_installed_without_the_skill_says_update_not_install(self):
+        self.install(self.claude_synced(), names=("tdd",))
+        code, out = self.run_check("grilling")
+        self.assertEqual(code, 1, out)
+        self.assertIn("older version", out)
+        self.assertNotIn("Install it", out)
+
+    def test_folder_that_is_not_an_instruction_checkout_is_a_usage_error(self):
+        out = io.StringIO()
+        with redirect_stdout(out), self.assertRaises(SystemExit) as stop, redirect_stderr(io.StringIO()):
+            main(["grilling", "--home", str(self.home), "--repo", str(self.home), "--no-fetch"])
+        self.assertEqual(stop.exception.code, 2)
 
     def test_marketplace_source_copy_alone_is_not_an_install(self):
         self.install(self.plugin(self.home / ".claude/plugins/marketplaces/instruction-library"))
@@ -212,8 +249,9 @@ class SkillCheck(unittest.TestCase):
 
     def test_prefixed_name_is_accepted_and_unknown_name_suggests_a_close_one(self):
         self.install(self.claude_synced())
-        code, _ = self.run_check("/ai-instruction-system:grilling")
-        self.assertEqual(code, 0)
+        for spelling in ("/ai-instruction-system:grilling", "GRILLING", "$grilling"):
+            code, _ = self.run_check(spelling)
+            self.assertEqual(code, 0, spelling)
         code, out = self.run_check("grill")
         self.assertEqual(code, 1, out)
         self.assertIn("grilling", out)
