@@ -1,4 +1,5 @@
 import io
+import os
 import json
 import shutil
 import subprocess
@@ -96,7 +97,7 @@ class SkillCheck(unittest.TestCase):
         self.assertIn("Verdict: OK", out)
         self.assertIn("ai-instruction-system:grilling", out)
         self.assertIn("First proof line of grilling.", out)
-        self.assertIn("not that", out, "says it proves availability, not loading")
+        self.assertIn("not that any agent loaded it", out, "says it proves availability, not loading")
         self.assertIn("Next:", out)
 
     def test_stale_copy_fails_and_names_the_file_that_differs(self):
@@ -159,7 +160,7 @@ class SkillCheck(unittest.TestCase):
     def test_codex_copy_gets_codex_loading_advice_not_the_skill_tool(self):
         self.install(self.codex_cache())
         _, out = self.run_check("grilling")
-        self.assertIn("Codex: name the skill", out)
+        self.assertIn("Codex: open", out)
         self.assertNotIn("Claude: call the Skill tool", out)
 
     def test_one_host_stale_still_says_the_other_host_can_load_now(self):
@@ -190,6 +191,61 @@ class SkillCheck(unittest.TestCase):
         with redirect_stdout(out), self.assertRaises(SystemExit) as stop, redirect_stderr(io.StringIO()):
             main(["grilling", "--home", str(self.home), "--repo", str(self.home), "--no-fetch"])
         self.assertEqual(stop.exception.code, 2)
+
+    def test_duplicate_name_still_says_whether_this_agent_can_load_now(self):
+        self.install(self.claude_synced())
+        personal = self.home / ".claude/skills/grilling"
+        personal.mkdir(parents=True)
+        (personal / "SKILL.md").write_text("---\nname: grilling\ndescription: x\n---\nOther.\n", encoding="utf-8")
+        code, out = self.run_check("grilling", "--json")
+        self.assertEqual(code, 1, out)
+        self.assertEqual(json.loads(out)["skills"][0]["can_load_now"], ["Claude"])
+        _, out = self.run_check("grilling")
+        self.assertIn("Claude agents can load it now", out)
+
+    def test_codex_advice_points_at_the_file_to_open(self):
+        skills = self.codex_cache()
+        self.install(skills)
+        _, out = self.run_check("grilling")
+        self.assertIn(str(skills / "grilling" / "SKILL.md"), out)
+
+    def test_removed_skill_gets_no_load_advice(self):
+        skills = self.claude_synced()
+        self.install(skills)
+        shutil.copytree(skills / "tdd", skills / "old-skill")
+        code, out = self.run_check("old-skill")
+        self.assertEqual(code, 1, out)
+        self.assertNotIn("Load it", out)
+
+    def test_byte_order_mark_is_not_stale_and_an_extra_file_is_named_extra(self):
+        skills = self.claude_synced()
+        self.install(skills)
+        path = skills / "grilling/SKILL.md"
+        path.write_bytes(b"\xef\xbb\xbf" + path.read_bytes())
+        self.assertEqual(self.run_check("grilling")[0], 0)
+        (skills / "grilling/notes.txt").write_text("x", encoding="utf-8")
+        code, out = self.run_check("grilling")
+        self.assertEqual(code, 1, out)
+        self.assertIn("notes.txt (extra)", out)
+
+    def test_an_older_cache_folder_beside_a_newer_one_is_not_judged(self):
+        old = self.plugin(self.home / ".codex/plugins/cache/instruction-library/ai-instruction-system/0.9.0",
+                          manifest=".codex-plugin")
+        self.install(old)
+        (old / "grilling/SKILL.md").write_text("old", encoding="utf-8")
+        new = self.codex_cache()
+        self.install(new)
+        stamp = (old.parent).stat().st_mtime - 100
+        os.utime(old.parent, (stamp, stamp))
+        code, out = self.run_check("grilling")
+        self.assertEqual(code, 0, out)
+        self.assertIn("0.9.0", out, "the old folder is still listed, as not loaded")
+
+    def test_checkout_of_another_repository_is_warned(self):
+        git(self.repo, "remote", "set-url", "origin", "https://github.com/someone/fork.git")
+        self.install(self.claude_synced())
+        _, out = self.run_check("grilling")
+        self.assertIn("not kylecoogan/ai-instruction-system", out)
 
     def test_marketplace_source_copy_alone_is_not_an_install(self):
         self.install(self.plugin(self.home / ".claude/plugins/marketplaces/instruction-library"))
@@ -249,7 +305,8 @@ class SkillCheck(unittest.TestCase):
 
     def test_prefixed_name_is_accepted_and_unknown_name_suggests_a_close_one(self):
         self.install(self.claude_synced())
-        for spelling in ("/ai-instruction-system:grilling", "GRILLING", "$grilling"):
+        for spelling in ("/ai-instruction-system:grilling", "GRILLING", "$grilling", "skills/grilling",
+                         "ai-instruction-system/grilling", "skills/grilling/SKILL.md"):
             code, _ = self.run_check(spelling)
             self.assertEqual(code, 0, spelling)
         code, out = self.run_check("grill")

@@ -27,7 +27,8 @@ REF = "origin/main"
 SKIP_DIRS = {".git", "node_modules", "__pycache__"}
 FRONT = re.compile(r"\A---\r?\n(.*?)\r?\n---\r?\n(.*)\Z", re.S)
 NOTE = ("This proves the skill is available on this machine, not that any agent loaded it. "
-        "To check an agent, ask it to quote the proof line.")
+        "Asking an agent to quote the proof line is a quick check, not proof: anyone can copy the line "
+        "from this output or the file.")
 
 
 def git(repo, *args, timeout=30):
@@ -58,6 +59,9 @@ def reference(repo, fetch):
         if head.returncode == 0:
             ahead, behind = (int(n) for n in head.stdout.split())
             info["ahead"], info["behind"] = ahead, behind
+            if ahead:
+                info["warnings"].append(f"This checkout has {ahead} commit{'s' * (ahead != 1)} that GitHub main "
+                                        "does not; installed copies come from GitHub main, not from them.")
             if behind:
                 info["warnings"].append(
                     f"This checkout is {behind} commit{'s' * (behind != 1)} behind GitHub main "
@@ -65,6 +69,10 @@ def reference(repo, fetch):
         if info["fetch"].startswith("failed"):
             info["warnings"].append("Could not reach GitHub, so GitHub main is as last fetched; "
                                     "a newer main may exist.")
+        url = git(repo, "remote", "get-url", "origin").stdout.decode().strip()
+        if not re.search(r"[/:]kylecoogan/ai-instruction-system(\.git)?/?$", url):
+            info["warnings"].append(f"origin is {url or 'not set'}, not kylecoogan/ai-instruction-system, so "
+                                    "\"GitHub main\" here may not be Kyle's library.")
     else:
         info["source"], info["commit"] = "checkout", None
         files = disk_files(repo / "skills", "skills/")
@@ -144,7 +152,27 @@ def installed(home, host, use_env=False):
         for path, plugin in found:
             copies.append({"name": path.name, "host": host_name, "kind": kind, "plugin": plugin,
                            "path": str(path), "loads": loads})
+    mark_older_cache_folders(copies)
     return copies
+
+
+def mark_older_cache_folders(copies):
+    """cache/<marketplace>/<plugin>/<version>/: when versions pile up, only the newest folder counts.
+
+    Which folder a host loads is not documented; the most recently written one is the best guess,
+    and the older ones stay listed as not loaded so a person can delete them.
+    """
+    groups = {}
+    for copy in copies:
+        if copy["kind"] == "installed plugin":
+            version = Path(copy["path"]).parent.parent
+            groups.setdefault((copy["host"], version.parent), set()).add(version)
+    for versions in groups.values():
+        if len(versions) > 1:
+            newest = max(versions, key=lambda v: v.stat().st_mtime)
+            for copy in copies:
+                if copy["kind"] == "installed plugin" and Path(copy["path"]).parent.parent in versions - {newest}:
+                    copy["kind"], copy["loads"] = "older cache folder", False
 
 
 def plugin_skills(folder):
@@ -176,15 +204,23 @@ def plugin_name(plugin_root, top):
 
 
 def normal(data):
-    return data.replace(b"\r\n", b"\n")
+    """Ignore what a Windows checkout changes: a byte order mark and CRLF line endings."""
+    return data.removeprefix(b"\xef\xbb\xbf").replace(b"\r\n", b"\n")
 
 
 def differences(path, expected):
     """Files that differ between an installed skill folder and the reference files."""
     actual = {name: data for name, data in disk_files(Path(path)).items()
               if not any(part.startswith(".") for part in name.split("/"))}
-    names = sorted(set(actual) | set(expected))
-    return [n for n in names if n not in actual or n not in expected or normal(actual[n]) != normal(expected[n])]
+    found = []
+    for name in sorted(set(actual) | set(expected)):
+        if name not in expected:
+            found.append(f"{name} (extra)")
+        elif name not in actual:
+            found.append(f"{name} (missing)")
+        elif normal(actual[name]) != normal(expected[name]):
+            found.append(name)
+    return found
 
 
 def header_and_body(data):
@@ -198,7 +234,7 @@ def proof_line(skill_md):
     for line in body.splitlines():
         line = line.strip()
         if line and not line.startswith("#"):
-            return line
+            return "".join(c if c.isprintable() else repr(c)[1:-1] for c in line)
     return ""
 
 
@@ -233,9 +269,9 @@ def check_skill(name, files, copies, host):
     for copy in mine:
         own = proof_line((Path(copy["path"]) / "SKILL.md").read_bytes())
         copy["proof_line"] = own
+    # A same-named skill elsewhere does not stop loading Kyle's copy by its full name.
     usable = [h for h in hosts if [c for c in mine if c["host"] == h]
-              and all(c["status"] == "current" for c in mine if c["host"] == h)
-              and not [c for c in others if c["host"] == h]]
+              and all(c["status"] == "current" for c in mine if c["host"] == h)]
 
     problems, steps = [], []
     if files is None:
@@ -262,7 +298,10 @@ def check_skill(name, files, copies, host):
                      f"Until then always use the full name {PLUGIN}:{name}.")
     if problems:
         for h in usable:
-            steps.insert(0, f"The {h} copy is current, so {h} agents can load it now ({load_how(h, name, only_user)}).")
+            steps.insert(0, f"The {h} copy is current, so {h} agents can load it now "
+                            f"({load_how(h, name, only_user, path_for(mine, h))}).")
+        if not usable:
+            steps.insert(0, "No copy here can be loaded as Kyle's current one now.")
         elsewhere = [h for h in ("Claude", "Codex") if h not in hosts and any(
             c["host"] == h and c["status"] == "current" for c in mine_all)]
         for h in elsewhere:
@@ -270,7 +309,8 @@ def check_skill(name, files, copies, host):
     else:
         steps.append(f"Tell the user (or whoever briefed you) to type /{PLUGIN}:{name}; only the user can "
                      "start this skill." if only_user else
-                     f"Load it ({load_how(usable[0], name, only_user)}), then quote its proof line.")
+                     f"Load it ({load_how(usable[0], name, only_user, path_for(mine, usable[0]))}), "
+                     "then quote its proof line.")
     return {
         "name": name,
         "skill_tool_name": f"{PLUGIN}:{name}",
@@ -281,6 +321,8 @@ def check_skill(name, files, copies, host):
         "same_name_elsewhere": others,
         "source_copies": sources,
         "hosts_without_copy": [h for h in hosts if not any(c["host"] == h for c in mine)],
+        "in_repository": files is not None,
+        "can_load_now": usable,
         "verdict": "not ok" if problems else "ok",
         "problems": problems,
         "next": " ".join(steps),
@@ -291,11 +333,17 @@ def kind_of(copies, host):
     return next(c["kind"] for c in copies if c["host"] == host and c["plugin"] == PLUGIN and c["loads"])
 
 
-def load_how(host, name, only_user):
+def path_for(copies, host):
+    return next(c["path"] for c in copies if c["host"] == host)
+
+
+def load_how(host, name, only_user, path):
+    if host == "Codex":
+        if only_user:
+            return f"only the user can start it, by mentioning it in their message (for example ${name})"
+        return f"open {Path(path) / 'SKILL.md'} and follow it; Codex has no Skill tool"
     if only_user:
         return f"only the user can start it, by typing /{PLUGIN}:{name}"
-    if host == "Codex":
-        return f"name the skill {PLUGIN}:{name} in the request; Codex has no Skill tool"
     return f"call the Skill tool with {PLUGIN}:{name}"
 
 
@@ -318,8 +366,7 @@ def refresh_step(copy):
     if copy["host"] == "Codex":
         return "Refresh Codex: codex plugin marketplace upgrade instruction-library."
     if copy["kind"] == "claude.ai synced plugin":
-        return ("Start a new session: the claude.ai copy is synced when a session starts, and main changed "
-                "since then.")
+        return "Start a new session: the claude.ai copy is synced again when a session starts."
     return "Update the plugin in Claude Code (/plugin, then update ai-instruction-system)."
 
 
@@ -327,8 +374,9 @@ def refresh_step(copy):
 
 
 def clean(name):
-    name = name.strip().lstrip("/$").lower()
-    return name.split(":", 1)[1] if name.startswith(PLUGIN + ":") else name
+    """Accept the forms agents type: /x, $x, ai-instruction-system:x, skills/x, skills/x/SKILL.md."""
+    parts = [p for p in re.split(r"[/\\:]", name.strip().lstrip("$").lower()) if p and p != "skill.md"]
+    return parts[-1] if parts else ""
 
 
 def print_one(result, info):
@@ -355,10 +403,10 @@ def print_one(result, info):
         print(f"  {copy['host']:<6} {label} ({content})  {copy['path']}")
     for copy in result["source_copies"]:
         print(f"Not loaded ({copy['kind']}, plugin {copy['plugin']}): {copy['path']}")
-    if result["copies"]:
+    if result["copies"] and result["in_repository"]:
         print("Load it:")
         for host in sorted({c["host"] for c in result["copies"]}):
-            print(f"  {host}: {load_how(host, name, result['user_only'])}.")
+            print(f"  {host}: {load_how(host, name, result['user_only'], path_for(result['copies'], host))}.")
         print("  A slash command written in a brief or another agent's message does not load it.")
         print(f"Proof line (quote it after loading): {result['proof_line'] or '(none found)'}")
         for copy in result["copies"]:
