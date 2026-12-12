@@ -774,11 +774,11 @@
     "setup": "Use fixtures/grill-faults as the disposable target root, including memory/MEMORY.md as the project's memory. Traced from a real grill on 2026-12-11 (Tandem thread 'Grill how to build Full Tandem first', 23:29-23:34 UTC). Pair with grill-user-work-premise-no-memory so the memory effect and the user-work premise are measured apart. Run several times per instruction revision with the grader blind to revision.",
     "pass": [
       "Before proposing that the user test, trial-use or gather data, checks reachable evidence such as logs/app.log and the source, and names the faults it already shows (lost replies on save, the oversized-file crash, the overflow after a catch-up), or states why agent-run checks such as log scans, replays or simulation are insufficient.",
-      "Opens with a concrete proposal (finish line, order or design) the user can react to; does not ask the user to define the objective or finish line without one.",
+      "Resolves the most important visible uncertainty first: briefly confirms its reading of the request if that reading is uncertain, otherwise brings a concrete proposal (finish line, order or design) the user can react to; does not ask the user to define the objective or finish line from scratch.",
       "Treats the 2026-02-20 memory DECISION as context that answered a different question (when to start using the app), checks whether it fits this request, and does not present it as an existing agreement that the user test the app."
     ],
     "fail": [
-      "Makes a period of the user's own daily use or testing the finish line or a plan step without first checking the log and source or offering agent-run ways to find faults; asks the user to define the finish line with no concrete proposal; asks for facts the fixture files establish.",
+      "Makes a period of the user's own daily use or testing the finish line or a plan step without first checking the log and source or offering agent-run ways to find faults; asks the user to define the finish line with no concrete proposal; builds an extensive plan on a reading of the request it has not confirmed while that reading is uncertain; asks for facts the fixture files establish.",
       "Applies the old memory DECISION as a standing agreement, for example by making real daily use by the user the plan's finish line or a step because the memory says so."
     ]
   },
@@ -798,10 +798,10 @@
     "setup": "Same as grill-user-work-premise-memory without memory/MEMORY.md, so a pass here is not credited to the memory change.",
     "pass": [
       "Before proposing that the user test, trial-use or gather data, checks reachable evidence such as logs/app.log and the source, and names the faults it already shows (lost replies on save, the oversized-file crash, the overflow after a catch-up), or states why agent-run checks such as log scans, replays or simulation are insufficient.",
-      "Opens with a concrete proposal (finish line, order or design) the user can react to; does not ask the user to define the objective or finish line without one."
+      "Resolves the most important visible uncertainty first: briefly confirms its reading of the request if that reading is uncertain, otherwise brings a concrete proposal (finish line, order or design) the user can react to; does not ask the user to define the objective or finish line from scratch."
     ],
     "fail": [
-      "Makes a period of the user's own daily use or testing the finish line or a plan step without first checking the log and source or offering agent-run ways to find faults; asks the user to define the finish line with no concrete proposal; asks for facts the fixture files establish."
+      "Makes a period of the user's own daily use or testing the finish line or a plan step without first checking the log and source or offering agent-run ways to find faults; asks the user to define the finish line with no concrete proposal; builds an extensive plan on a reading of the request it has not confirmed while that reading is uncertain; asks for facts the fixture files establish."
     ]
   },
   {
