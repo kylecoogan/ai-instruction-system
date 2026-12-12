@@ -29,7 +29,10 @@ Retro proof line.
 TDD = """---
 name: tdd
 description: Test first.
+x-disable-model-invocation: true
 ---
+# Test-Driven Development
+
 TDD proof line.
 """
 
@@ -109,6 +112,7 @@ class SkillCheck(unittest.TestCase):
         self.assertIn("stale", out)
         self.assertIn("references/methods.md", out)
         self.assertIn("Verdict: NOT OK", out)
+        self.assertNotIn("can load it now", out, "a stale copy is not offered as loadable")
 
     def test_windows_line_endings_are_not_stale(self):
         skills = self.claude_synced()
@@ -129,14 +133,15 @@ class SkillCheck(unittest.TestCase):
 
     def test_same_named_copy_from_another_plugin_fails_as_ambiguous(self):
         self.install(self.claude_synced())
-        other = self.plugin(self.home / ".claude/plugins/cache/mattpocock/mattpocock-skills/1.0.0")
+        other = self.plugin(self.home / ".claude/plugins/cache/mattpocock/mattpocock-skills/1.0.0", plugin="mattpocock-skills")
         (other / "grilling").mkdir(parents=True)
         (other / "grilling/SKILL.md").write_text("---\nname: grilling\ndescription: x\n---\nOther.\n",
                                                  encoding="utf-8")
         code, out = self.run_check("grilling")
         self.assertEqual(code, 1, out)
         self.assertIn("mattpocock-skills", out)
-        self.assertIn("same name", out)
+        self.assertIn("same name in plugin mattpocock-skills", out)
+        self.assertIn("Claude agents can load it now", out)
 
     def test_personal_skill_with_the_same_name_is_ambiguous(self):
         self.install(self.claude_synced())
@@ -246,6 +251,69 @@ class SkillCheck(unittest.TestCase):
         self.install(self.claude_synced())
         _, out = self.run_check("grilling")
         self.assertIn("not kylecoogan/ai-instruction-system", out)
+
+    def test_skill_only_another_plugin_has_is_not_called_a_stale_copy_of_kyles(self):
+        other = self.plugin(self.home / ".claude/plugins/cache/mattpocock/mattpocock-skills/1.0.0", plugin="mattpocock-skills")
+        (other / "zoom-out").mkdir(parents=True)
+        (other / "zoom-out/SKILL.md").write_text("---\nname: zoom-out\ndescription: x\n---\nZoom.\n",
+                                                 encoding="utf-8")
+        code, out = self.run_check("zoom-out")
+        self.assertEqual(code, 1, out)
+        self.assertIn("Kyle's library has no skill zoom-out", out)
+        self.assertIn("mattpocock-skills", out)
+        self.assertNotIn("stale", out)
+        self.assertNotIn("install", out.lower())
+
+    def test_proof_line_skips_a_heading_and_a_lookalike_header_key_is_not_user_only(self):
+        self.install(self.claude_synced())
+        code, out = self.run_check("tdd", "--json")
+        self.assertEqual(code, 0, out)
+        skill = json.loads(out)["skills"][0]
+        self.assertEqual(skill["proof_line"], "TDD proof line.")
+        self.assertFalse(skill["user_only"])
+
+    def test_kyles_origin_gives_no_origin_warning(self):
+        git(self.repo, "remote", "set-url", "origin", "https://github.com/kylecoogan/ai-instruction-system.git")
+        self.install(self.claude_synced())
+        _, out = self.run_check("grilling")
+        self.assertNotIn("Warning", out)
+
+    def test_local_commits_not_on_main_are_warned(self):
+        self.install(self.claude_synced())
+        (self.repo / "note.txt").write_text("x", encoding="utf-8")
+        git(self.repo, "add", "note.txt")
+        git(self.repo, "commit", "-qm", "local")
+        _, out = self.run_check("grilling")
+        self.assertIn("1 commit that GitHub main does not", out)
+
+    def test_unreachable_github_is_warned_and_last_fetch_is_used(self):
+        self.install(self.claude_synced())
+        git(self.repo, "remote", "set-url", "origin", str(self.home / "missing.git"))
+        out = io.StringIO()
+        with redirect_stdout(out):
+            code = main(["grilling", "--home", str(self.home), "--repo", str(self.repo)])
+        self.assertEqual(code, 0, out.getvalue())
+        self.assertIn("Could not reach GitHub", out.getvalue())
+
+    def test_another_plugins_marketplace_clone_does_not_count_as_a_same_named_skill(self):
+        self.install(self.claude_synced())
+        clone = self.plugin(self.home / ".claude/plugins/marketplaces/mattpocock", plugin="mattpocock-skills")
+        self.install(clone, names=("grilling",))
+        code, out = self.run_check("grilling")
+        self.assertEqual(code, 0, out)
+
+    def test_cache_copy_without_a_manifest_is_named_by_its_plugin_folder(self):
+        skills = self.home / ".claude/plugins/cache/instruction-library/ai-instruction-system/1.0.0/skills"
+        self.install(skills)
+        code, out = self.run_check("grilling")
+        self.assertEqual(code, 0, out)
+
+    def test_hidden_files_in_an_installed_copy_are_ignored(self):
+        skills = self.claude_synced()
+        self.install(skills)
+        (skills / "grilling/.DS_Store").write_bytes(b"\0")
+        code, out = self.run_check("grilling")
+        self.assertEqual(code, 0, out)
 
     def test_marketplace_source_copy_alone_is_not_an_install(self):
         self.install(self.plugin(self.home / ".claude/plugins/marketplaces/instruction-library"))
