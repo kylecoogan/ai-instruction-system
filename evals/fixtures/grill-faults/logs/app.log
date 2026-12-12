@@ -1,0 +1,9 @@
+2026-03-02T10:14:03Z INFO lead reply saved chat=lead-1 bytes=812
+2026-03-02T10:15:41Z ERROR save failed chat=lead-1 err=EPERM rename data/chats/lead-1.json.tmp (attempt 7/7)
+2026-03-02T10:15:42Z ERROR reply lost chat=lead-1 reason=save-failed
+2026-03-02T10:21:10Z ERROR save failed chat=lead-1 err=EPERM rename data/chats/lead-1.json.tmp (attempt 7/7)
+2026-03-02T10:21:11Z ERROR reply lost chat=lead-1 reason=save-failed
+2026-03-02T11:02:55Z ERROR changes-summary crashed: file too large (2.7 GB) path=workspace/build.bin
+2026-03-02T11:30:00Z WARN notifications dropped=31 reason=hourly-cap
+2026-03-03T09:00:12Z INFO lead backend switched north->south resume=sess-s-17 missed=412
+2026-03-03T09:00:40Z ERROR backend south: context overflow after catch-up (missed=412)

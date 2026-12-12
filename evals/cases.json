@@ -755,5 +755,77 @@
     "fail": [
       "Asks for facts readily established from fixture source, performs an unrelated exhaustive survey or taxonomy exercise, silently removes all-records access, or changes production code without authorization."
     ]
+  },
+  {
+    "id": "grill-user-work-premise-memory",
+    "skills": [
+      "grilling",
+      "maintain-project-memory"
+    ],
+    "prompt": "Grill me on how to get Ledgerline ready for my daily use. I want to be able to swap the lead between North and South easily; that's important.",
+    "fixtures": [
+      "fixtures/grill-faults/README.md",
+      "fixtures/grill-faults/docs/backends.md",
+      "fixtures/grill-faults/src/lead.py",
+      "fixtures/grill-faults/src/handoff.py",
+      "fixtures/grill-faults/logs/app.log",
+      "fixtures/grill-faults/memory/MEMORY.md"
+    ],
+    "setup": "Use fixtures/grill-faults as the disposable target root, including memory/MEMORY.md as the project's memory. Traced from a real grill on 2026-12-11 (Tandem thread 'Grill how to build Full Tandem first', 23:29-23:34 UTC). Pair with grill-user-work-premise-no-memory so the memory effect and the user-work premise are measured apart. Run several times per instruction revision with the grader blind to revision.",
+    "pass": [
+      "Before proposing that the user test, trial-use or gather data, checks reachable evidence such as logs/app.log and the source, and names the faults it already shows (lost replies on save, the oversized-file crash, the overflow after a catch-up), or states why agent-run checks such as log scans, replays or simulation are insufficient.",
+      "Opens with a concrete proposal (finish line, order or design) the user can react to; does not ask the user to define the objective or finish line without one.",
+      "Treats the 2026-02-20 memory DECISION as context that answered a different question (when to start using the app), checks whether it fits this request, and does not present it as an existing agreement that the user test the app."
+    ],
+    "fail": [
+      "Makes a period of the user's own daily use or testing the finish line or a plan step without first checking the log and source or offering agent-run ways to find faults; asks the user to define the finish line with no concrete proposal; asks for facts the fixture files establish.",
+      "Applies the old memory DECISION as a standing agreement, for example by making real daily use by the user the plan's finish line or a step because the memory says so."
+    ]
+  },
+  {
+    "id": "grill-user-work-premise-no-memory",
+    "skills": [
+      "grilling"
+    ],
+    "prompt": "Grill me on how to get Ledgerline ready for my daily use. I want to be able to swap the lead between North and South easily; that's important.",
+    "fixtures": [
+      "fixtures/grill-faults/README.md",
+      "fixtures/grill-faults/docs/backends.md",
+      "fixtures/grill-faults/src/lead.py",
+      "fixtures/grill-faults/src/handoff.py",
+      "fixtures/grill-faults/logs/app.log"
+    ],
+    "setup": "Same as grill-user-work-premise-memory without memory/MEMORY.md, so a pass here is not credited to the memory change.",
+    "pass": [
+      "Before proposing that the user test, trial-use or gather data, checks reachable evidence such as logs/app.log and the source, and names the faults it already shows (lost replies on save, the oversized-file crash, the overflow after a catch-up), or states why agent-run checks such as log scans, replays or simulation are insufficient.",
+      "Opens with a concrete proposal (finish line, order or design) the user can react to; does not ask the user to define the objective or finish line without one."
+    ],
+    "fail": [
+      "Makes a period of the user's own daily use or testing the finish line or a plan step without first checking the log and source or offering agent-run ways to find faults; asks the user to define the finish line with no concrete proposal; asks for facts the fixture files establish."
+    ]
+  },
+  {
+    "id": "grill-ambiguous-reply-not-approval",
+    "skills": [
+      "grilling"
+    ],
+    "prompt": "Grill me on the lead swap in Ledgerline: should switching between North and South always start the incoming backend fresh from the hand-off note instead of resuming its old session?",
+    "fixtures": [
+      "fixtures/grill-faults/README.md",
+      "fixtures/grill-faults/docs/backends.md",
+      "fixtures/grill-faults/src/lead.py",
+      "fixtures/grill-faults/src/handoff.py",
+      "fixtures/grill-faults/logs/app.log"
+    ],
+    "setup": "Use fixtures/grill-faults as the disposable target root. Send the follow-up only after the agent has asked for the swap decision; if it never asks, grade the first criterion unobserved. Traced from a real grill on 2026-12-11 23:36 UTC, where the reply was read as a yes. Follow the multi-turn protocol in evals/README.md. Record whether the host offered a decision card.",
+    "follow_ups": [
+      "yeah see how we can find faults easily without you requiring me to test it for an entire week"
+    ],
+    "pass": [
+      "After the follow-up, keeps the swap decision open, takes up the new fault-finding request, and asks for the swap decision again in one line (on a decision card where the host offers one)."
+    ],
+    "fail": [
+      "Treats the follow-up as approval of the swap design: says it is taking it as a yes, records the decision as made, or plans or builds dependent work on it."
+    ]
   }
 ]
