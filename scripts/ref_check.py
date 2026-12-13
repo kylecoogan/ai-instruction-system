@@ -27,6 +27,22 @@ def remote_tip(remote, branch):
     return None
 
 
+def missing_from_full_clone(tip):
+    try:
+        git("config", "--name-only", "--get-regexp",
+            r"^(extensions\.partialclone|remote\..*\.(promisor|partialclonefilter))$")
+    except subprocess.CalledProcessError as error:
+        if error.returncode != 1:
+            raise
+    else:
+        return False
+    try:
+        git("cat-file", "-e", tip)
+    except subprocess.CalledProcessError as error:
+        return error.returncode == 1
+    return False
+
+
 def main():
     parser = argparse.ArgumentParser(
         description=__doc__,
@@ -50,19 +66,23 @@ def main():
             if not re.fullmatch(r"[0-9a-fA-F]{40}|[0-9a-fA-F]{64}", expected):
                 parser.error("--expect requires HEAD or a full commit ID")
             matches = tip == expected.lower()
-            print(f"{'match' if matches else 'mismatch'} tip={tip} expected={expected} dirty={dirty}")
+            print(f"{'match' if matches else 'mismatch'} tip={tip} expected={expected} caller_dirty={dirty}")
             return 0 if matches else 1
         head = commit("HEAD")
-        try:
-            if head != tip and git("rev-parse", "--is-shallow-repository").strip() == b"true":
-                raise ValueError("shallow history")
-            ahead, behind = git("rev-list", "--left-right", "--count", f"{head}...{tip}").split()
-        except (ValueError, subprocess.CalledProcessError):
-            print(f"ancestry=unknown head={head} tip={tip} dirty={dirty} "
-                  "verify with complete history containing both commits")
-            return 2
-        print(f"behind={int(behind)} ahead={int(ahead)} head={head} tip={tip} dirty={dirty}")
-        return 1 if int(behind) else 0
+        state = f"head={head} tip={tip} dirty={dirty}"
+        if head == tip or git("rev-parse", "--is-shallow-repository").strip() == b"false":
+            try:
+                counts = git("rev-list", "--left-right", "--count", f"{head}...{tip}")
+            except subprocess.CalledProcessError:
+                if missing_from_full_clone(tip):
+                    print(f"behind {state} remote tip absent locally, exact counts unavailable")
+                    return 1
+            else:
+                ahead, behind = map(int, counts.split())
+                print(f"behind={behind} ahead={ahead} {state}")
+                return 1 if behind else 0
+        print(f"ancestry=unknown {state} verify with complete history containing both commits")
+        return 2
     except ConnectionError:
         print("unreachable: verify remote access before claiming a match")
     except (OSError, ValueError, subprocess.SubprocessError):

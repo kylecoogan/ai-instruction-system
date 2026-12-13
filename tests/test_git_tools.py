@@ -1,5 +1,6 @@
 """Exercise the command lines in disposable repositories, without network access."""
 
+import hashlib
 import os
 from pathlib import Path
 import subprocess
@@ -171,6 +172,90 @@ class GitTools(unittest.TestCase):
             self.git("merge", "main")
         self.assertTrue(self.git("ls-files", "-u"))
         self.assertIn("unmerged", self.cli("review_scope.py", "--base", self.base, code=2))
+
+    def test_match_flags_unreviewed_index_and_commit(self):
+        path = self.repo / "file"
+        path.write_bytes(b"reviewed")
+        check = ("review_scope.py", "--base", self.base)
+        digest = self.cli(*check).strip().split("=")[-1]
+        verify = (*check, "--expect", digest)
+        path.write_bytes(b"UNREVIEWED evil")
+        self.git("add", "file")
+        path.write_bytes(b"reviewed")
+        staged = self.cli(*verify)
+        self.git("commit", "-qm", "commit the index")
+        self.assertEqual(self.git("show", "HEAD:file"), "UNREVIEWED evil")
+        self.assertIn("match committed=no", self.cli(*verify))
+        self.assertIn("match committed=no", staged)
+        self.git("commit", "-qam", "commit reviewed content")
+        self.assertIn("match committed=yes", self.cli(*verify))
+
+    def test_hidden_index_entries_block_a_match(self):
+        check = ("review_scope.py", "--base", self.base)
+        digest = self.cli(*check).strip().split("=")[-1]
+        for flag in ("skip-worktree", "assume-unchanged"):
+            with self.subTest(flag=flag):
+                self.git("update-index", "--" + flag, "file")
+                (self.repo / "file").write_bytes(b"hidden change")
+                try:
+                    output = self.cli(*check, "--expect", digest, code=2)
+                    self.assertIn("unknown", output)
+                    self.assertIn(flag, output)
+                    self.assertNotIn("scope=", output)
+                finally:
+                    self.git("update-index", "--no-" + flag, "file")
+                    self.git("restore", "file")
+
+    def test_touch_preserves_index_and_review_scope(self):
+        check = ("review_scope.py", "--base", self.base)
+        digest = self.cli(*check).strip().split("=")[-1]
+        index = self.repo / ".git" / "index"
+        before = hashlib.sha256(index.read_bytes()).digest()
+        os.utime(self.repo / "file", (1000000000, 1000000000))
+        output = self.cli(*check, "--expect", digest)
+        self.assertEqual(hashlib.sha256(index.read_bytes()).digest(), before)
+        self.assertIn("tracked=0 new=0", output)
+        self.assertIn("match committed=yes", output)
+
+    def test_missing_live_tip_is_behind_only_with_complete_history(self):
+        self.publish()
+        b = self.root / "full"
+        self.git("clone", "-q", str(self.remote), str(b))
+        self.git("commit", "--allow-empty", "-qm", "remote only")
+        self.git("push", "-q", "origin", "main")
+        tip = self.git("rev-parse", "HEAD")
+        check = ("ref_check.py", "origin", "main", "--base")
+        result = self.cli(*check, cwd=b, code=1)
+        self.assertIn("behind", result)
+        self.assertIn(f"tip={tip}", result)
+        self.assertNotIn("ancestry=unknown", result)
+        self.git("config", "remote.origin.promisor", "true", cwd=b)
+        self.assertIn("ancestry=unknown", self.cli(*check, cwd=b, code=2))
+        self.assertEqual(self.git("rev-parse", "origin/main", cwd=b), self.base)
+
+    def test_scope_requires_python_311_before_accessing_git(self):
+        script = SCRIPTS / "review_scope.py"
+        emulate = ("import runpy, sys; sys.path.insert(0, sys.argv[1]); "
+                   "sys.version_info = (3, 10, 0, 'final', 0); "
+                   "sys.argv = sys.argv[2:]; runpy.run_path(sys.argv[0], run_name='__main__')")
+        result = subprocess.run([sys.executable, "-B", "-c", emulate, str(SCRIPTS), str(script),
+                                 "--base", "HEAD"], cwd=self.repo, env=self.env, capture_output=True, text=True)
+        self.assertEqual(result.returncode, 2, result.stdout + result.stderr)
+        self.assertIn("Python 3.11", result.stderr)
+        self.assertNotIn("Traceback", result.stderr)
+
+    def test_expect_labels_the_callers_local_edits(self):
+        self.publish()
+        (self.repo / "local only").touch()
+        output = self.cli("ref_check.py", "origin", "main", "--expect", self.base)
+        self.assertIn("caller_dirty=yes", output)
+
+    def test_batch_file_retains_git_mode_when_staged(self):
+        (self.repo / "run.bat").write_bytes(b"echo reviewed")
+        check = ("review_scope.py", "--base", self.base)
+        digest = self.cli(*check).strip().split("=")[-1]
+        self.git("add", "run.bat")
+        self.assertIn("match committed=no", self.cli(*check, "--expect", digest))
 
     def test_review_reports_unsupported_files_instead_of_matching_empty_input(self):
         nested = self.repo / "nested"

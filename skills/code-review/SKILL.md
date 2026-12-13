@@ -22,7 +22,7 @@ The diff is `git diff --merge-base <fixed-point>` plus the untracked files (`git
 
 Before going further, confirm the fixed point resolves (`git rev-parse <fixed-point>`) and the diff is non-empty. A bad ref or empty diff should fail here, not inside two parallel sub-agents.
 
-In the target checkout, record the review inputs with `python -B <script> --base <resolved-commit>` using this library’s [review_scope.py](../../scripts/review_scope.py). Keep the full `scope` digest with the fixed point. If unavailable, identify the files manually as above and report that no fingerprint was verified.
+In the target checkout, record the review inputs with `python -B <script> --base <resolved-commit>` using this library’s [review_scope.py](../../scripts/review_scope.py). Keep the full `scope` digest with the fixed point. If the tool is unavailable or reports `unknown` (exit 2), identify the files manually as above and report that no fingerprint was verified.
 
 ### 2. Identify the spec source
 
