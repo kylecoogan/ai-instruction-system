@@ -1,0 +1,181 @@
+"""Exercise the command lines in disposable repositories, without network access."""
+
+import os
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+
+
+SCRIPTS = Path(__file__).resolve().parents[1] / "scripts"
+
+
+class GitTools(unittest.TestCase):
+    def setUp(self):
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        self.root = Path(directory.name)
+        self.env = {k: v for k, v in os.environ.items() if not k.upper().startswith("GIT_")}
+        self.env.update(GIT_CONFIG_NOSYSTEM="1", GIT_CONFIG_GLOBAL=os.devnull,
+                        GIT_ALLOW_PROTOCOL="file", GIT_AUTHOR_NAME="Test", GIT_COMMITTER_NAME="Test",
+                        GIT_AUTHOR_EMAIL="test@example.invalid", GIT_COMMITTER_EMAIL="test@example.invalid")
+        self.repo = self.root / "worker a"
+        self.git("init", "-q", "-b", "main", str(self.repo), cwd=self.root)
+        (self.repo / "file").write_bytes(b"start\n")
+        self.git("add", "file")
+        self.git("commit", "-qm", "base")
+        self.base = self.git("rev-parse", "HEAD")
+
+    def git(self, *args, cwd=None):
+        return subprocess.check_output(["git", *args], cwd=cwd or self.repo, env=self.env,
+                                       stderr=subprocess.PIPE, text=True).strip()
+
+    def cli(self, name, *args, cwd=None, code=0):
+        result = subprocess.run([sys.executable, "-B", str(SCRIPTS / name), *args],
+                                cwd=cwd or self.repo, env=self.env, capture_output=True, text=True)
+        self.assertEqual(result.returncode, code, result.stdout + result.stderr)
+        return result.stdout + result.stderr
+
+    def publish(self):
+        self.remote = self.root / "remote.git"
+        self.git("init", "--bare", "-q", "-b", "main", str(self.remote))
+        self.git("remote", "add", "origin", str(self.remote))
+        self.git("push", "-q", "origin", "main")
+
+    def test_tip_uses_live_branch_even_when_tracking_ref_matches_head(self):
+        self.publish()
+        b = self.root / "worker b"
+        self.git("clone", "-q", str(self.remote), str(b))
+        check = ("ref_check.py", "origin", "main", "--expect")
+        self.assertIn(f"match tip={self.base}", self.cli(*check, "HEAD", cwd=b))
+        self.git("commit", "--allow-empty", "-qm", "advanced")
+        self.git("push", "-q", "origin", "main")
+        tip = self.git("rev-parse", "HEAD")
+        self.assertIn(f"mismatch tip={tip}", self.cli(*check, "HEAD", cwd=b, code=1))
+        self.assertIn(f"match tip={tip}", self.cli(*check, tip, cwd=b))
+        self.assertEqual(self.git("rev-parse", "origin/main", cwd=b), self.base)
+        self.assertFalse((b / ".git/FETCH_HEAD").exists())
+
+    def test_base_counts_divergence_and_reports_edits_separately(self):
+        self.publish()
+        check = ("ref_check.py", "origin", "main", "--base")
+        self.assertIn("behind=0 ahead=0", self.cli(*check))
+        self.git("commit", "--allow-empty", "-qm", "published")
+        self.git("push", "-q", "origin", "main")
+        tip = self.git("rev-parse", "HEAD")
+        self.git("switch", "-qc", "task", self.base)
+        self.assertIn(f"behind=1 ahead=0 head={self.base} tip={tip}", self.cli(*check, code=1))
+        self.git("commit", "--allow-empty", "-qm", "private")
+        (self.repo / "private name").touch()
+        output = self.cli(*check, code=1)
+        self.assertIn("behind=1 ahead=1", output)
+        self.assertIn("dirty=yes", output)
+        self.assertNotIn("private name", output)
+        self.git("switch", "-q", "main")
+        self.git("commit", "--allow-empty", "-qm", "ahead")
+        self.assertIn("behind=0 ahead=1", self.cli(*check))
+
+    def test_missing_is_distinct_from_unreachable_and_suffix_matches(self):
+        self.publish()
+        self.git("push", "-q", "origin", "HEAD:refs/heads/nested/refs/heads/absent")
+        check = ("ref_check.py", "origin")
+        self.assertIn("missing", self.cli(*check, "absent", "--expect", "HEAD", code=1))
+        self.assertIn("missing", self.cli(*check, "gone", "--base", code=1))
+        self.git("remote", "set-url", "origin", str(self.root / "private-url"))
+        output = self.cli(*check, "main", "--base", code=2)
+        self.assertIn("unreachable", output)
+        self.assertNotIn("private-url", output)
+
+    def test_unknown_ancestry_without_complete_local_history(self):
+        self.publish()
+        b = self.root / "shallow"
+        self.git("clone", "-q", "--depth=1", self.remote.as_uri(), str(b))
+        self.git("commit", "--allow-empty", "-qm", "local")
+        self.git("push", "-q", "origin", "main")
+        check = ("ref_check.py", "origin", "main", "--base")
+        self.assertIn("ancestry=unknown", self.cli(*check, cwd=b, code=2))
+        self.git("fetch", "-q", "--depth=1", "origin", cwd=b)
+        self.assertIn("ancestry=unknown", self.cli(*check, cwd=b, code=2))
+
+    def test_review_catches_one_changed_byte_with_the_same_file_list(self):
+        (self.repo / "file").write_bytes(b"staged\n")
+        self.git("add", "file")
+        (self.repo / "file").write_bytes(b"unstaged\n")
+        new = self.repo / "private name"
+        new.write_bytes(b"secret\x00a")
+        check = ("review_scope.py", "--base", self.base)
+        output = self.cli(*check)
+        self.assertRegex(output, r"^tracked=1 new=1 scope=[0-9a-f]{64}\s*$")
+        digest = output.strip().split("=")[-1]
+        nested = self.repo / "empty"
+        nested.mkdir()
+        self.assertIn("match", self.cli(*check, "--expect", digest, cwd=nested))
+        new.write_bytes(b"secret\x00b")
+        changed = self.cli(*check, "--expect", digest, code=1)
+        self.assertIn("changed", changed)
+        self.assertNotIn("private name", changed)
+        self.assertNotIn("secret", changed)
+
+    def test_deletion_and_mode_are_inputs_but_ignored_files_are_not(self):
+        check = ("review_scope.py", "--base", self.base)
+        (self.repo / ".gitignore").write_bytes(b"ignored\n")
+        (self.repo / "file").write_bytes(b"different")
+        self.git("add", ".gitignore", "file")
+        start = self.cli(*check)
+        (self.repo / "ignored").touch()
+        self.assertEqual(start, self.cli(*check))
+        self.git("config", "core.filemode", "false")
+        self.git("update-index", "--chmod=+x", "file")
+        executable = self.cli(*check)
+        self.assertNotEqual(start, executable)
+        (self.repo / "file").unlink()
+        deleted = self.cli(*check)
+        self.assertIn("tracked=2 new=0", deleted)
+        self.assertNotEqual(executable, deleted)
+
+    def test_unreadable_input_never_matches(self):
+        path = self.repo / "unreadable"
+        path.write_bytes(b"private")
+        check = ("review_scope.py", "--base", self.base)
+        digest = self.cli(*check).strip().split("=")[-1]
+        with path.open("r+b") as stream:
+            if os.name == "nt":
+                import msvcrt
+                msvcrt.locking(stream.fileno(), msvcrt.LK_NBLCK, 1)
+            else:
+                path.chmod(0)
+                self.addCleanup(path.chmod, 0o600)
+                if os.access(path, os.R_OK):
+                    self.skipTest("privileged user can read mode 000")
+            output = self.cli(*check, "--expect", digest, code=2)
+        self.assertIn("unreadable", output)
+        self.assertNotIn("scope=", output)
+
+    def test_scope_survives_publication_but_rejects_a_partial_digest(self):
+        check = ("review_scope.py", "--base", self.base)
+        (self.repo / "new file").write_bytes(b"reviewed")
+        digest = self.cli(*check).strip().split("=")[-1]
+        self.git("add", "new file")
+        self.git("commit", "-qm", "publish")
+        self.assertIn("match", self.cli(*check, "--expect", digest))
+        self.assertIn("SHA-256", self.cli(*check, "--expect", digest[:8], code=2))
+
+    def test_unmerged_index_cannot_define_a_review(self):
+        (self.repo / "file").write_bytes(b"left")
+        self.git("commit", "-qam", "left")
+        self.git("switch", "-qc", "right", self.base)
+        (self.repo / "file").write_bytes(b"right")
+        self.git("commit", "-qam", "right")
+        with self.assertRaises(subprocess.CalledProcessError):
+            self.git("merge", "main")
+        self.assertTrue(self.git("ls-files", "-u"))
+        self.assertIn("unmerged", self.cli("review_scope.py", "--base", self.base, code=2))
+
+    def test_review_reports_unsupported_files_instead_of_matching_empty_input(self):
+        nested = self.repo / "nested"
+        self.git("init", "-qb", "main", str(nested))
+        self.git("commit", "--allow-empty", "-qm", "other repository", cwd=nested)
+        output = self.cli("review_scope.py", "--base", self.base, code=2)
+        self.assertIn("unsupported", output)
+        self.assertNotIn("scope=", output)
