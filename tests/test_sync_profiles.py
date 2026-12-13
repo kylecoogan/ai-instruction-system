@@ -104,13 +104,23 @@ class CodexPluginRefresh(ProfileSync):
         self.calls = self.claude.parent / "codex-calls.txt"
         self.exit = self.claude.parent / "codex-exit.txt"
         self.exit.write_text("0")
-        stub = self.stub = bin_dir / "codex"
-        stub.write_text(f'#!/bin/sh\necho "$CODEX_HOME $*" >> "{self.calls}"\n'
-                        f'[ "$(cat "{self.exit}")" = 0 ] || {{ echo "fatal: could not read Username" >&2; exit 1; }}\n')
-        stub.chmod(0o755)
+        if os.name == "nt":
+            self.stub = bin_dir / "codex.cmd"
+            self.stub.write_text('@echo off\n'
+                                 f'>>"{self.calls}" echo %CODEX_HOME% %*\n'
+                                 f'set /p result=<"{self.exit}"\n'
+                                 'if "%result%"=="0" exit /b 0\n'
+                                 '>&2 echo fatal: could not read Username\n'
+                                 'exit /b 1\n')
+        else:
+            self.stub = bin_dir / "codex"
+            self.stub.write_text(f'#!/bin/sh\necho "$CODEX_HOME $*" >> "{self.calls}"\n'
+                                 f'[ "$(cat "{self.exit}")" = 0 ] || {{ echo "fatal: could not read Username" >&2; exit 1; }}\n')
+            self.stub.chmod(0o755)
         old = os.environ["PATH"]
         os.environ["PATH"] = f"{bin_dir}{os.pathsep}{old}"
         self.addCleanup(os.environ.__setitem__, "PATH", old)
+        self.assertEqual(Path(shutil.which("codex") or ""), self.stub, "Tests must only run the temporary Codex CLI")
 
     def install_plugin(self):
         (self.codex / "config.toml").write_text(f'[marketplaces.{MARKETPLACE}]\nsource_type = "git"\n', encoding="utf-8")
@@ -172,6 +182,9 @@ class CodexPluginRefresh(ProfileSync):
 
     def test_a_codex_that_cannot_start_is_logged_and_the_profiles_still_update(self):
         self.install_plugin()
+        if os.name == "nt":
+            # A malformed .cmd still starts cmd.exe. Use an invalid executable to fail at launch.
+            self.stub = self.stub.rename(self.stub.with_suffix(".exe"))
         self.stub.write_text("#!/nonexistent/interpreter\n")
         code, out = self.update()
         self.assertEqual(code, 0)
