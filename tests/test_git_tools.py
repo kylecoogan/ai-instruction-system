@@ -233,16 +233,22 @@ class GitTools(unittest.TestCase):
         self.assertIn("ancestry=unknown", self.cli(*check, cwd=b, code=2))
         self.assertEqual(self.git("rev-parse", "origin/main", cwd=b), self.base)
 
-    def test_scope_requires_python_311_before_accessing_git(self):
-        script = SCRIPTS / "review_scope.py"
+    def assert_python_required(self, tool, minor, *args):
         emulate = ("import runpy, sys; sys.path.insert(0, sys.argv[1]); "
-                   "sys.version_info = (3, 10, 0, 'final', 0); "
+                   f"sys.version_info = (3, {minor - 1}, 0, 'final', 0); "
                    "sys.argv = sys.argv[2:]; runpy.run_path(sys.argv[0], run_name='__main__')")
-        result = subprocess.run([sys.executable, "-B", "-c", emulate, str(SCRIPTS), str(script),
-                                 "--base", "HEAD"], cwd=self.repo, env=self.env, capture_output=True, text=True)
+        result = subprocess.run([sys.executable, "-B", "-c", emulate, str(SCRIPTS), str(SCRIPTS / tool), *args],
+                                cwd=self.repo, env=self.env, capture_output=True, text=True)
         self.assertEqual(result.returncode, 2, result.stdout + result.stderr)
-        self.assertIn("Python 3.11", result.stderr)
+        self.assertIn(f"Python 3.{minor}", result.stderr)
         self.assertNotIn("Traceback", result.stderr)
+
+    def test_scope_requires_python_311_before_accessing_git(self):
+        self.assert_python_required("review_scope.py", 11, "--base", "HEAD")
+
+    def test_ref_requires_python_310_before_accessing_git(self):
+        self.publish()
+        self.assert_python_required("ref_check.py", 10, "origin", "main", "--expect", "0" * 40)
 
     def test_expect_labels_the_callers_local_edits(self):
         self.publish()
@@ -373,11 +379,17 @@ class GitTools(unittest.TestCase):
         self.git("config", "filter.swap.clean", "touch .git/clean-called && cat")
         (self.repo / ".git/info/attributes").write_text("file filter=swap\n")
         os.utime(self.repo / "file", (1000000000, 1000000000))
-        for check in (("review_scope.py", "--base", "HEAD"), ("ref_check.py", "origin", "main", "--base")):
-            with self.subTest(tool=check[0]):
-                output = self.cli(*check, cwd=nested, code=2)
-                self.assertIn("filter", output)
-                self.assertFalse((self.repo / ".git/clean-called").exists())
+        output = self.cli("review_scope.py", "--base", "HEAD", cwd=nested, code=2)
+        self.assertIn("filter", output)
+        check = ("ref_check.py", "origin", "main")
+        for args, code, verdict in ((("--base",), 0, "behind=0 ahead=0"),
+                                    (("--expect", "HEAD"), 0, "match tip="),
+                                    (("--expect", "0" * 40), 1, "mismatch tip=")):
+            with self.subTest(args=args):
+                output = self.cli(*check, *args, cwd=nested, code=code)
+                self.assertIn(verdict, output)
+                self.assertIn("caller_dirty=unknown", output)
+        self.assertFalse((self.repo / ".git/clean-called").exists())
 
     def test_touch_cannot_hide_committed_normalization(self):
         self.git("config", "core.autocrlf", "false")
@@ -392,3 +404,43 @@ class GitTools(unittest.TestCase):
         self.assertIn("i/lf", self.git("ls-files", "--eol"))
         os.utime(path, (1000000000, 1000000000))
         self.assertIn("changed", self.cli(*check, "--expect", digest, code=1))
+
+    def test_hidden_commit_filter_cannot_certify_a_clean_checkout(self):
+        check = ("review_scope.py", "--base", self.base)
+        (self.repo / "file").write_bytes(b"reviewed")
+        digest = self.cli(*check).strip().split("=")[-1]
+        # Keep Git's racy timestamp check from refreshing the clean index entry.
+        os.utime(self.repo / "file", (1000000000, 1000000000))
+        attrs = self.root / "attrs"
+        attrs.write_text("file filter=swap\n")
+        self.git("-c", f"core.attributesFile={attrs.as_posix()}",
+                 "-c", "filter.swap.clean=sed s/reviewed/other/", "commit", "-qam", "filtered")
+        self.assertEqual(self.git("show", "HEAD:file"), "other")
+        self.assertEqual(self.git("status", "--porcelain"), "")
+        self.assertEqual(self.git("check-attr", "filter", "file"), "file: filter: unspecified")
+        output = self.cli(*check, "--expect", digest, code=2)
+        self.assertIn("committed=unknown", output)
+        self.assertNotIn("committed=yes", output)
+
+    def test_clean_sha256_checkout_accepts_raw_and_normalized_blobs(self):
+        self.repo = self.root / "sha256"
+        self.git("init", "-q", "-b", "main", "--object-format=sha256", str(self.repo), cwd=self.root)
+        self.git("config", "core.autocrlf", "true")
+        self.git("commit", "--allow-empty", "-qm", "base")
+        check = ("review_scope.py", "--base", self.git("rev-parse", "HEAD"))
+        (self.repo / "raw").write_bytes(b"\0raw\r\n\r")
+        (self.repo / "text").write_bytes(b"a" * (1024 * 1024 - 1) + b"\r\nend\n")
+        digest = self.cli(*check).strip().split("=")[-1]
+        self.git("add", "raw", "text")
+        self.git("commit", "-qm", "publish")
+        self.assertIn("i/lf", self.git("ls-files", "--eol", "text"))
+        self.assertIn("match committed=yes", self.cli(*check, "--expect", digest))
+
+    def test_disabled_filter_allows_status_and_review(self):
+        self.publish()
+        for rule in ("-filter", "!filter"):
+            with self.subTest(rule=rule):
+                (self.repo / ".git/info/attributes").write_text(f"* {rule}\n")
+                ref = self.cli("ref_check.py", "origin", "main", "--expect", "HEAD")
+                self.assertIn("caller_dirty=no", ref)
+                self.assertIn("tracked=0", self.cli("review_scope.py", "--base", "HEAD"))

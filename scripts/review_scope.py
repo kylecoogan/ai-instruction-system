@@ -2,12 +2,17 @@
 
 import argparse
 import hashlib
+import io
 import os
 import re
 import subprocess
 import sys
 
-from _git_read import UnsupportedInput, check_filters, commit, git, worktree_root
+from _git_read import commit, git, has_filters, worktree_root
+
+
+class UnsupportedInput(Exception):
+    pass
 
 
 def hash_paths(root, names):
@@ -63,11 +68,60 @@ def read_index(root):
     return index
 
 
+def head_blobs(root, head, tracked):
+    blobs = {}
+    for entry in git("ls-tree", "-rz", head, cwd=root).split(b"\0")[:-1]:
+        metadata, name = entry.split(b"\t", 1)
+        if name in tracked:
+            _, kind, oid = metadata.split()
+            if kind == b"blob":
+                blobs[name] = oid
+    return blobs
+
+
+def content_digest(stream, expected):
+    if expected is None:
+        return hashlib.file_digest(stream, "sha256").digest()
+
+    # Git hashes the byte count before the content. Count CRLF pairs on
+    # the raw pass so a normalized retry needs no whole-file buffer.
+    algorithm = {40: hashlib.sha1, 64: hashlib.sha256}.get(len(expected))
+    if algorithm is None:
+        raise UnsupportedInput("committed=unknown: unsupported Git object format.")
+    raw_size = stream.seek(0, os.SEEK_END)
+    size = raw_size
+    for normalize in (False, True):
+        stream.seek(0)
+        scope = hashlib.sha256()
+        blob = algorithm(f"blob {size}\0".encode("ascii"))
+        pending = b""
+        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+            scope.update(chunk)
+            block = pending + chunk
+            pending = b""
+            if block.endswith(b"\r"):
+                block, pending = block[:-1], b"\r"
+            if normalize:
+                block = block.replace(b"\r\n", b"\n")
+            else:
+                size -= block.count(b"\r\n")
+            blob.update(block)
+        blob.update(pending)
+        if blob.hexdigest().encode("ascii") == expected:
+            return scope.digest()
+        if size == raw_size:
+            break
+    raise UnsupportedInput("committed=unknown: reviewed bytes differ from the HEAD blob. "
+                           "Inspect the committed content before pushing.")
+
+
 def fingerprint(base, head):
     root = worktree_root()
     index = read_index(root)
     new_paths = git("ls-files", "--others", "--exclude-standard", "-z", cwd=root)
-    check_filters(root, b"".join(name + b"\0" for name in index) + new_paths)
+    if has_filters(root, b"".join(name + b"\0" for name in index) + new_paths):
+        raise UnsupportedInput("Git filter attributes can change the committed bytes. "
+                               "Verify in a checkout without filters.")
     point = git("merge-base", "--all", commit(base), head).strip()
     if b"\n" in point:
         raise ValueError("ambiguous merge base")
@@ -76,16 +130,22 @@ def fingerprint(base, head):
     unstaged = {line[3:] for line in status.split(b"\0")[:-1] if line[1:2] != b" "}
     tracked = tracked_changes(root, point, index, unstaged)
     new = set(new_paths.split(b"\0")[:-1])
+    dirty = bool(status or new)
+    blobs = head_blobs(root, head, tracked) if tracked and not dirty else {}
     digest = hashlib.sha256(point)
     for name in sorted(tracked.keys() | new):
         path = root / os.fsdecode(name)
         mode = tracked.get(name)
         if mode == b"000000" and name not in new:
+            if name in blobs:
+                raise UnsupportedInput("committed=unknown: deleted path still exists in HEAD.")
             digest.update(name + b"\0deleted\0")
             continue
+        if not dirty and name not in blobs:
+            raise UnsupportedInput("committed=unknown: missing HEAD blob. Verify the checkout.")
         if path.is_symlink():
             mode = b"120000"
-            content = hashlib.sha256(os.fsencode(os.readlink(path))).digest()
+            content = content_digest(io.BytesIO(os.fsencode(os.readlink(path))), blobs.get(name))
         elif not path.is_file() or mode == b"160000":
             raise UnsupportedInput("unsupported nested repository or special file. Review it separately.")
         else:
@@ -93,9 +153,9 @@ def fingerprint(base, head):
                 executable = os.name != "nt" and path.stat().st_mode & 0o100
                 mode = b"100755" if executable else b"100644"
             with path.open("rb") as stream:
-                content = hashlib.file_digest(stream, "sha256").digest()
+                content = content_digest(stream, blobs.get(name))
         digest.update(name + b"\0" + mode + b"\0" + content)
-    return len(tracked), len(new), digest.hexdigest(), bool(status or new)
+    return len(tracked), len(new), digest.hexdigest(), dirty
 
 
 def main():
@@ -105,7 +165,7 @@ def main():
     parser = argparse.ArgumentParser(
         description=__doc__,
         epilog="Exit 0 for a recorded or matching scope, 1 for changes, 2 for an inconclusive check. "
-               "For a push require match committed=yes (clean index and working tree).",
+               "For a push require match committed=yes and check head= against the commit to push.",
     )
     parser.add_argument("--base", required=True, help="fixed review point")
     parser.add_argument("--expect", help="compare with a previously recorded SHA-256 scope")

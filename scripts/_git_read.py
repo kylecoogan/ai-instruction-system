@@ -14,22 +14,18 @@ def git(*args, cwd=None, data=b""):
     ).stdout
 
 
-class UnsupportedInput(Exception):
-    pass
-
-
 def worktree_root():
     return Path(os.fsdecode(git("rev-parse", "--show-toplevel").removesuffix(b"\n")))
 
 
-def check_filters(root, paths):
+def has_filters(root, paths):
     # Even status can run an arbitrary clean command when refreshing file metadata.
-    attributes = git("check-attr", "--stdin", "-z", "--all", cwd=root, data=paths)
+    attributes = git("check-attr", "--stdin", "-z", "filter", cwd=root, data=paths)
     fields = iter(attributes.split(b"\0")[:-1])
-    for _, attribute, _ in zip(fields, fields, fields, strict=True):
-        if attribute == b"filter":
-            raise UnsupportedInput("Git filter attributes can change the committed bytes. "
-                                   "Verify in a checkout without filters.")
+    # This checks the current worktree only. Git status can still run filters
+    # inside submodules, whose attributes are outside this check.
+    return any(value not in (b"unset", b"unspecified")
+               for _, _, value in zip(fields, fields, fields, strict=True))
 
 
 def commit(ref):
