@@ -4,7 +4,7 @@ import argparse
 import re
 import subprocess
 
-from _git_read import commit, git
+from _git_read import UnsupportedInput, check_filters, commit, git, worktree_root
 
 
 def remote_tip(remote, branch):
@@ -60,6 +60,8 @@ def main():
         if tip is None:
             print("missing: check the exact branch name and whether it was pushed")
             return 1
+        root = worktree_root()
+        check_filters(root, git("ls-files", "-z", cwd=root))
         dirty = "yes" if git("status", "--porcelain", "-z", "--untracked-files=normal") else "no"
         if args.expect is not None:
             expected = commit("HEAD") if args.expect == "HEAD" else args.expect
@@ -83,6 +85,8 @@ def main():
                 return 1 if behind else 0
         print(f"ancestry=unknown {state} verify with complete history containing both commits")
         return 2
+    except UnsupportedInput as error:
+        print(f"unknown: {error}")
     except ConnectionError:
         print("unreachable: verify remote access before claiming a match")
     except (OSError, ValueError, subprocess.SubprocessError):

@@ -107,7 +107,7 @@ class GitTools(unittest.TestCase):
         new.write_bytes(b"secret\x00a")
         check = ("review_scope.py", "--base", self.base)
         output = self.cli(*check)
-        self.assertRegex(output, r"^tracked=1 new=1 scope=[0-9a-f]{64}\s*$")
+        self.assertRegex(output, rf"^tracked=1 new=1 head={self.base} scope=[0-9a-f]{{64}}\s*$")
         digest = output.strip().split("=")[-1]
         nested = self.repo / "empty"
         nested.mkdir()
@@ -264,3 +264,131 @@ class GitTools(unittest.TestCase):
         output = self.cli("review_scope.py", "--base", self.base, code=2)
         self.assertIn("unsupported", output)
         self.assertNotIn("scope=", output)
+
+    def test_filter_cannot_certify_a_different_committed_blob(self):
+        check = ("review_scope.py", "--base", self.base)
+        (self.repo / "file").write_bytes(b"reviewed")
+        digest = self.cli(*check).strip().split("=")[-1]
+        self.git("config", "filter.swap.clean", "sed s/reviewed/other/")
+        (self.repo / ".git/info/attributes").write_text("file filter=swap\n")
+        self.git("commit", "-qam", "filtered")
+        self.assertEqual(self.git("show", "HEAD:file"), "other")
+        output = self.cli(*check, "--expect", digest, code=2)
+        self.assertIn("unknown", output)
+        self.assertNotIn("scope=", output)
+
+    def test_touch_symlink_placeholder(self):
+        self.git("config", "core.symlinks", "false")
+        path = self.repo / "link"
+        path.write_bytes(b"file")
+        blob = self.git("hash-object", "-w", "link")
+        self.git("update-index", "--add", "--cacheinfo", f"120000,{blob},link")
+        self.git("commit", "-qm", "link")
+        self.git("checkout-index", "-fu", "link")
+        self.assertFalse(path.is_symlink())
+        check = ("review_scope.py", "--base", "HEAD")
+        digest = self.cli(*check).strip().split("=")[-1]
+        os.utime(path, (1000000000, 1000000000))
+        self.assertIn("match committed=yes", self.cli(*check, "--expect", digest))
+        path.write_bytes(b"else")
+        self.assertIn("changed", self.cli(*check, "--expect", digest, code=1))
+
+    def test_touch_crlf_with_autocrlf(self):
+        path = self.repo / "file"
+        self.git("config", "core.autocrlf", "false")
+        path.write_bytes(b"stored\r\n")
+        self.git("commit", "-qam", "stored CRLF")
+        self.git("config", "core.autocrlf", "true")
+        self.assertIn("i/crlf", self.git("ls-files", "--eol"))
+        check = ("review_scope.py", "--base", "HEAD")
+        digest = self.cli(*check).strip().split("=")[-1]
+        os.utime(path, (1000000000, 1000000000))
+        self.assertIn("match committed=yes", self.cli(*check, "--expect", digest))
+        path.write_bytes(b"edited\r\n")
+        self.assertIn("changed", self.cli(*check, "--expect", digest, code=1))
+
+    def test_readers_do_not_invoke_fsmonitor(self):
+        self.publish()
+        hook = self.repo / ".git" / "monitor"
+        hook.write_bytes(b"#!/bin/sh\ntouch .git/monitor-called\nexit 1\n")
+        hook.chmod(0o755)
+        self.git("config", "core.fsmonitor", ".git/monitor")
+        marker = self.repo / ".git" / "monitor-called"
+        self.git("status", "--porcelain")
+        self.assertTrue(marker.exists())
+        marker.unlink()
+        for check in (("review_scope.py", "--base", "HEAD"), ("ref_check.py", "origin", "main", "--base")):
+            with self.subTest(tool=check[0]):
+                self.cli(*check)
+                self.assertFalse(marker.exists())
+                marker.unlink(missing_ok=True)
+
+    def test_touched_files_are_hashed_in_batches(self):
+        names = ["-dash", "a space", "plain", "another"]
+        if os.name != "nt":
+            names.extend(['"quoted"', "new\nline", "back\\slash"])
+        paths = [self.repo / name for name in names]
+        for path in paths:
+            path.write_bytes(b"text\n")
+        self.git("add", "--", *names)
+        self.git("commit", "-qm", "batch")
+        self.git("config", "core.autocrlf", "true")
+        for path in paths:
+            os.utime(path, (1000000000, 1000000000))
+        trace = self.root / "git.trace"
+        self.env["GIT_TRACE"] = str(trace)
+        check = ("review_scope.py", "--base", "HEAD")
+        self.assertIn("tracked=0", self.cli(*check))
+        calls = trace.read_bytes()
+        self.assertIn(b"built-in: git", calls)
+        self.assertEqual(calls.count(b"built-in: git hash-object"), 0)
+        for path in paths:
+            path.write_bytes(b"text\r\n")
+        self.assertIn("tracked=0", self.cli(*check))
+        self.assertLessEqual(trace.read_bytes().count(b"built-in: git hash-object"), 1)
+        trace.write_bytes(b"")
+        for path in paths:
+            path.write_bytes(b"staged\n")
+        self.git("add", "--", *names)
+        for path in paths:
+            path.write_bytes(b"text\r\n")
+        paths[-1].write_bytes(b"edit\r\n")
+        self.assertIn("tracked=1", self.cli(*check))
+        self.assertLessEqual(trace.read_bytes().count(b"built-in: git hash-object"), 1)
+
+    def test_scope_identifies_the_checked_head_even_after_an_empty_commit(self):
+        check = ("review_scope.py", "--base", self.base)
+        recorded = self.cli(*check)
+        self.assertIn(f"head={self.base}", recorded)
+        digest = recorded.strip().split("=")[-1]
+        self.git("commit", "--allow-empty", "-qm", "advance")
+        verified = self.cli(*check, "--expect", digest)
+        self.assertIn(f"head={self.git('rev-parse', 'HEAD')}", verified)
+        self.assertIn("match committed=yes", verified)
+
+    def test_filter_is_never_run_by_either_reader_from_a_subdirectory(self):
+        self.publish()
+        nested = self.repo / "nested"
+        nested.mkdir()
+        self.git("config", "filter.swap.clean", "touch .git/clean-called && cat")
+        (self.repo / ".git/info/attributes").write_text("file filter=swap\n")
+        os.utime(self.repo / "file", (1000000000, 1000000000))
+        for check in (("review_scope.py", "--base", "HEAD"), ("ref_check.py", "origin", "main", "--base")):
+            with self.subTest(tool=check[0]):
+                output = self.cli(*check, cwd=nested, code=2)
+                self.assertIn("filter", output)
+                self.assertFalse((self.repo / ".git/clean-called").exists())
+
+    def test_touch_cannot_hide_committed_normalization(self):
+        self.git("config", "core.autocrlf", "false")
+        path = self.repo / "file"
+        path.write_bytes(b"stored\r\n")
+        self.git("commit", "-qam", "stored CRLF")
+        check = ("review_scope.py", "--base", self.git("rev-parse", "HEAD"))
+        digest = self.cli(*check).strip().split("=")[-1]
+        self.git("config", "core.autocrlf", "true")
+        self.git("add", "--renormalize", "file")
+        self.git("commit", "-qm", "normalize")
+        self.assertIn("i/lf", self.git("ls-files", "--eol"))
+        os.utime(path, (1000000000, 1000000000))
+        self.assertIn("changed", self.cli(*check, "--expect", digest, code=1))
