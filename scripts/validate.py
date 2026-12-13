@@ -293,13 +293,13 @@ def policy_checks(root, bodies):
     for p in [root / "GLOSSARY.md", *(root / "skills").rglob("*.md")]:
         if p.exists():
             for name in sorted(set(role.findall(read(p))) - defined):
-                yield f"Undefined triage role in {p.relative_to(root)}: {name}"
+                yield f"Undefined triage role in {p.relative_to(root).as_posix()}: {name}"
     # "Ledger" alone meant two things (failure ledger and the source list): only the glossary forms are allowed.
     for p in [root / "SYSTEM_PROMPT.md", root / "GLOSSARY.md", *(root / "skills").rglob("*.md")]:
         if p.exists():
             text = read(p)
             for number in bare_ledger_lines(text):
-                yield (f"Bare word ledger in {p.relative_to(root)}:{number}: plain \"ledger\" can mean the failure "
+                yield (f"Bare word ledger in {p.relative_to(root).as_posix()}:{number}: plain \"ledger\" can mean the failure "
                        f"ledger or the source list, so write failure ledger, ledger entry or source ledger "
                        f"(see GLOSSARY.md)")
     retired_command = re.compile(r"\bpython[3]?\s+(\S*/)?materialize_upstream\.py\b")
