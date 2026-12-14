@@ -3,11 +3,11 @@ import os
 import shutil
 import subprocess
 import tempfile
-from contextlib import redirect_stdout
+from contextlib import redirect_stderr, redirect_stdout
 import unittest
 from pathlib import Path
 
-from scripts.sync_profiles import BEGIN, END, MARKETPLACE, main
+from scripts.sync_profiles import BEGIN, END, MARKETPLACE, main, section
 
 
 def git(cwd, *args):
@@ -15,7 +15,7 @@ def git(cwd, *args):
                     *args], cwd=cwd, check=True, capture_output=True)
 
 
-class ProfileSync(unittest.TestCase):
+class ProfileFixture(unittest.TestCase):
     """A real GitHub stand-in (a bare repo), a clone of it, and two profile folders."""
 
     def setUp(self):
@@ -37,6 +37,62 @@ class ProfileSync(unittest.TestCase):
         git(self.author, "commit", "-qm", "edit")
         git(self.author, "push", "-q", "origin", "HEAD:main")
 
+
+class WorkspaceRefresh(ProfileFixture):
+    def workspace_refresh(self):
+        from scripts.refresh_workspace import main as refresh
+
+        output = io.StringIO()
+        with redirect_stdout(output), redirect_stderr(output):
+            code = refresh(self.clone, self.codex / "AGENTS.md")
+        return code, output.getvalue()
+
+    def test_workspace_refresh_fetches_exact_policy_and_preserves_personal_text(self):
+        profile = self.codex / "AGENTS.md"
+        before = b"Personal header\r\n"
+        after = profile.read_bytes()
+        profile.write_bytes(before + f"{BEGIN}\nstale\n{END}\n".encode() + after)
+        self.publish("Rule B\n")
+        sha = subprocess.check_output(["git", "-C", str(self.author), "rev-parse", "HEAD"]).decode().strip()
+        local = self.clone / "SYSTEM_PROMPT.md"
+        local.write_bytes(b"uncommitted")
+        code, output = self.workspace_refresh()
+        self.assertEqual(code, 0, output)
+        self.assertIn(sha, output)
+        policy = subprocess.check_output(["git", "-C", str(self.author), "show", "HEAD:SYSTEM_PROMPT.md"])
+        expected = before + section(self.clone, sha, policy.decode()).encode() + after
+        self.assertEqual(profile.read_bytes(), expected)
+        self.assertEqual(local.read_bytes(), b"uncommitted")
+        code, output = self.workspace_refresh()
+        self.assertEqual(code, 0, output)
+        self.assertIn("current", output)
+        self.assertEqual(profile.read_bytes(), expected)
+
+    def test_workspace_refresh_refuses_cached_main_when_origin_is_unreachable(self):
+        profile = self.codex / "AGENTS.md"
+        before = profile.read_bytes()
+        git(self.clone, "remote", "set-url", "origin", str(self.clone / "missing.git"))
+        code, output = self.workspace_refresh()
+        self.assertEqual(code, 2, output)
+        self.assertIn("unverified", output)
+        self.assertEqual(profile.read_bytes(), before)
+
+    def test_workspace_refresh_rejects_a_directory_as_policy(self):
+        profile = self.codex / "AGENTS.md"
+        before = profile.read_bytes()
+        policy = self.author / "SYSTEM_PROMPT.md"
+        policy.rename(self.author / "old.md")
+        policy.mkdir()
+        (policy / "rule").write_bytes(b"not a policy file")
+        git(self.author, "add", "-A")
+        git(self.author, "commit", "-qm", "replace policy with directory")
+        git(self.author, "push", "-q", "origin", "HEAD:main")
+        code, output = self.workspace_refresh()
+        self.assertEqual(code, 2, output)
+        self.assertEqual(profile.read_bytes(), before)
+
+
+class ProfileSync(ProfileFixture):
     def sync(self, command):
         return main([command, "--checkout", str(self.clone), "--claude-dir", str(self.claude), "--codex-home", str(self.codex)])
 
