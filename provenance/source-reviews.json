@@ -75,6 +75,29 @@
           "destination": "skills/setup-pre-commit/SKILL.md"
         }
       ]
+    },
+    {
+      "id": "cursor-pstack-reframe",
+      "source": "https://github.com/cursor/plugins",
+      "revision": "0a7e681e52d45436846fd182ca728e7d5b5f7435",
+      "license": "MIT",
+      "decision": "accept",
+      "reason": "Provide the requested /reframe command for learning expert vocabulary and rewriting a project description. Keep its explicit invocation boundary on both hosts.",
+      "evidence": "https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/reframe/SKILL.md",
+      "items": [
+        {
+          "path": "pstack/skills/reframe/SKILL.md",
+          "blob": "57a219851a939cfb1ee46ed74b20a5196a983539",
+          "use": "copy",
+          "destination": "skills/reframe/SKILL.md"
+        },
+        {
+          "path": "pstack/LICENSE",
+          "blob": "6b5400237fdf6545be0b8fae370d6f2fcff8fb25",
+          "use": "copy",
+          "destination": "skills/reframe/LICENSE"
+        }
+      ]
     }
   ]
 }
