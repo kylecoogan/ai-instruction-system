@@ -207,19 +207,33 @@ def scenarios(root, names):
             yield f"Missing representative scenario for {name}"
 
 
+def plugin_manifests(root):
+    if not (root / ".git").exists():
+        # Exported copies have no Git index or local exclusions.
+        return sorted(root.rglob(".claude-plugin/plugin.json"))
+    files = subprocess.check_output([
+        "git", "-C", root, "ls-files", "-z", "--cached", "--others",
+        "--exclude-standard", "--", ":(glob)**/.claude-plugin/plugin.json",
+    ])
+    return sorted(root / name for name in files.decode().split("\0") if name)
+
+
 def nested_manifests(root, entries):
+    manifests = plugin_manifests(root)
     sources = set()
     for entry in entries:
         source = entry["source"]
         path = source["path"] if isinstance(source, dict) else source
+        if path != "./":
+            path = path.rstrip("/")
         if path == "./" or (path.startswith("./") and safe_path(path[2:])):
             sources.add(path)
     for path in sorted(sources):
         source = root / path
         if not source.resolve().is_relative_to(root):
             continue
-        for manifest in sorted(source.rglob(".claude-plugin/plugin.json")):
-            if manifest.is_file() and manifest.parent.parent != source:
+        for manifest in manifests:
+            if manifest.is_relative_to(source) and manifest.is_file() and manifest.parent.parent != source:
                 yield (f"Nested manifest {manifest.relative_to(root).as_posix()} inside plugin source {path}: "
                        "claude.ai skips this plugin during account sync because only a root manifest is allowed. "
                        "Move the nested plugin to its own source directory outside this plugin or a separate repository.")

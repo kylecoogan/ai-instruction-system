@@ -144,6 +144,30 @@ class InstructionTests(unittest.TestCase):
         self.write_json(".claude-plugin/marketplace.json", lambda m: m["plugins"].append(dict(m["plugins"][0])))
         self.errors_include("Claude marketplace must list only the canonical package")
 
+    def test_nested_manifest_respects_git_publication(self):
+        def git(*args):
+            subprocess.run(["git", "-C", self.root, *args], check=True)
+
+        git("init", "-q")
+        (self.root / ".gitignore").write_text("vendor/\n", encoding="utf-8")
+        for folder in (".git/example", "vendor/local", "vendor/tracked", "untracked"):
+            manifest = self.root / folder / ".claude-plugin/plugin.json"
+            manifest.parent.mkdir(parents=True)
+            manifest.write_text("{}", encoding="utf-8")
+        git("add", "-f", "vendor/tracked")
+        errors = [e for e in validate(self.root) if e.startswith("Nested manifest")]
+        self.assertEqual(len(errors), 2, errors)
+        self.assertTrue(any("vendor/tracked/" in e for e in errors), errors)
+        self.assertTrue(any("untracked/" in e for e in errors), errors)
+
+    def test_nested_manifest_under_source_with_trailing_slash(self):
+        self.write_json(".claude-plugin/marketplace.json",
+                        lambda m: m["plugins"].append({"name": "extra", "source": "./extra/"}))
+        manifest = self.root / "extra/sub/.claude-plugin/plugin.json"
+        manifest.parent.mkdir(parents=True)
+        manifest.write_text("{}", encoding="utf-8")
+        self.errors_include("inside plugin source ./extra:")
+
     def test_nested_manifest_is_relative_to_each_plugin_source(self):
         self.write_json(".claude-plugin/marketplace.json",
                         lambda m: m["plugins"].append({"name": "extra", "source": "./extra"}))
