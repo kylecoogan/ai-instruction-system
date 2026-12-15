@@ -207,24 +207,22 @@ def scenarios(root, names):
             yield f"Missing representative scenario for {name}"
 
 
-def claude_mods(root, entries):
-    """Claude-only mods (hooks, status lines, commands) ride in the same marketplace, each under mods/<name>.
-
-    The skills package stays the one plugin at ./ and stays free of runtime components; a mod is a separate
-    plugin a person installs on purpose, so it never changes what the skills package loads.
-    """
+def nested_manifests(root, entries):
+    sources = set()
     for entry in entries:
-        name = entry.get("name")
-        if not isinstance(name, str) or not SKILL_NAME.fullmatch(name) or entry.get("source") != f"./mods/{name}":
-            yield (f"Claude marketplace entry {name!r} must be a mod at ./mods/<name>: only the canonical "
-                   "package sits at ./, and every other plugin is a Claude mod in its own folder under mods/")
+        source = entry["source"]
+        path = source["path"] if isinstance(source, dict) else source
+        if path == "./" or (path.startswith("./") and safe_path(path[2:])):
+            sources.add(path)
+    for path in sorted(sources):
+        source = root / path
+        if not source.resolve().is_relative_to(root):
             continue
-        manifest = root / "mods" / name / ".claude-plugin/plugin.json"
-        if not manifest.is_file() or json.loads(read(manifest)).get("name") != name:
-            yield f"Mod {name} needs mods/{name}/.claude-plugin/plugin.json with the same name as its marketplace entry"
-        elif "version" in json.loads(read(manifest)):
-            yield (f"Mod {name} plugin.json pins a version, so Claude installs never receive new commits. "
-                   "Remove the version field; Claude then tracks the commit on main")
+        for manifest in sorted(source.rglob(".claude-plugin/plugin.json")):
+            if manifest.is_file() and manifest.parent.parent != source:
+                yield (f"Nested manifest {manifest.relative_to(root).as_posix()} inside plugin source {path}: "
+                       "claude.ai skips this plugin during account sync because only a root manifest is allowed. "
+                       "Move the nested plugin to its own source directory outside this plugin or a separate repository.")
 
 
 def native_packages(root):
@@ -241,7 +239,10 @@ def native_packages(root):
             claude_entries[0].get("name") != claude_name or claude_entries[0].get("source") != "./"):
         yield ("Claude marketplace must list the canonical package first, at ./ under the Codex marketplace name, "
                "so both hosts install the same skills as <name>@instruction-library")
-    yield from claude_mods(root, claude_entries[1:])
+    if len(claude_entries) > 1:
+        yield ("Claude marketplace must list only the canonical package at ./ because it covers the whole "
+               "repository. Publish additional plugins in ai-instruction-mods.")
+    yield from nested_manifests(root, entries + claude_entries)
     if any("version" in entry for entry in claude_entries):
         yield "Claude marketplace entry pins a version: remove it so installs follow each commit on main"
     for harness in ("codex", "claude"):

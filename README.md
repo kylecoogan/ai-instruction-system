@@ -8,7 +8,7 @@ It works with Claude (claude.ai and Claude Code) and with Codex. You install it 
 
 - **[Standing rules](SYSTEM_PROMPT.md).** One page of policies the agent follows on every task, such as writing a plan with a check for each step, and reporting only what it has evidence for.
 - **[Skills](skills/).** Step-by-step procedures the agent opens when a task calls for one. Each skill is a folder with a `SKILL.md` and any references it needs.
-- **[Mods](mods/).** Optional add-ons for Claude Code itself. The first one, `usage-pace`, shows how fast you are using your limits.
+- **[Mods](https://github.com/kylecoogan/ai-instruction-mods).** Optional add-ons for Claude Code itself. The first one, `usage-pace`, shows how fast you are using your limits.
 - **Checks.** A [validator](scripts/validate.py), [tests](tests/) and [evaluation scenarios](evals/) that keep the library consistent as it changes.
 
 ## The workflow the skills support

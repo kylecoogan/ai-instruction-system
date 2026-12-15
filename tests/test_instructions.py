@@ -133,25 +133,24 @@ class InstructionTests(unittest.TestCase):
         self.write_json(".claude-plugin/marketplace.json", lambda m: m.update(name="other-library"))
         self.errors_include("Claude marketplace must list the canonical package first")
 
+    def test_nested_claude_manifest_breaks_account_sync_even_if_unlisted(self):
+        path = "extras/demo/.claude-plugin/plugin.json"
+        manifest = self.root / path
+        manifest.parent.mkdir(parents=True)
+        manifest.write_text("{}", encoding="utf-8")
+        self.errors_include(f"Nested manifest {path}")
+
     def test_claude_marketplace_has_only_one_package_at_the_root(self):
         self.write_json(".claude-plugin/marketplace.json", lambda m: m["plugins"].append(dict(m["plugins"][0])))
-        self.errors_include("must be a mod at ./mods/<name>")
+        self.errors_include("Claude marketplace must list only the canonical package")
 
-    def test_claude_marketplace_lists_the_canonical_package_first(self):
-        self.write_json(".claude-plugin/marketplace.json", lambda m: m["plugins"].reverse())
-        self.errors_include("Claude marketplace must list the canonical package first")
-
-    def test_claude_mod_lives_in_its_own_mods_folder(self):
-        self.write_json(".claude-plugin/marketplace.json", lambda m: m["plugins"][1].update(source="./skills"))
-        self.errors_include("must be a mod at ./mods/<name>")
-
-    def test_claude_mod_entry_needs_its_manifest(self):
-        shutil.rmtree(self.root / "mods/usage-pace")
-        self.errors_include("Mod usage-pace needs mods/usage-pace/.claude-plugin/plugin.json")
-
-    def test_claude_mod_cannot_pin_a_version(self):
-        self.write_json("mods/usage-pace/.claude-plugin/plugin.json", lambda p: p.update(version="0.1.0"))
-        self.errors_include("Mod usage-pace plugin.json pins a version")
+    def test_nested_manifest_is_relative_to_each_plugin_source(self):
+        self.write_json(".claude-plugin/marketplace.json",
+                        lambda m: m["plugins"].append({"name": "extra", "source": "./extra"}))
+        manifest = self.root / "extra/sub/.claude-plugin/plugin.json"
+        manifest.parent.mkdir(parents=True)
+        manifest.write_text("{}", encoding="utf-8")
+        self.errors_include("inside plugin source ./extra")
 
     def test_claude_marketplace_entry_matches_the_plugin_name(self):
         self.write_json(".claude-plugin/marketplace.json", lambda m: m["plugins"][0].update(name="other-plugin"))
