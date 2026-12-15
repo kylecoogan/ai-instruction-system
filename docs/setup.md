@@ -16,13 +16,16 @@ To preview a checkout for one session without installing: `claude --plugin-dir "
 
 ### Claude mods
 
-The Claude marketplace also lists Claude-only mods, each a plugin of its own in `mods/<name>/`. A mod changes Claude Code itself (a status line, a toast, a slash command, a hook), not the skills, so the skills package stays the only plugin at `./` and Codex never sees the mods. Install one the same way as above: choose it from `instruction-library` under **Customize > Plugins**, and it syncs to Claude Code on your PCs and to cloud sessions.
+[AI Instruction Mods](https://github.com/kylecoogan/ai-instruction-mods) hosts optional Claude Code plugins separately. The skills plugin uses this entire repository as its source. A nested `.claude-plugin/plugin.json` causes claude.ai to skip it during account sync, so `scripts/validate.py` rejects nested manifests.
 
-| Mod | What it does |
-| --- | --- |
-| [`usage-pace`](../mods/usage-pace) | Shows how fast you are using your 5-hour and weekly limits in the status line, warns when you are ahead of pace, and adds `/pace`. |
+`usage-pace` shows your 5-hour and weekly limits in the status line, warns when you are ahead of pace and adds `/pace`. For an account install, remove the old copy under **Customize > Plugins**, add `kylecoogan/ai-instruction-mods` and select `usage-pace`.
 
-A mod's `plugin.json` has no `version` either, for the same reason. `scripts/validate.py` checks that each extra marketplace entry is a mod at `./mods/<name>` with a matching manifest. To preview a mod for one session: `claude --plugin-dir "/path/to/ai-instruction-system/mods/<name>"`.
+For a local install, first run `claude plugin uninstall usage-pace@instruction-library` if you installed the old copy locally. Then run
+
+```sh
+claude plugin marketplace add kylecoogan/ai-instruction-mods
+claude plugin install usage-pace@ai-instruction-mods
+```
 
 ### Codex (Codex CLI and the ChatGPT desktop app on your PC)
 
