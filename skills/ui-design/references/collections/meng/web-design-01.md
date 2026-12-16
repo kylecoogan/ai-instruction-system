@@ -9,7 +9,7 @@ Topics: 3D, cinematic
 
 ### Scope
 
-The source link opens this specific reference at the recorded revision.
+Add passive parallax to a Three.js hero without pulling the subject away from its headline. Smooth one pointer target using elapsed time, then give camera position, gaze and foreground rotation different amounts of movement. Check the framing at all four corners.
 
 # meng/web-design/add-shader-cursor-trail
 
@@ -21,7 +21,7 @@ Topics: shaders, ripples
 
 ### Scope
 
-The source link opens this specific reference at the recorded revision.
+Layer a WebGPU halftone trail behind a section’s links and text. Load it only for compatible hover devices with suitable motion preferences, stop rendering offscreen, and keep the static background complete if the shader never loads.
 
 # meng/web-design/add-shader-cursor-trail/references/implementation
 
@@ -33,7 +33,7 @@ Topics: shaders
 
 ### Scope
 
-The source link opens this specific reference at the recorded revision.
+Troubleshoot a cursor trail that shows only a gradient or static dots. ChromaFlow’s alpha controls dot size, and DotGrid masks the light gradient. The implementation reference specifies the six-node order, both ID connections and how to keep links clickable.
 
 # meng/web-design/agency-grid-layout-minimal
 
@@ -59,7 +59,7 @@ Source: <https://github.com/MengTo/Skills/blob/13697709d1990dc8f2fee9d743fb3faf7
 
 ### Scope
 
-The source link opens this specific reference at the recorded revision.
+MDN references for drawing particles with Canvas, scheduling frames, detecting when a section leaves view, reacting to container resizes and respecting reduced motion.
 
 # meng/web-design/ambient-section-particles
 
@@ -71,7 +71,7 @@ Topics: density
 
 ### Scope
 
-The source link opens this specific reference at the recorded revision.
+Confine falling petals, snow or branded fragments to one section. Scale particle count to the available area, keep the reading zone quiet, and choose whether fragments settle, leave or recycle. Pause the shared animation loop offscreen.
 
 # meng/web-design/animate-ink-landscapes
 
@@ -83,7 +83,7 @@ Topics: scroll, animation, drawing
 
 ### Scope
 
-The source link opens this specific reference at the recorded revision.
+Reveal a landscape in two brush passes. Align the ink drawing and color wash on a shared landmark, then use a per-pixel timing map to expose contours ahead of the wash. Show the finished plate immediately for reduced motion.
 
 # meng/web-design/animation-on-scroll
 
@@ -95,7 +95,7 @@ Topics: scroll, animation, friendly
 
 ### Scope
 
-The source link opens this specific reference at the recorded revision.
+Start a CSS entrance when an element reaches a chosen viewport threshold. An IntersectionObserver switches paused keyframes to running, with a Tailwind example showing how to tune the delay, upward movement and blur.
 
 # meng/web-design/animation-systems
 
@@ -107,7 +107,7 @@ Topics: motion, scroll, animation, hover
 
 ### Scope
 
-The source link opens this specific reference at the recorded revision.
+Define shared timing, easing and distance values for a product’s transitions. Distinguish quick press feedback from longer entrances, stagger supporting elements in reading order, and preserve the final state when motion is reduced.
 
 # meng/web-design/atmosphere-background
 
@@ -119,7 +119,7 @@ Topics: lighting, dark mode
 
 ### Scope
 
-The source link opens this specific reference at the recorded revision.
+Create a curtain of moving light behind content. Drift tall translucent bands across a dark field, brighten intersections with screen blending, and concentrate the glow near one edge so the whole background stays out of the headline’s way.
 
 # meng/web-design/background-grid-webgl
 
@@ -131,7 +131,7 @@ Topics: grid
 
 ### Scope
 
-The source link opens this specific reference at the recorded revision.
+Build a receding WebGL ground grid behind foreground content. Raise the camera above the plane, soften distant lines into the horizon and combine slow forward drift with sparse dust and gentle pointer parallax.
 
 # meng/web-design/beam-glow-states/references
 
@@ -143,7 +143,7 @@ Topics: states
 
 ### Scope
 
-The source link opens this specific reference at the recorded revision.
+Links to the Border Beam playground, package, React component, types and presets, plus MDN guidance on reduced motion and the ARIA attributes for busy, selected, current and pressed states.
 
 # meng/web-design/beam-glow-states
 
@@ -155,7 +155,7 @@ Topics: keyboard focus, animation, buttons, states, loading
 
 ### Scope
 
-The source link opens this specific reference at the recorded revision.
+Tie a React border beam to a specific state, such as a busy panel or a selected option. Keep the wrapper mounted for fade-out and preserve the label, semantic state and focus outline when motion is disabled.
 
 # meng/web-design/beautiful-shadows
 
@@ -167,7 +167,7 @@ Topics: shadows, neutral
 
 ### Scope
 
-The source link opens this specific reference at the recorded revision.
+Choose among three layered Tailwind shadows for controls, popovers or prominent media. Multiple neutral shadows inside one utility combine a tight contact edge with a softer falloff. Reserve the largest spread for surfaces with room around them.
 
 # meng/web-design/blue-cloudy-clean-modern
 
@@ -179,7 +179,7 @@ Topics: lighting, soft, minimal
 
 ### Scope
 
-The source link opens this specific reference at the recorded revision.
+Frame a spacious landing page against a blue sky that lightens toward the bottom. Thin white rails and small corner markers give the page structure, while a dark action button can stand out against the drifting cloud light.
 
 # meng/web-design/blue-laser-clean-glass-layout
 
@@ -191,7 +191,7 @@ Topics: glass, dark mode, layout
 
 ### Scope
 
-The source link opens this specific reference at the recorded revision.
+Carry a blue light motif through a dark dashboard. A fixed canvas holds a thin beam with an independently adjustable halo, while scrolling navigation, charts and tables share frosted surfaces and restrained blue indicators.
 
 # meng/web-design/book-serif-index
 
@@ -219,7 +219,7 @@ Topics: dark mode, layout, monochrome
 
 ### Scope
 
-The source link opens this specific reference at the recorded revision.
+Lay out a technical console around a real-time WebGL view. Put instructions and monospaced status labels on one side of a framed split, then use the same lime accent for the active step and the rendered geometry.
 
 # meng/web-design/build-awwwards-quality-sites
 
@@ -231,7 +231,7 @@ Topics: editorial, motion, scroll, images
 
 ### Scope
 
-The source link opens this specific reference at the recorded revision.
+Plan a motion-led site around an original hero, a type hierarchy and a sequence of sections. Coordinate GSAP with a single scrolling system, preserve accessible text through word reveals, and design a complete first frame that works without JavaScript.
 
 # meng/web-design/build-interactive-particle-trail
 
@@ -243,7 +243,7 @@ Topics: touch
 
 ### Scope
 
-The source link opens this specific reference at the recorded revision.
+Keep individual particles evenly spaced along a cursor or touch trail. Interpolate across the distance traveled between samples, recycle a fixed pool of GPU points, and clear the previous position on exit to prevent a diagonal streak on reentry.
 
 # meng/web-design/build-threejs-scroll-worlds
 
@@ -255,7 +255,7 @@ Topics: scroll, 3D, 3D rendering, lighting, material
 
 ### Scope
 
-The source link opens this specific reference at the recorded revision.
+Build a scroll journey through a single live Three.js world. Map page position to reversible chapter progress so camera, lighting and interactions agree after a jump or reversal. Keep headings and controls in HTML so the story survives a WebGL failure.
 
 # meng/web-design/build-threejs-scroll-worlds/references/kage-anatomy
 
@@ -267,7 +267,7 @@ Topics: scroll, 3D rendering
 
 ### Scope
 
-The source link opens this specific reference at the recorded revision.
+Study how Kage stages a temple approach across six camera positions. Its navigation and foreground scenery follow the current section immediately while the camera eases toward it. The breakdown connects visible faults such as late labels to their causes.
 
 # meng/web-design/build-threejs-scroll-worlds/references/quality-and-qa
 
@@ -279,7 +279,7 @@ Topics: scroll, 3D rendering
 
 ### Scope
 
-The source link opens this specific reference at the recorded revision.
+Test each chapter and transition in a live scroll-driven scene. Try reversing, jumping and resizing mid-move. During a fast scroll, check that hit targets track the rendered camera while only objects in the current chapter accept interaction.
 
 # meng/web-design/build-threejs-scroll-worlds/references/realtime-architecture
 
@@ -291,7 +291,7 @@ Topics: scroll, 3D rendering
 
 ### Scope
 
-The source link opens this specific reference at the recorded revision.
+Implement chapter loading and camera motion around shared scroll progress. Use exact progress for navigation and interaction, smooth the visual motion, and keep the previous chapter loaded through the transition so a reversal can display it immediately.
 
 # meng/web-design/build-threejs-scroll-worlds/references/world-bible
 
@@ -303,7 +303,7 @@ Topics: scroll, 3D rendering
 
 ### Scope
 
-The source link opens this specific reference at the recorded revision.
+Plan a 3D scroll experience before producing assets. The worksheets connect each story beat to a landmark, camera framing, lighting, interaction and fallback. They separate transfer size from decoded texture memory to expose costly choices early.
 
 # meng/web-design/build-wireframe-scan-reveal
 
@@ -313,7 +313,7 @@ Source: <https://github.com/MengTo/Skills/blob/13697709d1990dc8f2fee9d743fb3faf7
 
 ### Scope
 
-The source link opens this specific reference at the recorded revision.
+Reveal a model with a wireframe that advances just ahead of its solid surface. Measure both against the same expanding radius in world space so nested transforms keep them aligned, then dispose of the temporary lines once the surface is complete.
 
 # meng/web-design/cinematic-gsap-lenis-motion-system/references
 
@@ -325,7 +325,7 @@ Topics: motion, cinematic
 
 ### Scope
 
-The source link opens this specific reference at the recorded revision.
+Four references for the motion system, covering the Lenis repository and GSAP documentation for ScrollTrigger, timelines and easing curves.
 
 # meng/web-design/cinematic-gsap-lenis-motion-system
 
@@ -337,7 +337,7 @@ Topics: editorial, motion, scroll, cinematic
 
 ### Scope
 
-The source link opens this specific reference at the recorded revision.
+Coordinate text reveals, pinned sections and pointer effects across a site. Drive Lenis from the GSAP ticker, refresh ScrollTrigger when media changes layout, and disable magnetic hover and cursor effects for coarse pointers or reduced motion.
 
 # meng/web-design/cinematic-scroll-storytelling/references
 
@@ -349,7 +349,7 @@ Topics: scroll, cinematic
 
 ### Scope
 
-The source link opens this specific reference at the recorded revision.
+Two links for scroll storytelling, one to the ScrollTrigger documentation and one to the Lenis repository.
 
 # meng/web-design/cinematic-scroll-storytelling
 
@@ -361,7 +361,7 @@ Topics: scroll, scrubbing, cinematic, progress
 
 ### Scope
 
-The source link opens this specific reference at the recorded revision.
+Choreograph a scrolling portfolio by separating one-time entrances from motion tied to scroll position. In a sticky project stack, the next card’s arrival controls the previous card’s scale and opacity. Check that the last card releases before the footer.
 
 # meng/web-design/clean-minimal-beige-light-mode
 
@@ -373,7 +373,7 @@ Topics: grid, contrast, lighting, color, elegant, neutral, warm, quiet, minimal
 
 ### Scope
 
-The source link opens this specific reference at the recorded revision.
+Present a process in a warm, light interface. Pair a centered introduction with evenly divided columns, use thin rules to separate cream and stone surfaces, and reserve the accent color for progress, active states or the main action.
 
 # meng/web-design/cobejs/references
 
@@ -383,7 +383,7 @@ Source: <https://github.com/MengTo/Skills/blob/13697709d1990dc8f2fee9d743fb3faf7
 
 ### Scope
 
-The source link opens this specific reference at the recorded revision.
+Links to the cobe GitHub repository for API options and globe examples.
 
 # meng/web-design/cobejs
 
@@ -395,7 +395,7 @@ Topics: lighting
 
 ### Scope
 
-The source link opens this specific reference at the recorded revision.
+Add a spinning globe with location markers to a hero or about page. The cobe example sizes the canvas for pixel density, caps the ratio at two, advances rotation on each frame and rebuilds the globe on resize.
 
 # meng/web-design/company-logos
 
@@ -407,7 +407,7 @@ Topics: icons
 
 ### Scope
 
-The source link opens this specific reference at the recorded revision.
+Arrange partner or integration logos in consistent 64-pixel squares using Iconify Simple Icons. Scale each SVG inside its box, align the row, and add accessible labels when the marks serve as links or identify customers.
 
 # meng/web-design/compose-a-woodland-landing-page
 
@@ -419,7 +419,7 @@ Topics: editorial, lighting, dark mode, composition, fields
 
 ### Scope
 
-The source link opens this specific reference at the recorded revision.
+Structure a botanical landing page as a six-part field guide. A foreground branch frames the opening, observation steps update a specimen, and new camera positions revisit the grove between reading sections. The final forest view includes a return link.
 
 # meng/web-design/container-lines
 
@@ -431,7 +431,7 @@ Topics: editorial, grid, layout
 
 ### Scope
 
-The source link opens this specific reference at the recorded revision.
+Mark the edges of a responsive content column with faint vertical lines and small squares at section corners. The CSS shares width and padding values with the content and lets pointer events pass through the guides.
 
 # meng/web-design/corner-diagonals
 
@@ -443,7 +443,7 @@ Topics: buttons
 
 ### Scope
 
-The source link opens this specific reference at the recorded revision.
+Cut matching diagonals into buttons, cards and panels with CSS clip-path polygons. An inner panel inherits the outer shape to keep the border aligned. The examples scale the cut by component size and include checks for visible focus and usable touch targets.
 
 # meng/web-design/corner-lasers
 
@@ -455,7 +455,7 @@ Topics: composition
 
 ### Scope
 
-The source link opens this specific reference at the recorded revision.
+Compose a luminous corner where two or three slender rays meet off center. The shader guidance separates line thickness from halo width, concentrates the brightest bloom at the junction and tints the surrounding haze with the page accent.
 
 # meng/web-design/create-photo-grid-ripples
 
@@ -467,7 +467,7 @@ Topics: refraction, photography, grid, 3D, ripples, hover, images, flat
 
 ### Scope
 
-The source link opens this specific reference at the recorded revision.
+Make a flat photo appear three-dimensional by wrapping a triangular grid around an aligned depth map. A tap sends one wave through the image and grid nodes together. The interaction filters out drags and taps on transparent pixels.
 
 # meng/web-design/css-alpha-masking
 
@@ -479,7 +479,7 @@ Topics: gradients, images
 
 ### Scope
 
-The source link opens this specific reference at the recorded revision.
+Fade the opposite edges of an image, text block or container with a CSS alpha mask. Horizontal and vertical snippets include the WebKit prefix and show how to adjust fade width and edge opacity.
 
 # meng/web-design/css-border-gradient
 
@@ -491,7 +491,7 @@ Topics: pricing, buttons, gradients
 
 ### Scope
 
-The source link opens this specific reference at the recorded revision.
+Give a panel a thin gradient outline that follows its corner radius. Layer backgrounds on the padding and border boxes for simple fills, or mask a pseudo-element to preserve an existing complex background.
 
 # meng/web-design/dark-blue-contrasting-clean
 
@@ -503,7 +503,7 @@ Topics: contrast, gradients, dark mode
 
 ### Scope
 
-The source link opens this specific reference at the recorded revision.
+Set a cobalt banner inside a near-black navy frame, then step down to a quieter link index and footer. Vertical rails, square corner marks and pale-blue supporting text carry the structure across sections. Small glows draw attention to active controls.
 
 # meng/web-design/dark-glass-clean-layout
 
@@ -515,7 +515,7 @@ Topics: glass, dark mode, layout, data
 
 ### Scope
 
-The source link opens this specific reference at the recorded revision.
+Organize a dark workspace around an open central visualization, with frosted navigation and operations panels on either side. Floating log cards use small metadata labels and bright top edges. On smaller screens the columns stack.
 
 # meng/web-design/design-neoclassical-pages
 
@@ -527,7 +527,7 @@ Topics: editorial, type, paper, painting
 
 ### Scope
 
-The source link opens this specific reference at the recorded revision.
+Turn a painted or engraved composition into a responsive page with selectable figures and working controls. The harbor scene pairs tabular account figures with fine sepia rules. On narrow screens the panel moves into normal flow to keep the subject visible.
 
 # meng/web-design/dither-ascii-ink-hover
 
@@ -539,7 +539,7 @@ Topics: hover, warm
 
 ### Scope
 
-The source link opens this specific reference at the recorded revision.
+Reveal printed dots and ASCII marks under the pointer by intersecting a stationary tile with a moving elliptical CSS mask. A diagonal scan runs once, then settles. A toggle gives touch and keyboard users a fixed view.
 
 # meng/web-design/dither-background
 
@@ -551,7 +551,7 @@ Topics: dark mode, monochrome, organic, fields
 
 ### Scope
 
-The source link opens this specific reference at the recorded revision.
+Render drifting monochrome clouds behind a page on a 2D canvas. A 4-by-4 Bayer matrix breaks the waves into visible square cells, with dark edges framing the brighter mass. Cell size and pixel density control the rendering cost.
 
 # meng/web-design/dither-laser-dark-mode
 
@@ -563,7 +563,7 @@ Topics: texture, dark mode, color
 
 ### Scope
 
-The source link opens this specific reference at the recorded revision.
+Build a dark interface around a narrow beam of light and a faint dither texture. The guide carries a single accent from the beam’s halo into status chips and selected tabs while keeping panels and data labels neutral.
 
 # meng/web-design/documentary-brutalist-agency/references
 
@@ -573,7 +573,7 @@ Source: <https://github.com/MengTo/Skills/blob/13697709d1990dc8f2fee9d743fb3faf7
 
 ### Scope
 
-The source link opens this specific reference at the recorded revision.
+Two links pair the live Drük site with its Framer Marketplace template listing.
 
 # meng/web-design/documentary-brutalist-agency
 
@@ -601,7 +601,7 @@ Topics: editorial
 
 ### Scope
 
-The source link opens this specific reference at the recorded revision.
+This article collects twelve interaction prompts from the Mara Voss field recording portfolio. Examples include a split-door chapter transition, a scroll-driven archive player whose arrow controls share its timeline, and a moving inspection light. Each prompt specifies fallback behavior and checks.
 
 # meng/web-design/editorial-portfolio-chapters/references
 
@@ -613,7 +613,7 @@ Topics: editorial
 
 ### Scope
 
-The source link opens this specific reference at the recorded revision.
+The portfolio reference list links to Gaspar’s live site and Framer Marketplace template.
 
 # meng/web-design/editorial-portfolio-chapters
 
@@ -641,7 +641,7 @@ Topics: editorial
 
 ### Scope
 
-The source link opens this specific reference at the recorded revision.
+The service booking companion points to the live Clipster site and its Framer template listing.
 
 # meng/web-design/editorial-service-booking
 
@@ -669,7 +669,7 @@ Topics: editorial, grid, composition, cinematic, color, monochrome
 
 ### Scope
 
-The source link opens this specific reference at the recorded revision.
+Give a technology page the pacing of a magazine spread. Offset headlines and short supporting copy across columns, cut through the grid with a panoramic image, then use monospaced timestamps, rules and a single accent to mark progress.
 
 # meng/web-design/falling-leaves
 
@@ -679,7 +679,7 @@ Source: <https://github.com/MengTo/Skills/blob/13697709d1990dc8f2fee9d743fb3faf7
 
 ### Scope
 
-The source link opens this specific reference at the recorded revision.
+Animate falling leaves that turn edge-on, slide sideways fastest during that turn and reopen with a paler back. The guide compares canvas sprites with instanced 3D quads and shows how recycling leaves ahead of the camera changes visible density.
 
 # meng/web-design/fire-paper-loader/prompt
 
@@ -691,7 +691,7 @@ Topics: paper
 
 ### Scope
 
-The source link opens this specific reference at the recorded revision.
+Three prompts cover adding the fire loader, recreating its standalone benchmark and adapting it to a melting wax seal. The benchmark requests a simulated blocking workload and a readout comparing frame gaps with the worker switched on and off.
 
 # meng/web-design/fire-paper-loader
 
@@ -703,7 +703,7 @@ Topics: paper, drawing, progress
 
 ### Scope
 
-The source link opens this specific reference at the recorded revision.
+Keep a burning-paper progress ring moving while a page builds on the main thread. A worker starts in the page head and warms both WebGL programs with a one-pixel draw on OffscreenCanvas. The ring matches the opening scene’s speed before CSS fades the last frame.
 
 # meng/web-design/framed-grid-layout
 
@@ -731,7 +731,7 @@ Topics: grid, gradients, dark mode, monochrome
 
 ### Scope
 
-The source link opens this specific reference at the recorded revision.
+Frame a monochrome technical interface with thin gradient borders and rails that extend beyond its outer panel. An asymmetric grid balances a large information area with smaller tools, while a narrow sidebar and brighter text identify the active row.
 
 # meng/web-design/funky-purple-container-tech
 
@@ -743,7 +743,7 @@ Topics: dark mode, playful
 
 ### Scope
 
-The source link opens this specific reference at the recorded revision.
+Combine a dark rectangular frame with rounded search fields, inset panels and floating cards. Concentrate fuchsia or violet light around a single focal object, such as a sphere encircled by rotating text, and echo the color on interactive edges.
 
 # meng/web-design/generate-ledger-logo-register
 
@@ -753,7 +753,7 @@ Source: <https://github.com/MengTo/Skills/blob/13697709d1990dc8f2fee9d743fb3faf7
 
 ### Scope
 
-The source link opens this specific reference at the recorded revision.
+Create a register of fictional studio identities from one two-column contact sheet. Check spellings before exporting each mark with transparent edges, inspect it against light and dark backgrounds, then size it by its visible ink alongside its name and discipline.
 
 # meng/web-design/generate-ledger-logo-register/references/generation-prompt
 
@@ -763,7 +763,7 @@ Source: <https://github.com/MengTo/Skills/blob/13697709d1990dc8f2fee9d743fb3faf7
 
 ### Scope
 
-The source link opens this specific reference at the recorded revision.
+A Seedream prompt specifies eight monochrome assets in reading order, including the Folvra wordmark, a folded-leaf monogram and six partner identities. The extraction note gives a Pillow script command and checks for spelling and legibility at display size.
 
 # meng/web-design/glass-dark-mode-clock
 
@@ -775,7 +775,7 @@ Topics: glass, grid, dark mode, soft
 
 ### Scope
 
-The source link opens this specific reference at the recorded revision.
+Center a dark glass interface on a calibration dial. Rings, degree marks and rotating labels align with faint background crosshairs, while sparse text sits alongside the dial. White reflections tie the navigation and controls to the instrument.
 
 # meng/web-design/glass-dark-ui
 
@@ -787,7 +787,7 @@ Topics: glass, blur, contrast, gradients, dark mode
 
 ### Scope
 
-The source link opens this specific reference at the recorded revision.
+Style frosted cards, navigation or dialogs with CSS variables, backdrop blur and an inset highlight. A masked pseudo-element draws a thin gradient edge. The guide includes Tailwind markup, focus checks and a stronger fill for browsers without blur.
 
 # meng/web-design/globe-gl
 
@@ -799,7 +799,7 @@ Topics: 3D, 3D rendering, data
 
 ### Scope
 
-The source link opens this specific reference at the recorded revision.
+Start a Globe.GL data visualization with a globe texture and point data using either a module import or a script tag. The short guide lists other available layers, including arcs and hex bins, and suggests mobile sizing adjustments.
 
 # meng/web-design/globe-particles
 
@@ -811,7 +811,7 @@ Topics: 3D, data, density, flat
 
 ### Scope
 
-The source link opens this specific reference at the recorded revision.
+Draw an abstract planet in Three.js with a dense white sphere and a thin tilted orbit of colored particles. The shaders give points a soft circular edge, and separate controls tune ring density, tilt, rotation and pointer response.
 
 # meng/web-design/gooey-blob-system
 
@@ -823,7 +823,7 @@ Topics: blur, forms, color, organic
 
 ### Scope
 
-The source link opens this specific reference at the recorded revision.
+Make moving circles fuse into a fluid shape and pull apart again. An SVG filter blurs the circles and applies a color matrix threshold. Blur, contrast and spacing together determine when the shapes appear to join.
 
 # meng/web-design/gradient-border-flashlight
 
@@ -835,7 +835,7 @@ Topics: gradients, lighting, hover
 
 ### Scope
 
-The source link opens this specific reference at the recorded revision.
+Sweep a single light across a group of cards. Nearby cards receive pointer coordinates even outside their bounds, so both facing edges brighten when the cursor crosses a gap. Separate radial gradients light the fill and the masked border.
 
 # meng/web-design/gsap-scrolltrigger-storytelling
 
@@ -847,7 +847,7 @@ Topics: scroll, animation, cinematic, progress
 
 ### Scope
 
-The source link opens this specific reference at the recorded revision.
+Explain a product workflow by pinning its frame while scrolling reveals successive controls, labels and data views. GSAP timeline labels organize the scenes. The guide covers direct versus smoothed scrolling, remeasuring after media loads and simplifying the sequence for small screens.
 
 # meng/web-design/gsap/references
 
@@ -857,7 +857,7 @@ Source: <https://github.com/MengTo/Skills/blob/13697709d1990dc8f2fee9d743fb3faf7
 
 ### Scope
 
-The source link opens this specific reference at the recorded revision.
+Three documentation links cover gsap.to(), the GSAP Timeline API and the ScrollTrigger plugin.
 
 # meng/web-design/gsap
 
@@ -869,7 +869,7 @@ Topics: motion, scroll, animation
 
 ### Scope
 
-The source link opens this specific reference at the recorded revision.
+Sequence web animations with GSAP tweens, labels, overlaps and staggered starts. Examples cover a hero entrance and a pinned ScrollTrigger section. Troubleshooting connects missed triggers to container sizing and stale measurements, with cleanup guidance for React.
 
 # meng/web-design/high-contrast-skeuomorphic-clean
 
@@ -893,7 +893,7 @@ Topics: scroll
 
 ### Scope
 
-The source link opens this specific reference at the recorded revision.
+These prompts specify a five-scene woodcraft tour with interchangeable burn and pan transitions, then adapt it to a right-to-left harbor tide table. The requested checks compare visual states across forward scrolling, reversal, jumps and reloads.
 
 # meng/web-design/horizontal-scroll-scenes
 
@@ -905,7 +905,7 @@ Topics: scroll
 
 ### Scope
 
-The source link opens this specific reference at the recorded revision.
+Drive horizontal chapters with native vertical scrolling. One calculation maps scroll position to the current scene, its resting interval and the move to the next scene. Reversing, dragging the scrollbar and reloading restore the matching frame. Distant links play only the final transition.
 
 # meng/web-design/html-demo
 
@@ -917,7 +917,7 @@ Topics: drawing
 
 ### Scope
 
-The source link opens this specific reference at the recorded revision.
+Simulate a product walkthrough in live HTML with real interface labels, a scripted pointer and selectable steps. Every frame comes from one clock, and the stage scales as a unit so the pointer stays aligned. Reduced motion shows each step’s finished state.
 
 # meng/web-design/html-demo/references/brief
 
@@ -927,7 +927,7 @@ Source: <https://github.com/MengTo/Skills/blob/13697709d1990dc8f2fee9d743fb3faf7
 
 ### Scope
 
-The source link opens this specific reference at the recorded revision.
+This assignment template coordinates teams building several HTML demo windows. Each contributor gets a section, two files, a CSS prefix and a shared preview setup. The brief asks for screenshot comparisons with the real app and a report of remaining differences.
 
 # meng/web-design/html-demo/references/contract
 
@@ -937,7 +937,7 @@ Source: <https://github.com/MengTo/Skills/blob/13697709d1990dc8f2fee9d743fb3faf7
 
 ### Scope
 
-The source link opens this specific reference at the recorded revision.
+The StepWindow API reference defines each step’s identifier, label, duration and view. It explains how to seek or freeze the clock, derive typing and pointer positions from elapsed time, and account for CSS transitions that settle after a jump.
 
 # meng/web-design/html-demo/references/film
 
@@ -947,7 +947,7 @@ Source: <https://github.com/MengTo/Skills/blob/13697709d1990dc8f2fee9d743fb3faf7
 
 ### Scope
 
-The source link opens this specific reference at the recorded revision.
+Extend an HTML hero demo across several complete workflows. A dependency graph determines when each node runs, timed cues control the follow-up actions, and a camera frames each result with its inputs. Keeping the outgoing frame briefly prevents flashes between tabs.
 
 # meng/web-design/image-first-grid-layout
 
@@ -975,7 +975,7 @@ Topics: images
 
 ### Scope
 
-The source link opens this specific reference at the recorded revision.
+Translate generated website mockups into a working frontend. The workflow calls for one large reference per section in Codex, fresh detail images for unclear controls, and an inspection of text, proportions, spacing and color before coding. It checks the opening view on a small laptop.
 
 # meng/web-design/landing-page/references
 
@@ -985,7 +985,7 @@ Source: <https://github.com/MengTo/Skills/blob/13697709d1990dc8f2fee9d743fb3faf7
 
 ### Scope
 
-The source link opens this specific reference at the recorded revision.
+Optional reading pairs a copywriting example for page structure with Google’s guide to FAQ structured data.
 
 # meng/web-design/landing-page
 
@@ -997,7 +997,7 @@ Topics: layout
 
 ### Scope
 
-The source link opens this specific reference at the recorded revision.
+Plan a landing page around one offer, one audience and a measurable action. Choose among four layouts based on visitor intent, match the opening promise to the traffic source, then place proof beside claims and answer objections before repeating the action.
 
 # meng/web-design/light-mode-paper-technical
 
@@ -1025,7 +1025,7 @@ Topics: 3D rendering, lighting, cinematic
 
 ### Scope
 
-The source link opens this specific reference at the recorded revision.
+Light a Three.js street scene behind live HTML headings and buttons. Plan the text area first, limit light shafts using scene depth, and place a separate translucent gradient behind the copy. Contrast checks cover both extremes of pointer-driven camera movement.
 
 # meng/web-design/liquid-metal-border/references
 
@@ -1035,7 +1035,7 @@ Source: <https://github.com/MengTo/Skills/blob/13697709d1990dc8f2fee9d743fb3faf7
 
 ### Scope
 
-The source link opens this specific reference at the recorded revision.
+Five links lead to the Liquid Metal demo, the metal-fx repository and README, its TypeScript prop definitions and the npm package.
 
 # meng/web-design/liquid-metal-border
 
@@ -1047,7 +1047,7 @@ Topics: keyboard focus, animation, icons, buttons, hover
 
 ### Scope
 
-The source link opens this specific reference at the recorded revision.
+Add an animated metal edge to a React control with MetalFx. The guide ties intensity to selection, hover or focus, explains why reducing opacity leaves the shader running and shows how to preserve keyboard outlines and a static fallback.
 
 # meng/web-design/marquee-loop
 
@@ -1057,7 +1057,7 @@ Source: <https://github.com/MengTo/Skills/blob/13697709d1990dc8f2fee9d743fb3faf7
 
 ### Scope
 
-The source link opens this specific reference at the recorded revision.
+Loop a logo or screenshot strip by duplicating the sequence and moving the track linearly through half its width. Stable item sizes hide the join. The guide suggests a static wrap for reduced motion.
 
 # meng/web-design/masked-reveal
 
@@ -1069,7 +1069,7 @@ Topics: editorial, scroll
 
 ### Scope
 
-The source link opens this specific reference at the recorded revision.
+Reveal a short heading once as it enters the viewport. GSAP ScrollTrigger raises each word through its own overflow mask, preserving spaces and an accessible label for the full heading. The guide flags text with inline links as unsuitable for splitting.
 
 # meng/web-design/matterjs
 
@@ -1081,7 +1081,7 @@ Topics: scroll, friendly
 
 ### Scope
 
-The source link opens this specific reference at the recorded revision.
+Set up a Matter.js canvas with a falling box and a static floor. The examples connect the engine, runner and renderer, add optional mouse dragging and identify cleanup steps for a single-page app.
 
 # meng/web-design/mesh-gradient-dark-blue-clean
 
@@ -1093,7 +1093,7 @@ Topics: motion, gradients, dark mode
 
 ### Scope
 
-The source link opens this specific reference at the recorded revision.
+Compose a navy hero inside a rounded frame with a slowly drifting blue mesh. The canvas fallback blends four radial gradients and faint scan lines. CSS examples add compact navigation, floating network labels and distinct primary and secondary buttons.
 
 # meng/web-design/neoclassical-ledger-ui
 
@@ -1121,7 +1121,7 @@ Topics: editorial, dark mode, color
 
 ### Scope
 
-The source link opens this specific reference at the recorded revision.
+Give agency pricing or services a distinct place within a light editorial page. A dark rounded section sits inside the outer rails and groups smaller cards. Spacing, subtle strokes and restrained accent buttons distinguish the levels.
 
 # meng/web-design/nested-container-frames
 
@@ -1133,7 +1133,7 @@ Topics: layout
 
 ### Scope
 
-The source link opens this specific reference at the recorded revision.
+Set a page’s width with a centered outer frame, then inset its sections by a shared amount. The short layout checklist distinguishes levels with background, border and corner radius while keeping the vertical guides unobtrusive.
 
 # meng/web-design/number-details
 
@@ -1145,7 +1145,7 @@ Topics: numeric
 
 ### Scope
 
-The source link opens this specific reference at the recorded revision.
+Add two-digit markers to steps, cards or section headings. Consistent placement in a gutter, corner or timeline and subdued monospaced type keep the numbers secondary to the content.
 
 # meng/web-design/operational-enterprise-ai/references
 
@@ -1155,7 +1155,7 @@ Source: <https://github.com/MengTo/Skills/blob/13697709d1990dc8f2fee9d743fb3faf7
 
 ### Scope
 
-The source link opens this specific reference at the recorded revision.
+The enterprise AI companion links to Intelli’s live site and Framer Marketplace template.
 
 # meng/web-design/operational-enterprise-ai
 
@@ -1183,7 +1183,7 @@ Topics: forms, paper, neutral, warm
 
 ### Scope
 
-The source link opens this specific reference at the recorded revision.
+Pair a working onboarding form with an illustrated product panel in a rounded, paper-toned layout. Cream inputs, fine borders and soft shadows separate layers. Orange calls out progress, input focus and the primary action.
 
 # meng/web-design/paint-ink-on-scroll
 
@@ -1195,7 +1195,7 @@ Topics: scroll, animation, maps, drawing, painting
 
 ### Scope
 
-The source link opens this specific reference at the recorded revision.
+Let a map or architectural drawing paint itself on its first scroll into view. A custom brush path and each pixel’s opacity determine arrival time, so dark outlines precede fine hatching. The original transparent image replaces the canvas as the ink dries.
 
 # meng/web-design/painted-product-showcase
 
@@ -1207,7 +1207,7 @@ Topics: translucency, data, painting, neutral, states
 
 ### Scope
 
-The source link opens this specific reference at the recorded revision.
+Place a working product demo over a painted landscape, leaving most of the scene visible. The bookkeeping example connects invoice payments, balances and charts to one local model, keeps quarters independent and lets manual input override playback.
 
 # meng/web-design/paper-cinder-transition/prompt
 
@@ -1219,7 +1219,7 @@ Topics: paper
 
 ### Scope
 
-The source link opens this specific reference at the recorded revision.
+This prompt set specifies a standalone WebGL 2 demo with three timber workshop scenes, adjustable burn duration and queued chapter changes. A gallery variation moves the ember line upward and swaps the warm palette for magenta and cyan.
 
 # meng/web-design/paper-cinder-transition
 
@@ -1231,7 +1231,7 @@ Topics: paper
 
 ### Scope
 
-The source link opens this specific reference at the recorded revision.
+Transition between WebGL chapters with a ragged line of embers. One shader pass uses distance from the moving edge to combine the frozen outgoing frame, porous charcoal and the live destination. Cached noise and partial rendering limit work during the sweep.
 
 # meng/web-design/pointer-trail-emitter
 
@@ -1243,7 +1243,7 @@ Topics: drawing
 
 ### Scope
 
-The source link opens this specific reference at the recorded revision.
+Keep a cursor trail evenly spaced through slow sweeps and fast flicks by placing particles along each segment of travel. The guide covers capped emission, sparse idle particles and camera-relative placement for a trail that stays under the pointer in 3D.
 
 # meng/web-design/pollen-pointer-trail
 
@@ -1253,7 +1253,7 @@ Source: <https://github.com/MengTo/Skills/blob/13697709d1990dc8f2fee9d743fb3faf7
 
 ### Scope
 
-The source link opens this specific reference at the recorded revision.
+Disturb woodland pollen briefly under the cursor while ambient particles continue drifting independently. Emit a grain every 12 to 18 pixels, reuse a fixed pool and reset the previous point on reentry to prevent a line across the page.
 
 # meng/web-design/pricing-page/references
 
@@ -1265,7 +1265,7 @@ Topics: pricing
 
 ### Scope
 
-The source link opens this specific reference at the recorded revision.
+The pricing page reading list links to a copywriting guide on GitHub and Google’s FAQ schema overview.
 
 # meng/web-design/pricing-page
 
@@ -1291,7 +1291,7 @@ Source: <https://github.com/MengTo/Skills/blob/13697709d1990dc8f2fee9d743fb3faf7
 
 ### Scope
 
-The source link opens this specific reference at the recorded revision.
+The product proof reference list pairs a live Verseo example with its Framer Marketplace listing.
 
 # meng/web-design/product-proof-saas
 
@@ -1317,7 +1317,7 @@ Topics: blur, backdrop, gradients, soft, progress
 
 ### Scope
 
-The source link opens this specific reference at the recorded revision.
+Soften the top or bottom edge of the viewport with eight overlapping CSS masks. Each layer doubles the backdrop blur, from half a pixel to 64 pixels. The examples keep clicks working and suggest fewer layers on slower devices.
 
 # meng/web-design/relight-windblown-portraits
 
@@ -1329,7 +1329,7 @@ Topics: photography, animation
 
 ### Scope
 
-The source link opens this specific reference at the recorded revision.
+Relight a cutout portrait as the pointer moves while loose hair responds to a shared gust. Aligned depth, roughness and hair direction maps guide the highlights. Displacement grows toward strand tips so the roots and facial features stay fixed.
 
 # meng/web-design/reveal-hover-effect/references
 
@@ -1341,7 +1341,7 @@ Topics: hover
 
 ### Scope
 
-The source link opens this specific reference at the recorded revision.
+Five MDN links cover CSS masks and radial gradients, animation frames, pointer movement events and the reduced motion media query.
 
 # meng/web-design/reveal-hover-effect
 
@@ -1353,7 +1353,7 @@ Topics: texture, hover, images, color, material, soft
 
 ### Scope
 
-The source link opens this specific reference at the recorded revision.
+Compare two precisely aligned images through a soft circular spotlight. A CSS mask follows the pointer, recalculates its position after scrolling and shrinks on exit. When the alternate view carries information, a separate control makes it available by touch or keyboard.
 
 # meng/web-design/reveal-ink-on-hover
 
@@ -1365,7 +1365,7 @@ Topics: touch, hover, painting, soft
 
 ### Scope
 
-The source link opens this specific reference at the recorded revision.
+Reveal an ink drawing within a painted cutout using a brush mask with a broken, feathered edge. An opaque paper tone hides the paint inside the silhouette while preserving transparency outside. The steel hand example supports tapping and a keyboard toggle.
 
 # meng/web-design/scroll-mesh-survey
 
@@ -1377,7 +1377,7 @@ Topics: editorial, gestures, scroll, scrubbing, 3D
 
 ### Scope
 
-The source link opens this specific reference at the recorded revision.
+Sweep a narrow wireframe band over a solid 3D object as the reader scrolls. Shared geometry and deformation keep the lines on the moving surface. The same reversible motion can expose a matching contour drawing on a companion image.
 
 # meng/web-design/scroll-progress-timeline/references
 
@@ -1389,7 +1389,7 @@ Topics: scroll, progress
 
 ### Scope
 
-The source link opens this specific reference at the recorded revision.
+The timeline reading list pairs GSAP ScrollTrigger with MDN pages on transforms, IntersectionObserver, ResizeObserver and the aria-current attribute.
 
 # meng/web-design/scroll-progress-timeline
 
@@ -1401,7 +1401,7 @@ Topics: motion, scroll, data, progress, states, reduced motion
 
 ### Scope
 
-The source link opens this specific reference at the recorded revision.
+Show progress through an ordered list by filling a line between the first and last markers. Each step becomes active as the fill crosses its center. Layout guidance covers alternating columns, short horizontal sequences and a single rail on phones.
 
 # meng/web-design/scroll-scrubbed-object-handoff
 
@@ -1413,7 +1413,7 @@ Topics: scroll, scrubbing
 
 ### Scope
 
-The source link opens this specific reference at the recorded revision.
+Animate a purse passing between illustrated hands and seven coins fanning into a laptop. Measuring the grip and destination after layout keeps the contact points aligned. Scroll position determines each coin’s path and rotation, so the exchange can run backward.
 
 # meng/web-design/scroll-scrubbed-visual-sequence/references
 
@@ -1425,7 +1425,7 @@ Topics: scroll, scrubbing
 
 ### Scope
 
-The source link opens this specific reference at the recorded revision.
+Five references cover GSAP ScrollTrigger, HTML video, the Canvas API, requestAnimationFrame and reduced motion preferences for scroll-controlled visuals.
 
 # meng/web-design/scroll-scrubbed-visual-sequence
 
@@ -1437,7 +1437,7 @@ Topics: scroll, scrubbing, images, progress
 
 ### Scope
 
-The source link opens this specific reference at the recorded revision.
+Tie a visual transformation to a sticky section so a given scroll position always selects the same state. Compare video seeking, image sequences, canvas, SVG, HTML and WebGL. The guide covers missing frames, rapid scrolling and a static poster fallback.
 
 # meng/web-design/scroll-scrubbed-word-reveal/references
 
@@ -1449,7 +1449,7 @@ Topics: scroll, scrubbing
 
 ### Scope
 
-The source link opens this specific reference at the recorded revision.
+Links for accessible word reveals include TreeWalker and its creation method, ScrollTrigger, the reduced motion media query and WAI’s page structure tutorial.
 
 # meng/web-design/scroll-scrubbed-word-reveal
 
@@ -1461,7 +1461,7 @@ Topics: motion, scroll, scrubbing, progress, reduced motion
 
 ### Scope
 
-The source link opens this specific reference at the recorded revision.
+Let scrolling bring individual words into focus while preserving links, emphasis and natural line wrapping. A TreeWalker finds text nodes and leaves whitespace intact. Each word’s opacity, blur and offset follow its share of the passage’s scroll progress.
 
 # meng/web-design/scroll-world-storytelling/references
 
@@ -1473,7 +1473,7 @@ Topics: scroll
 
 ### Scope
 
-The source link opens this specific reference at the recorded revision.
+An eleven-link reading list spans the scroll-world repository, video seeking and encoding, responsive Three.js scenes, SVG strokes, reduced motion and xAI video generation.
 
 # meng/web-design/scroll-world-storytelling
 
@@ -1485,7 +1485,7 @@ Topics: scroll, scrubbing, forms, identity, cinematic
 
 ### Scope
 
-The source link opens this specific reference at the recorded revision.
+Adapt an article or case study into five to seven connected scenes leading to one action. Map each scene to source evidence and choose a primary medium based on the story, from scroll-controlled video to a Three.js world or accessible HTML and SVG charts.
 
 # meng/web-design/shaders-cursor-ripples/references
 
@@ -1497,7 +1497,7 @@ Topics: shaders, ripples
 
 ### Scope
 
-The source link opens this specific reference at the recorded revision.
+Links to the Shaders framework guide, its npm package and the Fragrance Hero interaction preview.
 
 # meng/web-design/shaders-cursor-ripples
 
@@ -1509,7 +1509,7 @@ Topics: shaders, ripples, composition, images
 
 ### Scope
 
-The source link opens this specific reference at the recorded revision.
+Add fluid pointer distortion to an existing image with the Shaders library. CursorRipples processes ImageTexture on a single lazy-loaded WebGPU canvas. The original image remains available during loading, on unsupported devices and when visitors prefer reduced motion.
 
 # meng/web-design/skeuomorphic-ui
 
@@ -1533,7 +1533,7 @@ Topics: icons, bold
 
 ### Scope
 
-The source link opens this specific reference at the recorded revision.
+Keep navigation and controls visually consistent with Iconify’s Solar Duotone Bold icons. The checklist covers size, label pairing and how secondary fill opacity affects the legibility of each glyph.
 
 # meng/web-design/split-layout-technical
 
@@ -1561,7 +1561,7 @@ Topics: editorial, animation
 
 ### Scope
 
-The source link opens this specific reference at the recorded revision.
+Fade a headline or pull quote upward one word at a time when it first enters view. IntersectionObserver triggers the CSS delays once and then stops watching. The original sentence remains available to screen readers.
 
 # meng/web-design/sylva-field-guide-layout
 
@@ -1587,7 +1587,7 @@ Source: <https://github.com/MengTo/Skills/blob/13697709d1990dc8f2fee9d743fb3faf7
 
 ### Scope
 
-The source link opens this specific reference at the recorded revision.
+A direct link to the Tailwind CSS installation guide.
 
 # meng/web-design/tailwindcss
 
@@ -1599,7 +1599,7 @@ Topics: composition, layout
 
 ### Scope
 
-The source link opens this specific reference at the recorded revision.
+Build a responsive hero and a button with Tailwind utilities for sizing, layout and interaction states. A lookup table maps dynamic values to complete class names so the build can discover styles that might otherwise disappear in production.
 
 # meng/web-design/tech-green-dark-mode-modern
 
@@ -1611,7 +1611,7 @@ Topics: dark mode, monochrome
 
 ### Scope
 
-The source link opens this specific reference at the recorded revision.
+Design a matte-black dashboard where emerald highlights mark active data, progress and live status. Framed panels, corner brackets and consistent gutters separate modules. Monospaced timestamps and system identifiers sit alongside sans-serif headings.
 
 # meng/web-design/technical-wireframe-info-layout
 
@@ -1637,7 +1637,7 @@ Source: <https://github.com/MengTo/Skills/blob/13697709d1990dc8f2fee9d743fb3faf7
 
 ### Scope
 
-The source link opens this specific reference at the recorded revision.
+Ten Thinking Orbs links span the demo, repository, usage guide, component types, canvas lifecycle, presets, frame painters, package metadata and MIT license.
 
 # meng/web-design/thinking-orbs
 
@@ -1649,7 +1649,7 @@ Topics: animation, accessibility, loading
 
 ### Scope
 
-The source link opens this specific reference at the recorded revision.
+Map AI activity to six Thinking Orbs states in React, including searching, listening and composing. Choose the 20- or 64-pixel preset, announce each phase once and remove the indicator when work ends, fails or is canceled.
 
 # meng/web-design/threejs-landscape
 
@@ -1661,7 +1661,7 @@ Topics: grid, 3D rendering, texture, color, quiet
 
 ### Scope
 
-The source link opens this specific reference at the recorded revision.
+Build a Three.js landscape on concentric rings that spread farther apart toward the horizon. Grass and stones sample a shared height function. The guide also covers coloring terrain by slope and moisture and blending daylight presets without jumps.
 
 # meng/web-design/threejs-towers
 
@@ -1673,7 +1673,7 @@ Topics: 3D rendering
 
 ### Scope
 
-The source link opens this specific reference at the recorded revision.
+Generate towers, pagodas and domes from reusable geometric parts, then reveal their construction with a rising clipping plane. A cap changes shape to match each floor plan. Shadows follow the build while scaffolding stays ahead of the finished structure.
 
 # meng/web-design/threejs-weather
 
@@ -1685,7 +1685,7 @@ Topics: 3D rendering, lighting
 
 ### Scope
 
-The source link opens this specific reference at the recorded revision.
+Keep precipitation in view by moving a particle volume with the camera. A shared rain pool intensifies into a storm. The guide links thunder delay to distance and tracks snow on the ground independently of the falling flakes.
 
 # meng/web-design/threejs/references
 
@@ -1697,7 +1697,7 @@ Topics: 3D rendering
 
 ### Scope
 
-The source link opens this specific reference at the recorded revision.
+A single link to the Three.js documentation index.
 
 # meng/web-design/threejs
 
@@ -1709,7 +1709,7 @@ Topics: 3D, 3D rendering, lighting, material, loading
 
 ### Scope
 
-The source link opens this specific reference at the recorded revision.
+Learn how a Three.js scene, camera, mesh, material and lights work together in a spinning cube example. The quick reference also covers model loaders, resizing the camera projection, limiting pixel density and disposing of WebGL resources on route changes.
 
 # meng/web-design/unicorn-studio/references
 
@@ -1719,7 +1719,7 @@ Source: <https://github.com/MengTo/Skills/blob/13697709d1990dc8f2fee9d743fb3faf7
 
 ### Scope
 
-The source link opens this specific reference at the recorded revision.
+Four Unicorn Studio documentation links cover the main guide, SDK embeds for site builders, performance settings and interaction events.
 
 # meng/web-design/unicorn-studio
 
@@ -1731,7 +1731,7 @@ Topics: animation
 
 ### Scope
 
-The source link opens this specific reference at the recorded revision.
+Embed an existing Unicorn Studio WebGL scene with its project ID or an exported JSON source. The examples set container dimensions and tune lazy loading, render scale, resolution and frame rate. Troubleshooting includes site builders that hide scenes in edit mode.
 
 # meng/web-design/vantajs/references
 
@@ -1741,7 +1741,7 @@ Source: <https://github.com/MengTo/Skills/blob/13697709d1990dc8f2fee9d743fb3faf7
 
 ### Scope
 
-The source link opens this specific reference at the recorded revision.
+Two links pair Vanta’s GitHub notes on usage and cleanup with its interactive effects gallery and customizer.
 
 # meng/web-design/vantajs
 
@@ -1753,7 +1753,7 @@ Topics: animation
 
 ### Scope
 
-The source link opens this specific reference at the recorded revision.
+Add a Vanta.js background to a hero with a short waves example. The guide covers changing options, resizing the canvas, providing a mobile fallback and destroying the effect when a React component unmounts.
 
 # meng/web-design/webgl-3d-object
 
@@ -1765,7 +1765,7 @@ Topics: motion, 3D, lighting, material
 
 ### Scope
 
-The source link opens this specific reference at the recorded revision.
+Float a faceted icosahedron above a shadow plane in Three.js. Key, fill and rim lighting make the edges visible as the shape turns. Material settings cover metallic, ceramic and faintly emissive finishes, with a still frame for reduced motion.
 
 # meng/web-design/webgl-landing-steering/references
 
@@ -1775,7 +1775,7 @@ Source: <https://github.com/MengTo/Skills/blob/13697709d1990dc8f2fee9d743fb3faf7
 
 ### Scope
 
-The source link opens this specific reference at the recorded revision.
+Five links collect Three.js documentation and examples, MDN’s WebGL reference, web.dev rendering performance guidance and the W3C reduced motion specification.
 
 # meng/web-design/webgl-landing-steering
 
@@ -1787,7 +1787,7 @@ Topics: cinematic, playful
 
 ### Scope
 
-The source link opens this specific reference at the recorded revision.
+Choose a WebGL treatment for a landing page by matching its purpose and device mix to subtle depth, data particles, a product model or a cinematic scene. The decision guide weighs readability, fallback behavior, mobile rendering cost and maintenance.
 
 # meng/web-design/webgl-laser
 
@@ -1799,4 +1799,4 @@ Topics: identity, color, soft
 
 ### Scope
 
-The source link opens this specific reference at the recorded revision.
+Place a single vertical laser behind page content on a fixed WebGL canvas. The shader keeps the thin core near white, pulses only the surrounding glow and uses layered noise to concentrate drifting smoke near the beam.

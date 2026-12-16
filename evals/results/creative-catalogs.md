@@ -1,48 +1,42 @@
-# Creative Catalogs · package and reader evidence
+# Creative catalogs and reader coverage
 
-[How to use the reader](../../docs/creative-methods.md) · [Tests](../../tests/test_creative_skills.py) · [Source review register](../../provenance/source-reviews.json)
+A useful catalog can surface a method before you know its name. The [UI search tool](../../skills/ui-design/scripts/catalog.py) returns five matches by default. That works well for a known term, but a query for “buttons” can miss **Fitts’s Law** or **error prevention**. Both [UI design](../../skills/ui-design/SKILL.md) and [video generation](../../skills/video-generator/SKILL.md) now start with the full vocabulary. After choosing a method, the reader opens the relevant instructions in full.
 
-## Question and scope
+## What the package contains
 
-Can someone opening the library see the full method vocabulary before choosing, reach each selected local guide and notice incomplete retrieval? The maintainer requested domain-expert vocabulary, full UI and video production skills in the repository, all method names up front and relevant details in full. Verification for this change covers the package and reader only.
-
-Base `037e5753d07d5ef6e91a3e0436eef48f4ab0b49e` contained neither production skill. The source snapshot was the maintainer’s installed UI Design 1.13.0 plugin and personal video-generator folder, inspected on 2026-12-15 Pacific time. The Codex desktop session supplied native skill names and paths. Desktop version was unavailable. The separately installed CLI reported 0.177.4. Source files were opened through the filesystem. No provider installation or refresh was tested.
-
-## What changed and why
-
-| Decision | Source observation | How to check the change |
+| Collection | Coverage at review | How to inspect it |
 | --- | --- | --- |
-| Vocabulary before selection | UI search returns five matches by default. Video offered two optional code examples. A ranked list can hide a concept the reader has no words for. | Open each Catalog. Check [UI terms](../../skills/ui-design/CATALOG.md) and [film terms](../../skills/video-generator/CATALOG.md) by objective. The UI overview also lists every indexed ID and title. |
-| Read the mechanism in time | The original UI helper shows lines 1–50 of a 226-line drag guide unless asked for more. A short card can point to an external source. | Page the [reader](../../scripts/creative_catalog.py) through the selected guides. Compare the result to the complete files. Inspect the card-only warning on `brand/linear.app`. |
-| Preserve choice and scope | Full UI designs already had an application roster. A bounded repair has a narrower route. A silent video has no implied sound budget. | Check the [UI entry](../../skills/ui-design/SKILL.md) and [video entry](../../skills/video-generator/SKILL.md). Seeing terms adds no requirement to apply all of them. Source documents do not grant tool permissions. |
-| Make the files reachable without Python | Many source volumes were accessible only through index offsets. Two different documents were named `motion.md`. | The [file map](../../skills/ui-design/references/library.md) gives direct links. `motion` opens the new topic and `references/motion` opens the older construction guide. |
-| Keep the distinction across skills | The original definition emphasized awareness and freedom to go beyond the list. The revised definition keeps both and adds domain vocabulary and a complete read before selection. | The [standing definition](../../SYSTEM_PROMPT.md#instructional-vocabulary), [authoring guidance](../../skills/writing-for-agents/EXPLICIT-INSTRUCTIONAL-SEMANTICS.md#catalog-design) and [improvement skill](../../skills/improve-catalog/SKILL.md) now distinguish field terminology, explanatory guides and evidence. |
+| [UI catalog](../../skills/ui-design/CATALOG.md) | 253 distinct terms and 12 guides | Open a guide by topic, such as `controls`. |
+| [Film catalog](../../skills/video-generator/CATALOG.md) | 353 distinct terms and 12 guides | Open `camera` and `editing` together to plan a sequence. |
+| [UI reference library](../../skills/ui-design/references/library.md) | 857 distinct IDs across six collections | The UI overview lists every ID and title exactly once. |
+| UI source texts | 37 cards with full text, seven supporting chapters, 820 cards with external references only | The reader labels the last group `CARD ONLY` and prints a source link. It makes no network requests. |
 
-A companion-only design would leave the installed drivers free to skip the new vocabulary. The maintainer chose two complete native skills, accepting that a separately installed namesake may still be selected. Loading all source texts indiscriminately would add unrelated material, including conflicting upstream instructions. The selected design spends context on the whole vocabulary and source titles, then the relevant text. This costs more context than a keyword lookup. No total cost saving is claimed.
+The [catalog rule](../../SYSTEM_PROMPT.md#instructional-vocabulary) keeps the list open to other approaches. Reading the vocabulary expands awareness without obliging anyone to evaluate or apply every entry. The overview costs more context than a keyword search. Keeping the full guides separate limits that cost to the vocabulary, UI titles and selected material. Each guide explains a subset of the terms.
 
-## Observed checks
+## A search that changed
 
-From the root of this checkout run the following commands with Python 3.10 or newer.
+Searching the [Meng To collection](../../skills/ui-design/references/collections/meng/index.tsv) for `resting length` used to return no matches. The [cloth material card](../../skills/ui-design/references/collections/meng/3d-01.md#meng3d3d-cloth-material) now describes a way to keep the weave from stretching as a curtain folds. The search result explains the mechanism and retains the original topic tags.
+
+The same generic sentence appeared on 288 of 305 cards. Of the corresponding search entries, 227 contained only topic tags, two contained application notes and 59 were blank. Each replacement draws on the full document at its [pinned revision](https://github.com/MengTo/Skills/tree/13697709d1990dc8f2fee9d743fb3faf70b2beea/agent-skills). Some documents are prompts or reading lists. Their cards name what they provide. Two lists share the same contents, so the 288 paths represent 287 distinct file hashes. The other 17 cards, all IDs, source links and line ranges stayed unchanged.
+
+The [source review register](../../provenance/source-reviews.json) records the original UI Design 1.13.0 and video-generator imports, adaptations and Git hashes. For each new summary, `evidence_line` identifies a supporting passage in the upstream file. See [UI credits and notices](../../skills/ui-design/references/sources.md) for attribution.
+
+## Reproduce the checks
+
+From the repository root with Python 3.10 or newer, run the [package and reader tests](../../tests/test_creative_skills.py) and try these lookups.
 
 ```sh
 python -B -m unittest discover -s tests -p test_creative_skills.py -v
-python -X utf8 scripts/creative_catalog.py ui-design --all
-python -X utf8 scripts/creative_catalog.py video-generator --all
+python -X utf8 skills/ui-design/scripts/catalog.py find "resting length" --shelf meng --limit 1
+python -X utf8 scripts/creative_catalog.py ui-design meng/3d/3d-cloth-material --all
 python -X utf8 scripts/creative_catalog.py ui-design controls craft/instruments/direct-manipulation --all
 python -X utf8 scripts/creative_catalog.py video-generator camera editing --all
 ```
 
-- The source copy matched 105 UI files and three video files before adaptation. The original UI application helper reported 48 rows. Independent enumeration reconciled all six source indexes with 857 distinct IDs. The overview contains every ID exactly once.
-- A local pass resolved all 857 cards. Of those, 37 IDs have bundled full text. Seven additional files are supporting chapters. The other 820 IDs have a local card with a source pointer. The reader never requests those external pages automatically.
-- Both skills have 12 topic guides. The vocabulary covers more techniques than the guides explain. Source text reaches the final line of the long drag guide after pagination. Removing a page, repeating a marker, substituting a different selection or editing a guide invalidates the recorded set. A missing requested guide returns an error. The coverage checker accepts a complete current set.
-- The first package test failed on the missing skill. Subsequent checks caught the missing vocabulary, the absent full reader, a clipped final card caused by trimming blank lines and the ambiguous motion lookup. Two more regression cases cover a missing motion guide and swapped, truncated or overlapping card ranges. The reader rejects each damaged selection.
+The direct manipulation example spans 226 lines of source text. The original excerpt command showed the first 50 lines by default. The [catalog reader](../../scripts/creative_catalog.py) returns the complete source across numbered pages. A separate check compared the reader output with every indexed card, the 37 corresponding full texts and all 24 guides.
 
-## What remains unknown
+The [coverage check](../../docs/creative-methods.md#check-coverage) accepted a complete set of current page markers. It rejected missing, repeated and stale markers and markers from another selection. The reader also rejected a missing guide and swapped, truncated or overlapping card ranges.
 
-These checks establish local access, content boundaries and detection of inconsistent markers. A tool can clip the middle of a response while leaving both ends. Readers still need to recover missing passages. Matching markers cannot demonstrate attention, selection quality or real-world improvement. No new agent comparison, audience study, actual film render or installation test was run against this candidate.
+## Limits
 
-## Provenance
-
-The maintainer requested both complete skills in this repository and authorized pushing the skill changes to GitHub. The register records the supplied materials, original Git-format file hashes and adaptations, including local display titles for three design records. The entry IDs, source links, text offsets and existing attribution remain available. Consult [UI credits](../../skills/ui-design/references/sources.md), [playbook notices](../../skills/ui-design/references/playbook-notices.txt), [workshop notices](../../skills/ui-design/references/workshop-notices.txt) and [Uizze notes](../../skills/ui-design/references/uizze.md). External links can change.
-
-The new vocabulary and examples were written for this project. The UI terms include the maintainer’s supplied usability vocabulary. The references to W3C, Columbia, Adobe and Remotion support particular distinctions in the guides. They are linked for consultation, with no copied external guide text.
+The marker check runs only when invoked. A tool can omit text from the middle of a page while preserving its final marker. Readers still need to recover missing passages and open required external sources separately. These checks measure local access and consistency. They leave agent compliance, design quality, finished video quality and installation behavior unmeasured.

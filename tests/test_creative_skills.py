@@ -51,6 +51,28 @@ class CreativePackage(unittest.TestCase):
         for name in ("sources.md", "playbook-notices.txt", "workshop-notices.txt"):
             self.assertTrue((UI / "references" / name).is_file())
 
+    def test_meng_card_descriptions_are_distinct_and_searchable(self):
+        index = UI / "references/collections/meng/index.tsv"
+        descriptions = set()
+        with index.open(encoding="utf-8", newline="") as stream:
+            for row in csv.DictReader(stream, delimiter="\t"):
+                key = row["id"]
+                description = row["description"].partition(" · ")[0].strip()
+                self.assertTrue(description, f"{key} needs a search description")
+                self.assertNotIn(description, descriptions, f"{key} repeats another description")
+                descriptions.add(description)
+                lines = (UI / row["file"]).read_text(encoding="utf-8").splitlines()
+                start = int(row["start"]) - 1
+                card = lines[start:start + int(row["lines"])]
+                if "### Scope" in card:
+                    scope = card[card.index("### Scope") + 2]
+                    self.assertEqual(scope, description, f"Show the scope of {key} in its search result")
+
+        result = run(UI / "scripts/catalog.py", "find", "resting length", "--shelf", "meng", "--limit", "1")
+        self.assertEqual(0, result.returncode, result.stderr)
+        self.assertIn("meng/3d/3d-cloth-material", result.stdout)
+        self.assertIn("resting length", result.stdout)
+
     def test_all_method_families_have_directly_readable_guides(self):
         # Anchors from the two briefs and the supplied usability vocabulary.
         examples = {UI: ["recognition over recall", "card sorting", "information scent",
