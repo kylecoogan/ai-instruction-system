@@ -1,0 +1,3 @@
+interface:
+  display_name: "Video Generator"
+  short_description: "Plan, animate, render and check programmatic films"

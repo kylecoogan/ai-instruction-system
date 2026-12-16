@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Interface studies · Connections and recording edits</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: clamp(10px, 2vw, 28px); background: #e6edf3; color: #182825; font: 16px/1.4 system-ui, sans-serif; }
+    main { max-width: 850px; margin: auto; }
+    article { margin: 0 0 30px; padding: clamp(20px, 4vw, 40px); }
+    h1, h2, p, figure { margin: 0; }
+    .head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem 1rem; }
+    .rail { border-top: 6px solid #087350; background: #ffffff; }
+    .rail h1 { margin: .55rem 0 1rem; font: 650 clamp(1.18rem,3vw,1.6rem)/1.15 system-ui,sans-serif; letter-spacing: -.025em; }
+    .rail .head { border-bottom: 1px solid #d9e2e9; padding-bottom: .65rem; }
+    .rail ol { margin: 0; padding: 0; list-style: none; }
+    .stop { border-top: 1px solid #9aaba1; display: grid; gap: .2rem 1rem; grid-template-columns: 5rem 1fr auto; align-items: baseline; padding: .85rem 0; }
+    .stop time { font: 600 1.3rem/1.1 "DejaVu Sans Mono",monospace; }
+    .stop b { font-size: 1.08rem; }
+    .switch { margin: 0 0 .9rem; display: flex; flex-wrap: wrap; gap: .3rem .8rem; padding: .65rem .9rem; border-left: 4px solid #087350; background: #deeede; }
+    .switch strong { color: #155736; font-size: 1.3rem; }
+    .sound { background: #192828; color: #edf0df; }
+    .sound .head { color: #b4c5bd; }
+    .sound h2 { margin: .45rem 0 .25rem; font: 650 clamp(1.12rem,3vw,1.45rem)/1.2 system-ui,sans-serif; letter-spacing: -.02em; }
+    .metadata { color: #c1cdc2; margin-bottom: 1.35rem; }
+    .sound figure { background: #101f20; border-block: 1px solid #556560; }
+    .sound svg { display: block; width: 100%; height: clamp(130px,22vw,195px); }
+    .selection, .timebase { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding: .6rem .75rem; }
+    .selection span { font-weight: 650; font-variant-numeric: tabular-nums; }
+    .selection { color: #ffd9a2; font-size: .91rem; }
+    .timebase { color: #b0c4bd; font: .74rem/1.4 "DejaVu Sans Mono",monospace; }
+    .sound figcaption { padding: .7rem .75rem; border-top: 1px solid #556560; }
+    @media (max-width: 480px) {
+      .stop { grid-template-columns: 4.5rem 1fr; column-gap: .5rem; }
+      .stop span { grid-column: 2; }
+      .selection { flex-wrap: wrap; gap: .25rem; }
+    }
+  </style>
+</head>
+<body><main>
+  <article class="rail" id="connection" aria-labelledby="route">
+    <header class="head"><h1 id="route">Harbor to Westport</h1><span>Tuesday · outward journey</span></header>
+    <ol aria-label="Journey and transfer">
+      <li class="stop"><time>08:12</time><b>Harbor Central</b><span>Depart · Track 2</span></li>
+      <li class="stop"><time>08:28</time><b>East Junction</b><span>Arrive · Track 4</span></li>
+      <li class="switch"><strong>7 min to change</strong><span>Track 4 → Track 1 · Use the footbridge</span></li>
+      <li class="stop"><time>08:35</time><b>East Junction</b><span>Depart · Track 1</span></li>
+      <li class="stop"><time>08:54</time><b>Westport</b><span>Arrive · Track 2</span></li>
+    </ol>
+  </article>
+  <article class="sound" id="recording" aria-labelledby="take">
+    <header class="head"><h2 id="take">Harbor at dawn · Take 03</h2><span>Mono · 48 kHz</span></header>
+    <p class="metadata">Pier microphone · 00:24 excerpt</p>
+    <figure>
+      <div class="selection"><b>Selected · bell strike</b><span>00:08.0 – 00:14.0</span></div>
+      <svg viewBox="0 0 720 104" preserveAspectRatio="none" role="img" aria-label="Illustrative waveform with the bell strike selected between eight and fourteen seconds">
+        <defs><pattern id="ticks" width="30" height="104" patternUnits="userSpaceOnUse"><path d="M .5 0 V 104" stroke="#334545"/></pattern></defs>
+        <rect width="720" height="104" fill="url(#ticks)"/>
+        <rect x="240" width="180" height="104" fill="#e5b87e" opacity=".18"/>
+        <path d="M0 52H720" stroke="#688178"/>
+        <path fill="none" stroke="#a9cbb9" stroke-width="2" d="M0 43.00v18.00 M4 46.93v10.15 M8 48.47v7.05 M12 42.70v18.60 M16 44.11v15.78 M20 48.81v6.38 M24 43.82v16.36 M28 41.45v21.09 M32 47.69v8.62 M36 45.81v12.38 M40 40.03v23.95 M44 45.17v13.66 M48 47.60v8.79 M52 40.46v23.08 M56 42.09v19.82 M60 48.15v7.71 M64 42.57v18.87 M68 39.70v24.61 M72 46.98v10.04 M76 45.36v13.29 M80 39.05v25.91 M84 44.54v14.92 M88 47.55v8.89 M92 40.43v23.14 M96 41.95v20.10 M100 48.23v7.54 M104 43.23v17.54 M108 40.44v23.12 M112 47.29v9.43 M116 46.26v11.48 M120 40.71v22.57 M124 45.44v13.13 M128 48.37v7.27 M132 42.64v18.71 M136 43.77v16.46 M140 49.01v5.98 M144 45.40v13.21 M148 43.18v17.65 M152 48.39v7.22 M156 47.94v8.12 M160 43.92v16.16 M164 47.23v9.55 M168 49.52v4.95 M172 45.65v12.70 M176 46.29v11.41 M180 49.96v4.08 M184 47.68v8.64 M188 46.05v11.90 M192 49.51v4.99 M196 49.35v5.29 M200 46.55v10.91 M204 48.63v6.74 M208 50.31v3.39 M212 47.53v8.93 M216 47.74v8.53 M220 50.43v3.14 M224 48.69v6.63 M228 47.09v9.82 M232 49.79v4.41 M236 49.69v4.61 M424 44.13v15.74 M428 38.82v26.36 M432 45.47v13.05 M436 47.25v9.51 M440 40.74v22.53 M444 43.64v16.71 M448 48.70v6.61 M452 43.77v16.46 M456 42.70v18.59 M460 48.56v6.88 M464 46.81v10.39 M468 43.12v17.76 M472 47.52v8.97 M476 48.95v6.10 M480 44.67v14.65 M484 46.41v11.19 M488 49.85v4.30 M492 46.73v10.54 M496 45.82v12.36 M500 49.66v4.69 M504 48.62v6.76 M508 45.95v12.10 M512 48.78v6.43 M516 49.88v4.23 M520 46.68v10.64 M524 47.66v8.68 M528 50.30v3.39 M532 47.76v8.48 M536 46.63v10.73 M540 49.83v4.34 M544 48.91v6.19 M548 46.00v11.99 M552 48.55v6.89 M556 49.75v4.49 M560 46.00v11.99 M564 46.73v10.54 M568 49.90v4.21 M572 46.70v10.59 M576 44.86v14.28 M580 48.98v6.03 M584 47.86v8.28 M588 43.60v16.80 M592 46.96v10.08 M596 48.87v6.26 M600 43.49v17.01 M604 44.27v15.46 M608 48.97v6.06 M612 44.62v14.75 M616 41.81v20.38 M620 47.65v8.71 M624 46.45v11.11 M628 40.55v22.89 M632 45.02v13.97 M636 47.95v8.10 M640 41.07v21.86 M644 41.92v20.16 M648 48.16v7.68 M652 43.13v17.74 M656 39.58v24.83 M660 46.68v10.64 M664 45.75v12.49 M668 39.02v25.96 M672 44.00v16.01 M676 47.68v8.64 M680 40.49v23.03 M684 41.26v21.48 M688 48.02v7.95 M692 43.33v17.35 M696 39.72v24.55 M700 46.73v10.54 M704 46.31v11.38 M708 40.10v23.81 M712 44.58v14.84 M716 48.27v7.47"/>
+        <path fill="none" stroke="#ffd091" stroke-width="2" d="M240 14.37v75.25 M244 28.38v47.24 M248 40.86v22.29 M252 23.19v57.63 M256 24.29v55.43 M260 42.09v19.82 M264 32.60v38.81 M268 23.39v57.21 M272 39.32v25.36 M276 40.09v23.82 M280 26.04v51.91 M284 34.89v34.23 M288 44.13v15.75 M292 31.30v41.40 M296 31.06v41.87 M300 44.36v15.27 M304 37.47v29.07 M308 29.51v44.99 M312 41.59v20.82 M316 42.68v18.64 M320 30.87v42.27 M324 37.42v29.17 M328 45.47v13.06 M332 34.71v34.58 M336 33.75v36.49 M340 45.25v13.49 M344 39.68v24.64 M348 32.20v39.60 M352 42.54v18.92 M356 44.02v15.96 M360 33.45v37.10 M364 38.78v26.44 M368 46.30v11.40 M372 37.05v29.90 M376 35.76v32.47 M380 45.98v12.05 M384 41.61v20.78 M388 34.89v34.22 M392 43.66v16.68 M396 45.45v13.11 M400 36.57v30.85 M404 40.76v22.48 M408 47.36v9.28 M412 40.12v23.77 M416 38.83v26.34 M420 47.12v9.75"/>
+        <path d="M240 0V104 M420 0V104" stroke="#f0bd7e" stroke-width="2"/>
+      </svg>
+      <div class="timebase"><span>00:00</span><span>00:12</span><span>00:24</span></div>
+      <figcaption>Trim keeps the six seconds between the two markers.</figcaption>
+    </figure>
+  </article>
+</main>
+</body></html>

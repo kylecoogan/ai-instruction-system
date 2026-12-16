@@ -2,6 +2,12 @@
 
 At the start of a configured session, the available input is the user request, applicable standing and project instructions, and the native catalog. The agent reasons over the task, current phase, risk and uncertainty. Discovery metadata identifies candidate skills. The selected SKILL.md body supplies its procedure and the conditions for retrieving resources. Follow the host's invocation restrictions. A simple request may require no skill.
 
+## Creative work
+
+For a product interface, [ui-design](../skills/ui-design/SKILL.md) combines specialist methods and source collections. For a programmatic film, [video-generator](../skills/video-generator/SKILL.md) owns shot design through render checks. A request to inspect an existing clip belongs to an available video inspection tool. Speech, licensed sound and player publishing are separate capabilities.
+
+When comparing these versions with an older standalone installation, inspect the owner and selected path. Request the library-qualified name, such as `ai-instruction-system:ui-design`, and verify that its sibling [UI vocabulary](../skills/ui-design/CATALOG.md) or [film vocabulary](../skills/video-generator/CATALOG.md) actually opens. An older same-named skill can have a different workflow. See [reading the methods](creative-methods.md) for an offline example.
+
 ## Examples
 
 | Request or observation | Entry point | Evidence returned |

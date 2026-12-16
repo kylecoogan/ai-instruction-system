@@ -1,6 +1,6 @@
 # Native setup and verification
 
-The package contains the canonical `skills/` directory and [standing instructions](../SYSTEM_PROMPT.md). It runs without any upstream checkout. Use an authorized checkout of this private repository and inspect its revision before enabling it. Private project conventions and the host's instruction precedence still apply.
+The package contains the canonical `skills/` directory and [standing instructions](../SYSTEM_PROMPT.md). It runs without any upstream checkout. Inspect the revision of your checkout before enabling it. Private project conventions and the host's instruction precedence still apply.
 
 ## Skills
 
