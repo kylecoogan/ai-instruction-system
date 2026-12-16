@@ -1278,6 +1278,122 @@
         {"path": "agent-skills/workflow/workflow-threads-manager/SKILL.md", "blob": "959851ce7f546b05c7c04a746e375c14440f53d7", "use": "reference", "destination": "skills/ui-design/references/collections/meng/workflow-01.md", "evidence_line": 77},
         {"path": "LICENSE", "blob": "b3a5f823a69b4b010f92930ac09e8a776daf65c6", "use": "reference", "destination": "skills/ui-design/references/sources.md"}
       ]
+    },
+    {
+      "id": "pitch-devpost-2026-12-16",
+      "source": "https://info.devpost.com/blog/6-tips-for-making-a-hackathon-demo-video",
+      "retrieved_on": "2026-12-16",
+      "license": "unknown",
+      "decision": "accept",
+      "reason": "Use the organizer guidance on showing working software, checking rules and editing to the actual time limit. No universal runtime.",
+      "evidence": "evals/results/pitch-demo.md",
+      "items": [
+        {
+          "path": "What judges look for, timing the script and editing to time",
+          "use": "reference",
+          "destination": "skills/video-generator/references/pitch-event.md",
+          "excerpt_sha256": "5d3d60e742ea4cffd5f068e53b80c196877d7ba716436ea9fe24d89ae27fcb41"
+        }
+      ]
+    },
+    {
+      "id": "pitch-storyblok-2026-12-16",
+      "source": "https://storyblok-code-coffee.devpost.com/updates/38462-1-week-to-go-submission-checklist-demo-video-tips",
+      "retrieved_on": "2026-12-16",
+      "license": "unknown",
+      "decision": "accept",
+      "reason": "Use as one example of event-specific evidence and submission requirements.",
+      "evidence": "evals/results/pitch-demo.md",
+      "items": [
+        {
+          "path": "Submission requirements and video tips for the 2025 event",
+          "use": "reference",
+          "destination": "skills/video-generator/references/pitch-event.md",
+          "excerpt_sha256": "ad49ec79b40b624ce21bdfdfee641064b89dec3569ba30751fef5dde78912adf"
+        }
+      ]
+    },
+    {
+      "id": "pitch-yc-2026-12-16",
+      "source": "https://www.ycombinator.com/blog/guide-to-demo-day-pitches/",
+      "retrieved_on": "2026-12-16",
+      "license": "unknown",
+      "decision": "accept",
+      "reason": "Keep the intended next decision and the audience in view. Investor presentation conventions apply only to that audience.",
+      "evidence": "evals/results/pitch-demo.md",
+      "items": [
+        {
+          "path": "Audience, clarity, recall and the next conversation",
+          "use": "reference",
+          "destination": "skills/video-generator/references/pitch-story.md",
+          "excerpt_sha256": "d586322b231382732536de1a06840f223e91bc24096bc99b884049fe322cdb26"
+        }
+      ]
+    },
+    {
+      "id": "pitch-adobe-2026-12-16",
+      "source": "https://helpx.adobe.com/",
+      "retrieved_on": "2026-12-16",
+      "license": "unknown",
+      "decision": "accept",
+      "reason": "Check the terminology and mechanisms of text selectors and gain automation. No software requirement or copied procedure.",
+      "evidence": "evals/results/pitch-demo.md",
+      "items": [
+        {
+          "path": "after-effects/desktop/animating-text/text-animation/animating-text.html",
+          "use": "reference",
+          "destination": "skills/video-generator/references/methods/graphics.md",
+          "excerpt_sha256": "2b6e06b100be10f7bf9d6c67ce0624e7bbc885157de640d03cf2726f6e1a61fd"
+        },
+        {
+          "path": "premiere/desktop/add-audio-effects/adjust-volume-and-levels/automatically-duck-audio.html",
+          "use": "reference",
+          "destination": "skills/video-generator/references/methods/audio.md",
+          "excerpt_sha256": "d251b7250fd7168b8d6f11b6ea14226728c98dd086e534abe8ef576808dcfc7f"
+        }
+      ]
+    },
+    {
+      "id": "pitch-local-workflows-2026-12-16",
+      "source": "Maintainer-supplied references for pitch intent and external sound handoffs",
+      "retrieved_on": "2026-12-16",
+      "license": "unknown",
+      "decision": "accept",
+      "reason": "Use the intended audience response to frame the brief and refer to installed capabilities for sound. No local scripts, prompts, account settings or voices are distributed.",
+      "evidence": "evals/results/pitch-demo.md",
+      "items": [
+        {
+          "path": "rant/SKILL.md",
+          "use": "reference",
+          "destination": "skills/video-generator/references/pitch-demo.md",
+          "blob": "6d430656f2190da78b871f5b7576a20f2a03e693"
+        },
+        {
+          "path": "elevenlabs-tts/SKILL.md",
+          "use": "reference",
+          "destination": "skills/video-generator/references/methods/voice.md",
+          "blob": "9b15fc1290dd6e85fc149baa3dfd2f1f75b95e97"
+        },
+        {
+          "path": "ttsvid/SKILL.md",
+          "use": "reference",
+          "destination": "skills/video-generator/SKILL.md",
+          "blob": "936d50d282f3ae371e54756bbc7c21f93ef26f00"
+        },
+        {
+          "path": "real-sound/SKILL.md",
+          "use": "reference",
+          "destination": "skills/video-generator/references/production.md",
+          "blob": "b32ad952acf692a7810da73574ab5f6d2b7645d8"
+        },
+        {
+          "path": "earshot/SKILL.md",
+          "use": "reference",
+          "destination": "skills/video-generator/references/production.md",
+          "blob": "b04e08469037986cdbf498cf3582590d35c6b461"
+        }
+      ],
+      "revision": "Local snapshots identified by item blobs"
     }
   ]
 }

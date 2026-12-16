@@ -1,32 +1,36 @@
 ---
 name: video-generator
-description: Create programmatic motion-graphics videos, animated explainers, product demos, and short films with Remotion or an available renderer. Use for a new video, including the picture stage of /ttsvid. Keep source previews local unless hosted access is requested.
+description: Make persuasive app demos for hackathons, launches and pitches, plus motion graphics, explainers and short films. Plan, animate, render and check the requested result with an available renderer. Includes the picture stage of /ttsvid.
 ---
 
-# Programmatic video generation
+# Video generator
 
-Read the complete [film method Catalog](CATALOG.md) before choosing a treatment or technique. Open every relevant guide in full before committing to shots, edits or render choices. The [complete reader](../../scripts/creative_catalog.py) can page through both. The Catalog explains how to recover partial reads. Connect the selected mechanisms to actual beats, frames or sound cues. A brief answer may keep the working record off screen.
+Choose the moment a viewer will remember. Build the film around what changes for them when they see it.
 
-Adapt the available renderer to the user's requested film. Check the actual availability of browsers, assets and renderers before depending on them. The examples use React and Remotion. Do not install dependencies, enable public tunnels, change network/security settings, or use paid services merely because this skill describes them. Obtain any required authorization for those specific actions.
+## Choose the video type
 
-## Treatment and timeline
+- **Pitch demo.** When the viewer should believe in a product because they see it work, start with the [pitch demo Catalog](references/pitch-demo.md). Use it for hackathon submissions, app pitches and product launches that hinge on a demonstration. A finished pitch gets the [full production pass](references/production.md) by default, including motion graphics, music, sound design and a finished mix.
+- **Other work.** Use the shared film guidance directly. A how-to teaches an operation. A bug recording documents a failure. A screen recording alone says little about the viewer's goal. If the goal is unclear and would change the film, clarify it before scripting.
 
-- Establish the film's audience, argument, visual direction, scene list, durations, text, assets, and transitions. For product/company films, inspect supplied or official brand sources before choosing colors, imagery, and copy; use available web tools instead of requiring an absent Firecrawl integration. Verify current technical APIs against primary documentation when implementing them.
-- Work in a new project folder in the task workspace. Reuse available packages and renderer tooling. If required dependencies are absent, finish the script, scene plan, and source where useful, and state the exact execution blocker.
-- A `/ttsvid` request includes a completed render: its measured `timing.json` controls scene starts and durations. Keep one chapter per named narrative point while allowing several visual beats within a longer narrated scene. The default narrated export is H.264 MP4, 1920 by 1080, thirty frames per second. Other requests retain their requested format and duration.
-- A request only for a source preview does not imply a final export. Keep the preview local unless the user asks for hosted access. Do not use unsolicited Cloudflare tunnels.
-- Add music and sound effects only when requested. When available, the external sound skills are `real-sound` for licensed recordings and `earshot` for audio verification. Respect the user's choice of listening and measurement tools. If absent, identify the missing capabilities and proceed within the requested audio scope. A silent design remains silent unless narration or sound was part of the request.
+**Add narration only when requested**, including an explicit narrated workflow such as `/ttsvid`. For other video types, add music and effects only on request. Explicit silence, supplied audio, a prescribed treatment, event rules and narrower scope take precedence. Preserve supplied words, structure and timing. A request for just a script, shot list, storyboard, critique or source preview ends at that deliverable.
 
-## Motion and visual direction
+## Read while the choices are open
 
-Build motion graphics with layered compositions, persistent elements across scenes, springs or well-shaped easing, varied timing, and overlapping transitions where they serve the story. Avoid repeating static text slides and identical fades. Use real icons or existing brand assets instead of decorative emoji. Respect explicit user art direction.
+From this skill folder, open the [shared film Catalog](CATALOG.md) with the [reader](../../scripts/creative_catalog.py). For a pitch, also run the second command.
 
-Use up to one display and one body font, readable short text, clear hierarchy, a deliberate palette, and enough space around important elements. Prefer the product's actual colors. Use depth and texture only when they contribute. Resolve the final scene deliberately; loop only when looping is requested or appropriate.
+```sh
+python -X utf8 ../../scripts/creative_catalog.py video-generator --all
+python -X utf8 ../../scripts/creative_catalog.py video-generator pitch-demo --all
+```
 
-In Remotion, define frame durations centrally, keep continuous layers outside scene `Sequence` blocks, clamp interpolation where needed, and use frame-based deterministic animation. Confirm installed API versions rather than copying unverified syntax. For reusable motion components or Remotion composition structure, read the relevant examples in [components](references/components.md) or [composition patterns](references/composition-patterns.md) in full. They illustrate techniques and may require different dependencies or APIs. Rebuild any time-based effect from frame numbers, including blinking cursors.
+Read the full vocabulary for this route before choosing techniques. Use the keys beside the relevant questions to retrieve the complete guides. Follow the page checks in the shared Catalog, including the separate check for the type. Keep a short working record of which technique changed a line, shot, cut or cue and how you will check it. Revisit that decision if a needed source arrives late.
 
-## Review and handoff
+## Shared production
 
-Check representative frames for layout, readable type, asset failures, narrative hierarchy, and consistency. Review timing and the opening, scene boundaries, and ending. Verify the final file's codec, dimensions, frame rate, duration, and audio against the request. Do not claim visual or playback checks that were unavailable.
+Open `production` for the full pass. It groups the shared guides by the decisions they inform. For focused work, open only the relevant groups. For requested narration, open [voice](references/methods/voice.md) before scripting or synthesis. It owns the ElevenLabs handoff. Identify the audience, format, runtime and available evidence. Inspect supplied or official brand sources before choosing product copy, colors and assets.
 
-Keep the original render and source. When a chaptered player is requested, the external `video-site` procedure owns delivery if installed. Preserve the user’s local or hosted choice. If unavailable, retain the video, chapters and captions and identify the missing delivery step. Return actual source/output paths and verified URLs, with remaining blockers stated plainly.
+**Build.** Work in a new project folder in the task workspace. Check assets, browsers, dependencies and available renderers. Reuse installed tools and verify current APIs against primary documentation. Installations, paid services, public tunnels and network or security changes need their own authority. If blocked, preserve useful script, scene plan and source and state the exact obstacle.
+
+**Export.** Open [render](references/methods/render.md) before building a render and [delivery](references/methods/delivery.md) for captions, accessibility and reframing. A `/ttsvid` request includes a finished render. Its measured `timing.json` sets scene starts and durations. Keep one chapter per named point with multiple visual beats as needed. The default narrated export is H.264 MP4 at 1920 by 1080 and 30 fps. Respect requested output settings.
+
+**Verify and hand off.** Play the delivered file and perform the relevant picture and sound checks. State what remains unverified. Keep source and original render. Keep previews local unless hosted access is requested. For a requested chaptered player, the external `video-site` procedure owns delivery if available. Otherwise retain the film, chapters and captions and name the missing step. Return actual output paths and verified URLs.

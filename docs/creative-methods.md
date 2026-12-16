@@ -5,7 +5,7 @@ A [Catalog](../SYSTEM_PROMPT.md#instructional-vocabulary) expands awareness of p
 | Skill | What to read before choosing | What to open next |
 | --- | --- | --- |
 | [UI design](../skills/ui-design/SKILL.md) | [UI vocabulary](../skills/ui-design/CATALOG.md) and the IDs and titles in [all six collections](../skills/ui-design/references/library.md) | Relevant guides, selected cards, and any required source text |
-| [Video generation](../skills/video-generator/SKILL.md) | [Film vocabulary](../skills/video-generator/CATALOG.md) | Relevant guides and examples for the planned shots, edits, and render |
+| [Video generation](../skills/video-generator/SKILL.md) | [Shared film vocabulary](../skills/video-generator/CATALOG.md) plus the [pitch demo Catalog](../skills/video-generator/references/pitch-demo.md) for a persuasive product demonstration | [Production](../skills/video-generator/references/production.md) for the full pass or relevant individual guides for focused work |
 
 ## Read from a checkout
 
@@ -23,6 +23,8 @@ For a selected method, use the guide filename without `.md` or an exact UI recor
 python -X utf8 scripts/creative_catalog.py ui-design controls craft/instruments/direct-manipulation
 python -X utf8 scripts/creative_catalog.py video-generator camera editing
 ```
+
+For a hackathon pitch, [try the pitch example](../evals/results/pitch-demo.md#reproduce-the-reads). Check each video lookup independently with the shared overview markers. Later groups can reuse the overview at the same revision.
 
 ## Check coverage
 
