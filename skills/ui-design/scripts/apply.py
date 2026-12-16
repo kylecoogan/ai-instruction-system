@@ -111,7 +111,8 @@ def main():
     records = {r["id"]: r for r in load(SHELVES)}
     try:
         base = roster(records, [])
-        stages = read_stages(Path(__file__).resolve().parents[1] / "SKILL.md", base)
+        plan = Path(__file__).resolve().parents[1] / "references/full-design.md"
+        stages = read_stages(plan, base)
         methods = roster(records, args.include) if args.include else base
         extra_rows = [(key, records[key]["title"], methods[key]) for key in methods if key not in base]
         if extra_rows:

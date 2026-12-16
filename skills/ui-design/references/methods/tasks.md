@@ -7,3 +7,5 @@ Start with an episode someone could actually experience. “The dispatcher must 
 **Choose the right scale.** A journey map follows the person across time and channels. A service blueprint adds staff actions, backstage systems and handoffs. Participatory design invites the people doing the work to shape an alternative. A simulated walkthrough can expose gaps but supplies no participant evidence.
 
 **Check the model.** In a dispatch tool, changing the selected route and committing a new driver are separate events. Trace what users expect each action to affect. Compare a routine case and an interruption. Count correct assignments, errors and assistance before comparing speed.
+
+Once the task is clear, open [`references/product`](../product.md) if you still need to decide which information to keep visible together and which states to exercise.

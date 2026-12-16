@@ -7,3 +7,9 @@ Identify the invariant before animating. A track moving into a new group should 
 **Choreography.** Establish a single change that explains the relationship. A stagger can reveal order, but deferring the primary control until decorative motion ends adds interaction cost. Avoid motion that competes with a value someone is reading.
 
 **Probe.** Observe the first response, intermediate geometry, interruption, reversal and settled state. Repeat quickly. With reduced motion, keep the resulting state, feedback and focus while replacing unnecessary travel, zoom or parallax with an immediate or low-motion change.
+
+Use [`references/motion`](../motion.md) to construct and verify the movement. For a React view transition, open the chapter that matches the problem.
+
+- Coordinate shared elements across views with [`craft/workshop/chapters/patterns`](../playbooks/craft/workshop/chapters/patterns.txt).
+- Define the CSS for entering and leaving with [`craft/workshop/chapters/recipes`](../playbooks/craft/workshop/chapters/recipes.txt).
+- Diagnose a transition that never starts or a duplicate name with [`craft/workshop/chapters/troubleshooting`](../playbooks/craft/workshop/chapters/troubleshooting.txt).

@@ -1,35 +1,58 @@
 # Reading the method catalogs
 
-A [Catalog](../SYSTEM_PROMPT.md#instructional-vocabulary) expands awareness of possibilities by naming techniques in the language of the field. Read the entire vocabulary before choosing a method. You may combine techniques, adapt them, or use an approach outside the list. Read the relevant instructions in full before relying on a method. Each guide covers a selection of techniques. If a term needs more explanation, consult an appropriate source or disclose the gap.
+A [Catalog](../SYSTEM_PROMPT.md#instructional-vocabulary) expands awareness of possibilities by naming techniques in the language of the field. Read the whole vocabulary before choosing methods. Combine, adapt or go beyond the list. Open the relevant instructions in full while the decision is still open.
 
-| Skill | What to read before choosing | What to open next |
-| --- | --- | --- |
-| [UI design](../skills/ui-design/SKILL.md) | [UI vocabulary](../skills/ui-design/CATALOG.md) and the IDs and titles in [all six collections](../skills/ui-design/references/library.md) | Relevant guides, selected cards, and any required source text |
-| [Video generation](../skills/video-generator/SKILL.md) | [Film vocabulary](../skills/video-generator/CATALOG.md) | Relevant guides and examples for the planned shots, edits, and render |
+Run the [reader](../scripts/creative_catalog.py) from the checkout with Python 3.10 or newer. It works offline. Each command starts at page one. Use `--page N` for the next or missing page, or `--all` when the output will fit.
 
-## Read from a checkout
+## UI design
 
-Run the [reader](../scripts/creative_catalog.py) with Python 3.10 or newer. It works offline. Each command starts at page one. Use `--page N` to continue to the last page or recover a missing page. Use `--all` when the output will fit.
+Start with the [UI vocabulary](../skills/ui-design/CATALOG.md). Each heading names a topic key. Choose any combination that addresses the next decision.
 
 ```sh
 python -X utf8 scripts/creative_catalog.py ui-design
-python -X utf8 scripts/creative_catalog.py ui-design --page 2
-python -X utf8 scripts/creative_catalog.py video-generator
+python -X utf8 scripts/creative_catalog.py ui-design navigation learning --all
 ```
 
-For a selected method, use the guide filename without `.md` or an exact UI record ID. For example, the first command below opens the controls guide and a source on direct manipulation. The second opens two film guides.
+Suppose people cannot find the weekly email setting. The first two guides explain how to check the menu structure and the visibility of the action. If the switch is easy to find but the change appears to vanish, open `feedback` next. Keep the markers from the earlier calls.
 
 ```sh
-python -X utf8 scripts/creative_catalog.py ui-design controls craft/instruments/direct-manipulation
-python -X utf8 scripts/creative_catalog.py video-generator camera editing
+python -X utf8 scripts/creative_catalog.py ui-design feedback --all
+python -X utf8 scripts/creative_catalog.py ui-design data/ux-guidelines/34 --all
+```
+
+Each topic supplies its full guide and a list of related titles. An exact ID opens the card and any bundled playbook. Some guides link directly to supporting chapters. For example, if a handle jerks on release, `controls` points to `craft/instruments/gesture-drag-chapter` for velocity handoff.
+
+A prefix ending in `/` opens a larger list, such as `style/` for visual languages. Use `inventory` for a deliberate survey of [all six collections](../skills/ui-design/references/library.md). You can open any relevant source even if the selected topic did not suggest it.
+
+```sh
+python -X utf8 scripts/creative_catalog.py ui-design composition
+python -X utf8 scripts/creative_catalog.py ui-design composition --page 2
+python -X utf8 scripts/creative_catalog.py ui-design style/ --all
+python -X utf8 scripts/creative_catalog.py ui-design inventory --all
+```
+
+For a new interface, substantial redesign or showcase, also open the [five-stage design plan](../skills/ui-design/references/full-design.md) and the [application record](../skills/ui-design/references/application.md) at the start. The roster checks what each method contributed. When you include either document in a coverage check, the reader requires both. It cannot infer the scope of the brief.
+
+```sh
+python -X utf8 scripts/creative_catalog.py ui-design references/full-design references/application --all
+```
+
+## Video generation
+
+Read the [film vocabulary](../skills/video-generator/CATALOG.md), then open the relevant guides and examples for the planned shots, edits and render.
+
+```sh
+python -X utf8 scripts/creative_catalog.py video-generator --all
+python -X utf8 scripts/creative_catalog.py video-generator camera editing --all
 ```
 
 ## Check coverage
 
-Keep the `O` markers at the end of every overview page and the `D` markers for the selected details. Repeat the detail command with the same IDs in the same order, followed by `--check` and all the markers separated by spaces. Reopen any pages the check flags.
+Keep the END markers from every relevant page. Reuse complete reads at the same revision in this context.
 
-The check runs only when called. It compares page endings against the current files and selection. It cannot detect a missing passage in the middle of a page or establish that the reader considered a method. Recover clipped text separately and disclose any remaining gaps.
+- For UI, include each topic, list and source key once, even across separate calls. Supply the overview (`O`), topic (`T`), optional list (`L`) and detail (`D`) markers after `--check`. UI coverage needs at least one topic. For the weekly email example the command starts with `python -X utf8 scripts/creative_catalog.py ui-design navigation learning feedback data/ux-guidelines/34 --check` followed by the collected markers.
+- For video, repeat the detail command with the same keys in the same order. Replace `--all` with `--check` and the overview and detail markers.
 
-The UI reader labels a local summary without bundled full text `CARD ONLY`. Follow the source link separately if you need the full text and have access. Without the reader, use the catalog links and the [UI file map](../skills/ui-design/references/library.md) to read the same material directly.
+Reopen the pages the check flags. A match cannot establish attention, selection quality or whether a tool clipped text between markers. Recover missing passages separately. The check names every selected `CARD ONLY` source. Follow its link for required details or disclose the gap. If Python is unavailable, use the guide links and [UI file map](../skills/ui-design/references/library.md) directly.
 
 See [package and reader checks](../evals/results/creative-catalogs.md) for reproducible commands and limitations.

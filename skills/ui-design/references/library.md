@@ -1,6 +1,13 @@
 # UI reference library
 
-Read the ID and title of every record in the six linked indexes before selecting sources. Each row gives the local file, first line, line count and upstream link. The [reader](../../../scripts/creative_catalog.py) presents the same inventory compactly. For direct reads, follow the file and inclusive range from start through start + lines − 1. Distinguish local cards from source texts. Read [source scope and licenses](sources.md) when assessing reuse.
+Start with the whole [method vocabulary](../CATALOG.md). The [reader](../../../scripts/creative_catalog.py) opens each selected guide together with the titles for that question. Combine topics freely. A reference can contribute to several decisions, and the list is open to other sources. Use `inventory` if you need every ID and title.
+
+## Reading without the script
+
+1. Open each relevant guide from the Catalog and read it through its last line. Match its filename stem (for example, `navigation`) as a whole word in the topics column of the [topic map](topics.tsv).
+2. Look up those IDs in the indexes below. A trailing slash offers a larger group. If it fits, read the titles of all IDs starting with that prefix. For example, `composition` offers `style/` and `brand/`. Uizze IDs begin with `craft/uizze/` but live in the Uizze index.
+3. For every selected card, open its `file` relative to the skill folder, starting on the one-based `start` line and reading `lines` lines. Open the corresponding complete text below if bundled. Follow the source link separately for required external instructions. Read [source scope and licenses](sources.md) when assessing reuse.
+4. Keep track of the guide keys, exact source IDs, ranges read and any missing material. Recover clipped passages. If something remains unavailable, identify it and its effect on the decision.
 
 The [search helper](../scripts/catalog.py) locates candidates. The [application checker](../scripts/apply.py) checks the separate full-design roster. Build a [contact sheet](../scripts/contact_sheet.py) for side-by-side renders or a [state strip](../scripts/state_strip.py) for changes to a control. The [plugin icon](../assets/icon.svg) identifies the skill.
 

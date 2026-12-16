@@ -7,3 +7,5 @@ Choose breakpoints where the content relationship fails. A wide split view might
 **Data tasks.** Use aligned position on a common scale for precise comparisons. Small multiples can separate series while preserving that scale. Direct labels reduce legend lookups. Brushing and linking should identify the same record across views. Explain changes of unit, denominator or aggregation under semantic zoom. Distinguish missing data from zero.
 
 **Probe.** Test an outlier, an empty cohort, ties, uncertain values and a filtered selection no longer visible. Verify the displayed total against the underlying records and trace the same task at both widths.
+
+If a narrow layout separates the detail from the results, open [`navigation`](navigation.md) to design a return path that preserves filters, selection and position.

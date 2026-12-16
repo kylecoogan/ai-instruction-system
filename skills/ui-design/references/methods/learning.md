@@ -7,3 +7,5 @@ Separate what the control permits from the cue that reveals it. A draggable divi
 **Mental model check.** Ask what a person returning after a month can infer without a tour. Stable labels and locations aid recall. Familiar conventions are hypotheses about prior experience. Verify the convention fits this audience and platform.
 
 **Example.** A blank project can offer “Import footage” and a supported-file hint. An empty search needs “Clear filters.” An inaccessible project needs an explanation of access. Test all three with the same visual shell. If each shows “Create your first project,” the interface has lost the cause.
+
+If the team disagrees about whether a newcomer would notice the action, use [`evaluation`](evaluation.md) to design a walkthrough or a task that avoids naming the control.

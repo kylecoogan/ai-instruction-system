@@ -9,3 +9,5 @@ For a timeline handle grabbed off center, store the difference between pointer p
 **Probe.** Grab near both edges, leave the track, reverse over a snap point, cancel, zoom, and repeat without dragging. Verify the final timestamp against the displayed frame.
 
 Web references cover [dragging alternatives](https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html) and [target size and spacing](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html).
+
+If the handle jumps, loses capture or jerks on release, open [`craft/instruments/gesture-drag-chapter`](../playbooks/craft/instruments/gesture-drag-chapter.txt) for grab offset, pointer capture and velocity handoff. If the same operation fails without dragging, open [`access`](access.md) for alternative input paths.

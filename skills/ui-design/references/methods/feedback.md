@@ -7,3 +7,5 @@ Separate acknowledgement from completion. A press can respond immediately while 
 **Continuity.** Preserve selection, drafts and scroll anchors by stable object identity rather than row number. Across a modal or route change, restore focus when the origin survives. On deletion, choose the nearest logical successor. Announce important [status changes](https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html) without repeatedly stealing focus.
 
 **Probe.** Reverse the order of two responses and force a retry. The older result must not replace the latest intent. Measure input acknowledgement and settled output separately. Treat the Doherty Threshold as historical vocabulary, not a universal latency target.
+
+If a request times out after a possible save, open [`recovery`](recovery.md) before offering a retry that could repeat the operation.

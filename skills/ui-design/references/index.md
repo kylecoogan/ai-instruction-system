@@ -35,15 +35,16 @@ For full-design work, cover the [complete application roster](application.md) an
 
 A motion-rich showcase should draw from both construction and review. When a source advises against animating a frequent action, keep its response immediate and use motion for a meaningful change elsewhere. In working notes, retain the IDs read, the decisions they influenced, and the control or state where you checked them.
 
-Read several selected local cards in one call:
+From the skill folder, use the [complete reader](../../../scripts/creative_catalog.py) for selected cards and bundled texts. For example, open the topics first and then the exact references they suggest.
 
 ```sh
-python3 scripts/catalog.py open style/skeumorphism meng/web-design/skeuomorphic-ui craft/motion/animate craft/motion/review-animations data/ux-guidelines/9 --lines 20
+python -X utf8 ../../scripts/creative_catalog.py ui-design motion access --all
+python -X utf8 ../../scripts/creative_catalog.py ui-design craft/motion/animate data/ux-guidelines/9 --all
 ```
 
 ## Look up a reference offline
 
-Run the script by its path in this skill. These examples assume the current directory is the skill folder. It requires Python 3.8+ and uses the standard library.
+For extra discovery or a known fact, the search helper below supports Python 3.8+ and uses the standard library. Run it from this skill folder. Its ranked results and bounded excerpts leave the complete-read requirement in place.
 
 ```sh
 python3 scripts/catalog.py find "liquid glass" --shelf meng
@@ -52,7 +53,9 @@ python3 scripts/catalog.py open meng/ui/refract-liquid-glass --start 1 --lines 2
 python3 scripts/catalog.py find "focus restoration" --full-text --limit 3
 ```
 
-`find` ranks record IDs, titles and descriptions. Add `--full-text` to search the full local cards, including their token fields and application notes. `open` shows the requested part of a local card and its pinned source URL. Use `open ID --source --headings` to find sections in a bundled complete document, then use `--source --start 1 --lines 100` and continue to its end for a defining method. Read the complete pinned source if the document is shorter. For records without a bundled document, follow the printed source URL with an available GitHub reader or browser. With a repository reader, use the owner/repository before `/blob/`, the revision just after it, and the remaining document path. Check that the returned content reaches the end of the document. If access is limited, use an accessible project or user-supplied source, or label the choice as your own. For a companion illustration, use the original document's relative path at the same revision. Use the upstream material for the specific design question. The catalog and all local guidance work offline; the [offline library](library.md) lists the complete texts and supporting chapters. Other upstream documents, supporting assets and live demos require access to the linked source.
+`find` ranks record IDs, titles and descriptions. Add `--full-text` to search the full local cards, including their token fields and application notes. `open` shows the requested part of a local card and its source URL. Use `open ID --source --headings` to locate sections in a bundled document. Once you select a source, pass its exact ID to the complete reader above and follow the [page instructions](../CATALOG.md).
+
+For records without a bundled document, follow the printed source URL with an available GitHub reader or browser. With a repository reader, use the owner/repository before `/blob/`, the revision just after it, and the remaining document path. Check that the returned content reaches the end of the document. If access is limited, use an accessible project or user-supplied source, or label the choice as your own. For a companion illustration, use the original document's relative path at the same revision. Use the upstream material for the specific design question. The catalog and all local guidance work offline. The [offline library](library.md) lists the complete texts and supporting chapters. Other upstream documents, supporting assets and live demos require access to the linked source.
 
 After the complete overview, use the appropriate index for direct lookups, including [Uizze](collections/uizze/index.tsv), [style languages](collections/style/index.tsv), [Meng To](collections/meng/index.tsv), [brand analyses](collections/brand/index.tsv), [specialists](collections/craft/index.tsv), or [design data](collections/data/index.tsv). Look up the ID and read its `file` starting at the one-based `start` for `lines` lines. Paths begin at the root of the skill. Each index includes the original URL. Uizze links using a moving branch are distinct from pinned revisions.
 

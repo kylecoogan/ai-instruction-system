@@ -9,3 +9,5 @@ Distinguish a likely input slip, a mistaken assumption and a failure outside the
 **During uncertainty.** If a save times out, the server may already have acted. Reconcile by operation identity before retrying. On a version conflict show the user's draft and the newer value. Let the person retain, merge or discard changes deliberately.
 
 **Probe.** Submit twice, interrupt the response, reopen the item and inspect the authoritative state. Confirm one intended effect, an accurate message and a usable next action.
+
+If the error appears but someone using a keyboard or screen reader cannot find it, open [`access`](access.md) for focus and announcements.

@@ -17,14 +17,12 @@ Open the [eight application cards](collections/craft/workshop-01.md) together. T
 | The same object or choice moving between places or states | **React View Transitions**, `craft/workshop/shared-element`. Give the object stable identity, recognize where it goes, and restore it on return. | Interrupt or reverse the actual action. Check continuity, focus and the reduced-motion result. Use the host's supported implementation. |
 | An explicitly material Apple control layer | **SwiftUI Liquid Glass**, `craft/workshop/native-glass`. Group related controls and coordinate their identity against changing content. | Inspect overlapping content and interaction, especially during merging or separation. Exercise an opaque fallback. Web work can demonstrate a browser material; native behavior requires a native test. |
 
-The offline reader can show every heading in a source. Open the defining source, starting where it bears on the design, and finish reading it when it drives the screen. All eight source texts are bundled. Their original instructions may refer to their own templates, tools or workflows; select what applies to this product and host.
+All eight source texts are bundled. From the skill folder, open the selected IDs with the [complete reader](../../../scripts/creative_catalog.py) and keep their [page markers](../CATALOG.md). The examples below cover picture making and native glass. Use each source for its design guidance. Its templates, tools and workflows apply only where the task and host allow.
 
 ```sh
-python3 scripts/catalog.py open craft/workshop/picture-making --source --headings
-python3 scripts/catalog.py open craft/workshop/picture-making --source --lines 200
-python3 scripts/catalog.py open craft/workshop/native-glass --source --lines 100
+python -X utf8 ../../scripts/creative_catalog.py ui-design craft/workshop/picture-making --all
+python -X utf8 ../../scripts/creative_catalog.py ui-design craft/workshop/native-glass --all
 ```
-
 
 For implementation depth, open the relevant complete supporting chapter offline:
 

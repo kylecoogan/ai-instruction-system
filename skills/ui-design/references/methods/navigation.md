@@ -9,3 +9,5 @@ Choose the experiment that isolates the uncertainty.
 **Design the return path.** Preserve query, facets, selection and scroll after inspecting a result. Use a breadcrumb for hierarchical location, a recent destination for history and a clear facet label for applied constraints. In a master-detail view, opening a detail should keep the active result identifiable.
 
 **Probe.** Try an alternate term, zero results, multiple plausible destinations and a deep link with no prior navigation. Ensure users can broaden the query without losing the words they typed.
+
+If people reach the right screen but miss the switch, open [`learning`](learning.md). If they use it but cannot tell whether their choice stuck, open [`feedback`](feedback.md).
