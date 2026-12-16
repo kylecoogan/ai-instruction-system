@@ -98,6 +98,767 @@
           "destination": "skills/reframe/LICENSE"
         }
       ]
+    },
+    {
+      "id": "local-ui-design-2026-12-15",
+      "source": "Maintainer-supplied local UI Design plugin, skills/ui-design",
+      "revision": "1.13.0",
+      "retrieved_on": "2026-12-15",
+      "license": "The maintainer authorized including this UI Design skill in the public repository. Third-party terms and notices retained in skills/ui-design/references/sources.md and adjacent notices.",
+      "decision": "accept",
+      "reason": "Preserve the production skill and source materials alongside the complete vocabulary and direct reading path.",
+      "evidence": "evals/results/creative-catalogs.md",
+      "items": [
+        {
+          "path": "agents/openai.yaml",
+          "blob": "1bde111b95dc37d556344a39924a2c4f9f11fb77",
+          "use": "copy",
+          "destination": "skills/ui-design/agents/openai.yaml"
+        },
+        {
+          "path": "assets/departure-studies.html",
+          "blob": "8bf43eb9f1066f5326b18c2e7a6a87df383fa4b7",
+          "use": "copy",
+          "destination": "skills/ui-design/assets/departure-studies.html"
+        },
+        {
+          "path": "assets/DESIGN-template.md",
+          "blob": "8b69adc8a8e195fea98fef2b7ceb0989e71b8679",
+          "use": "copy",
+          "destination": "skills/ui-design/assets/DESIGN-template.md"
+        },
+        {
+          "path": "assets/icon.svg",
+          "blob": "2468028d1ed0fc8009b1fc45e7bb027adaf0d079",
+          "use": "copy",
+          "destination": "skills/ui-design/assets/icon.svg"
+        },
+        {
+          "path": "assets/interface-studies.html",
+          "blob": "b246e8d5eb34c03f6b7861f1ed6c53cf319a6a14",
+          "use": "copy",
+          "destination": "skills/ui-design/assets/interface-studies.html"
+        },
+        {
+          "path": "references/application.md",
+          "blob": "05d991778094ec45e2efa4c7f6f3b28b4e1ab697",
+          "use": "copy",
+          "destination": "skills/ui-design/references/application.md"
+        },
+        {
+          "path": "references/art-direction.md",
+          "blob": "c192cb659054b4263cab6796723fa75ae15d0cb1",
+          "use": "copy",
+          "destination": "skills/ui-design/references/art-direction.md"
+        },
+        {
+          "path": "references/collections/brand/index.tsv",
+          "blob": "b857f431d74fe7cb63b9961147d869d119221eb5",
+          "use": "copy",
+          "destination": "skills/ui-design/references/collections/brand/index.tsv"
+        },
+        {
+          "path": "references/collections/brand/systems-01.md",
+          "blob": "6ea51bed2d134d31cf2223128bdd91bd721459bb",
+          "use": "copy",
+          "destination": "skills/ui-design/references/collections/brand/systems-01.md"
+        },
+        {
+          "path": "references/collections/brand/systems-02.md",
+          "blob": "e9f567f53cb09ace027a3e20688429716f961a8d",
+          "use": "copy",
+          "destination": "skills/ui-design/references/collections/brand/systems-02.md"
+        },
+        {
+          "path": "references/collections/brand/systems-03.md",
+          "blob": "887e4c2b7503423156545a4890a0725a2af2bc35",
+          "use": "copy",
+          "destination": "skills/ui-design/references/collections/brand/systems-03.md"
+        },
+        {
+          "path": "references/collections/craft/frontend-design-01.md",
+          "blob": "f9ac3d8da5ed289a3d3c58ed5b1ffdf9d1f8ca65",
+          "use": "copy",
+          "destination": "skills/ui-design/references/collections/craft/frontend-design-01.md"
+        },
+        {
+          "path": "references/collections/craft/impeccable-01.md",
+          "blob": "7b3aa95ecca4a2abcfc6aa6a6e15824d0f96f699",
+          "use": "copy",
+          "destination": "skills/ui-design/references/collections/craft/impeccable-01.md"
+        },
+        {
+          "path": "references/collections/craft/index.tsv",
+          "blob": "e7f0c044957772f2685ce053dcd05eff6aee8376",
+          "use": "copy",
+          "destination": "skills/ui-design/references/collections/craft/index.tsv"
+        },
+        {
+          "path": "references/collections/craft/instruments-01.md",
+          "blob": "374bae084d55ee5940a51a00759b7bca81cdb343",
+          "use": "copy",
+          "destination": "skills/ui-design/references/collections/craft/instruments-01.md"
+        },
+        {
+          "path": "references/collections/craft/interface-craft-01.md",
+          "blob": "b153038e16bcb288450afa09e7a0ab7c9a5ce700",
+          "use": "copy",
+          "destination": "skills/ui-design/references/collections/craft/interface-craft-01.md"
+        },
+        {
+          "path": "references/collections/craft/motion-01.md",
+          "blob": "90569f48e0eb5d16ac778a7dc0a278f937a13f99",
+          "use": "copy",
+          "destination": "skills/ui-design/references/collections/craft/motion-01.md"
+        },
+        {
+          "path": "references/collections/craft/optics-01.md",
+          "blob": "cc75710583ceffa4852a12386be52757c097ac74",
+          "use": "copy",
+          "destination": "skills/ui-design/references/collections/craft/optics-01.md"
+        },
+        {
+          "path": "references/collections/craft/product-01.md",
+          "blob": "8cd407e1c42ae82177c205cc0b6e6768c6fb246a",
+          "use": "copy",
+          "destination": "skills/ui-design/references/collections/craft/product-01.md"
+        },
+        {
+          "path": "references/collections/craft/studio-01.md",
+          "blob": "0825cec1e4bb3fa76449ff83ff1c91c05a8ef777",
+          "use": "copy",
+          "destination": "skills/ui-design/references/collections/craft/studio-01.md"
+        },
+        {
+          "path": "references/collections/craft/taste-01.md",
+          "blob": "c1c7818d3ca4f13306d413a1bd895a98962e1f4a",
+          "use": "copy",
+          "destination": "skills/ui-design/references/collections/craft/taste-01.md"
+        },
+        {
+          "path": "references/collections/craft/workshop-01.md",
+          "blob": "cb4dcb13741e3c5ca0b373493ac821a0728b79a7",
+          "use": "copy",
+          "destination": "skills/ui-design/references/collections/craft/workshop-01.md"
+        },
+        {
+          "path": "references/collections/data/charts-01.md",
+          "blob": "c5d1a76cd4d3f596df1e7a1307aade9aa2068543",
+          "use": "copy",
+          "destination": "skills/ui-design/references/collections/data/charts-01.md"
+        },
+        {
+          "path": "references/collections/data/index.tsv",
+          "blob": "7c6e76b187383df2165e5480f7a0883fbf530426",
+          "use": "copy",
+          "destination": "skills/ui-design/references/collections/data/index.tsv"
+        },
+        {
+          "path": "references/collections/data/typography-01.md",
+          "blob": "651628ac4f4a6fa9746f9007e25864282c63763c",
+          "use": "copy",
+          "destination": "skills/ui-design/references/collections/data/typography-01.md"
+        },
+        {
+          "path": "references/collections/data/ux-guidelines-01.md",
+          "blob": "4811736c4096881a6725500b770535a59d1e7ec8",
+          "use": "copy",
+          "destination": "skills/ui-design/references/collections/data/ux-guidelines-01.md"
+        },
+        {
+          "path": "references/collections/meng/3d-01.md",
+          "blob": "7b744b3ea323f7e0fa3f92922b9a650a62a34b5d",
+          "use": "copy",
+          "destination": "skills/ui-design/references/collections/meng/3d-01.md"
+        },
+        {
+          "path": "references/collections/meng/codex-01.md",
+          "blob": "2c8ad6d44e09c854a308b13ad6e4275a40dcfa29",
+          "use": "copy",
+          "destination": "skills/ui-design/references/collections/meng/codex-01.md"
+        },
+        {
+          "path": "references/collections/meng/game-combat-01.md",
+          "blob": "2c0fafd7b07c5caa93289c39bd33b5c9feb314d8",
+          "use": "copy",
+          "destination": "skills/ui-design/references/collections/meng/game-combat-01.md"
+        },
+        {
+          "path": "references/collections/meng/game-development-01.md",
+          "blob": "811b382d99703edcc436c595722fd2268ef98d50",
+          "use": "copy",
+          "destination": "skills/ui-design/references/collections/meng/game-development-01.md"
+        },
+        {
+          "path": "references/collections/meng/illustration-01.md",
+          "blob": "5307c417c670fed00f9d6edfa4e58670c04db725",
+          "use": "copy",
+          "destination": "skills/ui-design/references/collections/meng/illustration-01.md"
+        },
+        {
+          "path": "references/collections/meng/index.tsv",
+          "blob": "22e54c0a9c753c35d6d04ca1c9927c9bf03b7066",
+          "use": "copy",
+          "destination": "skills/ui-design/references/collections/meng/index.tsv"
+        },
+        {
+          "path": "references/collections/meng/media-01.md",
+          "blob": "bf65950c51417433742770fa109d12911a9f9903",
+          "use": "copy",
+          "destination": "skills/ui-design/references/collections/meng/media-01.md"
+        },
+        {
+          "path": "references/collections/meng/procedural-film-01.md",
+          "blob": "fa80c74c2e3755c3c455bbb06f0547c899731d38",
+          "use": "copy",
+          "destination": "skills/ui-design/references/collections/meng/procedural-film-01.md"
+        },
+        {
+          "path": "references/collections/meng/ui-01.md",
+          "blob": "e9a56cf42103afdc519603e6d32475f39558faf0",
+          "use": "copy",
+          "destination": "skills/ui-design/references/collections/meng/ui-01.md"
+        },
+        {
+          "path": "references/collections/meng/video-editing-01.md",
+          "blob": "4f847238ba1adb8028cd1a6bced42d016810cfcf",
+          "use": "copy",
+          "destination": "skills/ui-design/references/collections/meng/video-editing-01.md"
+        },
+        {
+          "path": "references/collections/meng/web-design-01.md",
+          "blob": "f22ddcd374fe303939d4a71d391553d5eeea0a86",
+          "use": "adapt",
+          "destination": "skills/ui-design/references/collections/meng/web-design-01.md"
+        },
+        {
+          "path": "references/collections/meng/workflow-01.md",
+          "blob": "11804b98701ab61cfbb751870f5b5df394060e54",
+          "use": "copy",
+          "destination": "skills/ui-design/references/collections/meng/workflow-01.md"
+        },
+        {
+          "path": "references/collections/style/index.tsv",
+          "blob": "f08869c0ab1fada8687fd7ac995cec7c5ee44830",
+          "use": "copy",
+          "destination": "skills/ui-design/references/collections/style/index.tsv"
+        },
+        {
+          "path": "references/collections/style/languages-01.md",
+          "blob": "71f33652695f7d121d514bb4693824c186b60aa7",
+          "use": "copy",
+          "destination": "skills/ui-design/references/collections/style/languages-01.md"
+        },
+        {
+          "path": "references/collections/uizze/index.tsv",
+          "blob": "76652a0a8ee01214aaa5b0209e34e9d80f90859e",
+          "use": "copy",
+          "destination": "skills/ui-design/references/collections/uizze/index.tsv"
+        },
+        {
+          "path": "references/collections/uizze/methods.md",
+          "blob": "b01d928fcfe2d552092c645987ae27fd2aa2a2fa",
+          "use": "copy",
+          "destination": "skills/ui-design/references/collections/uizze/methods.md"
+        },
+        {
+          "path": "references/comparisons.md",
+          "blob": "c2383117f2b3dcc7b48fb756463abd1a68265728",
+          "use": "copy",
+          "destination": "skills/ui-design/references/comparisons.md"
+        },
+        {
+          "path": "references/craft.md",
+          "blob": "5c91784614afdec7f2b6091d21535514d403d7de",
+          "use": "copy",
+          "destination": "skills/ui-design/references/craft.md"
+        },
+        {
+          "path": "references/directions.md",
+          "blob": "80db4920e2f9d302957e807e0adcda0d5ec06fd6",
+          "use": "copy",
+          "destination": "skills/ui-design/references/directions.md"
+        },
+        {
+          "path": "references/index.md",
+          "blob": "c40c4117baf94cf8f6a0573408a21a3707fcc66d",
+          "use": "adapt",
+          "destination": "skills/ui-design/references/index.md"
+        },
+        {
+          "path": "references/motion.md",
+          "blob": "4b4cbb90015a9bbfdbb4ca98778644c8d017ef2a",
+          "use": "copy",
+          "destination": "skills/ui-design/references/motion.md"
+        },
+        {
+          "path": "references/playbook-notices.txt",
+          "blob": "8e034ea1e2f2dd611c2186af052f6b0b525c11c7",
+          "use": "copy",
+          "destination": "skills/ui-design/references/playbook-notices.txt"
+        },
+        {
+          "path": "references/playbooks/craft/frontend-design/frontend-design.txt",
+          "blob": "a5333457c414d20d625f307df945842c0952ecc3",
+          "use": "copy",
+          "destination": "skills/ui-design/references/playbooks/craft/frontend-design/frontend-design.txt"
+        },
+        {
+          "path": "references/playbooks/craft/impeccable/android.txt",
+          "blob": "32a5cf7ccfd78afe659f10f80cca6bbb3ef7de69",
+          "use": "copy",
+          "destination": "skills/ui-design/references/playbooks/craft/impeccable/android.txt"
+        },
+        {
+          "path": "references/playbooks/craft/impeccable/craft-floor.txt",
+          "blob": "53e42cc76b6c7d7df7a524f550802296294c669e",
+          "use": "copy",
+          "destination": "skills/ui-design/references/playbooks/craft/impeccable/craft-floor.txt"
+        },
+        {
+          "path": "references/playbooks/craft/impeccable/critique-rubric.txt",
+          "blob": "525c60a3ba8b3edbcbcf1fb0de1104eb8168d2cf",
+          "use": "copy",
+          "destination": "skills/ui-design/references/playbooks/craft/impeccable/critique-rubric.txt"
+        },
+        {
+          "path": "references/playbooks/craft/impeccable/harden.txt",
+          "blob": "894f06127525ae2d802e4d73c345031e6076a68f",
+          "use": "copy",
+          "destination": "skills/ui-design/references/playbooks/craft/impeccable/harden.txt"
+        },
+        {
+          "path": "references/playbooks/craft/impeccable/ios.txt",
+          "blob": "c6244dfe32176e5718d86211b7d1eb5601eb0860",
+          "use": "copy",
+          "destination": "skills/ui-design/references/playbooks/craft/impeccable/ios.txt"
+        },
+        {
+          "path": "references/playbooks/craft/impeccable/shape.txt",
+          "blob": "90a74ae813331cbce8fff6beb498ced77970fadf",
+          "use": "copy",
+          "destination": "skills/ui-design/references/playbooks/craft/impeccable/shape.txt"
+        },
+        {
+          "path": "references/playbooks/craft/instruments/cartography.txt",
+          "blob": "dca56d13d50fdaf6d3614728985c7797c5f99849",
+          "use": "copy",
+          "destination": "skills/ui-design/references/playbooks/craft/instruments/cartography.txt"
+        },
+        {
+          "path": "references/playbooks/craft/instruments/direct-manipulation.txt",
+          "blob": "55906541cbd7fb02afa3606462b6a86c66b5a353",
+          "use": "copy",
+          "destination": "skills/ui-design/references/playbooks/craft/instruments/direct-manipulation.txt"
+        },
+        {
+          "path": "references/playbooks/craft/instruments/gesture-drag-chapter.txt",
+          "blob": "5c61d912ece7be3e9ecee635a9dcaa5dc7c25198",
+          "use": "copy",
+          "destination": "skills/ui-design/references/playbooks/craft/instruments/gesture-drag-chapter.txt"
+        },
+        {
+          "path": "references/playbooks/craft/instruments/product-viewer.txt",
+          "blob": "537257d32f0fb13ae55e17f264d72d0e1b8d7c43",
+          "use": "copy",
+          "destination": "skills/ui-design/references/playbooks/craft/instruments/product-viewer.txt"
+        },
+        {
+          "path": "references/playbooks/craft/interface-craft/better-accessibility.txt",
+          "blob": "e882d3cb0aee1ed4beb2f8f85a03b8ed79aedd9b",
+          "use": "copy",
+          "destination": "skills/ui-design/references/playbooks/craft/interface-craft/better-accessibility.txt"
+        },
+        {
+          "path": "references/playbooks/craft/interface-craft/better-typography.txt",
+          "blob": "0939acbcb1bac9b3e2b6fedb708a848758b5aeaa",
+          "use": "copy",
+          "destination": "skills/ui-design/references/playbooks/craft/interface-craft/better-typography.txt"
+        },
+        {
+          "path": "references/playbooks/craft/interface-craft/better-writing.txt",
+          "blob": "f52f9afef8d6a001beb9bccf26e921aeb4873587",
+          "use": "copy",
+          "destination": "skills/ui-design/references/playbooks/craft/interface-craft/better-writing.txt"
+        },
+        {
+          "path": "references/playbooks/craft/interface-craft/state-machine.txt",
+          "blob": "22ebdfd7168be129464b99d4e4dfba88211fdfba",
+          "use": "copy",
+          "destination": "skills/ui-design/references/playbooks/craft/interface-craft/state-machine.txt"
+        },
+        {
+          "path": "references/playbooks/craft/interface-craft/variant.txt",
+          "blob": "1441f2af12b7cafaf13953e57e74cf56af4eabeb",
+          "use": "copy",
+          "destination": "skills/ui-design/references/playbooks/craft/interface-craft/variant.txt"
+        },
+        {
+          "path": "references/playbooks/craft/motion/animate.txt",
+          "blob": "69338805e0ea1c77d6f4c1987d516f46b1657819",
+          "use": "copy",
+          "destination": "skills/ui-design/references/playbooks/craft/motion/animate.txt"
+        },
+        {
+          "path": "references/playbooks/craft/motion/break-ui.txt",
+          "blob": "52be42ffb02f252e889b8ac3a45b97d9f7a0c36c",
+          "use": "copy",
+          "destination": "skills/ui-design/references/playbooks/craft/motion/break-ui.txt"
+        },
+        {
+          "path": "references/playbooks/craft/motion/gestures.txt",
+          "blob": "94c0e891ff6dc4479eca3c5582b34b6d591d76dd",
+          "use": "copy",
+          "destination": "skills/ui-design/references/playbooks/craft/motion/gestures.txt"
+        },
+        {
+          "path": "references/playbooks/craft/motion/review-animations.txt",
+          "blob": "70bb73c016d0dafc28c03272a205cd97ece9f06d",
+          "use": "copy",
+          "destination": "skills/ui-design/references/playbooks/craft/motion/review-animations.txt"
+        },
+        {
+          "path": "references/playbooks/craft/optics/make-interfaces-feel-better.txt",
+          "blob": "e47b87b369396655fa6bea7240c17f108ea494d5",
+          "use": "copy",
+          "destination": "skills/ui-design/references/playbooks/craft/optics/make-interfaces-feel-better.txt"
+        },
+        {
+          "path": "references/playbooks/craft/product/interface-design.txt",
+          "blob": "92e1df4eb5ca30923149c60f142db7ebeaaad334",
+          "use": "copy",
+          "destination": "skills/ui-design/references/playbooks/craft/product/interface-design.txt"
+        },
+        {
+          "path": "references/playbooks/craft/studio/art-direction.txt",
+          "blob": "6d73753a4801f7b5739daff429b137d55efed388",
+          "use": "copy",
+          "destination": "skills/ui-design/references/playbooks/craft/studio/art-direction.txt"
+        },
+        {
+          "path": "references/playbooks/craft/studio/creative-direction.txt",
+          "blob": "6095846bcba06bb1c591786748d40504d25d7d6c",
+          "use": "copy",
+          "destination": "skills/ui-design/references/playbooks/craft/studio/creative-direction.txt"
+        },
+        {
+          "path": "references/playbooks/craft/studio/gsap-timeline.txt",
+          "blob": "1fed372b0e5276b2a207d80bc23f81180a0dff55",
+          "use": "copy",
+          "destination": "skills/ui-design/references/playbooks/craft/studio/gsap-timeline.txt"
+        },
+        {
+          "path": "references/playbooks/craft/studio/typography-audit.txt",
+          "blob": "7f58bae454f7c6fbc3a85205fdcabf8771c3cf0e",
+          "use": "copy",
+          "destination": "skills/ui-design/references/playbooks/craft/studio/typography-audit.txt"
+        },
+        {
+          "path": "references/playbooks/craft/taste/taste-skill.txt",
+          "blob": "7dc7a9fed097364515581a28ec45ef955620eede",
+          "use": "copy",
+          "destination": "skills/ui-design/references/playbooks/craft/taste/taste-skill.txt"
+        },
+        {
+          "path": "references/playbooks/craft/workshop/chapters/direction.txt",
+          "blob": "b7fc330d79b93fb35e63979da14438057b63da3e",
+          "use": "copy",
+          "destination": "skills/ui-design/references/playbooks/craft/workshop/chapters/direction.txt"
+        },
+        {
+          "path": "references/playbooks/craft/workshop/chapters/glass.txt",
+          "blob": "2abbd0d6e2e67c304fb87c4527b0e3ad89077d17",
+          "use": "copy",
+          "destination": "skills/ui-design/references/playbooks/craft/workshop/chapters/glass.txt"
+        },
+        {
+          "path": "references/playbooks/craft/workshop/chapters/imagery.txt",
+          "blob": "17a0ece00d175dbda53be29d148b5cac8b9c0e13",
+          "use": "copy",
+          "destination": "skills/ui-design/references/playbooks/craft/workshop/chapters/imagery.txt"
+        },
+        {
+          "path": "references/playbooks/craft/workshop/chapters/patterns.txt",
+          "blob": "6509efa4b110b05d755948672faf36278a89bd68",
+          "use": "copy",
+          "destination": "skills/ui-design/references/playbooks/craft/workshop/chapters/patterns.txt"
+        },
+        {
+          "path": "references/playbooks/craft/workshop/chapters/recipes.txt",
+          "blob": "28a2b2848627f0fbe3b3824188edbe633a84d450",
+          "use": "copy",
+          "destination": "skills/ui-design/references/playbooks/craft/workshop/chapters/recipes.txt"
+        },
+        {
+          "path": "references/playbooks/craft/workshop/chapters/troubleshooting.txt",
+          "blob": "2d6a46ebc2f26261e6771bcc5aeef0494960d297",
+          "use": "copy",
+          "destination": "skills/ui-design/references/playbooks/craft/workshop/chapters/troubleshooting.txt"
+        },
+        {
+          "path": "references/playbooks/craft/workshop/color-roles.txt",
+          "blob": "dc45f88c5f81c61355a915c6ea1391b1a36c9ba8",
+          "use": "copy",
+          "destination": "skills/ui-design/references/playbooks/craft/workshop/color-roles.txt"
+        },
+        {
+          "path": "references/playbooks/craft/workshop/composition.txt",
+          "blob": "d27771723e827baa5e2b34d01492783a42df9174",
+          "use": "copy",
+          "destination": "skills/ui-design/references/playbooks/craft/workshop/composition.txt"
+        },
+        {
+          "path": "references/playbooks/craft/workshop/icon-family.txt",
+          "blob": "dd466b96052c0e47d21401de96f41c571d3d88e1",
+          "use": "copy",
+          "destination": "skills/ui-design/references/playbooks/craft/workshop/icon-family.txt"
+        },
+        {
+          "path": "references/playbooks/craft/workshop/material-light.txt",
+          "blob": "550a83cd4febc2ee458962deb0da4d67da3b9d13",
+          "use": "copy",
+          "destination": "skills/ui-design/references/playbooks/craft/workshop/material-light.txt"
+        },
+        {
+          "path": "references/playbooks/craft/workshop/native-glass.txt",
+          "blob": "c06e23f87a5b58ae55d9a655e7706868e5f340bf",
+          "use": "copy",
+          "destination": "skills/ui-design/references/playbooks/craft/workshop/native-glass.txt"
+        },
+        {
+          "path": "references/playbooks/craft/workshop/picture-making.txt",
+          "blob": "9f63fee82de84cd4230e1d0e322247b61eb4c94c",
+          "use": "copy",
+          "destination": "skills/ui-design/references/playbooks/craft/workshop/picture-making.txt"
+        },
+        {
+          "path": "references/playbooks/craft/workshop/procedural-art.txt",
+          "blob": "634f6fa42e4e697fa6afd293acd7fb8246574876",
+          "use": "copy",
+          "destination": "skills/ui-design/references/playbooks/craft/workshop/procedural-art.txt"
+        },
+        {
+          "path": "references/playbooks/craft/workshop/shared-element.txt",
+          "blob": "665db73fe55b2504d1123857f14606472cdefd0a",
+          "use": "copy",
+          "destination": "skills/ui-design/references/playbooks/craft/workshop/shared-element.txt"
+        },
+        {
+          "path": "references/playbooks/meng/ui/refract-liquid-glass.txt",
+          "blob": "8667b57325039012caefb6ed0575a9643441b467",
+          "use": "copy",
+          "destination": "skills/ui-design/references/playbooks/meng/ui/refract-liquid-glass.txt"
+        },
+        {
+          "path": "references/playbooks/meng/web-design/book-serif-index.txt",
+          "blob": "48dfcfeb20e99051f326ec696c40365484a1142e",
+          "use": "copy",
+          "destination": "skills/ui-design/references/playbooks/meng/web-design/book-serif-index.txt"
+        },
+        {
+          "path": "references/playbooks/meng/web-design/skeuomorphic-ui.txt",
+          "blob": "c13194f30f4503b332124a532b03849e45fdd4d9",
+          "use": "copy",
+          "destination": "skills/ui-design/references/playbooks/meng/web-design/skeuomorphic-ui.txt"
+        },
+        {
+          "path": "references/product.md",
+          "blob": "9cefe4f4c2b18b3185afc8c40d39da58f78620cc",
+          "use": "copy",
+          "destination": "skills/ui-design/references/product.md"
+        },
+        {
+          "path": "references/sources.md",
+          "blob": "1094ace42986da0018b11aa988d0b6771a72688b",
+          "use": "copy",
+          "destination": "skills/ui-design/references/sources.md"
+        },
+        {
+          "path": "references/uizze.md",
+          "blob": "880835f22dd60dd4b182730176b6bcb23e768463",
+          "use": "copy",
+          "destination": "skills/ui-design/references/uizze.md"
+        },
+        {
+          "path": "references/verification.md",
+          "blob": "2b806f9d78269014adc0d359571e653f29d5816a",
+          "use": "copy",
+          "destination": "skills/ui-design/references/verification.md"
+        },
+        {
+          "path": "references/visual-language-research.md",
+          "blob": "8be2ae1c6eefeec8e8775e7f8b9020b5081d0d54",
+          "use": "copy",
+          "destination": "skills/ui-design/references/visual-language-research.md"
+        },
+        {
+          "path": "references/visual-language.md",
+          "blob": "3da415a8bb4fcc658d57558a7861d4c01efe7735",
+          "use": "copy",
+          "destination": "skills/ui-design/references/visual-language.md"
+        },
+        {
+          "path": "references/workshop-notices.txt",
+          "blob": "005da248bdefd1a952cdb4b152458a389fa314e4",
+          "use": "copy",
+          "destination": "skills/ui-design/references/workshop-notices.txt"
+        },
+        {
+          "path": "references/workshop.md",
+          "blob": "ee56c21cba1057b9193648462b02dc67fbc276ad",
+          "use": "copy",
+          "destination": "skills/ui-design/references/workshop.md"
+        },
+        {
+          "path": "scripts/apply.py",
+          "blob": "38c97d00197cfdfb9aba1195df0d35645a7281a7",
+          "use": "copy",
+          "destination": "skills/ui-design/scripts/apply.py"
+        },
+        {
+          "path": "scripts/catalog.py",
+          "blob": "83a4b50cbc929e42a6f92c9e7b4c4498d44f9dc6",
+          "use": "copy",
+          "destination": "skills/ui-design/scripts/catalog.py"
+        },
+        {
+          "path": "scripts/contact_sheet.py",
+          "blob": "90ac6aeed64fabef94cd07df7dfc050004cffa15",
+          "use": "copy",
+          "destination": "skills/ui-design/scripts/contact_sheet.py"
+        },
+        {
+          "path": "scripts/state_strip.py",
+          "blob": "15d10765e8cc575f66af008fc7bb8628028f7a4c",
+          "use": "copy",
+          "destination": "skills/ui-design/scripts/state_strip.py"
+        },
+        {
+          "path": "SKILL.md",
+          "blob": "b9854918d3fa3fd8a59587ec7cd71909af9cb08b",
+          "use": "adapt",
+          "destination": "skills/ui-design/SKILL.md"
+        }
+      ]
+    },
+    {
+      "id": "local-video-generator-2026-12-15",
+      "source": "Maintainer-supplied personal video-generator skill",
+      "revision": "Local snapshot identified by item blobs",
+      "retrieved_on": "2026-12-15",
+      "license": "The maintainer authorized adapting this personal workflow and its two examples and pushing them to the public repository. No broader license asserted.",
+      "decision": "accept",
+      "reason": "Preserve the production skill and source materials alongside the complete vocabulary and direct reading path.",
+      "evidence": "evals/results/creative-catalogs.md",
+      "items": [
+        {
+          "path": "references/components.md",
+          "blob": "744f89a4a740a173fee6dabe2a4fc7dc56a362bc",
+          "use": "adapt",
+          "destination": "skills/video-generator/references/components.md"
+        },
+        {
+          "path": "references/composition-patterns.md",
+          "blob": "9a7e2f817c45e942785fba45f723cc6ebe045ead",
+          "use": "adapt",
+          "destination": "skills/video-generator/references/composition-patterns.md"
+        },
+        {
+          "path": "SKILL.md",
+          "blob": "951d2bf40f3d71322101d1b9626242d6b6aeb7c4",
+          "use": "adapt",
+          "destination": "skills/video-generator/SKILL.md"
+        }
+      ]
+    },
+    {
+      "id": "creative-vocabulary-wai-2026-12-15",
+      "source": "https://www.w3.org/WAI/WCAG22/Understanding/",
+      "retrieved_on": "2026-12-15",
+      "license": "unknown",
+      "decision": "accept",
+      "reason": "Check domain terminology against the original guidance and link it alongside independent application examples. No source text reproduced.",
+      "evidence": "evals/results/creative-catalogs.md",
+      "items": [
+        {
+          "path": "dragging-movements.html",
+          "use": "reference",
+          "destination": "skills/ui-design/references/methods/controls.md"
+        },
+        {
+          "path": "target-size-minimum.html",
+          "use": "reference",
+          "destination": "skills/ui-design/references/methods/controls.md"
+        },
+        {
+          "path": "status-messages.html",
+          "use": "reference",
+          "destination": "skills/ui-design/references/methods/feedback.md"
+        }
+      ]
+    },
+    {
+      "id": "creative-vocabulary-columbia-2026-12-15",
+      "source": "https://filmglossary.ccnmtl.columbia.edu/term/",
+      "retrieved_on": "2026-12-15",
+      "license": "unknown",
+      "decision": "accept",
+      "reason": "Check domain terminology against the original guidance and link it alongside independent application examples. No source text reproduced.",
+      "evidence": "evals/results/creative-catalogs.md",
+      "items": [
+        {
+          "path": "eye-line-match/",
+          "use": "reference",
+          "destination": "skills/video-generator/references/methods/staging.md"
+        },
+        {
+          "path": "dolly-dolly-shot/",
+          "use": "reference",
+          "destination": "skills/video-generator/references/methods/camera.md"
+        },
+        {
+          "path": "tracking-trucking-shot/",
+          "use": "reference",
+          "destination": "skills/video-generator/references/methods/camera.md"
+        }
+      ]
+    },
+    {
+      "id": "creative-vocabulary-adobe-2026-12-15",
+      "source": "https://helpx.adobe.com/ca/premiere/desktop/edit-projects/trim-clips/",
+      "retrieved_on": "2026-12-15",
+      "license": "unknown",
+      "decision": "accept",
+      "reason": "Check domain terminology against the original guidance and link it alongside independent application examples. No source text reproduced.",
+      "evidence": "evals/results/creative-catalogs.md",
+      "items": [
+        {
+          "path": "perform-j-cuts-and-l-cuts.html",
+          "use": "reference",
+          "destination": "skills/video-generator/references/methods/editing.md"
+        }
+      ]
+    },
+    {
+      "id": "creative-vocabulary-remotion-2026-12-15",
+      "source": "https://www.remotion.dev/docs/",
+      "retrieved_on": "2026-12-15",
+      "license": "unknown",
+      "decision": "accept",
+      "reason": "Check domain terminology against the original guidance and link it alongside independent application examples. No source text reproduced.",
+      "evidence": "evals/results/creative-catalogs.md",
+      "items": [
+        {
+          "path": "animating-properties",
+          "use": "reference",
+          "destination": "skills/video-generator/references/methods/render.md"
+        },
+        {
+          "path": "troubleshooting/css-animations",
+          "use": "reference",
+          "destination": "skills/video-generator/references/methods/render.md"
+        }
+      ]
     }
   ]
 }

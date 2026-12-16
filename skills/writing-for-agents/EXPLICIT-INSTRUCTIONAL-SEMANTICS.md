@@ -26,7 +26,11 @@ You may use the following Catalog to expand your awareness of possible influence
 
 ## Catalog design
 
-When awareness of relevant possibilities would improve an agent's reasoning or reduce avoidable research, you are encouraged to supply a Catalog. When authoring a Catalog, you must use its standing semantics and provide sufficiently broad, diverse coverage for its purpose. You need not maximize entry count or achieve exhaustive coverage. You must keep entries concise, descriptively accurate and neutral, and to support exploration across categories. You may use established names alone when they communicate the concept; you are encouraged to add a short description when it would materially improve recognition.
+Use a [Catalog](../../SYSTEM_PROMPT.md#instructional-vocabulary) to expand the reader’s awareness of possibilities they might otherwise overlook. Give the reader terms they can recognize, search for and use to reason about the task. Group distinct approaches from across the field under the decision they inform. Keep useful aliases together. Retain meaningful distinctions even where methods are related. Avoid padding the list with synonyms, vague aspirations, filenames or tool brands.
+
+For example, under *Find out why people cannot find a setting*, the terms *card sorting, tree testing, first-click testing, information scent* give a designer different ways to investigate. Under *Connect sound across a cut*, *J-cut, L-cut, sound bridge, room tone* distinguish several editing choices. Put the mechanism, example, limits and checks in a linked guide. Keep a source inventory separate from the vocabulary.
+
+Check that an agent can reach every group from the entry point and recover the last term after a truncated read. Link each group directly to its guidance. For a split Catalog, identify its parts and how to tell when the whole list has been seen. A search returns matches, so it cannot establish complete coverage. Make any unavailable material explicit.
 
 You must separate awareness of a possibility from its evaluation. You must place substantial comparisons, advantages and disadvantages, recommendations, inclusion rationale, applicability conditions and empirical results outside the Catalog where agents can retrieve them when relevant. A concise description may include a defining mechanism or essential prerequisite. You must not use categories, order or placement as implicit rankings or eligibility restrictions.
 
@@ -36,7 +40,7 @@ Your objective is to make useful knowledge discoverable at the depth a task warr
 
 You may use the following Catalog to identify potential knowledge components: compact Catalogs for awareness, descriptive References for mechanisms and application, and Evidence for observed outcomes, comparisons, conditions and limitations.
 
-You must keep descriptive knowledge, empirical evidence and instructional authority distinct. You must make relevant knowledge independently retrievable without imposing unnecessary prerequisite retrieval or a mandatory traversal of disclosure levels. You are encouraged to expose compact awareness before deeper detail where that improves discovery. You may retrieve deeper knowledge directly when it would improve reasoning or execution, and you may research beyond the available library. You must not require redundant retrieval unless it serves a separately justified objective. You must preserve the existing required retrieval and native invocation boundaries.
+You must keep descriptive knowledge, empirical evidence and instructional authority distinct. Keep individual guides directly retrievable. The complete vocabulary read applies when choosing from a Catalog. A direct lookup of a known fact does not by itself invoke a Catalog. You are encouraged to expose compact awareness before deeper detail where that improves discovery. You may retrieve deeper knowledge directly when it would improve reasoning or execution, and you may research beyond the available library. You must not require redundant retrieval unless it serves a separately justified objective. You must preserve the existing required retrieval and native invocation boundaries.
 
 ## Examples
 

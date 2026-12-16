@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Departure boards · North Line</title>
+<style>
+*{box-sizing:border-box}
+:root{font-family:Arial,"Liberation Sans",sans-serif;color:#202426;background:#e9e9e5}
+body{margin:0;min-height:100vh;padding:clamp(12px,3vw,44px)}
+main{max-width:900px;margin:0 auto}
+nav,footer,.mast,.graphic-head,.details{display:flex;align-items:center;justify-content:space-between;gap:12px}
+nav{margin-bottom:16px;flex-wrap:wrap}
+h1{margin:0;font-size:clamp(1.1rem,2.7vw,1.55rem);letter-spacing:-.045em}
+button{font:inherit;cursor:pointer}
+.styles{display:flex;gap:3px;background:#d4d7d3;border:1px solid #b9bdb9;padding:3px;border-radius:8px}
+.styles button{color:#34403e;background:transparent;border:0;border-radius:5px;padding:7px 12px;font-size:.86rem}
+.styles button[aria-pressed=true]{color:#fff;background:#27302f}
+button:focus-visible{outline:3px solid #2265eb;outline-offset:3px}
+[hidden]{display:none!important}
+.frame{padding:clamp(19px,5vw,56px);border:1px solid #343a38;border-radius:18px;background:linear-gradient(160deg,#363c39,#242926 48%,#151a19);color:#f7f2db;box-shadow:inset 0 2px 0 #656b62,inset 0 -4px 0 #141816,0 6px 10px #14191626;position:relative}
+.frame::before,.frame::after{content:"";position:absolute;width:8px;height:8px;top:10px;border-radius:100%;background:linear-gradient(145deg,#737770 40%,#292d29 41% 53%,#686c62 54%);box-shadow:0 1px 1px #030504}
+.frame::before{left:12px}.frame::after{right:12px}
+.mast{border-bottom:1px solid #656a60;padding:0 0 15px;margin-bottom:clamp(26px,5vw,55px)}
+.mast b{font-weight:700;letter-spacing:.08em;font-size:.87rem;text-transform:uppercase}
+.mast span,.caption,.footer-count,.platform-lab,.time-label{font:600 .75rem/1.3 "DejaVu Sans Mono",monospace;letter-spacing:.055em}
+.caption,.time-label{color:#b8beb1;text-transform:uppercase}
+.bay{margin-top:7px;padding:clamp(4px,1vw,8px);border:1px solid #090c09;background:#0c100f;box-shadow:0 1px 0 #6c7067,inset 0 2px 6px #000;border-radius:5px}
+.letters{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:clamp(2px,.5vw,5px)}
+.tile{position:relative;aspect-ratio:.78;background:#202523;border-radius:3px;isolation:isolate;overflow:hidden;perspective:250px}
+.tile::after{content:"";position:absolute;left:0;right:0;top:calc(50% - 1px);height:2px;background:#0b0e0d;z-index:4;box-shadow:0 1px 0 #ffffff17}
+.half{position:absolute;width:100%;height:50%;overflow:hidden;backface-visibility:hidden;background:linear-gradient(#424842,#303630);border-radius:2px 2px 0 0}
+.half i{position:absolute;display:grid;place-items:center;inset:0;width:100%;height:200%;font:700 clamp(1.45rem,6vw,3.95rem)/1 "Nimbus Sans Narrow","Arial Narrow",Arial,sans-serif;color:#f7efd4;font-style:normal}
+.lower{top:50%;background:linear-gradient(#282e29,#343931);border-radius:0 0 2px 2px}.lower i{top:-100%}
+.falling{z-index:3;transform-origin:center bottom}.arriving{z-index:2;transform-origin:center top}
+.details{margin-top:clamp(20px,4vw,42px);align-items:flex-end}
+.details b{display:block;color:#f3cd72;font:600 clamp(1.65rem,4vw,2.75rem)/1.15 "DejaVu Sans Mono",monospace}
+.details .route{color:#c2c9ba;font-size:clamp(.78rem,2vw,1rem);text-align:right}
+.sign{background:#173dd2;color:#fff;border:1px solid #1839a7;overflow:hidden}
+.graphic-head{padding:16px clamp(18px,4vw,40px);border-bottom:1px solid #ffffff70;font-weight:650;letter-spacing:-.02em}
+.sign-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(78px,25%);min-height:clamp(200px,25vw,263px)}
+.place{padding:clamp(18px,4vw,40px);align-self:center;overflow:hidden}
+.place small{text-transform:uppercase;letter-spacing:.09em;display:block;margin-bottom:8px;font-size:.72rem}
+.city{display:block;font:700 clamp(2.15rem,7vw,5.3rem)/.98 "Nimbus Sans Narrow","Arial Narrow",Arial,sans-serif;letter-spacing:-.045em}
+.platform{background:#e7ff55;color:#17253d;display:flex;align-items:center;justify-content:center;gap:10px;flex-direction:column}
+.platform b{font:700 clamp(2.9rem,9vw,7.4rem)/.85 "Nimbus Sans Narrow","Arial Narrow",Arial,sans-serif;letter-spacing:-.08em}
+.sign-foot{display:flex;align-items:baseline;gap:clamp(8px,2vw,18px);padding:12px clamp(18px,4vw,40px);border-top:1px solid #ffffff70}
+.sign-foot time{font:650 clamp(1.3rem,3vw,2.35rem)/1.1 Arial,sans-serif}
+footer{padding:18px 0;flex-wrap:wrap}
+footer .controls{display:flex;gap:7px}
+footer button{background:#f9f9f5;border:1px solid #8e9691;color:#202927;padding:10px 16px;border-radius:4px;min-height:42px}
+footer button:active{background:#c6d2c8;transform:translateY(1px)}
+.footer-count{color:#4b5751;font-size:.76rem}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:420px){.details{flex-wrap:wrap}.details .route{flex-basis:100%;text-align:left}.mast{margin-top:5px}.mast span{font-size:.62rem}.footer-count{font-size:.67rem}.styles button{padding:6px 8px}footer button{padding:8px 11px}.platform-lab{font-size:.62rem}.sign-foot{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){footer button:active{transform:none}}
+</style>
+</head>
+<body><main>
+<nav aria-label="Design comparison"><h1>Departure boards</h1><div class="styles" role="group" aria-label="Visual direction"><button id="mechanical" aria-pressed="true">Split-flap</button><button id="graphic" aria-pressed="false">Wayfinding</button></div></nav>
+<section class="frame" id="case" aria-label="Split-flap departure board">
+ <header class="mast"><b>North Line</b><span>STATION / 04</span></header>
+ <div aria-hidden="true"><div class="caption">Destination</div><div class="bay"><div class="letters"></div></div></div>
+ <div class="details"><div><span class="time-label">Departure</span><b data-time></b></div><div><span class="time-label">Platform</span><b data-platform></b></div><div class="route" data-service></div></div>
+</section>
+<section class="sign" id="sign" aria-label="Wayfinding departure sign" hidden>
+ <header class="graphic-head"><span>North Line</span><span>Station 04</span></header>
+ <div class="sign-main"><div class="place"><small>Train to</small><strong class="city"></strong></div><div class="platform"><span class="platform-lab">PLATFORM</span><b data-platform></b></div></div>
+ <div class="sign-foot"><time data-time></time><span data-service></span></div>
+</section>
+<footer><span class="footer-count"></span><div class="controls"><button id="prev">← Previous</button><button id="next">Next train →</button></div></footer>
+<p class="sr" role="status" id="announcement"></p>
+</main>
+<script>
+'use strict';
+const trains = [
+  {city:'North Bay', time:'08:42', platform:'03', service:'Coastal service'},
+  {city:'Port Row', time:'08:56', platform:'01', service:'Harbor express'},
+  {city:'Lake Mere', time:'09:08', platform:'04', service:'Lakeside local'}
+];
+const q = s => document.querySelector(s);
+const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+const letters = q('.letters'), screen = q('#case'), sign = q('#sign'), city = q('.city');
+let at = 0, mode = 'mechanical', generation = 0;
+const tiles = Array.from({length:9}, () => {
+  const tile = document.createElement('div');
+  tile.className = 'tile';
+  letters.append(tile);
+  return tile;
+});
+function half(character, classes) {
+  const part = document.createElement('div'), glyph = document.createElement('i');
+  part.className='half '+classes;
+  glyph.textContent=character;
+  part.append(glyph);
+  return part;
+}
+function render(direction = 0) {
+  const revision = ++generation;
+  const train = trains[at], name = train.city.toUpperCase().padEnd(9,' ');
+  const animate = direction && !reduced.matches && typeof city.animate === 'function';
+  city.getAnimations?.().forEach(a => a.cancel());
+  tiles.forEach((tile, i) => {
+    const before = tile.dataset.letter ?? name[i], after = name[i];
+    tile.querySelectorAll('.falling,.arriving').forEach(part => part.getAnimations?.().forEach(a => a.cancel()));
+    tile.replaceChildren(half(after,'upper'),half(after,'lower'));tile.dataset.letter=after;
+    if (!animate || mode!=='mechanical' || before===after) return;
+    const departing=half(before,'upper falling'), arriving=half(after,'lower arriving'), oldLower=half(before,'lower');
+    tile.append(oldLower,departing,arriving);
+    const offset = i*13;
+    departing.animate([{transform:'rotateX(0deg)'},{transform:'rotateX(-89deg)'}],{duration:120,delay:offset,fill:'both',easing:'ease-in'});
+    const fall=arriving.animate([{transform:'rotateX(89deg)'},{transform:'rotateX(0deg)'}],{duration:130,delay:offset+115,fill:'both',easing:'ease-out'});
+    fall.onfinish=()=>{if(revision===generation){departing.remove();arriving.remove();oldLower.remove();}};
+  });
+  city.textContent=train.city;
+  if (animate && mode==='graphic') city.animate([{transform:'translateY('+direction*26+'%)',opacity:.2},{transform:'translateY(0)',opacity:1}],{duration:230,easing:'cubic-bezier(.23,1,.32,1)'});
+  document.querySelectorAll('[data-time]').forEach(el=>el.textContent=train.time);
+  document.querySelectorAll('[data-platform]').forEach(el=>el.textContent=train.platform);
+  document.querySelectorAll('[data-service]').forEach(el=>el.textContent=train.service);
+  q('.footer-count').textContent='DEPARTURE '+String(at+1).padStart(2,'0')+' / 03';
+  q('#announcement').textContent=train.city+', '+train.time+', platform '+train.platform+'. '+train.service+'.';
+}
+function step(delta){at=(at+delta+trains.length)%trains.length;render(delta);}
+function switchMode(next){
+  mode=next;screen.hidden=next!=='mechanical';sign.hidden=next!=='graphic';
+  for(const key of ['mechanical','graphic'])q('#'+key).setAttribute('aria-pressed',String(key===next));
+  render();
+}
+q('#next').onclick=()=>step(1);q('#prev').onclick=()=>step(-1);
+q('#mechanical').onclick=()=>switchMode('mechanical');q('#graphic').onclick=()=>switchMode('graphic');
+reduced.addEventListener('change',()=>render());
+render();
+</script></body></html>
