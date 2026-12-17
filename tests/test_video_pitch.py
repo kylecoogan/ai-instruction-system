@@ -148,6 +148,13 @@ class VideoPitch(unittest.TestCase):
         self.assertIn("H.264", entry)
         self.assertNotIn("elevenlabs-tts", pitch, "Provider instructions belong in the shared voice guide.")
 
+    def test_handoff_preserves_sources_and_player_destination(self):
+        entry = (VIDEO / "SKILL.md").read_text(encoding="utf-8")
+        handoff = next(line for line in entry.splitlines() if "chaptered player" in line)
+        for duty in ("source and output paths", "local or hosted choice"):
+            with self.subTest(duty=duty):
+                self.assertIn(duty, handoff)
+
     def test_full_pitch_opens_the_production_disciplines_and_keeps_voice_optional(self):
         entry = (VIDEO / "SKILL.md").read_text(encoding="utf-8")
         self.assertIn("finished pitch", entry.casefold())
