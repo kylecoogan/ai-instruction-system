@@ -16,6 +16,7 @@ When comparing these versions with an older standalone installation, inspect the
 | “Independently check this consequential decision.” | [blind-review](../skills/blind-review/SKILL.md) isolates the question and raw evidence. | Independently reached conclusions, their evidence and unresolved disagreements |
 | “Review this diff against the spec.” | [code-review](../skills/code-review/SKILL.md) anchors two review axes to one comparison point. | Standards and Spec findings tied to code and requirements |
 | “We need to resume this work elsewhere.” | [manage-context](../skills/manage-context/SKILL.md) retrieves the transfer procedure for an explicit handoff. | Primary-source pointers, current state, open decisions and next action |
+| “/vocab sound editing” | [vocab](../skills/vocab/SKILL.md) groups the terms by the questions editors ask. | A compact Catalog with a rendered example for each term, such as a timeline for each split edit |
 | “Does the source support our explanation?” | [research](../skills/research/SKILL.md) can assess supplied evidence or gather missing sources. | Attributed findings, counterevidence and limits |
 | “This upstream revision might fix a recurring instruction failure.” | [integrate-instructions](../skills/integrate-instructions/SKILL.md) works in the instruction repository. | Source disposition, owner, evaluation and change decision |
 

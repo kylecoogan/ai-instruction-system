@@ -1,0 +1,4 @@
+interface:
+  display_name: "Vocab"
+  short_description: "Explore expert terms through inline visual examples"
+  default_prompt: "Use $vocab to show me the concepts and methods experts use in this field, with an inline HTML example for each term."
