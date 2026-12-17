@@ -3,8 +3,9 @@
 import argparse
 import re
 import subprocess
+import sys
 
-from _git_read import commit, git
+from _git_read import commit, git, has_filters, worktree_root
 
 
 def remote_tip(remote, branch):
@@ -44,6 +45,9 @@ def missing_from_full_clone(tip):
 
 
 def main():
+    if sys.version_info < (3, 10):
+        print("unknown: ref_check.py requires Python 3.10 or later for zip(strict=True).", file=sys.stderr)
+        return 2
     parser = argparse.ArgumentParser(
         description=__doc__,
         epilog="Exit 0 when HEAD contains the base or the tip matches. "
@@ -60,7 +64,10 @@ def main():
         if tip is None:
             print("missing: check the exact branch name and whether it was pushed")
             return 1
-        dirty = "yes" if git("status", "--porcelain", "-z", "--untracked-files=normal") else "no"
+        root = worktree_root()
+        dirty = "unknown"
+        if not has_filters(root, git("ls-files", "-z", cwd=root)):
+            dirty = "yes" if git("status", "--porcelain", "-z", "--untracked-files=normal") else "no"
         if args.expect is not None:
             expected = commit("HEAD") if args.expect == "HEAD" else args.expect
             if not re.fullmatch(r"[0-9a-fA-F]{40}|[0-9a-fA-F]{64}", expected):
@@ -69,7 +76,8 @@ def main():
             print(f"{'match' if matches else 'mismatch'} tip={tip} expected={expected} caller_dirty={dirty}")
             return 0 if matches else 1
         head = commit("HEAD")
-        state = f"head={head} tip={tip} dirty={dirty}"
+        label = "caller_dirty" if dirty == "unknown" else "dirty"
+        state = f"head={head} tip={tip} {label}={dirty}"
         if head == tip or git("rev-parse", "--is-shallow-repository").strip() == b"false":
             try:
                 counts = git("rev-list", "--left-right", "--count", f"{head}...{tip}")
