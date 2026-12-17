@@ -7,7 +7,8 @@ A useful catalog can surface a method before you know its name. The [UI search t
 | Collection | Coverage at review | How to inspect it |
 | --- | --- | --- |
 | [UI catalog](../../skills/ui-design/CATALOG.md) | 253 distinct terms and 12 guides | Open a guide by topic, such as `controls`. |
-| [Film catalog](../../skills/video-generator/CATALOG.md) | 353 distinct terms and 12 guides | Open `camera` and `editing` together to plan a sequence. |
+| [Shared film catalog](../../skills/video-generator/CATALOG.md) | 634 distinct terms and 19 guides | Open `camera` and `editing` together to plan a sequence. |
+| [Pitch demo catalog](../../skills/video-generator/references/pitch-demo.md) | 110 additional terms in seven groups | Open `pitch-demo` for the [type-specific reading path](pitch-demo.md). |
 | [UI reference library](../../skills/ui-design/references/library.md) | 857 distinct IDs across six collections | The UI overview lists every ID and title exactly once. |
 | UI source texts | 37 cards with full text, seven supporting chapters, 820 cards with external references only | The reader labels the last group `CARD ONLY` and prints a source link. It makes no network requests. |
 
@@ -33,7 +34,7 @@ python -X utf8 scripts/creative_catalog.py ui-design controls craft/instruments/
 python -X utf8 scripts/creative_catalog.py video-generator camera editing --all
 ```
 
-The direct manipulation example spans 226 lines of source text. The original excerpt command showed the first 50 lines by default. The [catalog reader](../../scripts/creative_catalog.py) returns the complete source across numbered pages. A separate check compared the reader output with every indexed card, the 37 corresponding full texts and all 24 guides.
+The direct manipulation example spans 226 lines of source text. The original excerpt command showed the first 50 lines by default. The [catalog reader](../../scripts/creative_catalog.py) returns the complete source across numbered pages. The original import check compared the reader output with every indexed card, the 37 corresponding full texts and all 24 guides in that revision. The [pitch demo checks](pitch-demo.md) cover the expanded film package.
 
 The [coverage check](../../docs/creative-methods.md#check-coverage) accepted a complete set of current page markers. It rejected missing, repeated and stale markers and markers from another selection. The reader also rejected a missing guide and swapped, truncated or overlapping card ranges.
 
