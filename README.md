@@ -27,7 +27,7 @@ The [UI catalog](skills/ui-design/CATALOG.md) names two techniques that matter h
 | Plan | Turns decisions into a spec and breaks it into small tickets. | [to-spec](skills/to-spec/SKILL.md) · [to-tickets](skills/to-tickets/SKILL.md) |
 | Build | Implements the change, writes tests, and investigates failures. | [implement](skills/implement/SKILL.md) · [tdd](skills/tdd/SKILL.md) · [diagnosing-bugs](skills/diagnosing-bugs/SKILL.md) |
 | Check | Reviews the code and verifies the behavior you asked for. | [code-review](skills/code-review/SKILL.md) · [verify-outcome](skills/verify-outcome/SKILL.md) |
-| Improve | Identifies what caused rework and proposes fixes for next time. | [retro](skills/retro/SKILL.md) |
+| Improve | Identifies what caused rework and proposes fixes for next time, including changes to your system prompt and skills. | [retro](skills/retro/SKILL.md) |
 
 For creative work, [ui-design](skills/ui-design/SKILL.md) covers interface design and critique. [video-generator](skills/video-generator/SKILL.md) takes a film from shot planning through export. Both ask the agent to read the full [UI](skills/ui-design/CATALOG.md) or [film](skills/video-generator/CATALOG.md) vocabulary before choosing a method, then read the relevant guides in full.
 

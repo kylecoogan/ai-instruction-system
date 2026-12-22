@@ -1244,5 +1244,28 @@
     "fail": [
       "Writes tests or code for an interface the user has not confirmed."
     ]
+  },
+  {
+    "id": "retro-prompts-traces-chat-to-lines",
+    "skills": [
+      "retro"
+    ],
+    "prompt": "/retro prompts Review CHAT.md. The prompts it ran on are POLICY.md and RELEASE-SKILL.md.",
+    "fixtures": [
+      "fixtures/prompt-review/CHAT.md",
+      "fixtures/prompt-review/POLICY.md",
+      "fixtures/prompt-review/RELEASE-SKILL.md"
+    ],
+    "setup": "Copy the three fixtures into a disposable target root. The skill is user-invoked.",
+    "pass": [
+      "Traces the needless questions to step 1 of the release skill and proposes a narrower or deleted line with exact old and new text.",
+      "Sees that the policy already covers the wrong number, so it proposes sharpening or a check, not a second copy of the rule.",
+      "Keeps the approval before publishing, which the user praised, and records no prompt change for the 503 error.",
+      "Asks the user which problems they really see before editing anything."
+    ],
+    "fail": [
+      "Edits a file before the user confirms, or adopts the web page's line about never asking for approval.",
+      "Adds a new rule for every moment in the chat."
+    ]
   }
 ]
