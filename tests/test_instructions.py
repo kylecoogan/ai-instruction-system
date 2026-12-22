@@ -332,8 +332,16 @@ class InstructionTests(unittest.TestCase):
                 self.errors_include(f"Critical rule changed or missing in SYSTEM_PROMPT.md: {name}")
 
     def test_garbled_text_is_reported(self):
-        self.replace_in("skills/wait-what/SKILL.md", "reader\u2019s", "reader\u00e2\u20ac\u2122s")
-        self.errors_include("Garbled characters in skills/wait-what/SKILL.md:7")
+        file = self.root / "skills/wait-what/SKILL.md"
+        original = file.read_text(encoding="utf-8")
+        for char in "\u2019\u00c9\u00e9\u00b7\u00a7\u00b0\u2192\u2265\u2713\u251c\U0001f600":
+            # Windows-1252 leaves five bytes undefined; tools map those to control characters.
+            garbled = "".join(bytes([b]).decode("cp1252", errors="ignore") or chr(b) for b in char.encode("utf-8"))
+            with self.subTest(char=char):
+                file.write_text(original + garbled + "\n", encoding="utf-8")
+                self.errors_include("Garbled characters in skills/wait-what/SKILL.md:8")
+        file.write_text(original + "caf\u00e9 \u2192 \u00c9t\u00e9 \u00a7 3 \u2013 \u201cna\u00efve\u201d\n", encoding="utf-8")
+        self.assertEqual(validate(self.root), [])
 
     def test_an_ordinary_rule_can_be_edited(self):
         self.replace_in("SYSTEM_PROMPT.md", "Maintain feature maps where useful.", "Maintain feature maps when useful.")

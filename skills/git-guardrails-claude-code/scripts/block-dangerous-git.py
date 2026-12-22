@@ -3,8 +3,8 @@
 Reads the hook JSON on stdin. Exit 2 blocks the command, exit 0 lets it run. Anything that cannot be
 read is blocked. A small scanner finds the commands a shell would run, so quoting, comments, redirections
 and heredocs neither hide a command nor turn plain text into one.
-This catches mistakes. It cannot see through variables, scripts, aliases saved in git config, or programs
-that run git themselves.
+This catches mistakes. It cannot see through variables, scripts, aliases saved in git config, programs or
+languages other than POSIX-style shells that run git, or text a group of commands pipes into a shell.
 """
 import json
 import re
@@ -18,12 +18,21 @@ SHELLS = {"sh", "bash", "zsh", "dash", "ksh"}
 TEXT_PROGRAMS = {"echo", "printf", "grep", "egrep", "fgrep", "rg", "ag", "ack", "sed", "awk", "man", "tldr", "which",
                  "where", "whereis", "type", "test", "[", "[["}
 # They run a command given as one quoted argument.
-STRING_RUNNERS = {"eval", "watch", "parallel", "su", "ssh"}
+STRING_RUNNERS = {"eval", "watch", "parallel", "su", "ssh", "trap"}
+# Skipped to find a text program behind them, as in xargs grep.
+WRAPPERS = {"sudo", "xargs", "env", "command", "nohup"}
+ASSIGNMENT = re.compile(r"[A-Za-z_]\w*\+?=")
 GIT_GLOBAL_VALUES = {"-C", "-c", "--git-dir", "--work-tree", "--namespace", "--config-env", "--attr-source"}
 # Options that take a value, so the value is not mistaken for a flag or a path.
 SHORT_VALUES = {"clean": "e", "restore": "sU", "checkout": "bBU", "branch": "u", "reset": "U"}
 LONG_VALUES = {"--exclude", "--source", "--set-upstream-to", "--pathspec-from-file"}
-WHOLE_TREE = re.compile(r"(?::/|:\([\w,]*\)|\$PWD|\$\{PWD\})?[./*]*\Z|:[!^]|:\(exclude\)")
+WHOLE_TREE = re.compile(r"(?::/|:\([\w,]*\)|\$PWD|\$\{PWD\})?[./*]*\Z")
+EXCLUSION = re.compile(r":[!^]|:\(exclude\)")
+
+
+class Pipeline:
+    def __init__(self):
+        self.commands, self.input = [], []
 
 
 class Scanner:
@@ -34,7 +43,8 @@ class Scanner:
             raise ValueError("commands nested too deeply")
         self.text, self.commands, self.depth = text, commands, depth
         self.words, self.word, self.quoted, self.target = [], None, False, None
-        self.heredocs, self.input, self.line = [], [], []
+        self.after_pipe = False
+        self.heredocs, self.pipelines = [], [Pipeline()]
 
     def nested(self, text):
         Scanner(text, self.commands, self.depth + 1).scan()
@@ -48,27 +58,27 @@ class Scanner:
         if self.target is None:
             self.words.append(self.word)
         elif self.target == "<<<":
-            self.input.append(self.word)
+            self.pipelines[-1].input.append(self.word)
         elif self.target.startswith("<<"):
-            self.heredocs.append((self.word, self.quoted, self.target == "<<-"))
+            self.heredocs.append((self.word, self.quoted, self.target == "<<-", self.pipelines[-1]))
         self.word, self.quoted, self.target = None, False, None
 
     def end_command(self):
         self.end_word()
         if self.words:
             self.commands.append(self.words)
-            self.line.append(self.words)
+            self.pipelines[-1].commands.append(without_prefix(self.words))
         self.words, self.target = [], None
 
-    def end_line(self):
-        """Text piped or redirected into a shell is a script."""
-        self.end_command()
-        if any(program(word) in SHELLS for words in self.line for word in words):
-            printed = [" ".join(words[1:]).replace("\\n", "\n") for words in self.line
-                       if program(words[0]) in ("echo", "printf")]
-            for text in self.input + printed:
-                self.nested(text)
-        self.input, self.line = [], []
+    def scan_piped_scripts(self):
+        """Text piped or redirected into a shell that has no script of its own is the script."""
+        for pipeline in self.pipelines:
+            if any(program(word) in SHELLS and shell_script(words[i + 1:])[1]
+                   for words in pipeline.commands for i, word in enumerate(words)):
+                printed = [" ".join(words[1:]).replace("\\n", "\n") for words in pipeline.commands
+                           if words and program(words[0]) in ("echo", "printf")]
+                for text in pipeline.input + printed:
+                    self.nested(text)
 
     def scan(self, i=0, closing=False):
         """Scan from i to the end, or to the parenthesis that closes a substitution. Return where it stopped."""
@@ -96,14 +106,20 @@ class Scanner:
                 self.end_word()
                 i += 1
             elif char == "\n":
+                continues = not self.words and self.word is None and self.after_pipe
                 self.end_command()
+                if not continues:
+                    self.pipelines.append(Pipeline())
                 i = self.heredoc_bodies(i + 1)
-                self.end_line()
             elif char in "<>" or text.startswith("&>", i):
                 i = self.redirection(i)
             elif char in ";|&()":
                 self.end_command()
-                i += 1
+                pipe = char == "|" and not text.startswith("||", i)
+                if char in ";&|" and not pipe:
+                    self.pipelines.append(Pipeline())
+                self.after_pipe = pipe
+                i += 2 if text.startswith(("||", "|&"), i) else 1
                 if char == "(":
                     level += 1
                 elif char == ")":
@@ -113,7 +129,8 @@ class Scanner:
             else:
                 self.add(char)
                 i += 1
-        self.end_line()
+        self.end_command()
+        self.scan_piped_scripts()
         return i
 
     def single_quoted(self, i):
@@ -165,13 +182,13 @@ class Scanner:
         return i + len(operator)
 
     def heredoc_bodies(self, i):
-        for tag, quoted, strip in self.heredocs:
+        for tag, quoted, strip, pipeline in self.heredocs:
             indent = r"\t*" if strip else ""
             end = re.compile(rf"^{indent}{re.escape(tag)}(?=\n|\)|\Z)", re.M).search(self.text, i)
             if not end:
                 continue  # Not a real heredoc, such as the shift in $((1<<2)): read on as commands.
             body = self.text[i:end.start()]
-            self.input.append(body)
+            pipeline.input.append(body)
             if not quoted:
                 Scanner(body, self.commands, self.depth + 1).double_quoted(0, closing="")
             i = end.end()
@@ -179,8 +196,32 @@ class Scanner:
         return i
 
 
+def without_prefix(words):
+    while words and PREFIX.match(words[0]):
+        words = words[1:]
+    return words
+
+
 def program(word):
-    return re.sub(r"\.exe\Z", "", re.split(r"[/\\]", word)[-1].lower())
+    """The program a word names, or nothing for an assignment such as SHELL=/bin/bash."""
+    return "" if ASSIGNMENT.match(word) else re.sub(r"\.exe\Z", "", re.split(r"[/\\]", word)[-1].lower())
+
+
+def shell_script(args):
+    """Return the -c script in a shell's arguments, or None, and whether the shell reads its script from stdin."""
+    letters, index = "", 0
+    while index < len(args) and args[index][:1] in ("-", "+") and args[index] not in ("-", "--"):
+        word = args[index]
+        index += 1
+        if word in ("--rcfile", "--init-file"):
+            index += 1
+        elif not word.startswith("--"):
+            letters += word[1:]
+            index += word.count("o") + word.count("O")  # Each takes a name, as in -euo pipefail.
+    rest = [word for word in args[index:] if word not in ("-", "--")]
+    if "c" in letters:
+        return (rest or [None])[0], False
+    return None, "s" in letters or not rest
 
 
 def options(name, args):
@@ -190,7 +231,7 @@ def options(name, args):
     words = iter(args)
     for word in words:
         if word == "--":
-            paths.extend(words)
+            paths = list(words)  # Only paths follow. What came before names a commit.
         elif word.startswith("--"):
             long.append(word)
             if word in LONG_VALUES:
@@ -230,7 +271,9 @@ def git_danger(args):
         return "git clean --force"
     if name == "branch" and ("D" in short or has("d", "--delete") and has("f", "--force")):
         return "git branch -D"
-    if name in ("checkout", "restore") and any(path and WHOLE_TREE.match(path) for path in paths):
+    whole = any(path and WHOLE_TREE.match(path) for path in paths) or (
+        paths and all(EXCLUSION.match(path) for path in paths))
+    if name in ("checkout", "restore") and whole:
         # restore --staged alone only unstages.
         if name == "checkout" or has("W", "--worktree") or not has("S", "--staged"):
             return f"git {name} of the whole working tree"
@@ -238,26 +281,24 @@ def git_danger(args):
 
 
 def command_danger(words, depth):
-    while words and PREFIX.match(words[0]):
-        words = words[1:]
-    if not words or program(words[0]) in TEXT_PROGRAMS:
+    words = without_prefix(words)
+    wrapped = words
+    while wrapped and (program(wrapped[0]) in WRAPPERS or wrapped[0].startswith("-") or ASSIGNMENT.match(wrapped[0])):
+        wrapped = wrapped[1:]
+    if not wrapped or program(wrapped[0]) in TEXT_PROGRAMS:
         return None
-    if program(words[0]) in STRING_RUNNERS:
-        found = danger(" ".join(words[1:]), depth + 1) or next(
-            filter(None, (danger(word, depth + 1) for word in words[1:] if " " in word)), None)
-        if found:
-            return found
     for position, word in enumerate(words):
         rest = words[position + 1:]
         if program(word) == "git":
             return git_danger(rest)
         if program(word) in SHELLS:
-            for index, option in enumerate(rest):
-                if re.fullmatch(r"-[A-Za-z]*c[A-Za-z]*", option):
-                    return next(filter(None, (danger(text, depth + 1) for text in rest[index + 1:])), None)
-                if not option.startswith(("-", "+")):
-                    break  # A script file. The words after it are only its arguments.
-            return None
+            script = shell_script(rest)[0]
+            return danger(script, depth + 1) if script else None
+        if program(word) in STRING_RUNNERS:
+            for text in [" ".join(rest), *(text for text in rest if " " in text)]:
+                found = danger(text, depth + 1)
+                if found:
+                    return found
     return None
 
 

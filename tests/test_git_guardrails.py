@@ -32,6 +32,11 @@ BLOCKED += (
     "git checkout ':(top)'", "git checkout '*'", "git restore ':!keep'", "git restore -sSTABLE .", "git restore --source x .",
     "echo 'git push' | bash", "bash <<< 'git push'", "cat <(git push)", "cat <<EOF\n$(git push)\nEOF",
     "cat <<EOF\ntext\nEOF\ngit push", "echo $'it\\'s' && git push", "case x in x) git push;; esac", "f() { git push; }; f",
+    "bash -euo pipefail -c 'git push'", "bash -o pipefail -c 'git push'", "bash -O extglob -c 'git push'", "bash --rcfile x -c 'git push'",
+    "bash -c -e 'git push'", "sudo su -c 'git push'", "timeout 5 ssh host 'git push'", "env SHELL=/bin/bash git push",
+    "echo 'git push' |\nbash", "echo 'git push' | bash -s x", "{ echo 'git push' | bash; }",
+    "if true; then echo 'git push' | bash; fi", "trap 'git push' EXIT", "bash -x <<EOF\ngit push\nEOF",
+    "git checkout -- ':!keep'", "echo hi; echo 'git push' | sh",
     'bash -c "bash -c \'git push\'"', "echo \"it's $(git push)\"",
 )
 ALLOWED = (
@@ -44,6 +49,9 @@ ALLOWED = (
     "cat > notes.md <<'EOF'\ngit push\nEOF", "git diff 2>&1 | cat", "ls",
 )
 ALLOWED += (
+    'echo "Then run git push"; bash scripts/test.sh', "echo '== git push tests ==' && bash run_tests.sh", "echo 'git push' | bash check.sh",
+    "bash <<'EOF'\necho hi\nEOF\necho 'git push'", "git checkout -- src ':!src/gen'", "git restore src ':!src/x'",
+    "sudo grep -r git push .", "git ls-files | xargs grep -n git push", "echo git push || bash x.sh",
     "git commit -F - <<'EOF'\nExplain git push, don't run it\ngit push\nEOF", "cat <<'EOF' > notes.md\ngit push\nEOF",
     "git commit -m \"$(cat <<EOF\ndon't git push yet\nEOF\n)\"", "# Check what's changed\ngit branch", "git log # don't push",
     "python3 - <<'EOF'\nprint(\"don't\")\nEOF\ngit checkout main", "git status # git push", "git clean --dry-run -f", "git clean -fn",

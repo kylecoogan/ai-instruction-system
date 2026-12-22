@@ -304,7 +304,10 @@ def critical_rules(root):
 
 
 # UTF-8 punctuation or accents that were decoded as Windows-1252 and saved again.
-GARBLED = re.compile("\u00e2\u20ac|\u00c3[\u0080-\u00bf]|\ufffd")
+# Each multi-byte UTF-8 character then shows as one lead character and one to three continuation characters.
+_CONTINUATION = "[" + "".join(bytes([b]).decode("cp1252", errors="ignore") or chr(b) for b in range(0x80, 0xc0)) + "]"
+GARBLED = re.compile(f"[\u00c2-\u00df]{_CONTINUATION}|[\u00e0-\u00ef]{_CONTINUATION}{{2}}"
+                     f"|[\u00f0-\u00f4]{_CONTINUATION}{{3}}|\ufffd")
 
 
 def garbled_text(root):
