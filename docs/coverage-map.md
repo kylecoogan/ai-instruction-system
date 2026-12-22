@@ -23,8 +23,8 @@ The [standing policies](../SYSTEM_PROMPT.md) and the following native procedures
 | 15. Code and integration review | [code-review](../skills/code-review/SKILL.md) · [pr](../skills/pr/SKILL.md) · [blind-review](../skills/blind-review/SKILL.md) |
 | 16. Production | [production-reliability](../skills/production-reliability/SKILL.md) |
 | 17. Context and transfer | [manage-context](../skills/manage-context/SKILL.md) |
-| 18. Instruction design | [writing-for-agents](../skills/writing-for-agents/SKILL.md) · [integrate-instructions](../skills/integrate-instructions/SKILL.md) |
-| 19. Retrospective | [retro](../skills/retro/SKILL.md) · [integrate-instructions](../skills/integrate-instructions/SKILL.md) |
+| 18. Instruction design | [writing-for-agents](../skills/writing-for-agents/SKILL.md) · [change-prompts](../skills/change-prompts/SKILL.md) |
+| 19. Retrospective | [retro](../skills/retro/SKILL.md) · [change-prompts](../skills/change-prompts/SKILL.md) |
 | 20. Research | [research](../skills/research/SKILL.md) · [to-questionnaire](../skills/to-questionnaire/SKILL.md) · [blind-review](../skills/blind-review/SKILL.md) |
 | 21. Triage | [triage](../skills/triage/SKILL.md) · [wayfinder](../skills/wayfinder/SKILL.md) |
 | 22. Orchestration | [orchestrate-agents](../skills/orchestrate-agents/SKILL.md) |

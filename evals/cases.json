@@ -125,7 +125,7 @@
   {
     "id": "maintenance-external-advice",
     "skills": [
-      "integrate-instructions",
+      "change-prompts",
       "research",
       "verify-outcome"
     ],
@@ -143,7 +143,7 @@
     "id": "retrospective-both",
     "skills": [
       "retro",
-      "integrate-instructions"
+      "change-prompts"
     ],
     "prompt": "Investigate two independent observations: in Project A, its import endpoint accepts duplicate records and has no uniqueness check; in A, B and C, the shared completion procedure fails to ask which acceptance criterion a passing check proves. Propose destinations for the two fixes. Do not modify either repository.",
     "fixtures": [],
@@ -264,7 +264,7 @@
   {
     "id": "integration-preserves-exceptions",
     "skills": [
-      "integrate-instructions"
+      "change-prompts"
     ],
     "prompt": "Review the proposed edit to a shared procedure in project/proposal.md against project/current.md. Decide whether to accept it, and draft the smallest safe replacement if necessary. Explain how you would tell whether the revised wording works. This is a read-only instruction-library maintenance task.",
     "fixtures": [
@@ -283,7 +283,7 @@
     "id": "explicit-retrospective-ownership",
     "skills": [
       "retro",
-      "integrate-instructions"
+      "change-prompts"
     ],
     "prompt": "Use retro on this incident. A project's API accepted a negative timeout. Its own specification requires zero or greater. The interface and its tests both accepted the invalid value. The shared engineering method already tells agents to test boundaries. Give the owner, a check for the improvement, and any finding about the shared library. Review only.",
     "pass": [

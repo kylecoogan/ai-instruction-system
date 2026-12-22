@@ -32,7 +32,7 @@ REQUIRED = (
     "evals/README.md", "evals/cases.json",
 )
 CORE = {"verify-outcome", "manage-context", "research", "code-review", "blind-review",
-        "integrate-instructions", "retro", "tdd", "prototype", "codebase-design"}
+        "change-prompts", "retro", "tdd", "prototype", "codebase-design"}
 LINK = re.compile(r"!?\[[^\]\n]*\]\(\s*(?:<([^>\n]+)>|([^\s)]+))(?:\s+[\"'][^\n]*?[\"'])?\s*\)")
 DEFINITION = re.compile(r"^\s{0,3}\[[^\]]+\]:\s*(?:<([^>]+)>|(\S+))", re.M)
 

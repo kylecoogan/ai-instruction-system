@@ -44,7 +44,7 @@ Leave everything the user did not pick exactly as it is, and say so. In a review
 
 ## 5. Apply what was confirmed
 
-The user's picks approve those edits, and only those. Make them on a branch through [integrate-instructions](../../integrate-instructions/SKILL.md); merging still needs the user.
+The user's picks approve those edits, and only those. Make them on a branch through [change-prompts](../../change-prompts/SKILL.md); merging still needs the user.
 
 - Try any edit that relaxes a check-in or changes when a skill acts. Give fresh agents the same small task with the old and the new text, plus one case where the old behavior must stay.
 - Keep private details from the chat out of the repository. Describe the moment instead of quoting it.

@@ -4,7 +4,7 @@ Maintenance review of [the owner-supplied baseline](design-baseline.md) against 
 
 | Baseline | Operational requirement | At 101d856 | How reached / owner | Assessment or repair |
 | --- | --- | --- | --- | --- |
-| L57 | Audit behavior and conditions below the section level | Weakened | [Maintaining changed instructions](../../skills/integrate-instructions/SKILL.md) | The migration index listed topic owners. This review traces separate obligations to the procedures reached under the relevant conditions. |
+| L57 | Audit behavior and conditions below the section level | Weakened | [Maintaining changed instructions](../../skills/change-prompts/SKILL.md) | The migration index listed topic owners. This review traces separate obligations to the procedures reached under the relevant conditions. |
 | L61 | Prefer deterministic prevention where feasible | Preserved | [All engineering work](../../SYSTEM_PROMPT.md) · [Recurring mistake or guardrail change: Retro, Pick fixes](../../skills/retro/SKILL.md) | The standing rule gives types, compilers, linters and CI priority. Retro's Pick fixes leaves residual judgment to prose. |
 | L61 | Investigate the enabling condition behind repeated mistakes | Preserved | [Recurring mistake or guardrail change: Retro, Pick fixes](../../skills/retro/SKILL.md) | Look back records recurrence evidence; Pick fixes then tests for ambiguous interfaces, missing constraints or feedback gaps. Retro is explicit-only; standing policy recommends it for recurring mistakes. |
 | L63 | Treat existing patterns as precedents | Preserved | [All engineering work](../../SYSTEM_PROMPT.md) | The standing rule explicitly treats each pattern as something agents may reproduce. |

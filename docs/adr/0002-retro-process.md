@@ -11,7 +11,7 @@
 - `improve-agent-environment` is removed. Its fix-picking rules moved into Pick fixes. Its two always-on rules (actionable check errors; prove a safeguard with a legitimate case and a planted violation) moved into the standing policy, because `retro` is explicit-only.
 - *Amended 2026-12-22 (Kyle):* **Look back** also reviews the chat for changes to the system prompt and skills, always, and `/retro prompts` runs only that. Prompt edits the user confirms may be applied in the same session, because the user picks each one and the evidence is in that chat. Everything else is still handed off. A separate skill was rejected: it would look back at the same chat and split one process in two.
 - This widens ADR 0001's "**Retro** identifies a cause": Retro now also picks fixes, hands them off, checks and shares.
-- `improve-codebase-architecture`, `blind-review`, `verify-outcome` and `integrate-instructions` stay separate capabilities with their own callers, as in [ADR 0001](0001-native-capabilities.md).
+- `improve-codebase-architecture`, `blind-review`, `verify-outcome` and `change-prompts` (named `integrate-instructions` until 2026-12-22) stay separate capabilities with their own callers, as in [ADR 0001](0001-native-capabilities.md).
 
 ## Alternatives
 
