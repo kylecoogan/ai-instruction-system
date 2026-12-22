@@ -5,15 +5,15 @@ description: Set up Claude Code hooks to block dangerous git commands (push, res
 
 # Setup Git Guardrails
 
-For an explicitly requested Claude Code setup, add a Bash PreToolUse hook to catch the listed command spellings. Confirm the host hook schema and test a harmless matching input before reporting coverage. Shell-text matching only covers the patterns tested.
+For an explicitly requested Claude Code setup, add a Bash PreToolUse hook to catch the listed commands. Confirm the host hook schema and test a harmless matching input before reporting coverage. The hook reads the command the way a shell splits it, so global options, spacing and flag order do not get past it. It cannot see through variables, scripts, aliases saved in git config or other tools. Use branch protection on the remote for a guarantee.
 
 ## What Gets Blocked
 
 - `git push` (all variants including `--force`)
 - `git reset --hard`
-- `git clean -f` / `git clean -fd`
-- `git branch -D`
-- `git checkout .` / `git restore .`
+- `git clean` with `-f` or `--force` in any position (dry runs are allowed)
+- `git branch -D` and `--delete --force`
+- `git checkout .` / `git restore .` in any form that overwrites the whole working tree
 
 When blocked, Claude sees a message telling it that it does not have authority to access these commands.
 
@@ -25,14 +25,14 @@ Ask the user: install for **this project only** (`.claude/settings.json`) or **a
 
 ### 2. Copy the hook script
 
-The bundled script is at: [scripts/block-dangerous-git.sh](scripts/block-dangerous-git.sh)
+The bundled script is at: [scripts/block-dangerous-git.py](scripts/block-dangerous-git.py)
 
 Copy it to the target location based on scope:
 
-- **Project**: `.claude/hooks/block-dangerous-git.sh`
-- **Global**: `~/.claude/hooks/block-dangerous-git.sh`
+- **Project**: `.claude/hooks/block-dangerous-git.py`
+- **Global**: `~/.claude/hooks/block-dangerous-git.py`
 
-Make it executable with `chmod +x`.
+It needs Python 3.8 or newer. Check that `python3 --version` works in the shell Claude Code uses. On Windows, use `py -3` in the command below if `python3` is missing. Keep `|| exit 2`: Claude Code only blocks on exit code 2, so without it a missing Python or hook file would let every command through.
 
 ### 3. Add hook to settings
 
@@ -49,7 +49,7 @@ Add to the appropriate settings file:
         "hooks": [
           {
             "type": "command",
-            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/block-dangerous-git.sh"
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/block-dangerous-git.py\" || exit 2"
           }
         ]
       }
@@ -69,7 +69,7 @@ Add to the appropriate settings file:
         "hooks": [
           {
             "type": "command",
-            "command": "~/.claude/hooks/block-dangerous-git.sh"
+            "command": "python3 \"$HOME/.claude/hooks/block-dangerous-git.py\" || exit 2"
           }
         ]
       }
@@ -82,14 +82,15 @@ If the settings file already exists, merge the hook into the existing `hooks.Pre
 
 ### 4. Ask about customization
 
-Ask if user wants to add or remove any patterns from the blocked list. Edit the copied script accordingly.
+Ask if user wants to add or remove any patterns from the blocked list. Edit `git_danger` in the copied script accordingly, then test each changed pattern as below.
 
 ### 5. Verify
 
 Run a quick test:
 
 ```bash
-echo '{"tool_input":{"command":"git push origin main"}}' | <path-to-script>
+echo '{"tool_input":{"command":"git push origin main"}}' | python3 <path-to-script>; echo "exit $?"
+echo '{"tool_input":{"command":"git status"}}' | python3 <path-to-script>; echo "exit $?"
 ```
 
-Should exit with code 2 and print a BLOCKED message to stderr.
+The first should print a BLOCKED message and `exit 2`, the second only `exit 0`.

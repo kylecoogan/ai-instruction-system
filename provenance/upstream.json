@@ -475,7 +475,7 @@
     {
       "source": "skills/misc/git-guardrails-claude-code/scripts/block-dangerous-git.sh",
       "blob": "c40b59cb47880fc9da8fe4179bd742f51f09d17d",
-      "destination": "skills/git-guardrails-claude-code/scripts/block-dangerous-git.sh"
+      "destination": "skills/git-guardrails-claude-code/scripts/block-dangerous-git.py"
     },
     {
       "source": "skills/misc/migrate-to-shoehorn/SKILL.md",
