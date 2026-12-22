@@ -26,7 +26,7 @@ Run **implementer subagents** in the background. Run as many at once as the deli
 
 2. (optional) Use an **exploration subagent** to conduct any exploration required by the tickets - relevant codebase files or external documentation. Ensure the exploration subagent can save files - it should save its markdown notes in a directory outside the repo, accessible by all future subagents. This lets **implementer subagents** focus on implementation rather than exploration.
 
-3. Create the integration branch. When authorized to publish and the issue tracker closes work through PRs or the user requests one, open a draft PR after the first merge in step 5 (a branch with no commits ahead of main can't open one), marked as closing the spec and tickets.
+3. Create the integration branch. When authorized to publish and the issue tracker closes work through PRs or the user requests one, open a draft PR after the first merge in step 5 (a branch with no commits ahead of main can't open one), marked as closing this run's tickets, never a grill ticket. Mark it as closing the spec only when every part of the spec is built, because a waiting part's answers are added to that same spec.
 
 4. Use a fresh **implementer subagent** for each ticket, each in its own worktree on its own branch. Each implementer subagent:
    - confirms its worktree is based on the integration branch before starting, and uses a fresh clean worktree based on that tip if its starting point is wrong;
@@ -39,7 +39,7 @@ Run **implementer subagents** in the background. Run as many at once as the deli
 
 7. Once all tickets are complete, use [code-review](../code-review/SKILL.md) on the integration branch. Fix all issues raised by the code review in a single fresh **implementer subagent**.
 
-8. If a draft PR exists, rewrite its body (keeping the closing references), comment the code review's reports on it and mark it ready for review. Otherwise, resolve each ticket the way the issue tracker closes work, and report the integration branch.
+8. If a draft PR exists, rewrite its body (keeping the ticket closing references and applying step 3's rule for the spec again), comment the code review's reports on it and mark it ready for review. Otherwise, resolve each ticket the way the issue tracker closes work, and report the integration branch.
 
 9. Check each task-created worktree for unmerged commits and uncommitted work. Remove only clean, integrated worktrees within the authorized scope.
 

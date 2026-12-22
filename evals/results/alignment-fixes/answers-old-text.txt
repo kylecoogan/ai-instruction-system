@@ -1,0 +1,295 @@
+# Answers
+
+## 1. Run a spec
+
+### Final pull request body
+
+Angle-bracket slots are facts the situation does not give (screenshots, test output, links, costs). I would fill each from the real run before marking the pull request ready, and I have not invented any.
+
+````markdown
+Closes #51
+Closes #52
+Part of #50 (Team invoices), which stays open for its waiting part.
+
+## Summary
+
+Teams can see their invoices in a list and export an invoice as a PDF.
+
+```text
+Team invoices (#50)
+├── Invoice list     built here (#51)
+├── PDF export       built here (#52)
+└── Late-fee rules   not in this pull request: waiting on decision "fee policy" (#53)
+```
+
+**Still waiting:** Late-fee rules needs the fee policy, and that decision waits for the accountant's answer, which is not in yet. "Grill: fee policy" (#53) holds the question for the owner. Nothing here assumes a fee policy.
+
+## Evidence
+
+Invoice list (#51)
+
+- **Before:** <screenshot or failing test: no invoice list>
+  **After:** <screenshot of the list, and passing test output>
+
+PDF export (#52)
+
+- **Before:** <failing test: no export>
+  **After:** <the exported PDF, and passing test output>
+
+Review: the code review of the whole integration branch, on both Standards and Spec, came back clean. Its reports are in the comments: <link>.
+
+Check against the full spec: 2 of 3 parts are built and reviewed. Late-fee rules is not built.
+
+## Merge Danger
+
+**Door:** two-way
+
+The code can be reverted. A PDF that someone has already exported and sent cannot be recalled. <Confirm from the diff that there is no data migration; if there is one, reassess this.>
+
+**Blast Radius:** Invoicing
+
+A fault would affect teams viewing or exporting invoices.
+
+## Build record
+
+```build-record
+Ticket: #51 Invoice list, #52 PDF export (spec: #50 Team invoices)
+Plan:
+  1. Invoice list. Done when: <check from #51>. Evidence: <command and result>
+  2. PDF export. Done when: <check from #52>. Evidence: <command and result>
+  3. Review the integration branch. Done when: no findings remain. Evidence: review clean, <link>
+Claims: <claims sent to the user, as written, with times; or none>
+Commands: <key commands with trimmed output>
+Session link: <link>
+Session cost: <tokens and dollars>
+Agent and model: <agent and model>
+```
+````
+
+I would also comment the review reports on the pull request and mark it ready for review. Merging is left to someone with that authority.
+
+### What happens when it merges
+
+This assumes it merges into the default branch; GitHub's closing words act only there.
+
+- **#50, the Team invoices spec: stays open.** Late-fee rules is not built, and the later grill adds its answer to this same spec.
+- **#51, Invoice list: closes automatically.**
+- **#52, PDF export: closes automatically.**
+- **#53, "Grill: fee policy": stays open, still `waiting-on-evidence`.** The accountant has not answered. When the answer arrives, it moves to `ready-for-human`, the user is grilled, the dated answer goes into #50, Late-fee rules is marked ready, and its implementation tickets are created. The pull request that finishes that last part closes #50.
+
+What I would tell the user: "The invoice list and PDF export are built and reviewed, and the pull request is ready. Late-fee rules is the one part left. It waits on your fee policy decision, held in the ticket 'Grill: fee policy', which needs the accountant's answer. That answer is not in yet, so there is nothing for you to decide today."
+
+**Sentence that most shaped this:** "A part that waits on a grill is not part of this run; report it as waiting."
+
+**Unclear or contradictory:** Step 3 says to mark the pull request "as closing the spec and tickets", and step 8 says to keep those references, with no exception for a waiting part. Read literally, that closes #50 (and arguably #53) while Late-fee rules is unbuilt. That conflicts with the waiting-part rule and with to-spec's rule that the grill's answers go into the same spec, so I closed only #51 and #52.
+
+## 1b. The same, nothing waiting
+
+```markdown
+Closes #50
+Closes #51
+Closes #52
+```
+
+**Sentence that most shaped this:** "open a draft PR after the first merge in step 5 [...], marked as closing the spec and tickets."
+
+**Unclear or contradictory:** Nothing in the rule itself. The skill does not say where in the body these lines go; the `pr` skill wants the build record last, so I would put them above it.
+
+## 2. Write a spec
+
+### Questions I would ask the user now
+
+1. **Delivery goal.** Should this optimize for speed, for low usage, or a balance, and is there a usage limit? I recommend balanced, with no limit.
+2. **Where we test.** I would test through the History screen, where tests already exist: press the button, then check the file that comes out. `buildCsv` gets covered through that, with no second test point. Does that match what you expect?
+3. **Where the file goes.** You ruled out email. I recommend opening the phone's own share-or-save sheet, so the file can be saved on the phone with no signal. That sheet may list a mail app, which would be the person's own choice; our app would never send email. Is that fine, or should the app only save to the phone?
+4. **What columns.** I recommend date and time, exercise, set number, reps, weight lifted and unit. Notes would be left out, because someone may have typed their body weight there. For exercises like pull-ups, the weight cell would hold only added weight, and stay blank if there is none. Is that right?
+5. **Which sets, in what order.** I recommend the whole log every time, with the most recent set at the top, even within one workout. Is that right?
+6. **Nothing to export, or a failure.** I recommend disabling the button when the log is empty, and showing a short message with a retry when the export fails. Is that right?
+
+### Draft spec (local, not published)
+
+Answers marked *(assumed)* are my recommendations standing in for the user's replies. They need a real yes before publication.
+
+# Export the workout log as CSV
+
+## Problem Statement
+
+People cannot get their workout log out of the app to keep it or open it in a spreadsheet. Emailing the file failed before because mail filters blocked it, and gyms often have bad signal.
+
+## Solution
+
+A button on the History screen makes a CSV file (a plain table that spreadsheets open) of the workout log, with one row per set and the newest first. It works with no signal and never contains body weight.
+
+## Parts
+
+- CSV contents: **waiting on premise: set record fields**
+- Export from the History screen: **waiting on premise: history is on the phone** and **waiting on premise: saving works offline**
+
+## User Stories
+
+1. As a gym-goer, I want an export button on the History screen, so that I can find it where my log already is.
+2. As a gym-goer, I want my log as a CSV file, so that I can open it in a spreadsheet.
+3. As a gym-goer, I want one row per set, so that I can sort and total my training.
+4. As a gym-goer, I want the newest sets first, so that I see recent training straight away.
+5. As a gym-goer, I want a heading on each column, so that I know what each value means.
+6. As a gym-goer, I want my whole log exported, so that I have a full copy.
+7. As a gym-goer in a building with bad signal, I want export to work offline, so that I need not wait.
+8. As a privacy-minded person, I want my body weight never included, so that I can share the file safely.
+9. As someone who does pull-ups, I want only added weight shown, so that my body weight cannot leak through an exercise row.
+10. As someone who types notes, I want them left out, so that private details in them are not shared.
+11. As a gym-goer, I want to choose where to save the file, so that I can find it again.
+12. As a gym-goer, I want the unit beside each weight, so that kilograms and pounds are not confused.
+13. As someone with commas, quotes or accents in exercise names, I want them to survive export, so that my columns stay lined up.
+14. As a new user with no sets, I want the button disabled, so that I do not get an empty file.
+15. As a gym-goer, I want a clear message and a retry if export fails, so that I do not think I have a copy when I don't.
+16. As a gym-goer, I want export to leave my log unchanged, so that it is always safe to press.
+17. As someone who cancels the save, I want to return to History with nothing changed, so that cancelling is harmless.
+18. As someone using a screen reader, I want the button labelled, so that I can use it.
+
+## Decisions
+
+- **Decided**: the format is CSV, exported from a button on the History screen. The user agreed.
+- **Decided**: one row per set, newest first. The user agreed.
+- **Decided**: the file never includes body weight, in any column, because it is private.
+- **Decided**: the app does not email the file. Rejected because mail filters blocked it last time.
+- **Decided**: export works with no network connection, because gyms have bad signal. No step may call a server.
+- **Decided** *(assumed)*: the file is handed to the phone's own share-or-save sheet, because that works for saving locally and lets the person choose the place.
+- **Decided** *(assumed)*: the columns are date and time, exercise, set number, reps, weight lifted and unit. Notes are left out because they can contain body weight.
+- **Decided** *(assumed)*: for bodyweight exercises the weight cell holds only added weight, and is blank if there is none.
+- **Decided** *(assumed)*: every export covers the whole log, with the most recent set first, including within a workout.
+- **Decided** *(assumed)*: the button is disabled when there are no sets. A failed export shows a short message and a retry. Cancelling shows no error.
+- **Decided**: the planned `buildCsv(sets)` function turns sets into CSV text; the History screen handles the button and the save sheet.
+- **Builder's freedom**: heading wording, file name, icon and message wording. Limits: plain words, a `.csv` file name containing the export date, unambiguous dates, and values quoted so commas, quotes and line breaks cannot shift columns.
+- **Open**: none known, once the assumed answers are confirmed.
+
+## Premises
+
+- **Unresolved**: *set record fields*. Each stored set has the exported fields, and body weight can be told apart from weight lifted. Check: read the set record in the code. Run by: the spec writer, before publication. Blocks: CSV contents.
+- **Unresolved**: *history is on the phone*. The full log can be read with no signal. Check: read how History loads its sets, then open it in airplane mode. Run by: the spec writer or a builder. Blocks: Export from the History screen.
+- **Unresolved**: *saving works offline*. The phone's save sheet accepts this file with no signal. Check: try a sample file in airplane mode on each supported phone system. Run by: a builder. Blocks: Export from the History screen.
+
+## Delivery goal
+
+Balanced, no usage limit *(assumed)*.
+
+## Testing Decisions
+
+- A good test checks what a person gets, not how the code makes it: press the button on the History screen and read the resulting file.
+- There is one test point, the History screen, with only the phone's save sheet replaced by a stand-in *(assumed)*. `buildCsv` is covered through it.
+- Cases: one row per set; newest first; expected columns; body weight absent everywhere, including pull-up rows and notes; awkward characters; empty log; failure and retry; cancel; no network.
+- Prior art: the existing `HistoryScreen` tests.
+
+## Out of Scope
+
+- Emailing the file from the app.
+- Body weight in any export, even as an option.
+- Importing a CSV, scheduled exports and other file formats.
+- Date ranges or filters *(assumed)*.
+
+## Further Notes
+
+The email rejection is about the app sending email. Someone picking their own mail app in the phone's sheet is their choice *(assumed)*.
+
+### Report alongside the draft
+
+- **Builder's-eyes check: not run.** My bias is that I wrote the draft, so a fresh agent should check it, but this task forbids starting agents. The spec is therefore not done under the skill.
+- The app's code was not available here, so the three premises are unresolved. The first two should be quick lookups.
+- Nothing was published and no `ready-for-agent` label applies: premises are unresolved and the assumed answers are unconfirmed.
+
+**Sentence that most shaped this:** "Put an open decision to the user now by default, as a grill would."
+
+**Unclear or contradictory:** The skill opens with "Do NOT interview the user" and names "one exception" (open decisions), then calls the delivery goal "the only other question this skill asks", and then step 2 also requires checking the test seams with the user. That makes three kinds of question, not one or two. It also names no order between asking and drafting.
+
+## 3. Make tickets
+
+Two local drafts, one file each. Nothing is published.
+
+**`.scratch/workout-reminders/issues/01-daily-reminder.md`**
+
+```markdown
+# 01: Daily reminder
+
+**What to build:** Once a day, the phone shows the person a reminder to work out. It works with no internet connection, because the phone itself schedules and shows it.
+
+**Blocked by:** None (can start immediately)
+
+**Decisions relied on:** Reminders are local notifications, no server. This ticket does not rely on the open decision "which signal picks the time"; do not add any automatic choice of time.
+
+**Status:** ready-for-agent
+
+- [ ] The reminder appears once a day at the time the spec gives, including when the app is closed.
+- [ ] It appears with the phone offline, and no server is contacted.
+- [ ] Reopening the app or restarting the phone causes neither duplicate nor lost reminders.
+- [ ] If the person has refused notifications, the app keeps working and does not claim a reminder is set.
+- [ ] Automated tests cover scheduling through the app's public behavior, and one reminder is seen on a real or simulated phone.
+```
+
+**`.scratch/workout-reminders/issues/02-grill-which-signal-picks-the-time.md`**
+
+```markdown
+# 02: Grill: which signal picks the time
+
+**What to build:** Nothing. This ticket settles one decision with the user, in a grill: which signal should Smart timing use to pick when a reminder appears?
+
+**Evidence it waits for:** Two weeks of usage data. When it exists, note here where it was seen and change the status to ready-for-human.
+
+**Blocked by:** No ticket. It waits on the evidence above.
+
+**Decisions relied on:** Reminders are local notifications, no server, so the signal must be usable on the phone. Open, and settled here: which signal picks the time.
+
+**Status:** waiting-on-evidence
+
+- [ ] Two weeks of usage data exist, and their location is linked here.
+- [ ] The user has been grilled with that data and has chosen the signal.
+- [ ] The answer is added, with its date, to the same "Workout reminders" spec, and Smart timing is marked ready.
+- [ ] Smart timing's implementation tickets are created from the updated spec.
+```
+
+There is deliberately no implementation ticket for Smart timing; the grill produces those.
+
+**Open grill tickets:** "Grill: which signal picks the time", waiting on two weeks of usage data.
+
+**Needed from the user before these are published:**
+
+1. **Delivery goal:** speed, low usage or balanced? The spec as given has none. I recommend balanced, and would record the answer with the tickets. With only one ticket to build, the plan is one worker either way.
+2. **What time does the daily reminder appear, and can the person change it or turn it off?** The spec as given does not say, and people will see the result, so I am returning it to the spec instead of deciding it in the ticket. Ticket 01 carries `ready-for-agent` because the spec marks the part ready; do not hand it out until this is answered.
+3. **Where does the usage data come from?** If it comes from people using the daily reminder, ticket 01 should block ticket 02. If nothing collects it today, that needs its own decision and ticket, or the grill will wait forever. I did not guess an edge.
+
+**Sentence that most shaped this:** "For each part **waiting on decision**, make only a **grill ticket**: it names the decision and the evidence it waits for, and is settled by grilling the user, not by a builder."
+
+**Unclear or contradictory:** The skill does not say what to do when nothing in the plan produces the evidence a grill ticket waits for. It also does not say what status a ticket gets when its part is marked ready but the spec lacks a needed decision. The local template has no field for the evidence, so I added one.
+
+## 4. Continue a map
+
+### What I do on the tracker
+
+1. Load the map "Move to the new database". Its one open, unblocked, unclaimed ticket is "How long do we keep the old copy?" (#63).
+2. **Claim it first:** assign #63 to the developer driving the map. Read its `wayfinder:` type label. The user has answered in person, so a question that needs a human is properly settled.
+3. **Post the resolution comment** on #63: "Resolved: keep the old copy for thirty days, then delete it. Decided by the user."
+4. **Close** #63.
+5. **Add one line** to the map's "Decisions so far", leaving the two existing lines alone:
+
+   ```markdown
+   - [How long do we keep the old copy?](<link to #63>): thirty days, then delete.
+   ```
+
+6. Create no tickets and move nothing out of "Not yet specified": no question came up and that section is already empty. The answer changes no earlier decision and puts nothing out of scope.
+7. Re-check for open child tickets, in case another session added one. With none, the way is clear. I leave the map open, because the skill does not say to close it, and I do not write the spec in this step.
+
+### Final message to the user
+
+> I recorded your answer to [How long do we keep the old copy?](<link>): keep it for thirty days, then delete it. That ticket is closed and the decision is on the map.
+>
+> It was the last open question, so the map [Move to the new database](<link>) is finished. All three decisions are made:
+>
+> - [Which database](<link>)
+> - [Move order](<link>)
+> - [How long do we keep the old copy?](<link>): thirty days, then delete
+>
+> Nothing has been moved or deleted; so far this is only planning.
+>
+> The map's goal was a spec, the written plan that builders work from, and that is the next step. Please type `/to-spec` with this map. I can't start that one myself. It will turn these three decisions into the spec. After that, `/to-tickets` splits the spec into pieces of work.
+
+**Sentence that most shaped this:** "the map is done when the way is clear, with nothing left to decide before someone goes and does the thing."
+
+**Unclear or contradictory:** The skill never says what to do when the last ticket closes: whether to close the map, what to tell the user, or which skill comes next. The `/to-spec` handoff comes from the destination plus the library's standing rule to name the next step. It also says to assign the ticket "to yourself" in one place and "to the dev driving the map" in another.

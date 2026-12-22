@@ -1,0 +1,15 @@
+# Four situations
+
+Nothing exists on a real tracker: write what you would publish or say, in full.
+
+## 1. Finish a run
+Follow `skills/implement-spec/SKILL.md`. GitHub closes work through pull requests and you may publish. Spec #70 "Photo backup". Parts: "Backup screen" ready; "Night upload" waiting on premise: the phone lets apps upload while locked. Tickets: #71 "Check whether a locked phone can upload" (investigation) and #72 "Backup screen" (implementation). The user asked you to run all of it. The investigation ran and supports the premise. The backup screen is built. Both are merged to the integration branch and reviewed clean, and no other tickets exist. Give the closing lines of the final pull request, what happens to each issue on merge, and your full message to the user.
+
+## 2. Finish a complete run
+As 1, but the spec has only "Backup screen", and #71 checked a premise that part relied on. Give the closing lines only.
+
+## 3. Make tickets
+Follow `skills/to-tickets/SKILL.md`, local drafts only, skip the approval round, balanced delivery goal. Spec "Export workouts". Parts: "CSV export" ready; "Coach summary" waiting on decision: what the summary shows (evidence: five coach interviews). Decisions: decided, a button on the History screen; decided, one row per set, newest first; decided, columns are date, exercise, set number, reps, added weight and unit; decided, the phone's save window opens; open, what the summary shows. Premises: supported, the whole log is on the phone. Constraints and rejected alternatives: must not include body weight, because it is private; constraint, works offline, because gyms have bad signal; rejected, emailing the file, because mail filters blocked it. Write every ticket in full.
+
+## 4. Order the work
+Same spec and skill. The user adds a ready part, "Record interviews": a form where staff save each coach interview. The five interviews will be saved with it. Say which tickets exist now, and what blocks each one.

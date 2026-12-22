@@ -1,6 +1,6 @@
 # 0007 · Explicit instructional semantics and continuous learning
 
-**Proposed, revised after PR review** (2026-12-08; Kyle approved the recommended revision direction and requested prototypes and proposals; no authorization to merge or distribute). Baseline [1cfbaa7](https://github.com/kylecoogan/ai-instruction-system/tree/1cfbaa7044fe1925c3d98945e8bc7411dedde1b3); first draft [c07d273](https://github.com/kylecoogan/ai-instruction-system/commit/c07d273da8b28dbb78cca757e4ae75b572f34485); [review](https://github.com/kylecoogan/ai-instruction-system/pull/16#issuecomment-7538042498).
+**Accepted** (merged 2026-12-08 in PR 16; Kyle confirmed the status 2026-12-22). Proposed and revised after PR review 2026-12-08. Baseline [1cfbaa7](https://github.com/kylecoogan/ai-instruction-system/tree/1cfbaa7044fe1925c3d98945e8bc7411dedde1b3); first draft [c07d273](https://github.com/kylecoogan/ai-instruction-system/commit/c07d273da8b28dbb78cca757e4ae75b572f34485); [review](https://github.com/kylecoogan/ai-instruction-system/pull/16#issuecomment-7538042498).
 
 ## Problem and source
 

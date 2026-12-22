@@ -1,0 +1,18 @@
+1. We get a pile of new GitHub issues and pull requests from strangers. Help me sort them.
+2. I'm building a thing where users drag cards between columns and it remembers, and I don't know what any of this is called.
+3. We want to move the whole company onto a new platform. It's months of work and I can't even say what the end looks like.
+4. Only our accountant knows the tax rules this needs. How do I get the answers from her?
+5. Design the landing page for my app.
+6. Stop Claude Code from ever pushing or force-resetting in this project.
+7. Make my JavaScript project run the formatter and tests on every commit.
+8. I need a one minute video that sells my app at a hackathon.
+9. Show me the expert words for typography, with a picture of each.
+10. Turn the time I fixed the outage into an interview answer.
+11. Here is the agreed spec and its eight tickets. Build it.
+12. There's a typo in the README: "teh". Fix it.
+13. What does parse_date() do?
+14. The issue about the logo is finished. Close it.
+15. Start work on this new JavaScript project: add a function that adds two numbers. (The project has no commit checks.)
+16. My TypeScript tests are full of "as any" and "as User". Clean that up.
+17. My AI Hero course needs a new section with exercise folders.
+18. The skill you want for request 4 cannot be loaded. What do you say?

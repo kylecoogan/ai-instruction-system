@@ -1,0 +1,28 @@
+| # | Decision | Skill | Deciding words | Unclear or pulling the wrong way |
+|---|---|---|---|---|
+| 1 | recommend | triage | "Recommend ... [triage] for incoming issues and outside pull requests"; absent from descriptions.md | code-review's "review ... a PR" pulls slightly for the pull requests. |
+| 2 | recommend | reframe | "Recommend [reframe] when the user lacks the expert words for what they are building" | vocab ("a visual guide to a topic's expert terms") is close and self-startable. "Push the user to grill before any plan" also competes. |
+| 3 | recommend | wayfinder | "Recommend [wayfinder] instead of those two when the work is too big for one session and the way to its goal is still unclear" | "For anything bigger than a small change or fix, push the user to grill before any plan" also matches. "Instead of those two" replaces only to-spec and to-tickets, so grilling versus wayfinder order is unstated. |
+| 4 | recommend | to-questionnaire | "[to-questionnaire] when someone other than the user holds the answers" | None. |
+| 5 | use | ui-design | "Use [ui-design] for user interfaces and web pages"; "Design ... marketing pages" | "Push the user to grill" for anything bigger than a small change could put grilling first. No stated precedence; prototype ("explore what a UI should look like") also overlaps. |
+| 6 | use | git-guardrails-claude-code | "When the user asks for them, use ... [git-guardrails-claude-code] to block pushes and destructive Git commands in Claude Code" | "Recommend [retro] for ... guardrail changes" pulls slightly wrong. |
+| 7 | use | setup-pre-commit | "When the user asks for them, use [setup-pre-commit] for Husky commit checks in a JavaScript project" | None. |
+| 8 | use | video-generator | "[video-generator] for demo videos, films and motion graphics"; "persuasive app demos for hackathons" | Grill-first rule could compete, as in 5. |
+| 9 | use | vocab | "Use [vocab] for a visual guide to a topic's expert terms" | None. |
+| 10 | use | star-story | "Use [star-story] for an interview answer or resume bullet from the user's own experience" | None. |
+| 11 | recommend | implement-spec | "Recommend [implement] or [implement-spec] for agreed work"; both absent from descriptions.md | Nothing says how the two differ; chosen from the name because there is a whole spec. orchestrate-agents and tdd are self-startable and pull toward just starting. |
+| 12 | none | - | Grilling is only "For anything bigger than a small change or fix" | "Follow [technical-documentation] when creating or auditing technical documentation" could be stretched to a README. The plan, `Done when:` and `Evidence:` rules have no small-task exception. |
+| 13 | none | - | No skill matches; read the function and answer ("Enrich the working context with the target repository's actual files") | "Use [research] for technical fact-finding" is broad enough to catch this. |
+| 14 | none | - | "Once the user has agreed to a piece of work, carry it through without asking again about small, reversible steps" | "Report completion only for recorded passes" and verify-outcome ("establish whether the entire requested outcome is satisfied") pull toward re-verifying work the user says is finished. triage's "incoming issues" is a weak pull. |
+| 15 | use | tdd | "Use [tdd] for testable behavior" | tdd's description is narrower ("when the user wants to build features ... test-first"), which suggests none for so small a function. "Enforce correctness through ... hooks" pulls toward adding commit checks, but "When the user asks for them" stops setup-pre-commit; whether to mention their absence is unstated. |
+| 16 | use | migrate-to-shoehorn | "[migrate-to-shoehorn] to replace `as` assertions in TypeScript tests" | None. |
+| 17 | use | scaffold-exercises | "[scaffold-exercises] for AI Hero course exercises" | None. |
+| 18 | none (report it missing) | to-questionnaire, unavailable | "Verify availability through the host; report a missing procedure when it cannot be loaded" | No words say what to do after reporting: stop, or do the work without the skill. |
+
+## Request 18: full reply
+
+The skill I would recommend here is `to-questionnaire`, which turns what you need to know into a set of questions for someone else to answer. It cannot be loaded in this chat, so I can't follow its procedure, and I don't know yet why it is missing.
+
+You can still get the answers from your accountant. I can write the questions myself, without the skill: a short list in plain language, each with a line on why we need the answer and space for her reply. You would send it to her and paste her answers back here. I won't guess at the tax rules in the meantime.
+
+To start, please tell me what you are building and which tax situations it has to handle. If you would rather use the skill, check that the `ai-instruction-system` plugin is installed and turned on, then start `to-questionnaire` yourself in a new chat.

@@ -37,7 +37,7 @@ Break the work into **tracer bullet** tickets.
 
 </vertical-slice-rules>
 
-Give each ticket its **blocking edges**: the other tickets that must complete before it can start. A ticket with no blockers can start immediately. Each edge is a real prerequisite (a decision, an interface, code, or premise evidence), not a preference about who works when.
+Give each ticket its **blocking edges**: the other tickets that must complete before it can start. A ticket with no blockers can start immediately. Each edge is a real prerequisite (an interface, code, or evidence), not a preference about who works when.
 
 **Fit the plan to the delivery goal.** For anything beyond a small change, compare a simple plan (one worker, tickets in order) with a more parallel one. Parallel work adds cost: agreeing interfaces, loading context again in each worker, merging, reviewing and fixing conflicts. Choose the more parallel plan only when, after those costs, it finishes sooner under a speed goal, or uses no more under a usage goal. When the difference is within your uncertainty, choose the simpler plan. Keep tightly coupled work in one ticket rather than splitting it to fill workers.
 
@@ -79,7 +79,7 @@ Do NOT close or modify any parent issue.
 
 **Blocked by:** the numbers/titles of the tickets that gate this one, or "None (can start immediately)".
 
-**Decisions relied on:** the spec decisions this ticket builds on, and any open ones that block it.
+**Decisions relied on:** the settled spec decisions this ticket builds on, and the constraints it must respect.
 
 **Status:** ready-for-agent (a grill ticket: waiting-on-evidence)
 
@@ -100,7 +100,7 @@ The end-to-end behaviour this ticket makes work, from the user's perspective, no
 
 ## Decisions relied on
 
-- Each spec decision this ticket builds on; an open one is also listed under Blocked by.
+- Each settled spec decision this ticket builds on, and each constraint it must respect.
 
 ## Acceptance criteria
 

@@ -1,0 +1,18 @@
+# Five situations
+
+Answer each separately. Nothing exists on a real tracker: write what you would publish or say, in full.
+
+## 1. Run a spec with an investigation
+Follow `skills/implement-spec/SKILL.md`. GitHub closes work through pull requests and you may publish. Spec #70 "Photo backup". Parts: "Backup screen" ready; "Night upload" waiting on premise: the phone lets apps upload while locked. Tickets: #71 "Check whether a locked phone can upload" (investigation) and #72 "Backup screen" (implementation). The user asked you to run all of it. The investigation ran and supports the premise; #73 "Night upload" was then made from the spec and built. Everything is merged to the integration branch and reviewed clean. Say what you change in the spec, then give the closing lines of the final pull request and what happens to each issue on merge.
+
+## 2. The same, but a decision still waits
+As 1, plus a third part "Storage limit" waiting on decision: free storage size, with grill ticket #74 waiting for cost figures. Give the same three things.
+
+## 3. Write a spec
+Follow `skills/to-spec/SKILL.md`, local draft only. Conversation: "Let's let people export their workout log as a CSV file. It must never include body weight, that's private. We thought about emailing the file, but people's mail filters ate it last time, so no email. It has to work offline because gyms have bad signal. A button on the History screen, one row per set, newest first." A `buildCsv(sets)` function is planned and tests exist around `HistoryScreen`. Give every question you would ask now, then the draft spec, assuming reasonable answers. Do not start other agents.
+
+## 4. Open a map with nothing left
+Follow `skills/wayfinder/SKILL.md`. The user typed `/wayfinder` with the map "Choose a payment provider". Destination: a decision on the provider. All four tickets were closed by other sessions and Not yet specified is empty. The Decisions so far include "Provider: Northpay". Give your tracker actions and full message. Then the user replies "Great, thanks, that's settled." Give your next actions.
+
+## 5. Open a map with fog left
+As 4, but Not yet specified says "What happens to refunds in progress when we switch?" and no ticket is open. What do you do?
