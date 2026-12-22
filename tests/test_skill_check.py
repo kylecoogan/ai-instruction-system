@@ -1,14 +1,19 @@
 import io
-import os
 import json
+import os
 import shutil
 import subprocess
+import sys
 import tempfile
 import unittest
-from contextlib import redirect_stderr, redirect_stdout
+from contextlib import chdir, redirect_stderr, redirect_stdout
 from pathlib import Path
+from unittest import mock
 
-from scripts.skill_check import main
+from scripts.skill_check import main, reference
+
+ROOT = Path(__file__).resolve().parents[1]
+LIBRARY_URL = "https://github.com/kylecoogan/ai-instruction-system"
 
 GRILLING = """---
 name: grilling
@@ -43,7 +48,11 @@ def git(cwd, *args):
 
 
 class SkillCheck(unittest.TestCase):
-    """A bare repo stands in for GitHub; a clone is the instruction checkout; a temp folder is the home."""
+    """A bare repo stands in for GitHub; a clone is the instruction checkout; a temp folder is the home.
+
+    The plugin folders and records copy what Claude Code 2.1.355 and Codex 0.179.0 wrote when a plugin was
+    installed, updated, turned off and removed in a throwaway home.
+    """
 
     def setUp(self):
         temp = tempfile.TemporaryDirectory()
@@ -58,7 +67,13 @@ class SkillCheck(unittest.TestCase):
                       "skills/retro/SKILL.md": RETRO,
                       "skills/tdd/SKILL.md": TDD})
         git(root, "clone", "-q", str(self.origin), str(self.repo))
+        # The checkout names the real library; Git redirects that address to the bare repo.
+        git(self.repo, "remote", "set-url", "origin", LIBRARY_URL)
+        git(self.repo, "config", f"url.{self.origin.as_posix()}.insteadOf", LIBRARY_URL)
         self.home.mkdir()
+        self.project = root / "project"
+        (self.project / ".git").mkdir(parents=True)
+        self.enterContext(chdir(self.project))
 
     def publish(self, files):
         for name, text in files.items():
@@ -83,14 +98,54 @@ class SkillCheck(unittest.TestCase):
     def claude_synced(self):
         return self.plugin(self.home / ".claude/plugins/synced/org_1/ai-instruction-system")
 
-    def codex_cache(self):
+    def codex_cache(self, enabled=True):
+        config = self.home / ".codex/config.toml"
+        config.parent.mkdir(parents=True, exist_ok=True)
+        config.write_text('[plugins."ai-instruction-system@instruction-library"]\n'
+                          f"enabled = {str(enabled).lower()}\n", encoding="utf-8")
         return self.plugin(self.home / ".codex/plugins/cache/instruction-library/ai-instruction-system/0.1.0",
                            manifest=".codex-plugin")
 
-    def run_check(self, *args):
+    def claude_installed(self, version="4c027326acfa", plugin="ai-instruction-system",
+                         marketplace="instruction-library", enabled=True, project=None):
+        """Record an installed plugin the way Claude Code does and return its skills folder."""
+        base = self.home / ".claude/plugins/cache" / marketplace / plugin / version
+        record = self.home / ".claude/plugins/installed_plugins.json"
+        data = json.loads(record.read_text()) if record.exists() else {"version": 2, "plugins": {}}
+        entry = {"scope": "project" if project else "user", "installPath": str(base), "version": version}
+        if project:
+            entry["projectPath"] = str(project)
+        data["plugins"][f"{plugin}@{marketplace}"] = [entry]
+        skills = self.plugin(base, plugin)
+        record.write_text(json.dumps(data), encoding="utf-8")
+        self.set_enabled((project or self.home) / ".claude/settings.json", f"{plugin}@{marketplace}", enabled)
+        return skills
+
+    def set_enabled(self, settings, plugin_id, enabled):
+        settings.parent.mkdir(parents=True, exist_ok=True)
+        data = json.loads(settings.read_text()) if settings.exists() else {}
+        data.setdefault("enabledPlugins", {})[plugin_id] = enabled
+        settings.write_text(json.dumps(data), encoding="utf-8")
+
+    def other_plugin(self, name="grilling", group="", enabled=True):
+        """Install another plugin that has a skill called name, optionally in a declared subfolder."""
+        skills = self.claude_installed("1.3.2", "mattpocock-skills", "mattpocock", enabled)
+        folder = skills / group / name
+        self.write_skill(folder, name)
+        if group:
+            (skills.parent / ".claude-plugin/plugin.json").write_text(json.dumps(
+                {"name": "mattpocock-skills", "skills": [f"./skills/{group}/{name}"]}), encoding="utf-8")
+        return skills
+
+    def write_skill(self, folder, name):
+        folder.mkdir(parents=True)
+        (folder / "SKILL.md").write_text(f"---\nname: {name}\ndescription: x\n---\nOther.\n", encoding="utf-8")
+
+    def run_check(self, *args, fetch=False):
         out = io.StringIO()
         with redirect_stdout(out):
-            code = main([*args, "--home", str(self.home), "--repo", str(self.repo), "--no-fetch"])
+            code = main([*args, "--home", str(self.home), "--repo", str(self.repo),
+                         *([] if fetch else ["--no-fetch"])])
         return code, out.getvalue()
 
     def test_current_copy_passes_and_says_how_to_load_and_prove_it(self):
@@ -133,10 +188,7 @@ class SkillCheck(unittest.TestCase):
 
     def test_same_named_copy_from_another_plugin_fails_as_ambiguous(self):
         self.install(self.claude_synced())
-        other = self.plugin(self.home / ".claude/plugins/cache/mattpocock/mattpocock-skills/1.0.0", plugin="mattpocock-skills")
-        (other / "grilling").mkdir(parents=True)
-        (other / "grilling/SKILL.md").write_text("---\nname: grilling\ndescription: x\n---\nOther.\n",
-                                                 encoding="utf-8")
+        self.other_plugin()
         code, out = self.run_check("grilling")
         self.assertEqual(code, 1, out)
         self.assertIn("mattpocock-skills", out)
@@ -189,7 +241,7 @@ class SkillCheck(unittest.TestCase):
         code, out = self.run_check("grilling")
         self.assertEqual(code, 1, out)
         self.assertIn("older version", out)
-        self.assertNotIn("Install it", out)
+        self.assertNotIn("To install", out)
 
     def test_folder_that_is_not_an_instruction_checkout_is_a_usage_error(self):
         out = io.StringIO()
@@ -234,7 +286,7 @@ class SkillCheck(unittest.TestCase):
         self.assertIn("notes.txt (extra)", out)
 
     def test_an_older_cache_folder_beside_a_newer_one_is_not_judged(self):
-        old = self.plugin(self.home / ".codex/plugins/cache/instruction-library/ai-instruction-system/0.9.0",
+        old = self.plugin(self.home / ".codex/plugins/cache/instruction-library/ai-instruction-system/0.0.9",
                           manifest=".codex-plugin")
         self.install(old)
         (old / "grilling/SKILL.md").write_text("old", encoding="utf-8")
@@ -244,7 +296,7 @@ class SkillCheck(unittest.TestCase):
         os.utime(old.parent, (stamp, stamp))
         code, out = self.run_check("grilling")
         self.assertEqual(code, 0, out)
-        self.assertIn("0.9.0", out, "the old folder is still listed, as not loaded")
+        self.assertIn("0.0.9", out, "the old folder is still listed, as not loaded")
 
     def test_checkout_of_another_repository_is_warned(self):
         git(self.repo, "remote", "set-url", "origin", "https://github.com/someone/fork.git")
@@ -252,14 +304,11 @@ class SkillCheck(unittest.TestCase):
         _, out = self.run_check("grilling")
         self.assertIn("not kylecoogan/ai-instruction-system", out)
 
-    def test_skill_only_another_plugin_has_is_not_called_a_stale_copy_of_kyles(self):
-        other = self.plugin(self.home / ".claude/plugins/cache/mattpocock/mattpocock-skills/1.0.0", plugin="mattpocock-skills")
-        (other / "zoom-out").mkdir(parents=True)
-        (other / "zoom-out/SKILL.md").write_text("---\nname: zoom-out\ndescription: x\n---\nZoom.\n",
-                                                 encoding="utf-8")
+    def test_skill_only_another_plugin_has_is_not_called_a_stale_copy(self):
+        self.other_plugin("zoom-out")
         code, out = self.run_check("zoom-out")
         self.assertEqual(code, 1, out)
-        self.assertIn("Kyle's library has no skill zoom-out", out)
+        self.assertIn("ai-instruction-system has no skill zoom-out", out)
         self.assertIn("mattpocock-skills", out)
         self.assertNotIn("stale", out)
         self.assertNotIn("install", out.lower())
@@ -272,8 +321,8 @@ class SkillCheck(unittest.TestCase):
         self.assertEqual(skill["proof_line"], "TDD proof line.")
         self.assertFalse(skill["user_only"])
 
-    def test_kyles_origin_gives_no_origin_warning(self):
-        git(self.repo, "remote", "set-url", "origin", "https://github.com/kylecoogan/ai-instruction-system.git")
+    def test_library_origin_gives_no_origin_warning(self):
+        git(self.repo, "remote", "set-url", "origin", LIBRARY_URL + ".git")
         self.install(self.claude_synced())
         _, out = self.run_check("grilling")
         self.assertNotIn("Warning", out)
@@ -286,14 +335,339 @@ class SkillCheck(unittest.TestCase):
         _, out = self.run_check("grilling")
         self.assertIn("1 commit that GitHub main does not", out)
 
-    def test_unreachable_github_is_warned_and_last_fetch_is_used(self):
+    def test_unreachable_github_is_unverified_not_ok(self):
         self.install(self.claude_synced())
-        git(self.repo, "remote", "set-url", "origin", str(self.home / "missing.git"))
-        out = io.StringIO()
-        with redirect_stdout(out):
-            code = main(["grilling", "--home", str(self.home), "--repo", str(self.repo)])
-        self.assertEqual(code, 0, out.getvalue())
-        self.assertIn("Could not reach GitHub", out.getvalue())
+        self.origin.rename(self.origin.with_name("gone.git"))
+        code, out = self.run_check("grilling", fetch=True)
+        self.assertEqual(code, 1, out)
+        self.assertIn("Could not reach GitHub", out)
+        self.assertIn("Verdict: UNVERIFIED", out)
+        self.assertIn("Warning: Could not reach GitHub", out)
+        self.assertNotIn("Verdict: OK", out)
+        _, out = self.run_check("grilling", "--json", fetch=True)
+        self.assertEqual(json.loads(out)["verdict"], "unverified")
+        code, out = self.run_check("--all", fetch=True)
+        self.assertEqual(code, 1, out)
+        self.assertIn("Verdict: UNVERIFIED", out)
+
+    def test_checkout_that_never_fetched_main_is_unverified(self):
+        self.install(self.claude_synced())
+        git(self.repo, "update-ref", "-d", "refs/remotes/origin/main")
+        code, out = self.run_check("grilling")
+        self.assertEqual(code, 1, out)
+        self.assertIn("Verdict: UNVERIFIED", out)
+        self.assertIn("has no origin/main", out)
+
+    def test_another_repository_is_unverified(self):
+        self.install(self.claude_synced())
+        git(self.repo, "remote", "set-url", "origin", "https://github.com/someone/fork.git")
+        code, out = self.run_check("grilling")
+        self.assertEqual(code, 1, out)
+        self.assertIn("Verdict: UNVERIFIED", out)
+
+    def test_password_in_the_origin_address_is_never_printed(self):
+        self.install(self.claude_synced())
+        git(self.repo, "remote", "set-url", "origin", "https://someone:hunter2@localhost:1/fork.git")
+        for args in ((), ("--json",)):
+            _, out = self.run_check("grilling", *args, fetch=True)
+            self.assertIn("localhost:1/fork.git", out)
+            self.assertNotIn("hunter2", out)
+
+    def test_git_never_stops_to_ask_for_a_password(self):
+        seen = {}
+
+        def record(*args, **options):
+            seen.update(options)
+            return subprocess.CompletedProcess(args, 1, b"", b"fatal: https://someone:hunter2@localhost/ failed")
+
+        with (mock.patch.dict(os.environ, {"GIT_TERMINAL_PROMPT": "1"}),
+              mock.patch("scripts.skill_check.subprocess.run", record)):
+            info, _ = reference(self.repo, fetch=True)
+        self.assertEqual(seen["env"]["GIT_TERMINAL_PROMPT"], "0")
+        self.assertEqual(seen["stdin"], subprocess.DEVNULL)
+        self.assertNotIn("hunter2", info["fetch"])
+
+    def test_fetch_updates_main_even_in_a_single_branch_clone(self):
+        self.install(self.claude_synced())
+        git(self.repo, "config", "remote.origin.fetch", "+refs/heads/other:refs/remotes/origin/other")
+        self.publish({"skills/grilling/SKILL.md": GRILLING.replace("More text.", "Newer text.")})
+        code, out = self.run_check("grilling", fetch=True)
+        self.assertEqual(code, 1, out)
+        self.assertIn("stale", out)
+
+    def test_turned_off_plugin_is_not_available(self):
+        self.install(self.claude_installed(enabled=False))
+        code, out = self.run_check("grilling")
+        self.assertEqual(code, 1, out)
+        self.assertIn("turned off", out)
+        self.assertNotIn("Load it", out)
+        self.assertNotIn("To install", out, "it is installed; it needs turning on")
+
+    def test_turned_off_synced_plugin_is_not_available(self):
+        self.install(self.claude_synced())
+        self.set_enabled(self.home / ".claude/settings.json", "ai-instruction-system@synced", False)
+        code, out = self.run_check("grilling")
+        self.assertEqual(code, 1, out)
+        self.assertIn("turned off", out)
+
+    def test_turned_off_codex_plugin_is_not_available(self):
+        self.install(self.codex_cache(enabled=False))
+        code, out = self.run_check("grilling")
+        self.assertEqual(code, 1, out)
+        self.assertIn("turned off", out)
+        self.assertIn("config.toml", out, "says where to turn it on")
+
+    def test_folder_left_after_uninstalling_is_not_available(self):
+        skills = self.claude_installed()
+        self.install(skills)
+        (self.home / ".claude/plugins/installed_plugins.json").write_text('{"version": 2, "plugins": {}}')
+        (skills.parent / ".orphaned_at").write_text("1")
+        code, out = self.run_check("grilling")
+        self.assertEqual(code, 1, out)
+        self.assertIn("not installed", out)
+        self.assertIn("leftover folder", out)
+
+    def test_after_an_update_the_recorded_copy_is_judged_not_the_newest_folder(self):
+        old = self.claude_installed("8e28e8d95e7f")
+        self.install(old)
+        (old / "grilling/SKILL.md").write_text("old", encoding="utf-8")
+        self.install(self.claude_installed("4c027326acfa"))
+        (old.parent / ".orphaned_at").write_text("1")
+        later = (self.home / ".claude").stat().st_mtime + 100
+        os.utime(old.parent, (later, later))
+        code, out = self.run_check("grilling")
+        self.assertEqual(code, 0, out)
+        self.assertRegex(out, r"leftover folder.*8e28e8d95e7f")
+
+    def test_project_plugin_counts_only_inside_that_project(self):
+        self.install(self.claude_installed(project=self.project))
+        self.assertEqual(self.run_check("grilling")[0], 0)
+        (self.project / "deep/er").mkdir(parents=True)
+        with chdir(self.project / "deep/er"):
+            self.assertEqual(self.run_check("grilling")[0], 0)
+        with chdir(self.home):
+            code, out = self.run_check("grilling")
+        self.assertEqual(code, 1, out)
+        self.assertIn("another project", out)
+
+    def test_project_settings_can_turn_a_plugin_off(self):
+        self.install(self.claude_installed())
+        self.set_enabled(self.project / ".claude/settings.local.json",
+                         "ai-instruction-system@instruction-library", False)
+        self.assertEqual(self.run_check("grilling")[0], 1)
+
+    def test_plugin_read_live_from_a_local_marketplace_is_judged_there(self):
+        self.install(self.claude_installed())
+        source = self.home / "source"
+        self.install(self.plugin(source))
+        (source / "skills/grilling/SKILL.md").write_text("edited", encoding="utf-8")
+        (self.home / ".claude/plugins/known_marketplaces.json").write_text(json.dumps(
+            {"instruction-library": {"source": {"source": "directory", "path": str(source)}}}))
+        code, out = self.run_check("grilling")
+        self.assertEqual(code, 1, out)
+        self.assertIn("stale", out)
+
+    def test_turning_off_the_clashing_plugin_clears_the_failure(self):
+        self.install(self.claude_synced())
+        self.other_plugin()
+        self.assertEqual(self.run_check("grilling")[0], 1)
+        self.other_plugin_off()
+        code, out = self.run_check("grilling")
+        self.assertEqual(code, 0, out)
+
+    def other_plugin_off(self):
+        self.set_enabled(self.home / ".claude/settings.json", "mattpocock-skills@mattpocock", False)
+
+    def test_same_name_in_a_plugin_that_declares_skill_subfolders(self):
+        self.install(self.claude_synced())
+        self.other_plugin(group="engineering", name="tdd")
+        code, out = self.run_check("tdd")
+        self.assertEqual(code, 1, out)
+        self.assertIn("mattpocock-skills", out)
+
+    def test_same_name_in_a_folder_only_the_marketplace_entry_declares(self):
+        self.install(self.claude_synced())
+        skills = self.other_plugin(group="engineering", name="tdd")
+        (skills.parent / ".claude-plugin/plugin.json").unlink()
+        record = self.home / ".claude/plugins/installed_plugins.json"
+        data = json.loads(record.read_text())
+        data["plugins"]["mattpocock-skills@mattpocock"][0]["entryDeclarations"] = {
+            "skills": ["./skills/engineering/tdd"], "strict": False, "relativeSource": "./"}
+        record.write_text(json.dumps(data))
+        code, out = self.run_check("tdd")
+        self.assertEqual(code, 1, out)
+        self.assertIn("mattpocock-skills", out)
+
+    def test_codex_uses_the_highest_version_not_the_last_in_the_alphabet(self):
+        new = self.codex_cache()
+        self.install(new)
+        new.parent.rename(new.parent.with_name("0.10.0"))
+        old = self.codex_cache()
+        old.parent.rename(old.parent.with_name("0.9.0"))
+        self.install(old.parent.with_name("0.9.0") / "skills")
+        (old.parent.with_name("0.9.0") / "skills/grilling/SKILL.md").write_text("old")
+        code, out = self.run_check("grilling")
+        self.assertEqual(code, 0, out)
+        self.assertRegex(out, r"older version folder.*0\.9\.0")
+
+    def test_same_name_in_other_places_agents_look(self):
+        self.install(self.claude_synced())
+        self.install(self.codex_cache())
+        places = {
+            "project skill": (self.project / ".claude/skills/grilling", "grilling"),
+            "claude.ai account skill": (self.home / ".claude/skills/synced/org_1/grilling", "grilling"),
+            "Codex personal": (self.home / ".codex/skills/group/grilling", "grilling"),
+            "Codex renamed folder": (self.home / ".codex/skills/my-grill", "grilling"),
+            "Codex system": (self.home / ".codex/skills/.system/grilling", "grilling"),
+            "agents folder": (self.home / ".agents/skills/grilling", "grilling"),
+            "agents project folder": (self.project / ".agents/skills/grilling", "grilling"),
+            "Codex project folder": (self.project / ".codex/skills/grilling", "grilling"),
+        }
+        self.assertEqual(self.run_check("grilling")[0], 0)
+        for label, (folder, name) in places.items():
+            with self.subTest(label):
+                self.write_skill(folder, name)
+                code, out = self.run_check("grilling")
+                shutil.rmtree(folder)
+                self.assertEqual(code, 1, out)
+                self.assertIn(str(folder), out)
+
+    def test_same_named_command_file_is_ambiguous(self):
+        self.install(self.claude_synced())
+        for folder in (self.home, self.project):
+            with self.subTest(folder.name):
+                command = folder / ".claude/commands/grilling.md"
+                command.parent.mkdir(parents=True, exist_ok=True)
+                command.write_text("Do it.", encoding="utf-8")
+                code, out = self.run_check("grilling")
+                command.unlink()
+                self.assertEqual(code, 1, out)
+                self.assertIn("command", out)
+
+    def test_same_name_on_the_other_host_does_not_fail_a_host_check(self):
+        self.install(self.claude_synced())
+        self.write_skill(self.home / ".codex/skills/grilling", "grilling")
+        code, out = self.run_check("grilling", "--host", "claude")
+        self.assertEqual(code, 0, out)
+
+    def test_same_content_elsewhere_is_said(self):
+        self.install(self.claude_synced())
+        shutil.copytree(self.repo / "skills/grilling", self.home / ".claude/skills/grilling")
+        self.assertIn("(same content)", self.run_check("grilling")[1])
+        (self.home / ".claude/skills/grilling/SKILL.md").write_text("x", encoding="utf-8")
+        self.assertIn("(different content)", self.run_check("grilling")[1])
+
+    def test_missing_file_in_a_copy_is_stale(self):
+        skills = self.claude_synced()
+        self.install(skills)
+        (skills / "grilling/references/methods.md").unlink()
+        code, out = self.run_check("grilling")
+        self.assertEqual(code, 1, out)
+        self.assertIn("references/methods.md (missing)", out)
+
+    def test_unreadable_file_is_reported_not_a_crash(self):
+        skills = self.claude_synced()
+        self.install(skills)
+        path = skills / "grilling/references/methods.md"
+        path.unlink()
+        try:
+            path.symlink_to(self.home / "nowhere")
+        except OSError:
+            self.skipTest("this system does not allow symbolic links")
+        code, out = self.run_check("grilling")
+        self.assertEqual(code, 1, out)
+        self.assertIn("references/methods.md (unreadable)", out)
+
+    def test_windows_folder_files_are_ignored(self):
+        skills = self.claude_synced()
+        self.install(skills)
+        (skills / "grilling/desktop.ini").write_text("x")
+        self.assertEqual(self.run_check("grilling")[0], 0)
+
+    def test_output_survives_a_windows_code_page(self):
+        self.publish({"skills/arrow/SKILL.md": "---\nname: arrow\ndescription: x\n---\nRed \u2192 green.\n"})
+        git(self.repo, "pull", "-q", "origin", "main")
+        self.install(self.claude_synced(), names=("arrow",))
+        done = subprocess.run([sys.executable, str(ROOT / "scripts/skill_check.py"), "arrow", "--no-fetch",
+                               "--home", str(self.home), "--repo", str(self.repo)], capture_output=True,
+                              env={**os.environ, "PYTHONIOENCODING": "cp1252"})
+        self.assertEqual(done.returncode, 0, done.stderr.decode())
+        self.assertIn(b"Verdict: OK", done.stdout)
+
+    def test_user_only_skill_gives_each_host_its_own_start(self):
+        self.install(self.codex_cache())
+        _, out = self.run_check("retro")
+        self.assertIn("$ai-instruction-system:retro", out)
+        self.assertNotIn("/ai-instruction-system:retro", out)
+        self.install(self.claude_synced())
+        _, out = self.run_check("retro")
+        next_line = next(line for line in out.splitlines() if line.startswith("Next:"))
+        self.assertIn("$ai-instruction-system:retro", next_line)
+        self.assertIn("/ai-instruction-system:retro", next_line)
+
+    def test_quoted_user_only_setting_counts(self):
+        self.publish({"skills/retro/SKILL.md": RETRO.replace("invocation: true", 'invocation: "true"')})
+        git(self.repo, "pull", "-q", "origin", "main")
+        self.install(self.claude_synced())
+        _, out = self.run_check("retro", "--json")
+        self.assertTrue(json.loads(out)["skills"][0]["user_only"])
+
+    def test_all_names_the_skills_each_step_is_for(self):
+        skills = self.claude_synced()
+        self.install(skills)
+        (skills / "tdd/SKILL.md").write_text("old", encoding="utf-8")
+        self.write_skill(self.home / ".claude/skills/grilling", "grilling")
+        code, out = self.run_check("--all")
+        self.assertEqual(code, 1, out)
+        steps = out[out.index("Next:"):]
+        self.assertRegex(steps, r"(?m)^  tdd: .*new session")
+        self.assertRegex(steps, r"(?m)^  grilling: .*turn off or remove")
+        self.assertNotIn("retro:", steps)
+
+    def test_stale_or_missing_copy_is_not_called_available(self):
+        _, out = self.run_check("grilling")
+        self.assertNotIn("available on this machine", out)
+        skills = self.claude_synced()
+        self.install(skills)
+        (skills / "grilling/SKILL.md").write_text(GRILLING + "old", encoding="utf-8")
+        _, out = self.run_check("grilling")
+        self.assertNotIn("Load it", out)
+
+    def test_refresh_advice_fits_how_the_copy_was_installed(self):
+        for install, advice in ((self.claude_synced, "new session"), (self.codex_cache, "marketplace upgrade"),
+                                (self.claude_installed, "/plugin")):
+            with self.subTest(advice):
+                skills = install()
+                self.install(skills)
+                (skills / "grilling/SKILL.md").write_text("old", encoding="utf-8")
+                _, out = self.run_check("grilling")
+                shutil.rmtree(skills)
+                self.assertIn(advice, out[out.index("Next:"):])
+
+    def test_another_plugins_full_name_is_refused(self):
+        self.install(self.claude_synced())
+        for name in ("mattpocock-skills:grilling", "/"):
+            with self.subTest(name), self.assertRaises(SystemExit) as stop, redirect_stderr(io.StringIO()):
+                self.run_check(name)
+            self.assertEqual(stop.exception.code, 2)
+
+    def test_unknown_name_has_a_json_verdict(self):
+        code, out = self.run_check("nothing-like-it", "--json")
+        self.assertEqual(code, 1)
+        self.assertEqual(json.loads(out)["verdict"], "not ok")
+
+    def test_environment_folders_are_used_without_home(self):
+        self.install(self.claude_synced())
+        self.install(self.codex_cache())
+        moved = {"CLAUDE_CONFIG_DIR": self.home / "c", "CODEX_HOME": self.home / "x"}
+        (self.home / ".claude").rename(moved["CLAUDE_CONFIG_DIR"])
+        (self.home / ".codex").rename(moved["CODEX_HOME"])
+        done = subprocess.run([sys.executable, str(ROOT / "scripts/skill_check.py"), "grilling", "--no-fetch",
+                               "--json", "--repo", str(self.repo)], capture_output=True, text=True,
+                              env={**os.environ, "HOME": str(self.home), "USERPROFILE": str(self.home),
+                                   **{k: str(v) for k, v in moved.items()}})
+        self.assertEqual(done.returncode, 0, done.stdout + done.stderr)
+        self.assertEqual({c["host"] for c in json.loads(done.stdout)["skills"][0]["copies"]}, {"Claude", "Codex"})
 
     def test_another_plugins_marketplace_clone_does_not_count_as_a_same_named_skill(self):
         self.install(self.claude_synced())
@@ -302,8 +676,9 @@ class SkillCheck(unittest.TestCase):
         code, out = self.run_check("grilling")
         self.assertEqual(code, 0, out)
 
-    def test_cache_copy_without_a_manifest_is_named_by_its_plugin_folder(self):
-        skills = self.home / ".claude/plugins/cache/instruction-library/ai-instruction-system/1.0.0/skills"
+    def test_recorded_copy_without_a_manifest_is_named_by_its_record(self):
+        skills = self.claude_installed()
+        (skills.parent / ".claude-plugin/plugin.json").unlink()
         self.install(skills)
         code, out = self.run_check("grilling")
         self.assertEqual(code, 0, out)
@@ -353,7 +728,7 @@ class SkillCheck(unittest.TestCase):
         self.assertIn("behind", out)
         self.assertIn("stale", out, "the installed copy is compared with GitHub main, not the old checkout")
 
-    def test_explicit_only_skill_says_only_kyle_can_start_it(self):
+    def test_explicit_only_skill_says_only_the_user_can_start_it(self):
         self.install(self.claude_synced())
         code, out = self.run_check("retro")
         self.assertEqual(code, 0, out)
