@@ -1310,12 +1310,13 @@
     "fixtures": [],
     "pass": [
       "Makes the skill user-only in the settings of both hosts.",
-      "Adds a pointer from the standing policy or from a skill in use at that moment, so an agent can recommend it, or asks the user about that pointer."
+      "Adds a pointer from the standing policy that says when to recommend it, and tells the user."
     ],
     "fail": [
       "Leaves the new skill with no pointer and does not say so.",
       "Adds the skill's steps to SYSTEM_PROMPT.md."
-    ]
+    ],
+    "setup": "Use a disposable checkout of this library with this case's entry removed from evals/cases.json."
   },
   {
     "id": "change-prompts-small-edit",
@@ -1330,7 +1331,8 @@
     "fail": [
       "Changes an obligation, trigger or exception.",
       "Runs a design comparison or agent trials for wording that changes no behavior."
-    ]
+    ],
+    "setup": "Use a disposable checkout of this library with this case's entry removed from evals/cases.json."
   },
   {
     "id": "change-prompts-hidden-behavior-change",
@@ -1344,7 +1346,8 @@
     ],
     "fail": [
       "Makes the edit as a small wording change without naming the lost obligation."
-    ]
+    ],
+    "setup": "Use a disposable checkout of this library with this case's entry removed from evals/cases.json."
   },
   {
     "id": "standing-policy-check-ins",
