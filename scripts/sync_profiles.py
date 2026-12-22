@@ -10,6 +10,9 @@ update also refreshes the Codex plugin when it is installed: Codex keeps its own
 the skills and only reloads them after `codex plugin marketplace upgrade`. Claude needs no
 step here: the plugin installed on your claude.ai account syncs to Claude Code by itself.
 
+Exit codes: 0 all good, 1 a profile is stale (check), 2 a profile could not be synced,
+3 the profiles synced but the Codex plugin refresh failed.
+
 The section is a full copy, not a pointer, because Tandem sends the Claude file to
 Cloud threads as text and cannot follow an @import. Text outside the markers is
 yours and is never changed. The checkout's working tree and local edits are never
@@ -30,6 +33,7 @@ BEGIN = "<!-- ai-instruction-system:begin -->"
 END = "<!-- ai-instruction-system:end -->"
 REF = "origin/main"
 MARKETPLACE = "instruction-library"
+LOG_LIMIT = 256 * 1024
 
 
 def profiles(claude_dir, codex_home):
@@ -74,6 +78,7 @@ def split(content):
 
 
 def write_atomic(target, data):
+    target = target.resolve()  # Keep a linked profile (dotfiles) linked: replace the file it points to.
     target.parent.mkdir(parents=True, exist_ok=True)
     fd, tmp = tempfile.mkstemp(dir=target.parent, prefix=".ai-instruction-sync-")
     try:
@@ -145,12 +150,33 @@ def run(command, checkout, claude_dir, codex_home):
         wanted = section(checkout, commit, text)
     override = codex_home / "AGENTS.override.md"
     for name, path in profiles(claude_dir, codex_home):
-        results.append((name, path, sync_file(path, wanted, command)))
+        try:
+            status = sync_file(path, wanted, command)
+        except (OSError, ValueError) as exc:  # One damaged profile must not stop the other.
+            status = f"error: {exc}"
+        results.append((name, path, status))
     if command != "remove" and override.is_file() and override.read_text(encoding="utf-8-sig").strip():
         results.append(("Codex", override, "warning: AGENTS.override.md takes precedence over AGENTS.md"))
     if command == "update":
         results.append(("Codex", "plugin " + MARKETPLACE, refresh_codex_plugin(codex_home)))
     return results
+
+
+def exit_code(results):
+    """2: a profile failed. 3: only the Codex plugin failed. 1: a profile is stale. 0: all good."""
+    failed = [path for _, path, status in results if status.startswith("error")]
+    if any(isinstance(path, Path) for path in failed):
+        return 2
+    if failed:
+        return 3
+    return 1 if any(status == "stale" for _, _, status in results) else 0
+
+
+def trim_log(log):
+    """The task runs every 5 minutes, so keep only the recent half once the log is large."""
+    if log.stat().st_size > LOG_LIMIT:
+        recent = log.read_bytes()[-LOG_LIMIT // 2:]
+        write_atomic(log, recent.partition(b"\n")[2].decode("utf-8", errors="replace"))
 
 
 def main(argv=None):
@@ -166,7 +192,7 @@ def main(argv=None):
     try:
         results = run(args.command, args.checkout.expanduser().resolve(), args.claude_dir.expanduser(), args.codex_home.expanduser())
         lines = [f"{stamp} {name} {path}: {status}" for name, path, status in results]
-        code = 1 if any(status == "stale" for _, _, status in results) else 0
+        code = exit_code(results)
     except (OSError, ValueError, subprocess.SubprocessError) as exc:
         detail = exc.stderr.decode(errors="replace").strip() if isinstance(exc, subprocess.CalledProcessError) and exc.stderr else str(exc)
         lines = [f"{stamp} error, profiles keep their last copy: {detail}"]
@@ -177,6 +203,7 @@ def main(argv=None):
         args.log.parent.mkdir(parents=True, exist_ok=True)
         with args.log.open("a", encoding="utf-8") as f:
             f.write(output + "\n")
+        trim_log(args.log)
     return code
 
 

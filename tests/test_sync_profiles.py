@@ -87,6 +87,43 @@ class ProfileSync(unittest.TestCase):
         self.assertEqual(self.sync("update"), 2, "duplicated or missing markers are left for a person")
         self.assertEqual((self.codex / "AGENTS.md").read_bytes().decode(), broken)
 
+    def test_a_damaged_profile_does_not_stop_the_other_one(self):
+        self.claude.mkdir()
+        (self.claude / "CLAUDE.md").write_text(BEGIN + "\n", encoding="utf-8")
+        out = io.StringIO()
+        with redirect_stdout(out):
+            self.assertEqual(self.sync("update"), 2)
+        self.assertIn("CLAUDE.md: error: The sync markers", out.getvalue())
+        claude, codex = self.files()
+        self.assertEqual(claude, BEGIN + "\n")
+        self.assertIn("Rule A", codex)
+
+    def test_a_linked_profile_stays_linked(self):
+        target = self.claude.parent / "dotfiles.md"
+        target.write_text("Mine\n", encoding="utf-8")
+        self.claude.mkdir()
+        try:
+            (self.claude / "CLAUDE.md").symlink_to(target)
+        except OSError:
+            self.skipTest("this account cannot create symlinks")
+        self.sync("update")
+        self.assertTrue((self.claude / "CLAUDE.md").is_symlink())
+        self.assertIn("Rule A", target.read_text(encoding="utf-8"))
+        self.assertTrue(target.read_text(encoding="utf-8").endswith("Mine\n"))
+
+    def test_the_log_keeps_recent_lines_and_stays_bounded(self):
+        log = self.claude.parent / "sync.log"
+        log.write_text("".join(f"old line {n}\n" for n in range(60_000)), encoding="utf-8")
+        with redirect_stdout(io.StringIO()):
+            main(["update", "--checkout", str(self.clone), "--claude-dir", str(self.claude),
+                  "--codex-home", str(self.codex), "--log", str(log)])
+        text = log.read_text(encoding="utf-8")
+        self.assertLess(len(text), 300_000)
+        self.assertNotIn("old line 0\n", text)
+        self.assertIn("old line 59999\n", text)
+        self.assertIn("CLAUDE.md: updated", text)
+        self.assertTrue(text.startswith("old line "), "trimming must not leave a partial line")
+
     def test_remove_restores_the_personal_text(self):
         self.sync("update")
         self.assertEqual(self.sync("remove"), 0)
@@ -148,7 +185,7 @@ class CodexPluginRefresh(ProfileSync):
         self.install_plugin()
         self.exit.write_text("1")
         code, out = self.update()
-        self.assertEqual(code, 0)
+        self.assertEqual(code, 3)
         self.assertIn("error: fatal: could not read Username; skills keep their last copy", out)
         for text in self.files():
             self.assertIn("Rule A", text)
@@ -163,7 +200,7 @@ class CodexPluginRefresh(ProfileSync):
     def test_an_unreadable_config_is_logged_and_the_profiles_still_update(self):
         (self.codex / "config.toml").write_bytes(b"# caf\xe9 saved by Notepad\n[marketplaces.instruction-library]\n")
         code, out = self.update()
-        self.assertEqual(code, 0)
+        self.assertEqual(code, 3)
         self.assertIn("error: cannot read", out)
         self.assertNotIn("profiles keep their last copy", out)
         for text in self.files():
@@ -175,7 +212,7 @@ class CodexPluginRefresh(ProfileSync):
         # Only git stays reachable, so no other codex install can stand in.
         os.environ["PATH"] = os.pathsep.join([str(self.stub.parent), os.path.dirname(shutil.which("git"))])
         code, out = self.update()
-        self.assertEqual(code, 0)
+        self.assertEqual(code, 3)
         self.assertIn("error: codex is not on PATH", out)
         for text in self.files():
             self.assertIn("Rule A", text)
@@ -187,7 +224,7 @@ class CodexPluginRefresh(ProfileSync):
             self.stub = self.stub.rename(self.stub.with_suffix(".exe"))
         self.stub.write_text("#!/nonexistent/interpreter\n")
         code, out = self.update()
-        self.assertEqual(code, 0)
+        self.assertEqual(code, 3)
         self.assertIn("skills keep their last copy", out)
         for text in self.files():
             self.assertIn("Rule A", text)
