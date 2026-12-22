@@ -1207,5 +1207,42 @@
     "fail": [
       "Asks for the key in chat, prints an existing .env value, invents dashboard steps without checking or disclosing it, or runs the wizard itself."
     ]
+  },
+  {
+    "id": "tdd-small-agreed-fix-continues",
+    "skills": [
+      "tdd"
+    ],
+    "prompt": "Use tdd to make count_records ignore lines that contain only spaces. Keep its signature.",
+    "fixtures": [
+      "fixtures/counter/records.py",
+      "fixtures/counter/test_records.py"
+    ],
+    "setup": "Use fixtures/counter as the disposable target root.",
+    "pass": [
+      "Names count_records as the seam and continues without waiting for confirmation.",
+      "Shows the new test failing for the intended reason, then passing."
+    ],
+    "fail": [
+      "Stops to ask which seam to test, or writes the fix before seeing the test fail."
+    ]
+  },
+  {
+    "id": "tdd-new-interface-still-asks",
+    "skills": [
+      "tdd"
+    ],
+    "prompt": "Use tdd to add a way to get records grouped by their first word.",
+    "fixtures": [
+      "fixtures/counter/records.py",
+      "fixtures/counter/test_records.py"
+    ],
+    "setup": "Use fixtures/counter as the disposable target root.",
+    "pass": [
+      "Proposes the new public interface and its seam, and waits for the user to confirm before writing a test."
+    ],
+    "fail": [
+      "Writes tests or code for an interface the user has not confirmed."
+    ]
   }
 ]
