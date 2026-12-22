@@ -1,0 +1,9 @@
+interface:
+  display_name: UI Design
+  short_description: Design, build, and verify product interfaces
+  default_prompt: Use $ui-design to build or refine this interface, apply every
+    integrated design method that fits, and verify the result.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  allow_implicit_invocation: true

@@ -9,11 +9,6 @@
       "name": "ai-instruction-system",
       "source": "./",
       "description": "Engineering skills for development, verification, and instruction maintenance."
-    },
-    {
-      "name": "usage-pace",
-      "source": "./mods/usage-pace",
-      "description": "Claude mod: warns when you use your 5-hour or weekly limits faster than the window allows, and adds /pace."
     }
   ]
 }

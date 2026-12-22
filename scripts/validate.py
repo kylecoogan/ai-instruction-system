@@ -32,7 +32,7 @@ REQUIRED = (
     "evals/README.md", "evals/cases.json",
 )
 CORE = {"verify-outcome", "manage-context", "research", "code-review", "blind-review",
-        "integrate-instructions", "retro", "tdd", "prototype", "codebase-design"}
+        "change-prompts", "retro", "tdd", "prototype", "codebase-design"}
 LINK = re.compile(r"!?\[[^\]\n]*\]\(\s*(?:<([^>\n]+)>|([^\s)]+))(?:\s+[\"'][^\n]*?[\"'])?\s*\)")
 DEFINITION = re.compile(r"^\s{0,3}\[[^\]]+\]:\s*(?:<([^>]+)>|(\S+))", re.M)
 
@@ -207,24 +207,36 @@ def scenarios(root, names):
             yield f"Missing representative scenario for {name}"
 
 
-def claude_mods(root, entries):
-    """Claude-only mods (hooks, status lines, commands) ride in the same marketplace, each under mods/<name>.
+def plugin_manifests(root):
+    if not (root / ".git").exists():
+        # Exported copies have no Git index or local exclusions.
+        return sorted(root.rglob(".claude-plugin/plugin.json"))
+    files = subprocess.check_output([
+        "git", "-C", root, "ls-files", "-z", "--cached", "--others",
+        "--exclude-standard", "--", ":(glob)**/.claude-plugin/plugin.json",
+    ])
+    return sorted(root / name for name in files.decode().split("\0") if name)
 
-    The skills package stays the one plugin at ./ and stays free of runtime components; a mod is a separate
-    plugin a person installs on purpose, so it never changes what the skills package loads.
-    """
+
+def nested_manifests(root, entries):
+    manifests = plugin_manifests(root)
+    sources = set()
     for entry in entries:
-        name = entry.get("name")
-        if not isinstance(name, str) or not SKILL_NAME.fullmatch(name) or entry.get("source") != f"./mods/{name}":
-            yield (f"Claude marketplace entry {name!r} must be a mod at ./mods/<name>: only the canonical "
-                   "package sits at ./, and every other plugin is a Claude mod in its own folder under mods/")
+        source = entry["source"]
+        path = source["path"] if isinstance(source, dict) else source
+        if path != "./":
+            path = path.rstrip("/")
+        if path == "./" or (path.startswith("./") and safe_path(path[2:])):
+            sources.add(path)
+    for path in sorted(sources):
+        source = root / path
+        if not source.resolve().is_relative_to(root):
             continue
-        manifest = root / "mods" / name / ".claude-plugin/plugin.json"
-        if not manifest.is_file() or json.loads(read(manifest)).get("name") != name:
-            yield f"Mod {name} needs mods/{name}/.claude-plugin/plugin.json with the same name as its marketplace entry"
-        elif "version" in json.loads(read(manifest)):
-            yield (f"Mod {name} plugin.json pins a version, so Claude installs never receive new commits. "
-                   "Remove the version field; Claude then tracks the commit on main")
+        for manifest in manifests:
+            if manifest.is_relative_to(source) and manifest.is_file() and manifest.parent.parent != source:
+                yield (f"Nested manifest {manifest.relative_to(root).as_posix()} inside plugin source {path}: "
+                       "claude.ai skips this plugin during account sync because only a root manifest is allowed. "
+                       "Move the nested plugin to its own source directory outside this plugin or a separate repository.")
 
 
 def native_packages(root):
@@ -241,7 +253,10 @@ def native_packages(root):
             claude_entries[0].get("name") != claude_name or claude_entries[0].get("source") != "./"):
         yield ("Claude marketplace must list the canonical package first, at ./ under the Codex marketplace name, "
                "so both hosts install the same skills as <name>@instruction-library")
-    yield from claude_mods(root, claude_entries[1:])
+    if len(claude_entries) > 1:
+        yield ("Claude marketplace must list only the canonical package at ./ because it covers the whole "
+               "repository. Publish additional plugins in ai-instruction-mods.")
+    yield from nested_manifests(root, entries + claude_entries)
     if any("version" in entry for entry in claude_entries):
         yield "Claude marketplace entry pins a version: remove it so installs follow each commit on main"
     for harness in ("codex", "claude"):
@@ -261,6 +276,46 @@ def native_packages(root):
 
 # The one list of areas the no-big-reworks rule covers (ADR 0006); every file states it the same way.
 REWORK_AREAS = "rule, setting, gate, verification step, shared check, process or the product's design"
+
+
+# Rules whose meaning must not drift. Phrase checks miss a reversed sentence, so the whole rule is pinned:
+# a short name and the SHA-256 prefix of its text with whitespace normalized.
+CRITICAL_RULES = {
+    "approval before reworks": "9d794abc6a12dc50",
+    "no silent changes to agreed decisions": "3ff7b2f19dcbd22d",
+    "completion needs recorded evidence": "de811161f4ee7ef6",
+    "verification and claims": "f5ba9740078ff2ac",
+    "authorization and secrets": "71d5768312c37b06",
+}
+
+
+def rule_digest(line):
+    return hashlib.sha256(" ".join(line.split()).encode()).hexdigest()[:16]
+
+
+def critical_rules(root):
+    lines = read(root / "SYSTEM_PROMPT.md").splitlines()
+    present = {rule_digest(line) for line in lines}
+    for name, digest in CRITICAL_RULES.items():
+        if digest not in present:
+            yield (f"Critical rule changed or missing in SYSTEM_PROMPT.md: {name}. Agents in every project follow this "
+                   "rule, so its exact text is pinned. Restore it, or if the user approved the new wording, update its "
+                   "digest in CRITICAL_RULES (scripts/validate.py) with rule_digest and name the approval in the PR")
+
+
+# UTF-8 punctuation or accents that were decoded as Windows-1252 and saved again.
+# Each multi-byte UTF-8 character then shows as one lead character and one to three continuation characters.
+_CONTINUATION = "[" + "".join(bytes([b]).decode("cp1252", errors="ignore") or chr(b) for b in range(0x80, 0xc0)) + "]"
+GARBLED = re.compile(f"[\u00c2-\u00df]{_CONTINUATION}|[\u00e0-\u00ef]{_CONTINUATION}{{2}}"
+                     f"|[\u00f0-\u00f4]{_CONTINUATION}{{3}}|\ufffd")
+
+
+def garbled_text(root):
+    for path in [root / "SYSTEM_PROMPT.md", *sorted((root / "skills").rglob("*.md"))]:
+        for number, line in enumerate(read(path).splitlines() if path.is_file() else (), 1):
+            if GARBLED.search(line):
+                yield (f"Garbled characters in {path.relative_to(root).as_posix()}:{number}: UTF-8 text was saved through "
+                       "another encoding, so agents read broken words. Restore the character and save the file as UTF-8")
 
 
 def policy_checks(root, bodies):
@@ -293,13 +348,13 @@ def policy_checks(root, bodies):
     for p in [root / "GLOSSARY.md", *(root / "skills").rglob("*.md")]:
         if p.exists():
             for name in sorted(set(role.findall(read(p))) - defined):
-                yield f"Undefined triage role in {p.relative_to(root)}: {name}"
+                yield f"Undefined triage role in {p.relative_to(root).as_posix()}: {name}"
     # "Ledger" alone meant two things (failure ledger and the source list): only the glossary forms are allowed.
     for p in [root / "SYSTEM_PROMPT.md", root / "GLOSSARY.md", *(root / "skills").rglob("*.md")]:
         if p.exists():
             text = read(p)
             for number in bare_ledger_lines(text):
-                yield (f"Bare word ledger in {p.relative_to(root)}:{number}: plain \"ledger\" can mean the failure "
+                yield (f"Bare word ledger in {p.relative_to(root).as_posix()}:{number}: plain \"ledger\" can mean the failure "
                        f"ledger or the source list, so write failure ledger, ledger entry or source ledger "
                        f"(see GLOSSARY.md)")
     retired_command = re.compile(r"\bpython[3]?\s+(\S*/)?materialize_upstream\.py\b")
@@ -321,6 +376,8 @@ def bare_ledger_lines(text):
         if not (LEDGER_BEFORE.search(text[max(0, match.start() - 40):match.start()])
                 or LEDGER_AFTER.match(text[match.end():match.end() + 40])):
             yield text.count("\n", 0, match.start()) + 1
+
+
 LEDGER_FIELDS = "skills/code-review/references/failure-ledger-fields.json"
 LEDGER_KINDS = {"ledger_entry": "ledger-entry", "build_record": "build-record"}
 LEDGER_WRITERS = {"finder", "author", "retro"}
@@ -429,6 +486,9 @@ def validate(root=ROOT, source=None, base_ref=None):
         errors.extend(links(root, doc, bodies))
     errors.extend(skill_integrity(root, set(entrypoints), bodies, LINK))
     errors.extend(policy_checks(root, bodies))
+    errors.extend(garbled_text(root))
+    if (root / "SYSTEM_PROMPT.md").is_file():
+        errors.extend(critical_rules(root))
     errors.extend(validate_source_reviews(root, base_ref))
     readme = bodies.get(root / "README.md", "")
     markdown_image = re.search(r"!\[[^\]]*\]\((?:\./)?docs/architecture\.svg\)", readme)

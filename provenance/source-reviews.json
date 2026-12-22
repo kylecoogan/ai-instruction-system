@@ -75,6 +75,1372 @@
           "destination": "skills/setup-pre-commit/SKILL.md"
         }
       ]
+    },
+    {
+      "id": "cursor-pstack-reframe",
+      "source": "https://github.com/cursor/plugins",
+      "revision": "0a7e681e52d45436846fd182ca728e7d5b5f7435",
+      "license": "MIT",
+      "decision": "accept",
+      "reason": "Provide the requested /reframe command for learning expert vocabulary and rewriting a project description. Keep its explicit invocation boundary on both hosts.",
+      "evidence": "https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/reframe/SKILL.md",
+      "items": [
+        {
+          "path": "pstack/skills/reframe/SKILL.md",
+          "blob": "57a219851a939cfb1ee46ed74b20a5196a983539",
+          "use": "copy",
+          "destination": "skills/reframe/SKILL.md"
+        },
+        {
+          "path": "pstack/LICENSE",
+          "blob": "6b5400237fdf6545be0b8fae370d6f2fcff8fb25",
+          "use": "copy",
+          "destination": "skills/reframe/LICENSE"
+        }
+      ]
+    },
+    {
+      "id": "local-ui-design-2026-12-15",
+      "source": "Maintainer-supplied local UI Design plugin, skills/ui-design",
+      "revision": "1.13.0",
+      "retrieved_on": "2026-12-15",
+      "license": "The maintainer authorized including this UI Design skill in the public repository. Third-party terms and notices retained in skills/ui-design/references/sources.md and adjacent notices.",
+      "decision": "accept",
+      "reason": "Preserve the production skill and source materials alongside the complete vocabulary and direct reading path.",
+      "evidence": "evals/results/creative-catalogs.md",
+      "items": [
+        {
+          "path": "agents/openai.yaml",
+          "blob": "1bde111b95dc37d556344a39924a2c4f9f11fb77",
+          "use": "copy",
+          "destination": "skills/ui-design/agents/openai.yaml"
+        },
+        {
+          "path": "assets/departure-studies.html",
+          "blob": "8bf43eb9f1066f5326b18c2e7a6a87df383fa4b7",
+          "use": "copy",
+          "destination": "skills/ui-design/assets/departure-studies.html"
+        },
+        {
+          "path": "assets/DESIGN-template.md",
+          "blob": "8b69adc8a8e195fea98fef2b7ceb0989e71b8679",
+          "use": "copy",
+          "destination": "skills/ui-design/assets/DESIGN-template.md"
+        },
+        {
+          "path": "assets/icon.svg",
+          "blob": "2468028d1ed0fc8009b1fc45e7bb027adaf0d079",
+          "use": "copy",
+          "destination": "skills/ui-design/assets/icon.svg"
+        },
+        {
+          "path": "assets/interface-studies.html",
+          "blob": "b246e8d5eb34c03f6b7861f1ed6c53cf319a6a14",
+          "use": "copy",
+          "destination": "skills/ui-design/assets/interface-studies.html"
+        },
+        {
+          "path": "references/application.md",
+          "blob": "05d991778094ec45e2efa4c7f6f3b28b4e1ab697",
+          "use": "copy",
+          "destination": "skills/ui-design/references/application.md"
+        },
+        {
+          "path": "references/art-direction.md",
+          "blob": "c192cb659054b4263cab6796723fa75ae15d0cb1",
+          "use": "copy",
+          "destination": "skills/ui-design/references/art-direction.md"
+        },
+        {
+          "path": "references/collections/brand/index.tsv",
+          "blob": "b857f431d74fe7cb63b9961147d869d119221eb5",
+          "use": "copy",
+          "destination": "skills/ui-design/references/collections/brand/index.tsv"
+        },
+        {
+          "path": "references/collections/brand/systems-01.md",
+          "blob": "6ea51bed2d134d31cf2223128bdd91bd721459bb",
+          "use": "copy",
+          "destination": "skills/ui-design/references/collections/brand/systems-01.md"
+        },
+        {
+          "path": "references/collections/brand/systems-02.md",
+          "blob": "e9f567f53cb09ace027a3e20688429716f961a8d",
+          "use": "copy",
+          "destination": "skills/ui-design/references/collections/brand/systems-02.md"
+        },
+        {
+          "path": "references/collections/brand/systems-03.md",
+          "blob": "887e4c2b7503423156545a4890a0725a2af2bc35",
+          "use": "copy",
+          "destination": "skills/ui-design/references/collections/brand/systems-03.md"
+        },
+        {
+          "path": "references/collections/craft/frontend-design-01.md",
+          "blob": "f9ac3d8da5ed289a3d3c58ed5b1ffdf9d1f8ca65",
+          "use": "copy",
+          "destination": "skills/ui-design/references/collections/craft/frontend-design-01.md"
+        },
+        {
+          "path": "references/collections/craft/impeccable-01.md",
+          "blob": "7b3aa95ecca4a2abcfc6aa6a6e15824d0f96f699",
+          "use": "copy",
+          "destination": "skills/ui-design/references/collections/craft/impeccable-01.md"
+        },
+        {
+          "path": "references/collections/craft/index.tsv",
+          "blob": "e7f0c044957772f2685ce053dcd05eff6aee8376",
+          "use": "copy",
+          "destination": "skills/ui-design/references/collections/craft/index.tsv"
+        },
+        {
+          "path": "references/collections/craft/instruments-01.md",
+          "blob": "374bae084d55ee5940a51a00759b7bca81cdb343",
+          "use": "copy",
+          "destination": "skills/ui-design/references/collections/craft/instruments-01.md"
+        },
+        {
+          "path": "references/collections/craft/interface-craft-01.md",
+          "blob": "b153038e16bcb288450afa09e7a0ab7c9a5ce700",
+          "use": "copy",
+          "destination": "skills/ui-design/references/collections/craft/interface-craft-01.md"
+        },
+        {
+          "path": "references/collections/craft/motion-01.md",
+          "blob": "90569f48e0eb5d16ac778a7dc0a278f937a13f99",
+          "use": "copy",
+          "destination": "skills/ui-design/references/collections/craft/motion-01.md"
+        },
+        {
+          "path": "references/collections/craft/optics-01.md",
+          "blob": "cc75710583ceffa4852a12386be52757c097ac74",
+          "use": "copy",
+          "destination": "skills/ui-design/references/collections/craft/optics-01.md"
+        },
+        {
+          "path": "references/collections/craft/product-01.md",
+          "blob": "8cd407e1c42ae82177c205cc0b6e6768c6fb246a",
+          "use": "copy",
+          "destination": "skills/ui-design/references/collections/craft/product-01.md"
+        },
+        {
+          "path": "references/collections/craft/studio-01.md",
+          "blob": "0825cec1e4bb3fa76449ff83ff1c91c05a8ef777",
+          "use": "copy",
+          "destination": "skills/ui-design/references/collections/craft/studio-01.md"
+        },
+        {
+          "path": "references/collections/craft/taste-01.md",
+          "blob": "c1c7818d3ca4f13306d413a1bd895a98962e1f4a",
+          "use": "copy",
+          "destination": "skills/ui-design/references/collections/craft/taste-01.md"
+        },
+        {
+          "path": "references/collections/craft/workshop-01.md",
+          "blob": "cb4dcb13741e3c5ca0b373493ac821a0728b79a7",
+          "use": "copy",
+          "destination": "skills/ui-design/references/collections/craft/workshop-01.md"
+        },
+        {
+          "path": "references/collections/data/charts-01.md",
+          "blob": "c5d1a76cd4d3f596df1e7a1307aade9aa2068543",
+          "use": "copy",
+          "destination": "skills/ui-design/references/collections/data/charts-01.md"
+        },
+        {
+          "path": "references/collections/data/index.tsv",
+          "blob": "7c6e76b187383df2165e5480f7a0883fbf530426",
+          "use": "copy",
+          "destination": "skills/ui-design/references/collections/data/index.tsv"
+        },
+        {
+          "path": "references/collections/data/typography-01.md",
+          "blob": "651628ac4f4a6fa9746f9007e25864282c63763c",
+          "use": "copy",
+          "destination": "skills/ui-design/references/collections/data/typography-01.md"
+        },
+        {
+          "path": "references/collections/data/ux-guidelines-01.md",
+          "blob": "4811736c4096881a6725500b770535a59d1e7ec8",
+          "use": "copy",
+          "destination": "skills/ui-design/references/collections/data/ux-guidelines-01.md"
+        },
+        {
+          "path": "references/collections/meng/3d-01.md",
+          "blob": "7b744b3ea323f7e0fa3f92922b9a650a62a34b5d",
+          "use": "copy",
+          "destination": "skills/ui-design/references/collections/meng/3d-01.md"
+        },
+        {
+          "path": "references/collections/meng/codex-01.md",
+          "blob": "2c8ad6d44e09c854a308b13ad6e4275a40dcfa29",
+          "use": "copy",
+          "destination": "skills/ui-design/references/collections/meng/codex-01.md"
+        },
+        {
+          "path": "references/collections/meng/game-combat-01.md",
+          "blob": "2c0fafd7b07c5caa93289c39bd33b5c9feb314d8",
+          "use": "copy",
+          "destination": "skills/ui-design/references/collections/meng/game-combat-01.md"
+        },
+        {
+          "path": "references/collections/meng/game-development-01.md",
+          "blob": "811b382d99703edcc436c595722fd2268ef98d50",
+          "use": "copy",
+          "destination": "skills/ui-design/references/collections/meng/game-development-01.md"
+        },
+        {
+          "path": "references/collections/meng/illustration-01.md",
+          "blob": "5307c417c670fed00f9d6edfa4e58670c04db725",
+          "use": "copy",
+          "destination": "skills/ui-design/references/collections/meng/illustration-01.md"
+        },
+        {
+          "path": "references/collections/meng/index.tsv",
+          "blob": "22e54c0a9c753c35d6d04ca1c9927c9bf03b7066",
+          "use": "copy",
+          "destination": "skills/ui-design/references/collections/meng/index.tsv"
+        },
+        {
+          "path": "references/collections/meng/media-01.md",
+          "blob": "bf65950c51417433742770fa109d12911a9f9903",
+          "use": "copy",
+          "destination": "skills/ui-design/references/collections/meng/media-01.md"
+        },
+        {
+          "path": "references/collections/meng/procedural-film-01.md",
+          "blob": "fa80c74c2e3755c3c455bbb06f0547c899731d38",
+          "use": "copy",
+          "destination": "skills/ui-design/references/collections/meng/procedural-film-01.md"
+        },
+        {
+          "path": "references/collections/meng/ui-01.md",
+          "blob": "e9a56cf42103afdc519603e6d32475f39558faf0",
+          "use": "copy",
+          "destination": "skills/ui-design/references/collections/meng/ui-01.md"
+        },
+        {
+          "path": "references/collections/meng/video-editing-01.md",
+          "blob": "4f847238ba1adb8028cd1a6bced42d016810cfcf",
+          "use": "copy",
+          "destination": "skills/ui-design/references/collections/meng/video-editing-01.md"
+        },
+        {
+          "path": "references/collections/meng/web-design-01.md",
+          "blob": "f22ddcd374fe303939d4a71d391553d5eeea0a86",
+          "use": "adapt",
+          "destination": "skills/ui-design/references/collections/meng/web-design-01.md"
+        },
+        {
+          "path": "references/collections/meng/workflow-01.md",
+          "blob": "11804b98701ab61cfbb751870f5b5df394060e54",
+          "use": "copy",
+          "destination": "skills/ui-design/references/collections/meng/workflow-01.md"
+        },
+        {
+          "path": "references/collections/style/index.tsv",
+          "blob": "f08869c0ab1fada8687fd7ac995cec7c5ee44830",
+          "use": "copy",
+          "destination": "skills/ui-design/references/collections/style/index.tsv"
+        },
+        {
+          "path": "references/collections/style/languages-01.md",
+          "blob": "71f33652695f7d121d514bb4693824c186b60aa7",
+          "use": "copy",
+          "destination": "skills/ui-design/references/collections/style/languages-01.md"
+        },
+        {
+          "path": "references/collections/uizze/index.tsv",
+          "blob": "76652a0a8ee01214aaa5b0209e34e9d80f90859e",
+          "use": "copy",
+          "destination": "skills/ui-design/references/collections/uizze/index.tsv"
+        },
+        {
+          "path": "references/collections/uizze/methods.md",
+          "blob": "b01d928fcfe2d552092c645987ae27fd2aa2a2fa",
+          "use": "copy",
+          "destination": "skills/ui-design/references/collections/uizze/methods.md"
+        },
+        {
+          "path": "references/comparisons.md",
+          "blob": "c2383117f2b3dcc7b48fb756463abd1a68265728",
+          "use": "copy",
+          "destination": "skills/ui-design/references/comparisons.md"
+        },
+        {
+          "path": "references/craft.md",
+          "blob": "5c91784614afdec7f2b6091d21535514d403d7de",
+          "use": "copy",
+          "destination": "skills/ui-design/references/craft.md"
+        },
+        {
+          "path": "references/directions.md",
+          "blob": "80db4920e2f9d302957e807e0adcda0d5ec06fd6",
+          "use": "copy",
+          "destination": "skills/ui-design/references/directions.md"
+        },
+        {
+          "path": "references/index.md",
+          "blob": "c40c4117baf94cf8f6a0573408a21a3707fcc66d",
+          "use": "adapt",
+          "destination": "skills/ui-design/references/index.md"
+        },
+        {
+          "path": "references/motion.md",
+          "blob": "4b4cbb90015a9bbfdbb4ca98778644c8d017ef2a",
+          "use": "copy",
+          "destination": "skills/ui-design/references/motion.md"
+        },
+        {
+          "path": "references/playbook-notices.txt",
+          "blob": "8e034ea1e2f2dd611c2186af052f6b0b525c11c7",
+          "use": "copy",
+          "destination": "skills/ui-design/references/playbook-notices.txt"
+        },
+        {
+          "path": "references/playbooks/craft/frontend-design/frontend-design.txt",
+          "blob": "a5333457c414d20d625f307df945842c0952ecc3",
+          "use": "copy",
+          "destination": "skills/ui-design/references/playbooks/craft/frontend-design/frontend-design.txt"
+        },
+        {
+          "path": "references/playbooks/craft/impeccable/android.txt",
+          "blob": "32a5cf7ccfd78afe659f10f80cca6bbb3ef7de69",
+          "use": "copy",
+          "destination": "skills/ui-design/references/playbooks/craft/impeccable/android.txt"
+        },
+        {
+          "path": "references/playbooks/craft/impeccable/craft-floor.txt",
+          "blob": "53e42cc76b6c7d7df7a524f550802296294c669e",
+          "use": "copy",
+          "destination": "skills/ui-design/references/playbooks/craft/impeccable/craft-floor.txt"
+        },
+        {
+          "path": "references/playbooks/craft/impeccable/critique-rubric.txt",
+          "blob": "525c60a3ba8b3edbcbcf1fb0de1104eb8168d2cf",
+          "use": "copy",
+          "destination": "skills/ui-design/references/playbooks/craft/impeccable/critique-rubric.txt"
+        },
+        {
+          "path": "references/playbooks/craft/impeccable/harden.txt",
+          "blob": "894f06127525ae2d802e4d73c345031e6076a68f",
+          "use": "copy",
+          "destination": "skills/ui-design/references/playbooks/craft/impeccable/harden.txt"
+        },
+        {
+          "path": "references/playbooks/craft/impeccable/ios.txt",
+          "blob": "c6244dfe32176e5718d86211b7d1eb5601eb0860",
+          "use": "copy",
+          "destination": "skills/ui-design/references/playbooks/craft/impeccable/ios.txt"
+        },
+        {
+          "path": "references/playbooks/craft/impeccable/shape.txt",
+          "blob": "90a74ae813331cbce8fff6beb498ced77970fadf",
+          "use": "copy",
+          "destination": "skills/ui-design/references/playbooks/craft/impeccable/shape.txt"
+        },
+        {
+          "path": "references/playbooks/craft/instruments/cartography.txt",
+          "blob": "dca56d13d50fdaf6d3614728985c7797c5f99849",
+          "use": "copy",
+          "destination": "skills/ui-design/references/playbooks/craft/instruments/cartography.txt"
+        },
+        {
+          "path": "references/playbooks/craft/instruments/direct-manipulation.txt",
+          "blob": "55906541cbd7fb02afa3606462b6a86c66b5a353",
+          "use": "copy",
+          "destination": "skills/ui-design/references/playbooks/craft/instruments/direct-manipulation.txt"
+        },
+        {
+          "path": "references/playbooks/craft/instruments/gesture-drag-chapter.txt",
+          "blob": "5c61d912ece7be3e9ecee635a9dcaa5dc7c25198",
+          "use": "copy",
+          "destination": "skills/ui-design/references/playbooks/craft/instruments/gesture-drag-chapter.txt"
+        },
+        {
+          "path": "references/playbooks/craft/instruments/product-viewer.txt",
+          "blob": "537257d32f0fb13ae55e17f264d72d0e1b8d7c43",
+          "use": "copy",
+          "destination": "skills/ui-design/references/playbooks/craft/instruments/product-viewer.txt"
+        },
+        {
+          "path": "references/playbooks/craft/interface-craft/better-accessibility.txt",
+          "blob": "e882d3cb0aee1ed4beb2f8f85a03b8ed79aedd9b",
+          "use": "copy",
+          "destination": "skills/ui-design/references/playbooks/craft/interface-craft/better-accessibility.txt"
+        },
+        {
+          "path": "references/playbooks/craft/interface-craft/better-typography.txt",
+          "blob": "0939acbcb1bac9b3e2b6fedb708a848758b5aeaa",
+          "use": "copy",
+          "destination": "skills/ui-design/references/playbooks/craft/interface-craft/better-typography.txt"
+        },
+        {
+          "path": "references/playbooks/craft/interface-craft/better-writing.txt",
+          "blob": "f52f9afef8d6a001beb9bccf26e921aeb4873587",
+          "use": "copy",
+          "destination": "skills/ui-design/references/playbooks/craft/interface-craft/better-writing.txt"
+        },
+        {
+          "path": "references/playbooks/craft/interface-craft/state-machine.txt",
+          "blob": "22ebdfd7168be129464b99d4e4dfba88211fdfba",
+          "use": "copy",
+          "destination": "skills/ui-design/references/playbooks/craft/interface-craft/state-machine.txt"
+        },
+        {
+          "path": "references/playbooks/craft/interface-craft/variant.txt",
+          "blob": "1441f2af12b7cafaf13953e57e74cf56af4eabeb",
+          "use": "copy",
+          "destination": "skills/ui-design/references/playbooks/craft/interface-craft/variant.txt"
+        },
+        {
+          "path": "references/playbooks/craft/motion/animate.txt",
+          "blob": "69338805e0ea1c77d6f4c1987d516f46b1657819",
+          "use": "copy",
+          "destination": "skills/ui-design/references/playbooks/craft/motion/animate.txt"
+        },
+        {
+          "path": "references/playbooks/craft/motion/break-ui.txt",
+          "blob": "52be42ffb02f252e889b8ac3a45b97d9f7a0c36c",
+          "use": "copy",
+          "destination": "skills/ui-design/references/playbooks/craft/motion/break-ui.txt"
+        },
+        {
+          "path": "references/playbooks/craft/motion/gestures.txt",
+          "blob": "94c0e891ff6dc4479eca3c5582b34b6d591d76dd",
+          "use": "copy",
+          "destination": "skills/ui-design/references/playbooks/craft/motion/gestures.txt"
+        },
+        {
+          "path": "references/playbooks/craft/motion/review-animations.txt",
+          "blob": "70bb73c016d0dafc28c03272a205cd97ece9f06d",
+          "use": "copy",
+          "destination": "skills/ui-design/references/playbooks/craft/motion/review-animations.txt"
+        },
+        {
+          "path": "references/playbooks/craft/optics/make-interfaces-feel-better.txt",
+          "blob": "e47b87b369396655fa6bea7240c17f108ea494d5",
+          "use": "copy",
+          "destination": "skills/ui-design/references/playbooks/craft/optics/make-interfaces-feel-better.txt"
+        },
+        {
+          "path": "references/playbooks/craft/product/interface-design.txt",
+          "blob": "92e1df4eb5ca30923149c60f142db7ebeaaad334",
+          "use": "copy",
+          "destination": "skills/ui-design/references/playbooks/craft/product/interface-design.txt"
+        },
+        {
+          "path": "references/playbooks/craft/studio/art-direction.txt",
+          "blob": "6d73753a4801f7b5739daff429b137d55efed388",
+          "use": "copy",
+          "destination": "skills/ui-design/references/playbooks/craft/studio/art-direction.txt"
+        },
+        {
+          "path": "references/playbooks/craft/studio/creative-direction.txt",
+          "blob": "6095846bcba06bb1c591786748d40504d25d7d6c",
+          "use": "copy",
+          "destination": "skills/ui-design/references/playbooks/craft/studio/creative-direction.txt"
+        },
+        {
+          "path": "references/playbooks/craft/studio/gsap-timeline.txt",
+          "blob": "1fed372b0e5276b2a207d80bc23f81180a0dff55",
+          "use": "copy",
+          "destination": "skills/ui-design/references/playbooks/craft/studio/gsap-timeline.txt"
+        },
+        {
+          "path": "references/playbooks/craft/studio/typography-audit.txt",
+          "blob": "7f58bae454f7c6fbc3a85205fdcabf8771c3cf0e",
+          "use": "copy",
+          "destination": "skills/ui-design/references/playbooks/craft/studio/typography-audit.txt"
+        },
+        {
+          "path": "references/playbooks/craft/taste/taste-skill.txt",
+          "blob": "7dc7a9fed097364515581a28ec45ef955620eede",
+          "use": "copy",
+          "destination": "skills/ui-design/references/playbooks/craft/taste/taste-skill.txt"
+        },
+        {
+          "path": "references/playbooks/craft/workshop/chapters/direction.txt",
+          "blob": "b7fc330d79b93fb35e63979da14438057b63da3e",
+          "use": "copy",
+          "destination": "skills/ui-design/references/playbooks/craft/workshop/chapters/direction.txt"
+        },
+        {
+          "path": "references/playbooks/craft/workshop/chapters/glass.txt",
+          "blob": "2abbd0d6e2e67c304fb87c4527b0e3ad89077d17",
+          "use": "copy",
+          "destination": "skills/ui-design/references/playbooks/craft/workshop/chapters/glass.txt"
+        },
+        {
+          "path": "references/playbooks/craft/workshop/chapters/imagery.txt",
+          "blob": "17a0ece00d175dbda53be29d148b5cac8b9c0e13",
+          "use": "copy",
+          "destination": "skills/ui-design/references/playbooks/craft/workshop/chapters/imagery.txt"
+        },
+        {
+          "path": "references/playbooks/craft/workshop/chapters/patterns.txt",
+          "blob": "6509efa4b110b05d755948672faf36278a89bd68",
+          "use": "copy",
+          "destination": "skills/ui-design/references/playbooks/craft/workshop/chapters/patterns.txt"
+        },
+        {
+          "path": "references/playbooks/craft/workshop/chapters/recipes.txt",
+          "blob": "28a2b2848627f0fbe3b3824188edbe633a84d450",
+          "use": "copy",
+          "destination": "skills/ui-design/references/playbooks/craft/workshop/chapters/recipes.txt"
+        },
+        {
+          "path": "references/playbooks/craft/workshop/chapters/troubleshooting.txt",
+          "blob": "2d6a46ebc2f26261e6771bcc5aeef0494960d297",
+          "use": "copy",
+          "destination": "skills/ui-design/references/playbooks/craft/workshop/chapters/troubleshooting.txt"
+        },
+        {
+          "path": "references/playbooks/craft/workshop/color-roles.txt",
+          "blob": "dc45f88c5f81c61355a915c6ea1391b1a36c9ba8",
+          "use": "copy",
+          "destination": "skills/ui-design/references/playbooks/craft/workshop/color-roles.txt"
+        },
+        {
+          "path": "references/playbooks/craft/workshop/composition.txt",
+          "blob": "d27771723e827baa5e2b34d01492783a42df9174",
+          "use": "copy",
+          "destination": "skills/ui-design/references/playbooks/craft/workshop/composition.txt"
+        },
+        {
+          "path": "references/playbooks/craft/workshop/icon-family.txt",
+          "blob": "dd466b96052c0e47d21401de96f41c571d3d88e1",
+          "use": "copy",
+          "destination": "skills/ui-design/references/playbooks/craft/workshop/icon-family.txt"
+        },
+        {
+          "path": "references/playbooks/craft/workshop/material-light.txt",
+          "blob": "550a83cd4febc2ee458962deb0da4d67da3b9d13",
+          "use": "copy",
+          "destination": "skills/ui-design/references/playbooks/craft/workshop/material-light.txt"
+        },
+        {
+          "path": "references/playbooks/craft/workshop/native-glass.txt",
+          "blob": "c06e23f87a5b58ae55d9a655e7706868e5f340bf",
+          "use": "copy",
+          "destination": "skills/ui-design/references/playbooks/craft/workshop/native-glass.txt"
+        },
+        {
+          "path": "references/playbooks/craft/workshop/picture-making.txt",
+          "blob": "9f63fee82de84cd4230e1d0e322247b61eb4c94c",
+          "use": "copy",
+          "destination": "skills/ui-design/references/playbooks/craft/workshop/picture-making.txt"
+        },
+        {
+          "path": "references/playbooks/craft/workshop/procedural-art.txt",
+          "blob": "634f6fa42e4e697fa6afd293acd7fb8246574876",
+          "use": "copy",
+          "destination": "skills/ui-design/references/playbooks/craft/workshop/procedural-art.txt"
+        },
+        {
+          "path": "references/playbooks/craft/workshop/shared-element.txt",
+          "blob": "665db73fe55b2504d1123857f14606472cdefd0a",
+          "use": "copy",
+          "destination": "skills/ui-design/references/playbooks/craft/workshop/shared-element.txt"
+        },
+        {
+          "path": "references/playbooks/meng/ui/refract-liquid-glass.txt",
+          "blob": "8667b57325039012caefb6ed0575a9643441b467",
+          "use": "copy",
+          "destination": "skills/ui-design/references/playbooks/meng/ui/refract-liquid-glass.txt"
+        },
+        {
+          "path": "references/playbooks/meng/web-design/book-serif-index.txt",
+          "blob": "48dfcfeb20e99051f326ec696c40365484a1142e",
+          "use": "copy",
+          "destination": "skills/ui-design/references/playbooks/meng/web-design/book-serif-index.txt"
+        },
+        {
+          "path": "references/playbooks/meng/web-design/skeuomorphic-ui.txt",
+          "blob": "c13194f30f4503b332124a532b03849e45fdd4d9",
+          "use": "copy",
+          "destination": "skills/ui-design/references/playbooks/meng/web-design/skeuomorphic-ui.txt"
+        },
+        {
+          "path": "references/product.md",
+          "blob": "9cefe4f4c2b18b3185afc8c40d39da58f78620cc",
+          "use": "copy",
+          "destination": "skills/ui-design/references/product.md"
+        },
+        {
+          "path": "references/sources.md",
+          "blob": "1094ace42986da0018b11aa988d0b6771a72688b",
+          "use": "copy",
+          "destination": "skills/ui-design/references/sources.md"
+        },
+        {
+          "path": "references/uizze.md",
+          "blob": "880835f22dd60dd4b182730176b6bcb23e768463",
+          "use": "copy",
+          "destination": "skills/ui-design/references/uizze.md"
+        },
+        {
+          "path": "references/verification.md",
+          "blob": "2b806f9d78269014adc0d359571e653f29d5816a",
+          "use": "copy",
+          "destination": "skills/ui-design/references/verification.md"
+        },
+        {
+          "path": "references/visual-language-research.md",
+          "blob": "8be2ae1c6eefeec8e8775e7f8b9020b5081d0d54",
+          "use": "copy",
+          "destination": "skills/ui-design/references/visual-language-research.md"
+        },
+        {
+          "path": "references/visual-language.md",
+          "blob": "3da415a8bb4fcc658d57558a7861d4c01efe7735",
+          "use": "copy",
+          "destination": "skills/ui-design/references/visual-language.md"
+        },
+        {
+          "path": "references/workshop-notices.txt",
+          "blob": "005da248bdefd1a952cdb4b152458a389fa314e4",
+          "use": "copy",
+          "destination": "skills/ui-design/references/workshop-notices.txt"
+        },
+        {
+          "path": "references/workshop.md",
+          "blob": "ee56c21cba1057b9193648462b02dc67fbc276ad",
+          "use": "copy",
+          "destination": "skills/ui-design/references/workshop.md"
+        },
+        {
+          "path": "scripts/apply.py",
+          "blob": "38c97d00197cfdfb9aba1195df0d35645a7281a7",
+          "use": "copy",
+          "destination": "skills/ui-design/scripts/apply.py"
+        },
+        {
+          "path": "scripts/catalog.py",
+          "blob": "83a4b50cbc929e42a6f92c9e7b4c4498d44f9dc6",
+          "use": "copy",
+          "destination": "skills/ui-design/scripts/catalog.py"
+        },
+        {
+          "path": "scripts/contact_sheet.py",
+          "blob": "90ac6aeed64fabef94cd07df7dfc050004cffa15",
+          "use": "copy",
+          "destination": "skills/ui-design/scripts/contact_sheet.py"
+        },
+        {
+          "path": "scripts/state_strip.py",
+          "blob": "15d10765e8cc575f66af008fc7bb8628028f7a4c",
+          "use": "copy",
+          "destination": "skills/ui-design/scripts/state_strip.py"
+        },
+        {
+          "path": "SKILL.md",
+          "blob": "b9854918d3fa3fd8a59587ec7cd71909af9cb08b",
+          "use": "adapt",
+          "destination": "skills/ui-design/SKILL.md"
+        }
+      ]
+    },
+    {
+      "id": "local-video-generator-2026-12-15",
+      "source": "Maintainer-supplied personal video-generator skill",
+      "revision": "Local snapshot identified by item blobs",
+      "retrieved_on": "2026-12-15",
+      "license": "The maintainer authorized adapting this personal workflow and its two examples and pushing them to the public repository. No broader license asserted.",
+      "decision": "accept",
+      "reason": "Preserve the production skill and source materials alongside the complete vocabulary and direct reading path.",
+      "evidence": "evals/results/creative-catalogs.md",
+      "items": [
+        {
+          "path": "references/components.md",
+          "blob": "744f89a4a740a173fee6dabe2a4fc7dc56a362bc",
+          "use": "adapt",
+          "destination": "skills/video-generator/references/components.md"
+        },
+        {
+          "path": "references/composition-patterns.md",
+          "blob": "9a7e2f817c45e942785fba45f723cc6ebe045ead",
+          "use": "adapt",
+          "destination": "skills/video-generator/references/composition-patterns.md"
+        },
+        {
+          "path": "SKILL.md",
+          "blob": "951d2bf40f3d71322101d1b9626242d6b6aeb7c4",
+          "use": "adapt",
+          "destination": "skills/video-generator/SKILL.md"
+        }
+      ]
+    },
+    {
+      "id": "creative-vocabulary-wai-2026-12-15",
+      "source": "https://www.w3.org/WAI/WCAG22/Understanding/",
+      "retrieved_on": "2026-12-15",
+      "license": "unknown",
+      "decision": "accept",
+      "reason": "Check domain terminology against the original guidance and link it alongside independent application examples. No source text reproduced.",
+      "evidence": "evals/results/creative-catalogs.md",
+      "items": [
+        {
+          "path": "dragging-movements.html",
+          "use": "reference",
+          "destination": "skills/ui-design/references/methods/controls.md"
+        },
+        {
+          "path": "target-size-minimum.html",
+          "use": "reference",
+          "destination": "skills/ui-design/references/methods/controls.md"
+        },
+        {
+          "path": "status-messages.html",
+          "use": "reference",
+          "destination": "skills/ui-design/references/methods/feedback.md"
+        }
+      ]
+    },
+    {
+      "id": "creative-vocabulary-columbia-2026-12-15",
+      "source": "https://filmglossary.ccnmtl.columbia.edu/term/",
+      "retrieved_on": "2026-12-15",
+      "license": "unknown",
+      "decision": "accept",
+      "reason": "Check domain terminology against the original guidance and link it alongside independent application examples. No source text reproduced.",
+      "evidence": "evals/results/creative-catalogs.md",
+      "items": [
+        {
+          "path": "eye-line-match/",
+          "use": "reference",
+          "destination": "skills/video-generator/references/methods/staging.md"
+        },
+        {
+          "path": "dolly-dolly-shot/",
+          "use": "reference",
+          "destination": "skills/video-generator/references/methods/camera.md"
+        },
+        {
+          "path": "tracking-trucking-shot/",
+          "use": "reference",
+          "destination": "skills/video-generator/references/methods/camera.md"
+        }
+      ]
+    },
+    {
+      "id": "creative-vocabulary-adobe-2026-12-15",
+      "source": "https://helpx.adobe.com/ca/premiere/desktop/edit-projects/trim-clips/",
+      "retrieved_on": "2026-12-15",
+      "license": "unknown",
+      "decision": "accept",
+      "reason": "Check domain terminology against the original guidance and link it alongside independent application examples. No source text reproduced.",
+      "evidence": "evals/results/creative-catalogs.md",
+      "items": [
+        {
+          "path": "perform-j-cuts-and-l-cuts.html",
+          "use": "reference",
+          "destination": "skills/video-generator/references/methods/editing.md"
+        }
+      ]
+    },
+    {
+      "id": "creative-vocabulary-remotion-2026-12-15",
+      "source": "https://www.remotion.dev/docs/",
+      "retrieved_on": "2026-12-15",
+      "license": "unknown",
+      "decision": "accept",
+      "reason": "Check domain terminology against the original guidance and link it alongside independent application examples. No source text reproduced.",
+      "evidence": "evals/results/creative-catalogs.md",
+      "items": [
+        {
+          "path": "animating-properties",
+          "use": "reference",
+          "destination": "skills/video-generator/references/methods/render.md"
+        },
+        {
+          "path": "troubleshooting/css-animations",
+          "use": "reference",
+          "destination": "skills/video-generator/references/methods/render.md"
+        }
+      ]
+    },
+    {
+      "id": "ui-design-meng-summaries-2026-12-16",
+      "supersedes": "local-ui-design-2026-12-15",
+      "source": "Maintainer-supplied local UI Design plugin, skills/ui-design",
+      "revision": "1.13.0",
+      "retrieved_on": "2026-12-15",
+      "license": "Redistribution of the UI Design integration is authorized. Third-party terms and notices are retained in skills/ui-design/references/sources.md and adjacent notices.",
+      "decision": "accept",
+      "reason": "The original import preserved 288 generic scope notes. Adapt the eleven Meng volumes and their search index to describe the cited material while retaining the original identifiers, tags, source links and line ranges.",
+      "evidence": "evals/results/creative-catalogs.md",
+      "items": [
+        {"path": "agents/openai.yaml", "blob": "1bde111b95dc37d556344a39924a2c4f9f11fb77", "use": "copy", "destination": "skills/ui-design/agents/openai.yaml"},
+        {"path": "assets/departure-studies.html", "blob": "8bf43eb9f1066f5326b18c2e7a6a87df383fa4b7", "use": "copy", "destination": "skills/ui-design/assets/departure-studies.html"},
+        {"path": "assets/DESIGN-template.md", "blob": "8b69adc8a8e195fea98fef2b7ceb0989e71b8679", "use": "copy", "destination": "skills/ui-design/assets/DESIGN-template.md"},
+        {"path": "assets/icon.svg", "blob": "2468028d1ed0fc8009b1fc45e7bb027adaf0d079", "use": "copy", "destination": "skills/ui-design/assets/icon.svg"},
+        {"path": "assets/interface-studies.html", "blob": "b246e8d5eb34c03f6b7861f1ed6c53cf319a6a14", "use": "copy", "destination": "skills/ui-design/assets/interface-studies.html"},
+        {"path": "references/application.md", "blob": "05d991778094ec45e2efa4c7f6f3b28b4e1ab697", "use": "copy", "destination": "skills/ui-design/references/application.md"},
+        {"path": "references/art-direction.md", "blob": "c192cb659054b4263cab6796723fa75ae15d0cb1", "use": "copy", "destination": "skills/ui-design/references/art-direction.md"},
+        {"path": "references/collections/brand/index.tsv", "blob": "b857f431d74fe7cb63b9961147d869d119221eb5", "use": "copy", "destination": "skills/ui-design/references/collections/brand/index.tsv"},
+        {"path": "references/collections/brand/systems-01.md", "blob": "6ea51bed2d134d31cf2223128bdd91bd721459bb", "use": "copy", "destination": "skills/ui-design/references/collections/brand/systems-01.md"},
+        {"path": "references/collections/brand/systems-02.md", "blob": "e9f567f53cb09ace027a3e20688429716f961a8d", "use": "copy", "destination": "skills/ui-design/references/collections/brand/systems-02.md"},
+        {"path": "references/collections/brand/systems-03.md", "blob": "887e4c2b7503423156545a4890a0725a2af2bc35", "use": "copy", "destination": "skills/ui-design/references/collections/brand/systems-03.md"},
+        {"path": "references/collections/craft/frontend-design-01.md", "blob": "f9ac3d8da5ed289a3d3c58ed5b1ffdf9d1f8ca65", "use": "copy", "destination": "skills/ui-design/references/collections/craft/frontend-design-01.md"},
+        {"path": "references/collections/craft/impeccable-01.md", "blob": "7b3aa95ecca4a2abcfc6aa6a6e15824d0f96f699", "use": "copy", "destination": "skills/ui-design/references/collections/craft/impeccable-01.md"},
+        {"path": "references/collections/craft/index.tsv", "blob": "e7f0c044957772f2685ce053dcd05eff6aee8376", "use": "copy", "destination": "skills/ui-design/references/collections/craft/index.tsv"},
+        {"path": "references/collections/craft/instruments-01.md", "blob": "374bae084d55ee5940a51a00759b7bca81cdb343", "use": "copy", "destination": "skills/ui-design/references/collections/craft/instruments-01.md"},
+        {"path": "references/collections/craft/interface-craft-01.md", "blob": "b153038e16bcb288450afa09e7a0ab7c9a5ce700", "use": "copy", "destination": "skills/ui-design/references/collections/craft/interface-craft-01.md"},
+        {"path": "references/collections/craft/motion-01.md", "blob": "90569f48e0eb5d16ac778a7dc0a278f937a13f99", "use": "copy", "destination": "skills/ui-design/references/collections/craft/motion-01.md"},
+        {"path": "references/collections/craft/optics-01.md", "blob": "cc75710583ceffa4852a12386be52757c097ac74", "use": "copy", "destination": "skills/ui-design/references/collections/craft/optics-01.md"},
+        {"path": "references/collections/craft/product-01.md", "blob": "8cd407e1c42ae82177c205cc0b6e6768c6fb246a", "use": "copy", "destination": "skills/ui-design/references/collections/craft/product-01.md"},
+        {"path": "references/collections/craft/studio-01.md", "blob": "0825cec1e4bb3fa76449ff83ff1c91c05a8ef777", "use": "copy", "destination": "skills/ui-design/references/collections/craft/studio-01.md"},
+        {"path": "references/collections/craft/taste-01.md", "blob": "c1c7818d3ca4f13306d413a1bd895a98962e1f4a", "use": "copy", "destination": "skills/ui-design/references/collections/craft/taste-01.md"},
+        {"path": "references/collections/craft/workshop-01.md", "blob": "cb4dcb13741e3c5ca0b373493ac821a0728b79a7", "use": "copy", "destination": "skills/ui-design/references/collections/craft/workshop-01.md"},
+        {"path": "references/collections/data/charts-01.md", "blob": "c5d1a76cd4d3f596df1e7a1307aade9aa2068543", "use": "copy", "destination": "skills/ui-design/references/collections/data/charts-01.md"},
+        {"path": "references/collections/data/index.tsv", "blob": "7c6e76b187383df2165e5480f7a0883fbf530426", "use": "copy", "destination": "skills/ui-design/references/collections/data/index.tsv"},
+        {"path": "references/collections/data/typography-01.md", "blob": "651628ac4f4a6fa9746f9007e25864282c63763c", "use": "copy", "destination": "skills/ui-design/references/collections/data/typography-01.md"},
+        {"path": "references/collections/data/ux-guidelines-01.md", "blob": "4811736c4096881a6725500b770535a59d1e7ec8", "use": "copy", "destination": "skills/ui-design/references/collections/data/ux-guidelines-01.md"},
+        {"path": "references/collections/meng/3d-01.md", "blob": "7b744b3ea323f7e0fa3f92922b9a650a62a34b5d", "use": "adapt", "destination": "skills/ui-design/references/collections/meng/3d-01.md"},
+        {"path": "references/collections/meng/codex-01.md", "blob": "2c8ad6d44e09c854a308b13ad6e4275a40dcfa29", "use": "adapt", "destination": "skills/ui-design/references/collections/meng/codex-01.md"},
+        {"path": "references/collections/meng/game-combat-01.md", "blob": "2c0fafd7b07c5caa93289c39bd33b5c9feb314d8", "use": "adapt", "destination": "skills/ui-design/references/collections/meng/game-combat-01.md"},
+        {"path": "references/collections/meng/game-development-01.md", "blob": "811b382d99703edcc436c595722fd2268ef98d50", "use": "adapt", "destination": "skills/ui-design/references/collections/meng/game-development-01.md"},
+        {"path": "references/collections/meng/illustration-01.md", "blob": "5307c417c670fed00f9d6edfa4e58670c04db725", "use": "adapt", "destination": "skills/ui-design/references/collections/meng/illustration-01.md"},
+        {"path": "references/collections/meng/index.tsv", "blob": "22e54c0a9c753c35d6d04ca1c9927c9bf03b7066", "use": "adapt", "destination": "skills/ui-design/references/collections/meng/index.tsv"},
+        {"path": "references/collections/meng/media-01.md", "blob": "bf65950c51417433742770fa109d12911a9f9903", "use": "adapt", "destination": "skills/ui-design/references/collections/meng/media-01.md"},
+        {"path": "references/collections/meng/procedural-film-01.md", "blob": "fa80c74c2e3755c3c455bbb06f0547c899731d38", "use": "adapt", "destination": "skills/ui-design/references/collections/meng/procedural-film-01.md"},
+        {"path": "references/collections/meng/ui-01.md", "blob": "e9a56cf42103afdc519603e6d32475f39558faf0", "use": "adapt", "destination": "skills/ui-design/references/collections/meng/ui-01.md"},
+        {"path": "references/collections/meng/video-editing-01.md", "blob": "4f847238ba1adb8028cd1a6bced42d016810cfcf", "use": "adapt", "destination": "skills/ui-design/references/collections/meng/video-editing-01.md"},
+        {"path": "references/collections/meng/web-design-01.md", "blob": "f22ddcd374fe303939d4a71d391553d5eeea0a86", "use": "adapt", "destination": "skills/ui-design/references/collections/meng/web-design-01.md"},
+        {"path": "references/collections/meng/workflow-01.md", "blob": "11804b98701ab61cfbb751870f5b5df394060e54", "use": "adapt", "destination": "skills/ui-design/references/collections/meng/workflow-01.md"},
+        {"path": "references/collections/style/index.tsv", "blob": "f08869c0ab1fada8687fd7ac995cec7c5ee44830", "use": "copy", "destination": "skills/ui-design/references/collections/style/index.tsv"},
+        {"path": "references/collections/style/languages-01.md", "blob": "71f33652695f7d121d514bb4693824c186b60aa7", "use": "copy", "destination": "skills/ui-design/references/collections/style/languages-01.md"},
+        {"path": "references/collections/uizze/index.tsv", "blob": "76652a0a8ee01214aaa5b0209e34e9d80f90859e", "use": "copy", "destination": "skills/ui-design/references/collections/uizze/index.tsv"},
+        {"path": "references/collections/uizze/methods.md", "blob": "b01d928fcfe2d552092c645987ae27fd2aa2a2fa", "use": "copy", "destination": "skills/ui-design/references/collections/uizze/methods.md"},
+        {"path": "references/comparisons.md", "blob": "c2383117f2b3dcc7b48fb756463abd1a68265728", "use": "copy", "destination": "skills/ui-design/references/comparisons.md"},
+        {"path": "references/craft.md", "blob": "5c91784614afdec7f2b6091d21535514d403d7de", "use": "copy", "destination": "skills/ui-design/references/craft.md"},
+        {"path": "references/directions.md", "blob": "80db4920e2f9d302957e807e0adcda0d5ec06fd6", "use": "copy", "destination": "skills/ui-design/references/directions.md"},
+        {"path": "references/index.md", "blob": "c40c4117baf94cf8f6a0573408a21a3707fcc66d", "use": "adapt", "destination": "skills/ui-design/references/index.md"},
+        {"path": "references/motion.md", "blob": "4b4cbb90015a9bbfdbb4ca98778644c8d017ef2a", "use": "copy", "destination": "skills/ui-design/references/motion.md"},
+        {"path": "references/playbook-notices.txt", "blob": "8e034ea1e2f2dd611c2186af052f6b0b525c11c7", "use": "copy", "destination": "skills/ui-design/references/playbook-notices.txt"},
+        {"path": "references/playbooks/craft/frontend-design/frontend-design.txt", "blob": "a5333457c414d20d625f307df945842c0952ecc3", "use": "copy", "destination": "skills/ui-design/references/playbooks/craft/frontend-design/frontend-design.txt"},
+        {"path": "references/playbooks/craft/impeccable/android.txt", "blob": "32a5cf7ccfd78afe659f10f80cca6bbb3ef7de69", "use": "copy", "destination": "skills/ui-design/references/playbooks/craft/impeccable/android.txt"},
+        {"path": "references/playbooks/craft/impeccable/craft-floor.txt", "blob": "53e42cc76b6c7d7df7a524f550802296294c669e", "use": "copy", "destination": "skills/ui-design/references/playbooks/craft/impeccable/craft-floor.txt"},
+        {"path": "references/playbooks/craft/impeccable/critique-rubric.txt", "blob": "525c60a3ba8b3edbcbcf1fb0de1104eb8168d2cf", "use": "copy", "destination": "skills/ui-design/references/playbooks/craft/impeccable/critique-rubric.txt"},
+        {"path": "references/playbooks/craft/impeccable/harden.txt", "blob": "894f06127525ae2d802e4d73c345031e6076a68f", "use": "copy", "destination": "skills/ui-design/references/playbooks/craft/impeccable/harden.txt"},
+        {"path": "references/playbooks/craft/impeccable/ios.txt", "blob": "c6244dfe32176e5718d86211b7d1eb5601eb0860", "use": "copy", "destination": "skills/ui-design/references/playbooks/craft/impeccable/ios.txt"},
+        {"path": "references/playbooks/craft/impeccable/shape.txt", "blob": "90a74ae813331cbce8fff6beb498ced77970fadf", "use": "copy", "destination": "skills/ui-design/references/playbooks/craft/impeccable/shape.txt"},
+        {"path": "references/playbooks/craft/instruments/cartography.txt", "blob": "dca56d13d50fdaf6d3614728985c7797c5f99849", "use": "copy", "destination": "skills/ui-design/references/playbooks/craft/instruments/cartography.txt"},
+        {"path": "references/playbooks/craft/instruments/direct-manipulation.txt", "blob": "55906541cbd7fb02afa3606462b6a86c66b5a353", "use": "copy", "destination": "skills/ui-design/references/playbooks/craft/instruments/direct-manipulation.txt"},
+        {"path": "references/playbooks/craft/instruments/gesture-drag-chapter.txt", "blob": "5c61d912ece7be3e9ecee635a9dcaa5dc7c25198", "use": "copy", "destination": "skills/ui-design/references/playbooks/craft/instruments/gesture-drag-chapter.txt"},
+        {"path": "references/playbooks/craft/instruments/product-viewer.txt", "blob": "537257d32f0fb13ae55e17f264d72d0e1b8d7c43", "use": "copy", "destination": "skills/ui-design/references/playbooks/craft/instruments/product-viewer.txt"},
+        {"path": "references/playbooks/craft/interface-craft/better-accessibility.txt", "blob": "e882d3cb0aee1ed4beb2f8f85a03b8ed79aedd9b", "use": "copy", "destination": "skills/ui-design/references/playbooks/craft/interface-craft/better-accessibility.txt"},
+        {"path": "references/playbooks/craft/interface-craft/better-typography.txt", "blob": "0939acbcb1bac9b3e2b6fedb708a848758b5aeaa", "use": "copy", "destination": "skills/ui-design/references/playbooks/craft/interface-craft/better-typography.txt"},
+        {"path": "references/playbooks/craft/interface-craft/better-writing.txt", "blob": "f52f9afef8d6a001beb9bccf26e921aeb4873587", "use": "copy", "destination": "skills/ui-design/references/playbooks/craft/interface-craft/better-writing.txt"},
+        {"path": "references/playbooks/craft/interface-craft/state-machine.txt", "blob": "22ebdfd7168be129464b99d4e4dfba88211fdfba", "use": "copy", "destination": "skills/ui-design/references/playbooks/craft/interface-craft/state-machine.txt"},
+        {"path": "references/playbooks/craft/interface-craft/variant.txt", "blob": "1441f2af12b7cafaf13953e57e74cf56af4eabeb", "use": "copy", "destination": "skills/ui-design/references/playbooks/craft/interface-craft/variant.txt"},
+        {"path": "references/playbooks/craft/motion/animate.txt", "blob": "69338805e0ea1c77d6f4c1987d516f46b1657819", "use": "copy", "destination": "skills/ui-design/references/playbooks/craft/motion/animate.txt"},
+        {"path": "references/playbooks/craft/motion/break-ui.txt", "blob": "52be42ffb02f252e889b8ac3a45b97d9f7a0c36c", "use": "copy", "destination": "skills/ui-design/references/playbooks/craft/motion/break-ui.txt"},
+        {"path": "references/playbooks/craft/motion/gestures.txt", "blob": "94c0e891ff6dc4479eca3c5582b34b6d591d76dd", "use": "copy", "destination": "skills/ui-design/references/playbooks/craft/motion/gestures.txt"},
+        {"path": "references/playbooks/craft/motion/review-animations.txt", "blob": "70bb73c016d0dafc28c03272a205cd97ece9f06d", "use": "copy", "destination": "skills/ui-design/references/playbooks/craft/motion/review-animations.txt"},
+        {"path": "references/playbooks/craft/optics/make-interfaces-feel-better.txt", "blob": "e47b87b369396655fa6bea7240c17f108ea494d5", "use": "copy", "destination": "skills/ui-design/references/playbooks/craft/optics/make-interfaces-feel-better.txt"},
+        {"path": "references/playbooks/craft/product/interface-design.txt", "blob": "92e1df4eb5ca30923149c60f142db7ebeaaad334", "use": "copy", "destination": "skills/ui-design/references/playbooks/craft/product/interface-design.txt"},
+        {"path": "references/playbooks/craft/studio/art-direction.txt", "blob": "6d73753a4801f7b5739daff429b137d55efed388", "use": "copy", "destination": "skills/ui-design/references/playbooks/craft/studio/art-direction.txt"},
+        {"path": "references/playbooks/craft/studio/creative-direction.txt", "blob": "6095846bcba06bb1c591786748d40504d25d7d6c", "use": "copy", "destination": "skills/ui-design/references/playbooks/craft/studio/creative-direction.txt"},
+        {"path": "references/playbooks/craft/studio/gsap-timeline.txt", "blob": "1fed372b0e5276b2a207d80bc23f81180a0dff55", "use": "copy", "destination": "skills/ui-design/references/playbooks/craft/studio/gsap-timeline.txt"},
+        {"path": "references/playbooks/craft/studio/typography-audit.txt", "blob": "7f58bae454f7c6fbc3a85205fdcabf8771c3cf0e", "use": "copy", "destination": "skills/ui-design/references/playbooks/craft/studio/typography-audit.txt"},
+        {"path": "references/playbooks/craft/taste/taste-skill.txt", "blob": "7dc7a9fed097364515581a28ec45ef955620eede", "use": "copy", "destination": "skills/ui-design/references/playbooks/craft/taste/taste-skill.txt"},
+        {"path": "references/playbooks/craft/workshop/chapters/direction.txt", "blob": "b7fc330d79b93fb35e63979da14438057b63da3e", "use": "copy", "destination": "skills/ui-design/references/playbooks/craft/workshop/chapters/direction.txt"},
+        {"path": "references/playbooks/craft/workshop/chapters/glass.txt", "blob": "2abbd0d6e2e67c304fb87c4527b0e3ad89077d17", "use": "copy", "destination": "skills/ui-design/references/playbooks/craft/workshop/chapters/glass.txt"},
+        {"path": "references/playbooks/craft/workshop/chapters/imagery.txt", "blob": "17a0ece00d175dbda53be29d148b5cac8b9c0e13", "use": "copy", "destination": "skills/ui-design/references/playbooks/craft/workshop/chapters/imagery.txt"},
+        {"path": "references/playbooks/craft/workshop/chapters/patterns.txt", "blob": "6509efa4b110b05d755948672faf36278a89bd68", "use": "copy", "destination": "skills/ui-design/references/playbooks/craft/workshop/chapters/patterns.txt"},
+        {"path": "references/playbooks/craft/workshop/chapters/recipes.txt", "blob": "28a2b2848627f0fbe3b3824188edbe633a84d450", "use": "copy", "destination": "skills/ui-design/references/playbooks/craft/workshop/chapters/recipes.txt"},
+        {"path": "references/playbooks/craft/workshop/chapters/troubleshooting.txt", "blob": "2d6a46ebc2f26261e6771bcc5aeef0494960d297", "use": "copy", "destination": "skills/ui-design/references/playbooks/craft/workshop/chapters/troubleshooting.txt"},
+        {"path": "references/playbooks/craft/workshop/color-roles.txt", "blob": "dc45f88c5f81c61355a915c6ea1391b1a36c9ba8", "use": "copy", "destination": "skills/ui-design/references/playbooks/craft/workshop/color-roles.txt"},
+        {"path": "references/playbooks/craft/workshop/composition.txt", "blob": "d27771723e827baa5e2b34d01492783a42df9174", "use": "copy", "destination": "skills/ui-design/references/playbooks/craft/workshop/composition.txt"},
+        {"path": "references/playbooks/craft/workshop/icon-family.txt", "blob": "dd466b96052c0e47d21401de96f41c571d3d88e1", "use": "copy", "destination": "skills/ui-design/references/playbooks/craft/workshop/icon-family.txt"},
+        {"path": "references/playbooks/craft/workshop/material-light.txt", "blob": "550a83cd4febc2ee458962deb0da4d67da3b9d13", "use": "copy", "destination": "skills/ui-design/references/playbooks/craft/workshop/material-light.txt"},
+        {"path": "references/playbooks/craft/workshop/native-glass.txt", "blob": "c06e23f87a5b58ae55d9a655e7706868e5f340bf", "use": "copy", "destination": "skills/ui-design/references/playbooks/craft/workshop/native-glass.txt"},
+        {"path": "references/playbooks/craft/workshop/picture-making.txt", "blob": "9f63fee82de84cd4230e1d0e322247b61eb4c94c", "use": "copy", "destination": "skills/ui-design/references/playbooks/craft/workshop/picture-making.txt"},
+        {"path": "references/playbooks/craft/workshop/procedural-art.txt", "blob": "634f6fa42e4e697fa6afd293acd7fb8246574876", "use": "copy", "destination": "skills/ui-design/references/playbooks/craft/workshop/procedural-art.txt"},
+        {"path": "references/playbooks/craft/workshop/shared-element.txt", "blob": "665db73fe55b2504d1123857f14606472cdefd0a", "use": "copy", "destination": "skills/ui-design/references/playbooks/craft/workshop/shared-element.txt"},
+        {"path": "references/playbooks/meng/ui/refract-liquid-glass.txt", "blob": "8667b57325039012caefb6ed0575a9643441b467", "use": "copy", "destination": "skills/ui-design/references/playbooks/meng/ui/refract-liquid-glass.txt"},
+        {"path": "references/playbooks/meng/web-design/book-serif-index.txt", "blob": "48dfcfeb20e99051f326ec696c40365484a1142e", "use": "copy", "destination": "skills/ui-design/references/playbooks/meng/web-design/book-serif-index.txt"},
+        {"path": "references/playbooks/meng/web-design/skeuomorphic-ui.txt", "blob": "c13194f30f4503b332124a532b03849e45fdd4d9", "use": "copy", "destination": "skills/ui-design/references/playbooks/meng/web-design/skeuomorphic-ui.txt"},
+        {"path": "references/product.md", "blob": "9cefe4f4c2b18b3185afc8c40d39da58f78620cc", "use": "copy", "destination": "skills/ui-design/references/product.md"},
+        {"path": "references/sources.md", "blob": "1094ace42986da0018b11aa988d0b6771a72688b", "use": "copy", "destination": "skills/ui-design/references/sources.md"},
+        {"path": "references/uizze.md", "blob": "880835f22dd60dd4b182730176b6bcb23e768463", "use": "copy", "destination": "skills/ui-design/references/uizze.md"},
+        {"path": "references/verification.md", "blob": "2b806f9d78269014adc0d359571e653f29d5816a", "use": "copy", "destination": "skills/ui-design/references/verification.md"},
+        {"path": "references/visual-language-research.md", "blob": "8be2ae1c6eefeec8e8775e7f8b9020b5081d0d54", "use": "copy", "destination": "skills/ui-design/references/visual-language-research.md"},
+        {"path": "references/visual-language.md", "blob": "3da415a8bb4fcc658d57558a7861d4c01efe7735", "use": "copy", "destination": "skills/ui-design/references/visual-language.md"},
+        {"path": "references/workshop-notices.txt", "blob": "005da248bdefd1a952cdb4b152458a389fa314e4", "use": "copy", "destination": "skills/ui-design/references/workshop-notices.txt"},
+        {"path": "references/workshop.md", "blob": "ee56c21cba1057b9193648462b02dc67fbc276ad", "use": "copy", "destination": "skills/ui-design/references/workshop.md"},
+        {"path": "scripts/apply.py", "blob": "38c97d00197cfdfb9aba1195df0d35645a7281a7", "use": "copy", "destination": "skills/ui-design/scripts/apply.py"},
+        {"path": "scripts/catalog.py", "blob": "83a4b50cbc929e42a6f92c9e7b4c4498d44f9dc6", "use": "copy", "destination": "skills/ui-design/scripts/catalog.py"},
+        {"path": "scripts/contact_sheet.py", "blob": "90ac6aeed64fabef94cd07df7dfc050004cffa15", "use": "copy", "destination": "skills/ui-design/scripts/contact_sheet.py"},
+        {"path": "scripts/state_strip.py", "blob": "15d10765e8cc575f66af008fc7bb8628028f7a4c", "use": "copy", "destination": "skills/ui-design/scripts/state_strip.py"},
+        {"path": "SKILL.md", "blob": "b9854918d3fa3fd8a59587ec7cd71909af9cb08b", "use": "adapt", "destination": "skills/ui-design/SKILL.md"}
+      ]
+    },
+    {
+      "id": "meng-design-cards-2026-12-16",
+      "source": "https://github.com/MengTo/Skills",
+      "revision": "13697709d1990dc8f2fee9d743fb3faf70b2beea",
+      "retrieved_on": "2026-12-16",
+      "license": "MIT, Copyright (c) 2026 Meng To. Notice retained in skills/ui-design/references/sources.md.",
+      "decision": "accept",
+      "reason": "Use the pinned documents to write original summaries for 288 cards. Distinguish techniques, prompts, articles and reading lists. Each evidence_line points to a passage in the corresponding source file.",
+      "evidence": "evals/results/creative-catalogs.md",
+      "items": [
+        {"path": "agent-skills/3d/3d-cloth-material/SKILL.md", "blob": "99f5f0fde214812e597b56671b529e7868d5e5ac", "use": "reference", "destination": "skills/ui-design/references/collections/meng/3d-01.md", "evidence_line": 8},
+        {"path": "agent-skills/3d/3d-construction-sequence/SKILL.md", "blob": "94e9616c387628f3d946794a2e7382eb046f0490", "use": "reference", "destination": "skills/ui-design/references/collections/meng/3d-01.md", "evidence_line": 12},
+        {"path": "agent-skills/3d/3d-falling-leaves/SKILL.md", "blob": "db90d0355b97254de7997fd295dd0f05ba62508b", "use": "reference", "destination": "skills/ui-design/references/collections/meng/3d-01.md", "evidence_line": 22},
+        {"path": "agent-skills/3d/3d-feature-objects/SKILL.md", "blob": "2a85917dca1b531edb3daa270f9fa07febeb1e4d", "use": "reference", "destination": "skills/ui-design/references/collections/meng/3d-01.md", "evidence_line": 19},
+        {"path": "agent-skills/3d/3d-four-seasons/SKILL.md", "blob": "23f00630a55a6589e911426d2fa250070ff1f2dd", "use": "reference", "destination": "skills/ui-design/references/collections/meng/3d-01.md", "evidence_line": 46},
+        {"path": "agent-skills/3d/3d-harbour-water/SKILL.md", "blob": "4dca0766c1eb129b7df438a444e04c777e382320", "use": "reference", "destination": "skills/ui-design/references/collections/meng/3d-01.md", "evidence_line": 38},
+        {"path": "agent-skills/3d/3d-high-poly-models/SKILL.md", "blob": "fe827ab0fb1ad78f5cfc86d57015212f0bc4145d", "use": "reference", "destination": "skills/ui-design/references/collections/meng/3d-01.md", "evidence_line": 26},
+        {"path": "agent-skills/3d/3d-high-resolution-textures/SKILL.md", "blob": "fb1830c755d4a46e40067f815f4ff67284498a86", "use": "reference", "destination": "skills/ui-design/references/collections/meng/3d-01.md", "evidence_line": 12},
+        {"path": "agent-skills/3d/3d-kasumidera-ultra-realism/SKILL.md", "blob": "96db7b8360e62bf256adc99fe0fb8e2be1ce3439", "use": "reference", "destination": "skills/ui-design/references/collections/meng/3d-01.md", "evidence_line": 16},
+        {"path": "agent-skills/3d/3d-metal-material/SKILL.md", "blob": "83ee5d94164b8ef13910195405890005e6036de9", "use": "reference", "destination": "skills/ui-design/references/collections/meng/3d-01.md", "evidence_line": 8},
+        {"path": "agent-skills/3d/3d-modular-buildings/SKILL.md", "blob": "0c2688447c4fac2a35fa60a03f85068c53ee277a", "use": "reference", "destination": "skills/ui-design/references/collections/meng/3d-01.md", "evidence_line": 26},
+        {"path": "agent-skills/3d/3d-orbit-inspect-demo/SKILL.md", "blob": "e56030894f5a7ec438a89675610b6b22e162847d", "use": "reference", "destination": "skills/ui-design/references/collections/meng/3d-01.md", "evidence_line": 10},
+        {"path": "agent-skills/3d/3d-paper-material/SKILL.md", "blob": "a70f649db07daa376364eb273c184b343539667b", "use": "reference", "destination": "skills/ui-design/references/collections/meng/3d-01.md", "evidence_line": 45},
+        {"path": "agent-skills/3d/3d-retina-resolution/SKILL.md", "blob": "6628c0076aa623be6bb574be4634d7e13ea1a4df", "use": "reference", "destination": "skills/ui-design/references/collections/meng/3d-01.md", "evidence_line": 8},
+        {"path": "agent-skills/3d/3d-sky-background/SKILL.md", "blob": "d36fb3d21af5f09ee4f8a8ef9892355eda99f45a", "use": "reference", "destination": "skills/ui-design/references/collections/meng/3d-01.md", "evidence_line": 25},
+        {"path": "agent-skills/3d/3d-sky-rays/SKILL.md", "blob": "ff55d90a82645808eb97280495c348777da75f1b", "use": "reference", "destination": "skills/ui-design/references/collections/meng/3d-01.md", "evidence_line": 18},
+        {"path": "agent-skills/3d/3d-survey-scan/SKILL.md", "blob": "d503f213438e4fdd680ef4fa7609993210f7dd14", "use": "reference", "destination": "skills/ui-design/references/collections/meng/3d-01.md", "evidence_line": 14},
+        {"path": "agent-skills/3d/3d-ultra-realistic-water/SKILL.md", "blob": "41dd05e076268c67cd585a6de1453fbe630390c4", "use": "reference", "destination": "skills/ui-design/references/collections/meng/3d-01.md", "evidence_line": 20},
+        {"path": "agent-skills/3d/3d-underwater-god-rays/SKILL.md", "blob": "fb61f257950a9499c2861c1e30403eae9ffeab5a", "use": "reference", "destination": "skills/ui-design/references/collections/meng/3d-01.md", "evidence_line": 20},
+        {"path": "agent-skills/3d/3d-virtual-tour/SKILL.md", "blob": "69a0d661c0ded474a0d35734e62270e726fbbb3c", "use": "reference", "destination": "skills/ui-design/references/collections/meng/3d-01.md", "evidence_line": 37},
+        {"path": "agent-skills/3d/3d-wood-lighting-scorecard/SKILL.md", "blob": "a394a37904a9691d9acbede0fa11bc461ac14d38", "use": "reference", "destination": "skills/ui-design/references/collections/meng/3d-01.md", "evidence_line": 43},
+        {"path": "agent-skills/3d/3d-wood-material/SKILL.md", "blob": "7667ae5c0388465d6ca64273791f213f0a0592ee", "use": "reference", "destination": "skills/ui-design/references/collections/meng/3d-01.md", "evidence_line": 18},
+        {"path": "agent-skills/3d/animate-procedural-birds/SKILL.md", "blob": "abb8e75759b53313717ae418b1210b1961cd1126", "use": "reference", "destination": "skills/ui-design/references/collections/meng/3d-01.md", "evidence_line": 12},
+        {"path": "agent-skills/3d/control-camera-lenses/SKILL.md", "blob": "1438f194a743f6efab04fa2ce2a1396de9a95fd4", "use": "reference", "destination": "skills/ui-design/references/collections/meng/3d-01.md", "evidence_line": 13},
+        {"path": "agent-skills/3d/endless-riding-parallax/SKILL.md", "blob": "86c24b2de6fe52eea44d7fe631202b6a92449e08", "use": "reference", "destination": "skills/ui-design/references/collections/meng/3d-01.md", "evidence_line": 11},
+        {"path": "agent-skills/3d/forest-floor-specimen/SKILL.md", "blob": "c3daec201d0c6a314e30f790716af3d8ac5e3aeb", "use": "reference", "destination": "skills/ui-design/references/collections/meng/3d-01.md", "evidence_line": 8},
+        {"path": "agent-skills/3d/hover-particle-dissolve/SKILL.md", "blob": "1be3569eaa806464ff30cb5ae613308a2f8ccb10", "use": "reference", "destination": "skills/ui-design/references/collections/meng/3d-01.md", "evidence_line": 16},
+        {"path": "agent-skills/3d/interactive-topography/SKILL.md", "blob": "bdb80002e968d7f89f1d5f605e08927cda83970b", "use": "reference", "destination": "skills/ui-design/references/collections/meng/3d-01.md", "evidence_line": 8},
+        {"path": "agent-skills/3d/light-a-threejs-workspace/SKILL.md", "blob": "3949bf9e1f377b2de7a0ce31c0068eb431460787", "use": "reference", "destination": "skills/ui-design/references/collections/meng/3d-01.md", "evidence_line": 34},
+        {"path": "agent-skills/3d/model-threejs-control-icons/SKILL.md", "blob": "8c9809462fad9768a679b534aa89256ededd820b", "use": "reference", "destination": "skills/ui-design/references/collections/meng/3d-01.md", "evidence_line": 8},
+        {"path": "agent-skills/3d/perching-butterfly/SKILL.md", "blob": "62b2a51871d057bea455fec315912990b8ec187d", "use": "reference", "destination": "skills/ui-design/references/collections/meng/3d-01.md", "evidence_line": 10},
+        {"path": "agent-skills/3d/relight-painted-surfaces/SKILL.md", "blob": "2c314cab06298970e30d3e32da1a26bc825a9461", "use": "reference", "destination": "skills/ui-design/references/collections/meng/3d-01.md", "evidence_line": 53},
+        {"path": "agent-skills/3d/ride-particles-and-clouds/SKILL.md", "blob": "f149e9d4e99ee9eb4a2f1fbd766ba223aceb151f", "use": "reference", "destination": "skills/ui-design/references/collections/meng/3d-01.md", "evidence_line": 10},
+        {"path": "agent-skills/3d/rig-modular-characters/SKILL.md", "blob": "aae8fba24d23b7927b3027dc2da8189cf1a35f29", "use": "reference", "destination": "skills/ui-design/references/collections/meng/3d-01.md", "evidence_line": 32},
+        {"path": "agent-skills/3d/scroll-fisheye-dolly-zoom/SKILL.md", "blob": "66f2a55873fb30e2cc0107296a7d6c69ae8a4e87", "use": "reference", "destination": "skills/ui-design/references/collections/meng/3d-01.md", "evidence_line": 11},
+        {"path": "agent-skills/3d/woodland-chapter-cameras/SKILL.md", "blob": "7fa1f977c57e411910d6372ae41c68d59931c3fe", "use": "reference", "destination": "skills/ui-design/references/collections/meng/3d-01.md", "evidence_line": 10},
+        {"path": "agent-skills/codex/article-prompts-to-skills/SKILL.md", "blob": "68182c688d58e8422af2f262c78dd56d669f1c96", "use": "reference", "destination": "skills/ui-design/references/collections/meng/codex-01.md", "evidence_line": 30},
+        {"path": "agent-skills/codex/audit-reference-originality/SKILL.md", "blob": "ed6aaf9d0a5052f692cc615fa9ad59f7c189a4d1", "use": "reference", "destination": "skills/ui-design/references/collections/meng/codex-01.md", "evidence_line": 87},
+        {"path": "agent-skills/codex/audit-verify-explain-grade-5/SKILL.md", "blob": "f22369e39b7d9ed868e54671fcfb472bf68bafff", "use": "reference", "destination": "skills/ui-design/references/collections/meng/codex-01.md", "evidence_line": 60},
+        {"path": "agent-skills/codex/browser-video-recording/SKILL.md", "blob": "8861743e829b3f44e6d57fb27245e9739a64e282", "use": "reference", "destination": "skills/ui-design/references/collections/meng/codex-01.md", "evidence_line": 50},
+        {"path": "agent-skills/codex/build-daily-inspiration-sites/SKILL.md", "blob": "29c622cc1e68d6b3fa56314ddefbf57b89f366ea", "use": "reference", "destination": "skills/ui-design/references/collections/meng/codex-01.md", "evidence_line": 126},
+        {"path": "agent-skills/codex/codex-gpt-image-2-5-flare/SKILL.md", "blob": "3fe133637adce77d75c4f605dea06d37e6d8096a", "use": "reference", "destination": "skills/ui-design/references/collections/meng/codex-01.md", "evidence_line": 54},
+        {"path": "agent-skills/codex/daily-ui-inspiration-capture/SKILL.md", "blob": "a8bde424c370f2679fc4b82545f8f56034bb1a21", "use": "reference", "destination": "skills/ui-design/references/collections/meng/codex-01.md", "evidence_line": 54},
+        {"path": "agent-skills/codex/elevenlabs-tts/SKILL.md", "blob": "e20b7db0ce880bd775abaef4249b222a3c3727b0", "use": "reference", "destination": "skills/ui-design/references/collections/meng/codex-01.md", "evidence_line": 59},
+        {"path": "agent-skills/codex/generate-reference-inspired-brand-worlds/SKILL.md", "blob": "706eb71f5620a264cdab12f2f095c0dbf6d9db15", "use": "reference", "destination": "skills/ui-design/references/collections/meng/codex-01.md", "evidence_line": 22},
+        {"path": "agent-skills/codex/html-to-interaction-prompts/SKILL.md", "blob": "6689ce7abb55ea25597e5e3b2396a6287c65b0cc", "use": "reference", "destination": "skills/ui-design/references/collections/meng/codex-01.md", "evidence_line": 77},
+        {"path": "agent-skills/codex/implement-fog-of-war/SKILL.md", "blob": "82aa99c1823bca24f9a187c67dde504342380ab9", "use": "reference", "destination": "skills/ui-design/references/collections/meng/codex-01.md", "evidence_line": 77},
+        {"path": "agent-skills/codex/iterate-until-verified/SKILL.md", "blob": "4c153953e61b8fa59e8a7812c6f17dad38f913b5", "use": "reference", "destination": "skills/ui-design/references/collections/meng/codex-01.md", "evidence_line": 81},
+        {"path": "agent-skills/codex/optimize-web-animations/SKILL.md", "blob": "76f05a8827e51be0042a51633b767f75f2a78734", "use": "reference", "destination": "skills/ui-design/references/collections/meng/codex-01.md", "evidence_line": 27},
+        {"path": "agent-skills/codex/performance-profiling/SKILL.md", "blob": "4b6693e18e707df5fddd811bc860af86d34b72b8", "use": "reference", "destination": "skills/ui-design/references/collections/meng/codex-01.md", "evidence_line": 62},
+        {"path": "agent-skills/codex/publish-project-to-github/SKILL.md", "blob": "ce644644bcf71309276a0740e8adc39eddfcbb58", "use": "reference", "destination": "skills/ui-design/references/collections/meng/codex-01.md", "evidence_line": 196},
+        {"path": "agent-skills/codex/stitched-full-page-capture/SKILL.md", "blob": "7e65c83797c657ed4ddd9acb9f2fe1524e77ceff", "use": "reference", "destination": "skills/ui-design/references/collections/meng/codex-01.md", "evidence_line": 40},
+        {"path": "agent-skills/codex/video-to-superprompt/SKILL.md", "blob": "d3fc85c4d7d63aa7f6eddb4daf50d861c61bcf60", "use": "reference", "destination": "skills/ui-design/references/collections/meng/codex-01.md", "evidence_line": 21},
+        {"path": "agent-skills/codex/web-technique-to-skill/SKILL.md", "blob": "138503814f93547482f1acf70e9e6a792c9d7393", "use": "reference", "destination": "skills/ui-design/references/collections/meng/codex-01.md", "evidence_line": 16},
+        {"path": "agent-skills/codex/write-like-meng-on-x/SKILL.md", "blob": "8e94053010a55a4946e1ac36477edd05b8213df8", "use": "reference", "destination": "skills/ui-design/references/collections/meng/codex-01.md", "evidence_line": 28},
+        {"path": "agent-skills/codex/x-bookmark-quote-posts/SKILL.md", "blob": "f2d295747b7dbe889cc9b730c1627596c82715f1", "use": "reference", "destination": "skills/ui-design/references/collections/meng/codex-01.md", "evidence_line": 70},
+        {"path": "agent-skills/game-combat/build-elemental-spells/SKILL.md", "blob": "8c76e4258ededaf7f4846cfe18affd66b4ea66df", "use": "reference", "destination": "skills/ui-design/references/collections/meng/game-combat-01.md", "evidence_line": 21},
+        {"path": "agent-skills/game-combat/fire-smoke-skill-vfx/SKILL.md", "blob": "8dd1160a6128420740f96e55228a41f1789f0d38", "use": "reference", "destination": "skills/ui-design/references/collections/meng/game-combat-01.md", "evidence_line": 172},
+        {"path": "agent-skills/game-combat/game-dev-combat-animation/SKILL.md", "blob": "3176811d6a3d400224fd5275301491d0086802c0", "use": "reference", "destination": "skills/ui-design/references/collections/meng/game-combat-01.md", "evidence_line": 77},
+        {"path": "agent-skills/game-combat/game-dev-combat-skill-polish/SKILL.md", "blob": "6f3b53f078091f65c21dfd65dec4174c865cb033", "use": "reference", "destination": "skills/ui-design/references/collections/meng/game-combat-01.md", "evidence_line": 31},
+        {"path": "agent-skills/game-combat/ice-frost-skill-vfx/SKILL.md", "blob": "c29ca7b1bff2364eebb048333157c47ac4b541a4", "use": "reference", "destination": "skills/ui-design/references/collections/meng/game-combat-01.md", "evidence_line": 23},
+        {"path": "agent-skills/game-combat/lightning-energy-skill-vfx/SKILL.md", "blob": "54c7cc21e72eb10f098d13d1ea281ba4eb61cf19", "use": "reference", "destination": "skills/ui-design/references/collections/meng/game-combat-01.md", "evidence_line": 23},
+        {"path": "agent-skills/game-combat/water-crystal-skill-vfx/SKILL.md", "blob": "95b54921ed28425f03e800a02e9dff8267b6220e", "use": "reference", "destination": "skills/ui-design/references/collections/meng/game-combat-01.md", "evidence_line": 149},
+        {"path": "agent-skills/game-development/animate-3d-construction/SKILL.md", "blob": "fe791ec4f700615441f3f8cfa557a9eb5ffe33d0", "use": "reference", "destination": "skills/ui-design/references/collections/meng/game-development-01.md", "evidence_line": 15},
+        {"path": "agent-skills/game-development/author-game-foley/SKILL.md", "blob": "3bf5c8ca2c9b2f6459946eee9c4669e13fa38dda", "use": "reference", "destination": "skills/ui-design/references/collections/meng/game-development-01.md", "evidence_line": 17},
+        {"path": "agent-skills/game-development/author-game-levels/SKILL.md", "blob": "72f8da8da8b980e3e4768fd4264c9c2b34015257", "use": "reference", "destination": "skills/ui-design/references/collections/meng/game-development-01.md", "evidence_line": 28},
+        {"path": "agent-skills/game-development/build-3d-character-selector/SKILL.md", "blob": "ad83b6095c46e001c1ab70fba392e920f5bece2d", "use": "reference", "destination": "skills/ui-design/references/collections/meng/game-development-01.md", "evidence_line": 30},
+        {"path": "agent-skills/game-development/build-first-person-spellblade/SKILL.md", "blob": "144f2322eec23b05d743ee0fc1320d871090f466", "use": "reference", "destination": "skills/ui-design/references/collections/meng/game-development-01.md", "evidence_line": 12},
+        {"path": "agent-skills/game-development/build-game-audio-feedback/SKILL.md", "blob": "4699a97a36a4c6be0f179cb3c30359b3abc3799a", "use": "reference", "destination": "skills/ui-design/references/collections/meng/game-development-01.md", "evidence_line": 16},
+        {"path": "agent-skills/game-development/build-game-camera-controls/SKILL.md", "blob": "aef8aa5f5afa0b0200c6c7ff648da24cbca43908", "use": "reference", "destination": "skills/ui-design/references/collections/meng/game-development-01.md", "evidence_line": 12},
+        {"path": "agent-skills/game-development/build-game-changelog/SKILL.md", "blob": "8623d997621ba31235563d2d8b36e5637ab404ce", "use": "reference", "destination": "skills/ui-design/references/collections/meng/game-development-01.md", "evidence_line": 49},
+        {"path": "agent-skills/game-development/build-game-inventory/SKILL.md", "blob": "f37702249f566e84486aef54ffb5a36a81624a9f", "use": "reference", "destination": "skills/ui-design/references/collections/meng/game-development-01.md", "evidence_line": 19},
+        {"path": "agent-skills/game-development/build-game-map-editor/SKILL.md", "blob": "e73c9ed4f43d779bb3ee494b028e8da31fd06e24", "use": "reference", "destination": "skills/ui-design/references/collections/meng/game-development-01.md", "evidence_line": 86},
+        {"path": "agent-skills/game-development/build-game-monster-system/SKILL.md", "blob": "5f8364d31fc8298c9965510f045cace087ca0bb9", "use": "reference", "destination": "skills/ui-design/references/collections/meng/game-development-01.md", "evidence_line": 38},
+        {"path": "agent-skills/game-development/build-hybrid-game-assets/SKILL.md", "blob": "5faad0fcde34be700d095150be414b48841b885e", "use": "reference", "destination": "skills/ui-design/references/collections/meng/game-development-01.md", "evidence_line": 22},
+        {"path": "agent-skills/game-development/build-isometric-arpg/SKILL.md", "blob": "413bd7a9152a713dd6c308594e3e4654f91be022", "use": "reference", "destination": "skills/ui-design/references/collections/meng/game-development-01.md", "evidence_line": 18},
+        {"path": "agent-skills/game-development/build-lens-raindrops/SKILL.md", "blob": "287a6b7e3e3caf725432d50d51becdb73e22c54d", "use": "reference", "destination": "skills/ui-design/references/collections/meng/game-development-01.md", "evidence_line": 39},
+        {"path": "agent-skills/game-development/build-mobile-threejs-games/SKILL.md", "blob": "24375a237ed223ce82e1e32fcda438974904525f", "use": "reference", "destination": "skills/ui-design/references/collections/meng/game-development-01.md", "evidence_line": 16},
+        {"path": "agent-skills/game-development/build-point-cloud-scan/SKILL.md", "blob": "9bd27888280ec2117c5a92b9f3aa06baf773cf9b", "use": "reference", "destination": "skills/ui-design/references/collections/meng/game-development-01.md", "evidence_line": 15},
+        {"path": "agent-skills/game-development/build-retrofuturistic-3d-worlds/SKILL.md", "blob": "498f4f36cf69d81f2b51b96e1973eb4c180a7e55", "use": "reference", "destination": "skills/ui-design/references/collections/meng/game-development-01.md", "evidence_line": 32},
+        {"path": "agent-skills/game-development/build-rigged-game-assets/SKILL.md", "blob": "b8ac4c5b30be34a5b6eb0db0aaf4e533b74e9fea", "use": "reference", "destination": "skills/ui-design/references/collections/meng/game-development-01.md", "evidence_line": 44},
+        {"path": "agent-skills/game-development/build-threejs-enemy-systems/SKILL.md", "blob": "313552370f071d00326ff2e7ef5273009e006c84", "use": "reference", "destination": "skills/ui-design/references/collections/meng/game-development-01.md", "evidence_line": 12},
+        {"path": "agent-skills/game-development/build-ultra-realistic-game-interiors/SKILL.md", "blob": "d156bff3f80afc440802cb5bff6ae6d4ac759ea3", "use": "reference", "destination": "skills/ui-design/references/collections/meng/game-development-01.md", "evidence_line": 8},
+        {"path": "agent-skills/game-development/build-vesperfall-review-assets/SKILL.md", "blob": "28ad35d5aef70906530076cf9776aba50ce4ccff", "use": "reference", "destination": "skills/ui-design/references/collections/meng/game-development-01.md", "evidence_line": 31},
+        {"path": "agent-skills/game-development/build-wayfinder-hud/SKILL.md", "blob": "7dfacc4ecd154e347344f0e5ad80097fdfd8347f", "use": "reference", "destination": "skills/ui-design/references/collections/meng/game-development-01.md", "evidence_line": 23},
+        {"path": "agent-skills/game-development/character-turnaround-sheet/SKILL.md", "blob": "1bccf4cf06bd365ad83d75ed7365e69d567cbe7d", "use": "reference", "destination": "skills/ui-design/references/collections/meng/game-development-01.md", "evidence_line": 43},
+        {"path": "agent-skills/game-development/create-game-vfx/SKILL.md", "blob": "8830855f033ccd6de2bf256cb7960e7d2ae24ebf", "use": "reference", "destination": "skills/ui-design/references/collections/meng/game-development-01.md", "evidence_line": 16},
+        {"path": "agent-skills/game-development/design-action-combat/SKILL.md", "blob": "dffd12790216e2739728e270753ba8b60d85ce04", "use": "reference", "destination": "skills/ui-design/references/collections/meng/game-development-01.md", "evidence_line": 18},
+        {"path": "agent-skills/game-development/design-game-encounters/SKILL.md", "blob": "5b2c61192a885acb3f1d822561fb23b4985e99e3", "use": "reference", "destination": "skills/ui-design/references/collections/meng/game-development-01.md", "evidence_line": 20},
+        {"path": "agent-skills/game-development/design-glass-game-hud/SKILL.md", "blob": "4979e907aa1e334ca0bb0da4ac6341795b1a612a", "use": "reference", "destination": "skills/ui-design/references/collections/meng/game-development-01.md", "evidence_line": 19},
+        {"path": "agent-skills/game-development/game-dev-character-model/SKILL.md", "blob": "3e979283ced2258e7ee97815c6d5e3f61234aa28", "use": "reference", "destination": "skills/ui-design/references/collections/meng/game-development-01.md", "evidence_line": 108},
+        {"path": "agent-skills/game-development/image-to-3d-character/SKILL.md", "blob": "b4c87e25469653cf8fc9dfd2d73d576ab8095ae5", "use": "reference", "destination": "skills/ui-design/references/collections/meng/game-development-01.md", "evidence_line": 36},
+        {"path": "agent-skills/game-development/image-to-rigged-character/SKILL.md", "blob": "b5f19c954dc91124f6f4a2efbde97de1a2e58cc2", "use": "reference", "destination": "skills/ui-design/references/collections/meng/game-development-01.md", "evidence_line": 39},
+        {"path": "agent-skills/game-development/model-procedural-3d-cars/SKILL.md", "blob": "08c0df2319e674bf05b4d1fbd8d452510dc45f83", "use": "reference", "destination": "skills/ui-design/references/collections/meng/game-development-01.md", "evidence_line": 34},
+        {"path": "agent-skills/game-development/optimize-threejs-games/SKILL.md", "blob": "52ee36731d7aa820658b15a6f0783b80227ad446", "use": "reference", "destination": "skills/ui-design/references/collections/meng/game-development-01.md", "evidence_line": 12},
+        {"path": "agent-skills/game-development/ship-web-games/SKILL.md", "blob": "ae7f20583e87d7868420b65eae84dd3265a1c514", "use": "reference", "destination": "skills/ui-design/references/collections/meng/game-development-01.md", "evidence_line": 23},
+        {"path": "agent-skills/game-development/site-3d-game-structures/SKILL.md", "blob": "6c4af15237c00e277214d5094ec300a059372d9a", "use": "reference", "destination": "skills/ui-design/references/collections/meng/game-development-01.md", "evidence_line": 14},
+        {"path": "agent-skills/game-development/test-playable-web-games/SKILL.md", "blob": "49b7ac030d822ae4543e8f022882415119b4cc24", "use": "reference", "destination": "skills/ui-design/references/collections/meng/game-development-01.md", "evidence_line": 12},
+        {"path": "agent-skills/game-development/texture-3d-game-landscapes/SKILL.md", "blob": "eacaf55673e46d097c7b16fad4276f089a792952", "use": "reference", "destination": "skills/ui-design/references/collections/meng/game-development-01.md", "evidence_line": 17},
+        {"path": "agent-skills/game-development/tune-enemy-ai/SKILL.md", "blob": "bc4e1b97ee46b2b3cf71e7f02d64ed8673155e1e", "use": "reference", "destination": "skills/ui-design/references/collections/meng/game-development-01.md", "evidence_line": 17},
+        {"path": "agent-skills/illustration/illustration-bold-pop/SKILL.md", "blob": "0efc2dd713883dc8fdde5de7da62e124d260b787", "use": "reference", "destination": "skills/ui-design/references/collections/meng/illustration-01.md", "evidence_line": 97},
+        {"path": "agent-skills/illustration/illustration-flat/SKILL.md", "blob": "039ba7ba490e7d43f9a59198ff684dc3e55e804c", "use": "reference", "destination": "skills/ui-design/references/collections/meng/illustration-01.md", "evidence_line": 37},
+        {"path": "agent-skills/illustration/illustration-flat-with-black/SKILL.md", "blob": "f99b2f6d5e3d3cad334fab120686930a2b3d801b", "use": "reference", "destination": "skills/ui-design/references/collections/meng/illustration-01.md", "evidence_line": 141},
+        {"path": "agent-skills/illustration/illustration-framed-panel/SKILL.md", "blob": "b5da7dda5aba93ce53ecb21f441f92aedf6eaa93", "use": "reference", "destination": "skills/ui-design/references/collections/meng/illustration-01.md", "evidence_line": 86},
+        {"path": "agent-skills/illustration/illustration-grainy-gouache/SKILL.md", "blob": "25f27dff343de5799a28059f72e1f80b59605c97", "use": "reference", "destination": "skills/ui-design/references/collections/meng/illustration-01.md", "evidence_line": 141},
+        {"path": "agent-skills/illustration/illustration-halftone-line/SKILL.md", "blob": "49c2910f3128fc2032f921fdee0a8088c2b322f0", "use": "reference", "destination": "skills/ui-design/references/collections/meng/illustration-01.md", "evidence_line": 40},
+        {"path": "agent-skills/illustration/illustration-ink-sketch/SKILL.md", "blob": "129451077f11bc71816c3be87bf3439e36841828", "use": "reference", "destination": "skills/ui-design/references/collections/meng/illustration-01.md", "evidence_line": 58},
+        {"path": "agent-skills/illustration/illustration-isometric-mono/SKILL.md", "blob": "cce407da2eccb94fa3c22354bbd4a948b41887f4", "use": "reference", "destination": "skills/ui-design/references/collections/meng/illustration-01.md", "evidence_line": 101},
+        {"path": "agent-skills/illustration/illustration-line-interior/SKILL.md", "blob": "64eeef7c97fd5225ae59d8004b7435fcc28f8a78", "use": "reference", "destination": "skills/ui-design/references/collections/meng/illustration-01.md", "evidence_line": 57},
+        {"path": "agent-skills/illustration/illustration-one-line/SKILL.md", "blob": "ffdd5994516291a8d978790f6e0d351e61b98e53", "use": "reference", "destination": "skills/ui-design/references/collections/meng/illustration-01.md", "evidence_line": 37},
+        {"path": "agent-skills/illustration/illustration-outlined-cartoon/SKILL.md", "blob": "2a49c5a9f06f6af282195aca874072ac5ddd1244", "use": "reference", "destination": "skills/ui-design/references/collections/meng/illustration-01.md", "evidence_line": 114},
+        {"path": "agent-skills/illustration/illustration-teal-spot/SKILL.md", "blob": "953af0868a3e0fb3470b7ef9615c6c0549f9da13", "use": "reference", "destination": "skills/ui-design/references/collections/meng/illustration-01.md", "evidence_line": 128},
+        {"path": "agent-skills/illustration/illustration-two-colour-brush/SKILL.md", "blob": "962611c08d821116de24707ccef2dc223abdbc76", "use": "reference", "destination": "skills/ui-design/references/collections/meng/illustration-01.md", "evidence_line": 42},
+        {"path": "agent-skills/illustration/illustration-vintage-emblem/SKILL.md", "blob": "0fd7319b50e523d1a51675709d1ef41cac3a7017", "use": "reference", "destination": "skills/ui-design/references/collections/meng/illustration-01.md", "evidence_line": 125},
+        {"path": "agent-skills/media/aura-asset-images/SKILL.md", "blob": "125bb0e8a91844478b10a2c96d74e377019526ef", "use": "reference", "destination": "skills/ui-design/references/collections/meng/media-01.md", "evidence_line": 44},
+        {"path": "agent-skills/media/create-ai-avatar/SKILL.md", "blob": "afd7111ade0df32ccb7e71c75b2da0af4f023b43", "use": "reference", "destination": "skills/ui-design/references/collections/meng/media-01.md", "evidence_line": 22},
+        {"path": "agent-skills/media/digital-twin/SKILL.md", "blob": "42b9e44bc5a586a0bf9fa007e735bbb4b821a664", "use": "reference", "destination": "skills/ui-design/references/collections/meng/media-01.md", "evidence_line": 58},
+        {"path": "agent-skills/media/html-explainer-video/SKILL.md", "blob": "a92c1625c1b1b0de560134187c1ab305bcfb4e2e", "use": "reference", "destination": "skills/ui-design/references/collections/meng/media-01.md", "evidence_line": 35},
+        {"path": "agent-skills/media/html-reel/SKILL.md", "blob": "034685be75c80d3cb5f379ca79a1de50dd0159a5", "use": "reference", "destination": "skills/ui-design/references/collections/meng/media-01.md", "evidence_line": 83},
+        {"path": "agent-skills/media/unsplash-asset-images/SKILL.md", "blob": "cacf5a32616451ae8e14140c2b167558089ebf6e", "use": "reference", "destination": "skills/ui-design/references/collections/meng/media-01.md", "evidence_line": 29},
+        {"path": "agent-skills/media/url-to-motion-design/SKILL.md", "blob": "e89f34e63abd21af539aa176530c89f741799473", "use": "reference", "destination": "skills/ui-design/references/collections/meng/media-01.md", "evidence_line": 29},
+        {"path": "agent-skills/procedural-film/animate-human-and-robot-hands/SKILL.md", "blob": "370da2391b84eb8bfbcdcc35ee60f326ccb96dbb", "use": "reference", "destination": "skills/ui-design/references/collections/meng/procedural-film-01.md", "evidence_line": 14},
+        {"path": "agent-skills/procedural-film/block-first-person-camera-motion/SKILL.md", "blob": "a8f7572d7de13f41ca16618a6485acf567567f78", "use": "reference", "destination": "skills/ui-design/references/collections/meng/procedural-film-01.md", "evidence_line": 13},
+        {"path": "agent-skills/procedural-film/design-motion-for-shot-transitions/SKILL.md", "blob": "561ccbafb73b393d93edc65a26ce4846c0414161", "use": "reference", "destination": "skills/ui-design/references/collections/meng/procedural-film-01.md", "evidence_line": 12},
+        {"path": "agent-skills/procedural-film/design-spatial-ar-readouts/SKILL.md", "blob": "f7a87782502aab8bbc6db1a63b6d88f48ddf50cf", "use": "reference", "destination": "skills/ui-design/references/collections/meng/procedural-film-01.md", "evidence_line": 14},
+        {"path": "agent-skills/procedural-film/direct-procedural-short-films/SKILL.md", "blob": "fb44a294cd95b59a77e33ee218b1c85bb54fc29e", "use": "reference", "destination": "skills/ui-design/references/collections/meng/procedural-film-01.md", "evidence_line": 14},
+        {"path": "agent-skills/procedural-film/light-photorealistic-threejs-sets/SKILL.md", "blob": "86fc44d10233cef90655426cd4eca14cf90c41c4", "use": "reference", "destination": "skills/ui-design/references/collections/meng/procedural-film-01.md", "evidence_line": 12},
+        {"path": "agent-skills/procedural-film/project-surface-dot-grids/SKILL.md", "blob": "0aa0c2351047d410cd1808837e04d1e6c82d868d", "use": "reference", "destination": "skills/ui-design/references/collections/meng/procedural-film-01.md", "evidence_line": 13},
+        {"path": "agent-skills/procedural-film/render-eyewear-and-lens-distortion/SKILL.md", "blob": "1ea490dd3897c16acc55e2413c9672f1ec6899ab", "use": "reference", "destination": "skills/ui-design/references/collections/meng/procedural-film-01.md", "evidence_line": 15},
+        {"path": "agent-skills/ui/audit-ai-design-slop/SKILL.md", "blob": "3870f37844456b5b091c6369d7ccebd253598879", "use": "reference", "destination": "skills/ui-design/references/collections/meng/ui-01.md", "evidence_line": 31},
+        {"path": "agent-skills/ui/audit-ai-design-slop/REFERENCES.md", "blob": "2a7a768cdafe3430728e751ac02dd5c932b72aa7", "use": "reference", "destination": "skills/ui-design/references/collections/meng/ui-01.md", "evidence_line": 11},
+        {"path": "agent-skills/ui/design-first-ui-prompting/SKILL.md", "blob": "e5a1a2a23d824dc9bd91aa238565becf05e6d2cf", "use": "reference", "destination": "skills/ui-design/references/collections/meng/ui-01.md", "evidence_line": 77},
+        {"path": "agent-skills/ui/design-first-ui-prompting/ARTICLE.md", "blob": "22582787af37e155d47edc37fd5dbdefb0afece4", "use": "reference", "destination": "skills/ui-design/references/collections/meng/ui-01.md", "evidence_line": 27},
+        {"path": "agent-skills/ui/design-first-ui-prompting/REFERENCES.md", "blob": "16f996211cc54d76570c212106f7ba9405697632", "use": "reference", "destination": "skills/ui-design/references/collections/meng/ui-01.md", "evidence_line": 4},
+        {"path": "agent-skills/ui/moss-glass-controls/SKILL.md", "blob": "57d68b7d32aa3179bcf8f61580e01f16640f46be", "use": "reference", "destination": "skills/ui-design/references/collections/meng/ui-01.md", "evidence_line": 10},
+        {"path": "agent-skills/ui/no-ai-design-slop/SKILL.md", "blob": "1562176afd7130e4568409203f459074cea09bdf", "use": "reference", "destination": "skills/ui-design/references/collections/meng/ui-01.md", "evidence_line": 56},
+        {"path": "agent-skills/ui/no-ai-design-slop/ARTICLE.md", "blob": "c25445fb2470218763e3d4a4bf7dbedc43f721c3", "use": "reference", "destination": "skills/ui-design/references/collections/meng/ui-01.md", "evidence_line": 257},
+        {"path": "agent-skills/ui/no-ai-design-slop/REFERENCES.md", "blob": "2a7a768cdafe3430728e751ac02dd5c932b72aa7", "use": "reference", "destination": "skills/ui-design/references/collections/meng/ui-01.md", "evidence_line": 16},
+        {"path": "agent-skills/ui/refract-liquid-glass/SKILL.md", "blob": "8667b57325039012caefb6ed0575a9643441b467", "use": "reference", "destination": "skills/ui-design/references/collections/meng/ui-01.md", "evidence_line": 27},
+        {"path": "agent-skills/ui/segmented-field-menu/SKILL.md", "blob": "7f77238c5cce94cddfb9cf73ffd8d81a2c622840", "use": "reference", "destination": "skills/ui-design/references/collections/meng/ui-01.md", "evidence_line": 10},
+        {"path": "agent-skills/ui/shade-glass-button-press/SKILL.md", "blob": "79c57eb3117569d199926e37f3f97bb5869dfe77", "use": "reference", "destination": "skills/ui-design/references/collections/meng/ui-01.md", "evidence_line": 13},
+        {"path": "agent-skills/video-editing/genjutsu-scene/SKILL.md", "blob": "f4f1c27e8e421efec6995b956d382413fc536f6d", "use": "reference", "destination": "skills/ui-design/references/collections/meng/video-editing-01.md", "evidence_line": 84},
+        {"path": "agent-skills/video-editing/landing-page-to-tutorial/SKILL.md", "blob": "3f85cca57e107de5222dbaccab60fa909a27bc04", "use": "reference", "destination": "skills/ui-design/references/collections/meng/video-editing-01.md", "evidence_line": 99},
+        {"path": "agent-skills/video-editing/long-video-to-short/SKILL.md", "blob": "05c8fd3e1f4c71cd71ea97e2c47e165b21d13142", "use": "reference", "destination": "skills/ui-design/references/collections/meng/video-editing-01.md", "evidence_line": 100},
+        {"path": "agent-skills/video-editing/making-of-film/SKILL.md", "blob": "e34f74451399f55ab3eba7128e6f7e7ca945096b", "use": "reference", "destination": "skills/ui-design/references/collections/meng/video-editing-01.md", "evidence_line": 9},
+        {"path": "agent-skills/video-editing/project-to-tutorial-film/SKILL.md", "blob": "6856c6d101aa77ac5e08451440258e93bb49f591", "use": "reference", "destination": "skills/ui-design/references/collections/meng/video-editing-01.md", "evidence_line": 69},
+        {"path": "agent-skills/video-editing/room-short-9x16/SKILL.md", "blob": "e349781e04add9122c136511bc9e427058d329ed", "use": "reference", "destination": "skills/ui-design/references/collections/meng/video-editing-01.md", "evidence_line": 105},
+        {"path": "agent-skills/video-editing/short-release/SKILL.md", "blob": "8ae419bf2dd489e9aab0968452b8279e06e0d2a0", "use": "reference", "destination": "skills/ui-design/references/collections/meng/video-editing-01.md", "evidence_line": 111},
+        {"path": "agent-skills/video-editing/short-twin-camera/SKILL.md", "blob": "b28da2b1d33ac06cf45b3cb67aad8188ed84fa57", "use": "reference", "destination": "skills/ui-design/references/collections/meng/video-editing-01.md", "evidence_line": 8},
+        {"path": "agent-skills/video-editing/sponsored-tutorial-film/SKILL.md", "blob": "ef11a743f83f658da3f6d6d55db4074ae56a0d78", "use": "reference", "destination": "skills/ui-design/references/collections/meng/video-editing-01.md", "evidence_line": 136},
+        {"path": "agent-skills/video-editing/tiktok-post/SKILL.md", "blob": "e0df532088a9da573cadf6a42e09338b8c188561", "use": "reference", "destination": "skills/ui-design/references/collections/meng/video-editing-01.md", "evidence_line": 38},
+        {"path": "agent-skills/web-design/add-mouse-driven-orbit/SKILL.md", "blob": "e045843d41df7bd8e3aa00eab8e51b19ae85bb5d", "use": "reference", "destination": "skills/ui-design/references/collections/meng/web-design-01.md", "evidence_line": 26},
+        {"path": "agent-skills/web-design/add-shader-cursor-trail/SKILL.md", "blob": "8292c5e8518d3d547f1cda690408f69c7c6ca4e3", "use": "reference", "destination": "skills/ui-design/references/collections/meng/web-design-01.md", "evidence_line": 17},
+        {"path": "agent-skills/web-design/add-shader-cursor-trail/references/implementation.md", "blob": "27af78cc5c61fbc4720d6c472deb97b0e2b9915b", "use": "reference", "destination": "skills/ui-design/references/collections/meng/web-design-01.md", "evidence_line": 30},
+        {"path": "agent-skills/web-design/ambient-section-particles/SKILL.md", "blob": "4beca95ab7da396a3aeb8cbe0a1dc192751bd48d", "use": "reference", "destination": "skills/ui-design/references/collections/meng/web-design-01.md", "evidence_line": 36},
+        {"path": "agent-skills/web-design/ambient-section-particles/REFERENCES.md", "blob": "7b415a697779c05ed5adfe215bcefd8c6a9abd82", "use": "reference", "destination": "skills/ui-design/references/collections/meng/web-design-01.md", "evidence_line": 5},
+        {"path": "agent-skills/web-design/animate-ink-landscapes/SKILL.md", "blob": "8ae42cb413b60d623c41309d7179fd5befba1ddd", "use": "reference", "destination": "skills/ui-design/references/collections/meng/web-design-01.md", "evidence_line": 16},
+        {"path": "agent-skills/web-design/animation-on-scroll/SKILL.md", "blob": "86cdba41dee9eeb27ae7b7dcced46ade232f1b0e", "use": "reference", "destination": "skills/ui-design/references/collections/meng/web-design-01.md", "evidence_line": 11},
+        {"path": "agent-skills/web-design/animation-systems/SKILL.md", "blob": "bfba54e968cc09d063e8d60765b24022d998cf31", "use": "reference", "destination": "skills/ui-design/references/collections/meng/web-design-01.md", "evidence_line": 161},
+        {"path": "agent-skills/web-design/atmosphere-background/SKILL.md", "blob": "e2c6893fd8ee9d944ebf70f072e66567fda512c3", "use": "reference", "destination": "skills/ui-design/references/collections/meng/web-design-01.md", "evidence_line": 27},
+        {"path": "agent-skills/web-design/background-grid-webgl/SKILL.md", "blob": "8bd40421adcbaf7600550d252e1c7618dd272be0", "use": "reference", "destination": "skills/ui-design/references/collections/meng/web-design-01.md", "evidence_line": 26},
+        {"path": "agent-skills/web-design/beam-glow-states/SKILL.md", "blob": "aa65bee487b9733c748795f79b6b27895bb5640b", "use": "reference", "destination": "skills/ui-design/references/collections/meng/web-design-01.md", "evidence_line": 175},
+        {"path": "agent-skills/web-design/beam-glow-states/REFERENCES.md", "blob": "560fb1f51a5331e0adbfa7dde4106d7524a852c3", "use": "reference", "destination": "skills/ui-design/references/collections/meng/web-design-01.md", "evidence_line": 6},
+        {"path": "agent-skills/web-design/beautiful-shadows/SKILL.md", "blob": "384699e2e4c3dc0bc979f9ad3f1aea811fb4ab94", "use": "reference", "destination": "skills/ui-design/references/collections/meng/web-design-01.md", "evidence_line": 50},
+        {"path": "agent-skills/web-design/blue-cloudy-clean-modern/SKILL.md", "blob": "c738b8edbcd5efebfe0cc3f180e5cf1a75eb2b87", "use": "reference", "destination": "skills/ui-design/references/collections/meng/web-design-01.md", "evidence_line": 35},
+        {"path": "agent-skills/web-design/blue-laser-clean-glass-layout/SKILL.md", "blob": "0720e0f192220d4d96379530e43e81caf39851fa", "use": "reference", "destination": "skills/ui-design/references/collections/meng/web-design-01.md", "evidence_line": 27},
+        {"path": "agent-skills/web-design/bright-green-tech-system-webgl/SKILL.md", "blob": "b83858a6f5e82162ac9434ef7718843de075f5dd", "use": "reference", "destination": "skills/ui-design/references/collections/meng/web-design-01.md", "evidence_line": 26},
+        {"path": "agent-skills/web-design/build-awwwards-quality-sites/SKILL.md", "blob": "cdf06063574a31b9f7b1b39673a5eff866d931dc", "use": "reference", "destination": "skills/ui-design/references/collections/meng/web-design-01.md", "evidence_line": 39},
+        {"path": "agent-skills/web-design/build-interactive-particle-trail/SKILL.md", "blob": "429e5c683dc7e169ac327e89f9195f77562a1663", "use": "reference", "destination": "skills/ui-design/references/collections/meng/web-design-01.md", "evidence_line": 14},
+        {"path": "agent-skills/web-design/build-threejs-scroll-worlds/SKILL.md", "blob": "8996aca04d8d0df3311e0b1e2d1208176a18ede9", "use": "reference", "destination": "skills/ui-design/references/collections/meng/web-design-01.md", "evidence_line": 187},
+        {"path": "agent-skills/web-design/build-threejs-scroll-worlds/references/kage-anatomy.md", "blob": "f3fa9a7ba5f956365190e4236bd4e259abaea447", "use": "reference", "destination": "skills/ui-design/references/collections/meng/web-design-01.md", "evidence_line": 86},
+        {"path": "agent-skills/web-design/build-threejs-scroll-worlds/references/quality-and-qa.md", "blob": "f51175e200c1750c4f998005552e2addbd888ad8", "use": "reference", "destination": "skills/ui-design/references/collections/meng/web-design-01.md", "evidence_line": 171},
+        {"path": "agent-skills/web-design/build-threejs-scroll-worlds/references/realtime-architecture.md", "blob": "0393793dfce11ed030aa30d2c6eafb6bb499131d", "use": "reference", "destination": "skills/ui-design/references/collections/meng/web-design-01.md", "evidence_line": 331},
+        {"path": "agent-skills/web-design/build-threejs-scroll-worlds/references/world-bible.md", "blob": "28e53918a8afd448ddce0446df5bab185b187801", "use": "reference", "destination": "skills/ui-design/references/collections/meng/web-design-01.md", "evidence_line": 149},
+        {"path": "agent-skills/web-design/build-wireframe-scan-reveal/SKILL.md", "blob": "a89ba27aafc449f3da1c65fdfd24a733dfd07af8", "use": "reference", "destination": "skills/ui-design/references/collections/meng/web-design-01.md", "evidence_line": 14},
+        {"path": "agent-skills/web-design/cinematic-gsap-lenis-motion-system/SKILL.md", "blob": "1aa69da8460ce0db325765de5ff14c1d6b92960f", "use": "reference", "destination": "skills/ui-design/references/collections/meng/web-design-01.md", "evidence_line": 47},
+        {"path": "agent-skills/web-design/cinematic-gsap-lenis-motion-system/REFERENCES.md", "blob": "0fcc6ca5daa209ecd3e483384a3c8cb2be00eeb5", "use": "reference", "destination": "skills/ui-design/references/collections/meng/web-design-01.md", "evidence_line": 3},
+        {"path": "agent-skills/web-design/cinematic-scroll-storytelling/SKILL.md", "blob": "050b9044e21809d8398bd1a78e8c0e7348488bd6", "use": "reference", "destination": "skills/ui-design/references/collections/meng/web-design-01.md", "evidence_line": 295},
+        {"path": "agent-skills/web-design/cinematic-scroll-storytelling/REFERENCES.md", "blob": "9daf9931b4938bb8d212d4127b376786b3641f04", "use": "reference", "destination": "skills/ui-design/references/collections/meng/web-design-01.md", "evidence_line": 1},
+        {"path": "agent-skills/web-design/clean-minimal-beige-light-mode/SKILL.md", "blob": "2c3b15e7941c7f9f399d4e8bef97249777ee6229", "use": "reference", "destination": "skills/ui-design/references/collections/meng/web-design-01.md", "evidence_line": 28},
+        {"path": "agent-skills/web-design/cobejs/SKILL.md", "blob": "3abc281324065dbaf8fee51b7de3d44b7995875d", "use": "reference", "destination": "skills/ui-design/references/collections/meng/web-design-01.md", "evidence_line": 31},
+        {"path": "agent-skills/web-design/cobejs/REFERENCES.md", "blob": "619cd44a0876f9db6143c0c28c53510e19c72723", "use": "reference", "destination": "skills/ui-design/references/collections/meng/web-design-01.md", "evidence_line": 1},
+        {"path": "agent-skills/web-design/company-logos/SKILL.md", "blob": "40b6897eda4f088f958e2f20d5326f7cceabb032", "use": "reference", "destination": "skills/ui-design/references/collections/meng/web-design-01.md", "evidence_line": 16},
+        {"path": "agent-skills/web-design/compose-a-woodland-landing-page/SKILL.md", "blob": "ade843d7573da4dc170cef0d56c8f9fe8cbff77d", "use": "reference", "destination": "skills/ui-design/references/collections/meng/web-design-01.md", "evidence_line": 10},
+        {"path": "agent-skills/web-design/container-lines/SKILL.md", "blob": "fcc283c6b2a6f46f01e8e5551d7fb0c39304b1e6", "use": "reference", "destination": "skills/ui-design/references/collections/meng/web-design-01.md", "evidence_line": 112},
+        {"path": "agent-skills/web-design/corner-diagonals/SKILL.md", "blob": "295f1405ccda0680d27c9cbfc3c4ed4d28675024", "use": "reference", "destination": "skills/ui-design/references/collections/meng/web-design-01.md", "evidence_line": 79},
+        {"path": "agent-skills/web-design/corner-lasers/SKILL.md", "blob": "725234a45f59ff3d382c9cda93d3bd9ad217af5f", "use": "reference", "destination": "skills/ui-design/references/collections/meng/web-design-01.md", "evidence_line": 25},
+        {"path": "agent-skills/web-design/create-photo-grid-ripples/SKILL.md", "blob": "a39441af9b5a140f8d635885a7634dad6d50b7ca", "use": "reference", "destination": "skills/ui-design/references/collections/meng/web-design-01.md", "evidence_line": 24},
+        {"path": "agent-skills/web-design/css-alpha-masking/SKILL.md", "blob": "061a09c5d06203fb5e3a2a404ca63cb426b1591a", "use": "reference", "destination": "skills/ui-design/references/collections/meng/web-design-01.md", "evidence_line": 34},
+        {"path": "agent-skills/web-design/css-border-gradient/SKILL.md", "blob": "c5287d620e6f64e1e994e7497d4512c864506acc", "use": "reference", "destination": "skills/ui-design/references/collections/meng/web-design-01.md", "evidence_line": 45},
+        {"path": "agent-skills/web-design/dark-blue-contrasting-clean/SKILL.md", "blob": "f8ce4815ef7cd50852c5b85b4a90416d211fc75c", "use": "reference", "destination": "skills/ui-design/references/collections/meng/web-design-01.md", "evidence_line": 35},
+        {"path": "agent-skills/web-design/dark-glass-clean-layout/SKILL.md", "blob": "756e9e4012f3353f3176dc7307dc1da2d0986f8c", "use": "reference", "destination": "skills/ui-design/references/collections/meng/web-design-01.md", "evidence_line": 26},
+        {"path": "agent-skills/web-design/design-neoclassical-pages/SKILL.md", "blob": "b9a1b3cdc3b1dbbc901846d5c3169f1dc36c91ae", "use": "reference", "destination": "skills/ui-design/references/collections/meng/web-design-01.md", "evidence_line": 12},
+        {"path": "agent-skills/web-design/dither-ascii-ink-hover/SKILL.md", "blob": "fab5725d0c0802b1873e2634cf547ec788e9943c", "use": "reference", "destination": "skills/ui-design/references/collections/meng/web-design-01.md", "evidence_line": 8},
+        {"path": "agent-skills/web-design/dither-background/SKILL.md", "blob": "68b847c28b4c9b54b3871662f6b385af11a4f502", "use": "reference", "destination": "skills/ui-design/references/collections/meng/web-design-01.md", "evidence_line": 219},
+        {"path": "agent-skills/web-design/dither-laser-dark-mode/SKILL.md", "blob": "48978533806319c89082d157015be624f80df040", "use": "reference", "destination": "skills/ui-design/references/collections/meng/web-design-01.md", "evidence_line": 42},
+        {"path": "agent-skills/web-design/documentary-brutalist-agency/REFERENCES.md", "blob": "4ce445d51fb3d81281c740a5ba14db3855831cc1", "use": "reference", "destination": "skills/ui-design/references/collections/meng/web-design-01.md", "evidence_line": 1},
+        {"path": "agent-skills/web-design/editorial-portfolio-chapters/ARTICLE.md", "blob": "08e50cfeb24d4fcd5ede8e01f12d1e9cac032796", "use": "reference", "destination": "skills/ui-design/references/collections/meng/web-design-01.md", "evidence_line": 66},
+        {"path": "agent-skills/web-design/editorial-portfolio-chapters/REFERENCES.md", "blob": "356c749ec9658c3e69b81a18f9b53dc9b72df398", "use": "reference", "destination": "skills/ui-design/references/collections/meng/web-design-01.md", "evidence_line": 2},
+        {"path": "agent-skills/web-design/editorial-service-booking/REFERENCES.md", "blob": "89ee2f28a8ae14f780423fd853226e62f38c5806", "use": "reference", "destination": "skills/ui-design/references/collections/meng/web-design-01.md", "evidence_line": 1},
+        {"path": "agent-skills/web-design/editorial-tech/SKILL.md", "blob": "db607f4a7dc52ae386cf60a634eff008906ec7ca", "use": "reference", "destination": "skills/ui-design/references/collections/meng/web-design-01.md", "evidence_line": 35},
+        {"path": "agent-skills/web-design/falling-leaves/SKILL.md", "blob": "ad257dd19843298c91b0fb253cdf3cb44a29abc3", "use": "reference", "destination": "skills/ui-design/references/collections/meng/web-design-01.md", "evidence_line": 32},
+        {"path": "agent-skills/web-design/fire-paper-loader/SKILL.md", "blob": "63adf402edac635f79e279f6c16aa304260c5007", "use": "reference", "destination": "skills/ui-design/references/collections/meng/web-design-01.md", "evidence_line": 28},
+        {"path": "agent-skills/web-design/fire-paper-loader/PROMPT.md", "blob": "82a4c04e192122ae0fce95ebaca16dedfd3f9cb6", "use": "reference", "destination": "skills/ui-design/references/collections/meng/web-design-01.md", "evidence_line": 15},
+        {"path": "agent-skills/web-design/framed-tech-dark-border-gradient/SKILL.md", "blob": "3f162fccd9e9a99a1dc24fc6b4ec28df9edbf8b1", "use": "reference", "destination": "skills/ui-design/references/collections/meng/web-design-01.md", "evidence_line": 28},
+        {"path": "agent-skills/web-design/funky-purple-container-tech/SKILL.md", "blob": "48b9f75b8d2cd73fe7e834703c80e0accefb2fd6", "use": "reference", "destination": "skills/ui-design/references/collections/meng/web-design-01.md", "evidence_line": 35},
+        {"path": "agent-skills/web-design/generate-ledger-logo-register/SKILL.md", "blob": "73c35e420818abae9f3cd7e7234501ccc89dc0f9", "use": "reference", "destination": "skills/ui-design/references/collections/meng/web-design-01.md", "evidence_line": 22},
+        {"path": "agent-skills/web-design/generate-ledger-logo-register/references/generation-prompt.md", "blob": "909d2e60b7b1200e452aa4912cdb6d19432d9447", "use": "reference", "destination": "skills/ui-design/references/collections/meng/web-design-01.md", "evidence_line": 5},
+        {"path": "agent-skills/web-design/glass-dark-mode-clock/SKILL.md", "blob": "57b3d88eb995748c9a781e5e5449bfcb54bd13ce", "use": "reference", "destination": "skills/ui-design/references/collections/meng/web-design-01.md", "evidence_line": 28},
+        {"path": "agent-skills/web-design/glass-dark-ui/SKILL.md", "blob": "8ce6f95e14d0a8e1f92bda2588c34172a3962843", "use": "reference", "destination": "skills/ui-design/references/collections/meng/web-design-01.md", "evidence_line": 85},
+        {"path": "agent-skills/web-design/globe-gl/SKILL.md", "blob": "34edbed282bcd4f58b5d5cacbabe32512d66c4b1", "use": "reference", "destination": "skills/ui-design/references/collections/meng/web-design-01.md", "evidence_line": 46},
+        {"path": "agent-skills/web-design/globe-particles/SKILL.md", "blob": "b55295f3f06354e1173761fb94fc53d766280663", "use": "reference", "destination": "skills/ui-design/references/collections/meng/web-design-01.md", "evidence_line": 296},
+        {"path": "agent-skills/web-design/gooey-blob-system/SKILL.md", "blob": "2ade4f58afd81bb00c55a62d8c1144788b5b5e29", "use": "reference", "destination": "skills/ui-design/references/collections/meng/web-design-01.md", "evidence_line": 12},
+        {"path": "agent-skills/web-design/gradient-border-flashlight/SKILL.md", "blob": "94edbc5947169b383cafdcdec0289659ea418335", "use": "reference", "destination": "skills/ui-design/references/collections/meng/web-design-01.md", "evidence_line": 28},
+        {"path": "agent-skills/web-design/gsap/SKILL.md", "blob": "a5e8f70737643fe06a2a5185d2028c4022cf8b98", "use": "reference", "destination": "skills/ui-design/references/collections/meng/web-design-01.md", "evidence_line": 35},
+        {"path": "agent-skills/web-design/gsap-scrolltrigger-storytelling/SKILL.md", "blob": "d7bb720764d6ed3bda4713b52f3dad306809d8d9", "use": "reference", "destination": "skills/ui-design/references/collections/meng/web-design-01.md", "evidence_line": 26},
+        {"path": "agent-skills/web-design/gsap/REFERENCES.md", "blob": "217b3ed2eae9a4ca46dcabe6233dba30dd9c4893", "use": "reference", "destination": "skills/ui-design/references/collections/meng/web-design-01.md", "evidence_line": 2},
+        {"path": "agent-skills/web-design/horizontal-scroll-scenes/SKILL.md", "blob": "25703f60fe06ac48a0e560f4ebe540f89a053bfb", "use": "reference", "destination": "skills/ui-design/references/collections/meng/web-design-01.md", "evidence_line": 51},
+        {"path": "agent-skills/web-design/horizontal-scroll-scenes/PROMPT.md", "blob": "c1d629f72b7f8459a610655baefe7a43b1a6e0f4", "use": "reference", "destination": "skills/ui-design/references/collections/meng/web-design-01.md", "evidence_line": 11},
+        {"path": "agent-skills/web-design/html-demo/SKILL.md", "blob": "78864efdfb1ced6ddac73e553d5c2731e45bd278", "use": "reference", "destination": "skills/ui-design/references/collections/meng/web-design-01.md", "evidence_line": 65},
+        {"path": "agent-skills/web-design/html-demo/references/brief.md", "blob": "eeb79f890c443b252e2a5f9f5bb03abe60ff7d58", "use": "reference", "destination": "skills/ui-design/references/collections/meng/web-design-01.md", "evidence_line": 26},
+        {"path": "agent-skills/web-design/html-demo/references/contract.md", "blob": "2ec7fe87e6f0851a4a2d12a7bf5800a2bc2b9401", "use": "reference", "destination": "skills/ui-design/references/collections/meng/web-design-01.md", "evidence_line": 14},
+        {"path": "agent-skills/web-design/html-demo/references/film.md", "blob": "7f1fc619db03aa0b0bab3bac8961e4fb0f697c41", "use": "reference", "destination": "skills/ui-design/references/collections/meng/web-design-01.md", "evidence_line": 29},
+        {"path": "agent-skills/web-design/image-to-code/SKILL.md", "blob": "d19f8de112252ea88724c540647cad85b7653d46", "use": "reference", "destination": "skills/ui-design/references/collections/meng/web-design-01.md", "evidence_line": 215},
+        {"path": "agent-skills/web-design/landing-page/SKILL.md", "blob": "ba43c9b98417818daf21bbeab7a460a49e416750", "use": "reference", "destination": "skills/ui-design/references/collections/meng/web-design-01.md", "evidence_line": 111},
+        {"path": "agent-skills/web-design/landing-page/REFERENCES.md", "blob": "5185573c128cd68886cae436f7f94168067499a2", "use": "reference", "destination": "skills/ui-design/references/collections/meng/web-design-01.md", "evidence_line": 3},
+        {"path": "agent-skills/web-design/light-threejs-backgrounds/SKILL.md", "blob": "c39c70abd56e0c7449edf648af66314ea75bc982", "use": "reference", "destination": "skills/ui-design/references/collections/meng/web-design-01.md", "evidence_line": 19},
+        {"path": "agent-skills/web-design/liquid-metal-border/SKILL.md", "blob": "a8b6c95092172b3fcfdad0cf68107ddb08bfd097", "use": "reference", "destination": "skills/ui-design/references/collections/meng/web-design-01.md", "evidence_line": 193},
+        {"path": "agent-skills/web-design/liquid-metal-border/REFERENCES.md", "blob": "2e1a955130cf9eda9da3759e4094e9377457d141", "use": "reference", "destination": "skills/ui-design/references/collections/meng/web-design-01.md", "evidence_line": 4},
+        {"path": "agent-skills/web-design/marquee-loop/SKILL.md", "blob": "55843c8b5600acd6f527f40676acab3fa072b094", "use": "reference", "destination": "skills/ui-design/references/collections/meng/web-design-01.md", "evidence_line": 14},
+        {"path": "agent-skills/web-design/masked-reveal/SKILL.md", "blob": "b5e7cb70462f9fcea2b2fbc45760b896785314de", "use": "reference", "destination": "skills/ui-design/references/collections/meng/web-design-01.md", "evidence_line": 68},
+        {"path": "agent-skills/web-design/matterjs/SKILL.md", "blob": "b6938096a87c7a0cbdef6deef00d6b7efb1cc203", "use": "reference", "destination": "skills/ui-design/references/collections/meng/web-design-01.md", "evidence_line": 58},
+        {"path": "agent-skills/web-design/mesh-gradient-dark-blue-clean/SKILL.md", "blob": "f8997859ac5df2c8f44275d9875bad607124c19d", "use": "reference", "destination": "skills/ui-design/references/collections/meng/web-design-01.md", "evidence_line": 67},
+        {"path": "agent-skills/web-design/nested-container-clean-agency/SKILL.md", "blob": "3eacd5daed078c97f5ec952988efb4df5f157835", "use": "reference", "destination": "skills/ui-design/references/collections/meng/web-design-01.md", "evidence_line": 20},
+        {"path": "agent-skills/web-design/nested-container-frames/SKILL.md", "blob": "5bcc248674802518011cae8a14e8d2cc1ed12b76", "use": "reference", "destination": "skills/ui-design/references/collections/meng/web-design-01.md", "evidence_line": 14},
+        {"path": "agent-skills/web-design/number-details/SKILL.md", "blob": "65111ea0e3884a455b586eab46a7ded06bf9c21a", "use": "reference", "destination": "skills/ui-design/references/collections/meng/web-design-01.md", "evidence_line": 14},
+        {"path": "agent-skills/web-design/operational-enterprise-ai/REFERENCES.md", "blob": "0d3d04c1bc674feda9ea6cbfcd6d59b1766d5555", "use": "reference", "destination": "skills/ui-design/references/collections/meng/web-design-01.md", "evidence_line": 1},
+        {"path": "agent-skills/web-design/orange-clean-paper-saas/SKILL.md", "blob": "2aefa1604a5699c81135d5e99efa2b33d6584845", "use": "reference", "destination": "skills/ui-design/references/collections/meng/web-design-01.md", "evidence_line": 34},
+        {"path": "agent-skills/web-design/paint-ink-on-scroll/SKILL.md", "blob": "ac1d736bbc85f15e66290fe0e3c5e7690e0179e3", "use": "reference", "destination": "skills/ui-design/references/collections/meng/web-design-01.md", "evidence_line": 20},
+        {"path": "agent-skills/web-design/painted-product-showcase/SKILL.md", "blob": "6146f31cd697470bd28c9e71efb0d9cc7a7c1911", "use": "reference", "destination": "skills/ui-design/references/collections/meng/web-design-01.md", "evidence_line": 22},
+        {"path": "agent-skills/web-design/paper-cinder-transition/SKILL.md", "blob": "9c6aa8f93736012880cdbeab46fd495cbe63d9d5", "use": "reference", "destination": "skills/ui-design/references/collections/meng/web-design-01.md", "evidence_line": 42},
+        {"path": "agent-skills/web-design/paper-cinder-transition/PROMPT.md", "blob": "8ef4d8e328f7ff114d3048391952514adb9b4436", "use": "reference", "destination": "skills/ui-design/references/collections/meng/web-design-01.md", "evidence_line": 23},
+        {"path": "agent-skills/web-design/pointer-trail-emitter/SKILL.md", "blob": "1913edbd49b5daf4024c64f7c935650bc1c1a17e", "use": "reference", "destination": "skills/ui-design/references/collections/meng/web-design-01.md", "evidence_line": 37},
+        {"path": "agent-skills/web-design/pollen-pointer-trail/SKILL.md", "blob": "5ecea3006851e5ada75b35c6a7cde8ac41fb0629", "use": "reference", "destination": "skills/ui-design/references/collections/meng/web-design-01.md", "evidence_line": 10},
+        {"path": "agent-skills/web-design/pricing-page/REFERENCES.md", "blob": "cb3302167e5e0f0a6786ff858659b2e62dbc0b7c", "use": "reference", "destination": "skills/ui-design/references/collections/meng/web-design-01.md", "evidence_line": 2},
+        {"path": "agent-skills/web-design/product-proof-saas/REFERENCES.md", "blob": "2e8754122d870754e244913fb9da354d037fec92", "use": "reference", "destination": "skills/ui-design/references/collections/meng/web-design-01.md", "evidence_line": 2},
+        {"path": "agent-skills/web-design/progressive-blur/SKILL.md", "blob": "41e6b6d5856380b95f3d698ec5d9c4b37e108f4a", "use": "reference", "destination": "skills/ui-design/references/collections/meng/web-design-01.md", "evidence_line": 231},
+        {"path": "agent-skills/web-design/relight-windblown-portraits/SKILL.md", "blob": "d09ac8dacbbf88729c55dfbeffa2267db4349c78", "use": "reference", "destination": "skills/ui-design/references/collections/meng/web-design-01.md", "evidence_line": 29},
+        {"path": "agent-skills/web-design/reveal-hover-effect/SKILL.md", "blob": "9a8986f1e08894bff1394f0654c4df5340a789e0", "use": "reference", "destination": "skills/ui-design/references/collections/meng/web-design-01.md", "evidence_line": 129},
+        {"path": "agent-skills/web-design/reveal-hover-effect/REFERENCES.md", "blob": "31b269abb3ec0594ff3102ae0f5cc6ee7d88acc7", "use": "reference", "destination": "skills/ui-design/references/collections/meng/web-design-01.md", "evidence_line": 3},
+        {"path": "agent-skills/web-design/reveal-ink-on-hover/SKILL.md", "blob": "0bf89fd416bbfaf3aabba3171cd99ef57d74a187", "use": "reference", "destination": "skills/ui-design/references/collections/meng/web-design-01.md", "evidence_line": 12},
+        {"path": "agent-skills/web-design/scroll-mesh-survey/SKILL.md", "blob": "d19bdc7151c80bbf3f8f1bc36a442fd42c52f777", "use": "reference", "destination": "skills/ui-design/references/collections/meng/web-design-01.md", "evidence_line": 8},
+        {"path": "agent-skills/web-design/scroll-progress-timeline/SKILL.md", "blob": "0695aeba2f58e7cf224192645fb0c420d9c15821", "use": "reference", "destination": "skills/ui-design/references/collections/meng/web-design-01.md", "evidence_line": 28},
+        {"path": "agent-skills/web-design/scroll-progress-timeline/REFERENCES.md", "blob": "352451e0030ae995e7814eee000f8d1415350eab", "use": "reference", "destination": "skills/ui-design/references/collections/meng/web-design-01.md", "evidence_line": 3},
+        {"path": "agent-skills/web-design/scroll-scrubbed-object-handoff/SKILL.md", "blob": "d49aae5ef505ca0daaed0ce5b52ac84d138b1f02", "use": "reference", "destination": "skills/ui-design/references/collections/meng/web-design-01.md", "evidence_line": 22},
+        {"path": "agent-skills/web-design/scroll-scrubbed-visual-sequence/SKILL.md", "blob": "ef5f0e104961a78d712eea0b96f44e0a5802bd36", "use": "reference", "destination": "skills/ui-design/references/collections/meng/web-design-01.md", "evidence_line": 38},
+        {"path": "agent-skills/web-design/scroll-scrubbed-visual-sequence/REFERENCES.md", "blob": "82243eaa1bca1deb21345418ffd7f059fc7d2aa7", "use": "reference", "destination": "skills/ui-design/references/collections/meng/web-design-01.md", "evidence_line": 4},
+        {"path": "agent-skills/web-design/scroll-scrubbed-word-reveal/SKILL.md", "blob": "e19951b81308cb0a22a8858cce92e8fea37fbb2a", "use": "reference", "destination": "skills/ui-design/references/collections/meng/web-design-01.md", "evidence_line": 15},
+        {"path": "agent-skills/web-design/scroll-scrubbed-word-reveal/REFERENCES.md", "blob": "e133c6d92866f6e11bc0ea257f8d643a18e71513", "use": "reference", "destination": "skills/ui-design/references/collections/meng/web-design-01.md", "evidence_line": 7},
+        {"path": "agent-skills/web-design/scroll-world-storytelling/SKILL.md", "blob": "6777dcf9d80f48de243eb314bfcb81ef3afd813a", "use": "reference", "destination": "skills/ui-design/references/collections/meng/web-design-01.md", "evidence_line": 48},
+        {"path": "agent-skills/web-design/scroll-world-storytelling/REFERENCES.md", "blob": "4b4e490ce83e504c23debccaf27ee1b3e2313b9d", "use": "reference", "destination": "skills/ui-design/references/collections/meng/web-design-01.md", "evidence_line": 3},
+        {"path": "agent-skills/web-design/shaders-cursor-ripples/SKILL.md", "blob": "a287cf5099180ea67fad11a9bd524de642373439", "use": "reference", "destination": "skills/ui-design/references/collections/meng/web-design-01.md", "evidence_line": 13},
+        {"path": "agent-skills/web-design/shaders-cursor-ripples/REFERENCES.md", "blob": "a52b4893c387ec97ee0861d3a820f608030fa820", "use": "reference", "destination": "skills/ui-design/references/collections/meng/web-design-01.md", "evidence_line": 3},
+        {"path": "agent-skills/web-design/solar-duotone-bold/SKILL.md", "blob": "1f78b8e82cdc7538427aac7ad2fd5edc19c79f54", "use": "reference", "destination": "skills/ui-design/references/collections/meng/web-design-01.md", "evidence_line": 15},
+        {"path": "agent-skills/web-design/staggered-word-reveal/SKILL.md", "blob": "339a182a139cce273d26c8d6a7b6db818a78bf39", "use": "reference", "destination": "skills/ui-design/references/collections/meng/web-design-01.md", "evidence_line": 72},
+        {"path": "agent-skills/web-design/tailwindcss/SKILL.md", "blob": "fe522920fd8c8f534bf696dd3090d3d16dedbaf5", "use": "reference", "destination": "skills/ui-design/references/collections/meng/web-design-01.md", "evidence_line": 27},
+        {"path": "agent-skills/web-design/tailwindcss/REFERENCES.md", "blob": "1335ef2d962a282fdd0e09056a5cf7db14414aa0", "use": "reference", "destination": "skills/ui-design/references/collections/meng/web-design-01.md", "evidence_line": 1},
+        {"path": "agent-skills/web-design/tech-green-dark-mode-modern/SKILL.md", "blob": "41c129a320fc2ed21074c27fb5c2bb76d6a0c223", "use": "reference", "destination": "skills/ui-design/references/collections/meng/web-design-01.md", "evidence_line": 37},
+        {"path": "agent-skills/web-design/thinking-orbs/SKILL.md", "blob": "89f1468b4e98dde077cf006cb74e6bbd4ded3443", "use": "reference", "destination": "skills/ui-design/references/collections/meng/web-design-01.md", "evidence_line": 109},
+        {"path": "agent-skills/web-design/thinking-orbs/REFERENCES.md", "blob": "c392d76579b4093c9fcbf965f0711cff06b31c0d", "use": "reference", "destination": "skills/ui-design/references/collections/meng/web-design-01.md", "evidence_line": 6},
+        {"path": "agent-skills/web-design/threejs/SKILL.md", "blob": "5aa0672f5e52215aed117b80c79b780409a70b94", "use": "reference", "destination": "skills/ui-design/references/collections/meng/web-design-01.md", "evidence_line": 39},
+        {"path": "agent-skills/web-design/threejs-landscape/SKILL.md", "blob": "d2317169f082d7ee367e9f547069859c80c0d483", "use": "reference", "destination": "skills/ui-design/references/collections/meng/web-design-01.md", "evidence_line": 48},
+        {"path": "agent-skills/web-design/threejs-towers/SKILL.md", "blob": "9cc6dfe97cfc480d806468dcfcf756ab2bfadd32", "use": "reference", "destination": "skills/ui-design/references/collections/meng/web-design-01.md", "evidence_line": 88},
+        {"path": "agent-skills/web-design/threejs-weather/SKILL.md", "blob": "166e1e0af6dfe5cbb240e1f720ebfc15e09fb352", "use": "reference", "destination": "skills/ui-design/references/collections/meng/web-design-01.md", "evidence_line": 120},
+        {"path": "agent-skills/web-design/threejs/REFERENCES.md", "blob": "07c70beb5f2732da3b3f6f521fca7c62e31bf219", "use": "reference", "destination": "skills/ui-design/references/collections/meng/web-design-01.md", "evidence_line": 1},
+        {"path": "agent-skills/web-design/unicorn-studio/SKILL.md", "blob": "6830bb0af84655c76e8ec3cece0f367dcff89f14", "use": "reference", "destination": "skills/ui-design/references/collections/meng/web-design-01.md", "evidence_line": 21},
+        {"path": "agent-skills/web-design/unicorn-studio/REFERENCES.md", "blob": "9616faf794ff0141fcf5524a61b293dfc845eb3b", "use": "reference", "destination": "skills/ui-design/references/collections/meng/web-design-01.md", "evidence_line": 1},
+        {"path": "agent-skills/web-design/vantajs/SKILL.md", "blob": "66332092cf51159f20ffe7b8539566c3a5b7b76b", "use": "reference", "destination": "skills/ui-design/references/collections/meng/web-design-01.md", "evidence_line": 50},
+        {"path": "agent-skills/web-design/vantajs/REFERENCES.md", "blob": "6f883bed6e9c60ec36e469b94a09cf7ffdbba982", "use": "reference", "destination": "skills/ui-design/references/collections/meng/web-design-01.md", "evidence_line": 1},
+        {"path": "agent-skills/web-design/webgl-3d-object/SKILL.md", "blob": "d11f1522c95ac59ed3ed8e67b6389fdc8abcb381", "use": "reference", "destination": "skills/ui-design/references/collections/meng/web-design-01.md", "evidence_line": 174},
+        {"path": "agent-skills/web-design/webgl-landing-steering/SKILL.md", "blob": "489aedbeb3dc6889395f15c919f341cc7d6894e5", "use": "reference", "destination": "skills/ui-design/references/collections/meng/web-design-01.md", "evidence_line": 23},
+        {"path": "agent-skills/web-design/webgl-landing-steering/REFERENCES.md", "blob": "164ad9d246e9b054ac9916dfe87f51f976abe780", "use": "reference", "destination": "skills/ui-design/references/collections/meng/web-design-01.md", "evidence_line": 5},
+        {"path": "agent-skills/web-design/webgl-laser/SKILL.md", "blob": "5a2a1963ae6c4fc2dc42ea4a7be861383fb32001", "use": "reference", "destination": "skills/ui-design/references/collections/meng/web-design-01.md", "evidence_line": 306},
+        {"path": "agent-skills/workflow/release-threeui-demo/SKILL.md", "blob": "3860310576061cdbb03416e0b5a7ef242d1eda3b", "use": "reference", "destination": "skills/ui-design/references/collections/meng/workflow-01.md", "evidence_line": 40},
+        {"path": "agent-skills/workflow/workflow-progress-screenshots/SKILL.md", "blob": "ec552e648d0a455ac4ca69eae35440b28c5b1d5d", "use": "reference", "destination": "skills/ui-design/references/collections/meng/workflow-01.md", "evidence_line": 25},
+        {"path": "agent-skills/workflow/workflow-score-to-target/SKILL.md", "blob": "d39e063abc2ea37d20ece4de473383ca024037cc", "use": "reference", "destination": "skills/ui-design/references/collections/meng/workflow-01.md", "evidence_line": 55},
+        {"path": "agent-skills/workflow/workflow-ship-change/SKILL.md", "blob": "03140c168d6b8a33b23de342a1e890b026562a37", "use": "reference", "destination": "skills/ui-design/references/collections/meng/workflow-01.md", "evidence_line": 89},
+        {"path": "agent-skills/workflow/workflow-threads-manager/SKILL.md", "blob": "959851ce7f546b05c7c04a746e375c14440f53d7", "use": "reference", "destination": "skills/ui-design/references/collections/meng/workflow-01.md", "evidence_line": 77},
+        {"path": "LICENSE", "blob": "b3a5f823a69b4b010f92930ac09e8a776daf65c6", "use": "reference", "destination": "skills/ui-design/references/sources.md"}
+      ]
+    },
+    {
+      "id": "pitch-devpost-2026-12-16",
+      "source": "https://info.devpost.com/blog/6-tips-for-making-a-hackathon-demo-video",
+      "retrieved_on": "2026-12-16",
+      "license": "unknown",
+      "decision": "accept",
+      "reason": "Use the organizer guidance on showing working software, checking rules and editing to the actual time limit. No universal runtime.",
+      "evidence": "evals/results/pitch-demo.md",
+      "items": [
+        {
+          "path": "What judges look for, timing the script and editing to time",
+          "use": "reference",
+          "destination": "skills/video-generator/references/pitch-event.md",
+          "excerpt_sha256": "5d3d60e742ea4cffd5f068e53b80c196877d7ba716436ea9fe24d89ae27fcb41"
+        }
+      ]
+    },
+    {
+      "id": "pitch-storyblok-2026-12-16",
+      "source": "https://storyblok-code-coffee.devpost.com/updates/38462-1-week-to-go-submission-checklist-demo-video-tips",
+      "retrieved_on": "2026-12-16",
+      "license": "unknown",
+      "decision": "accept",
+      "reason": "Use as one example of event-specific evidence and submission requirements.",
+      "evidence": "evals/results/pitch-demo.md",
+      "items": [
+        {
+          "path": "Submission requirements and video tips for the 2025 event",
+          "use": "reference",
+          "destination": "skills/video-generator/references/pitch-event.md",
+          "excerpt_sha256": "ad49ec79b40b624ce21bdfdfee641064b89dec3569ba30751fef5dde78912adf"
+        }
+      ]
+    },
+    {
+      "id": "pitch-yc-2026-12-16",
+      "source": "https://www.ycombinator.com/blog/guide-to-demo-day-pitches/",
+      "retrieved_on": "2026-12-16",
+      "license": "unknown",
+      "decision": "accept",
+      "reason": "Keep the intended next decision and the audience in view. Investor presentation conventions apply only to that audience.",
+      "evidence": "evals/results/pitch-demo.md",
+      "items": [
+        {
+          "path": "Audience, clarity, recall and the next conversation",
+          "use": "reference",
+          "destination": "skills/video-generator/references/pitch-story.md",
+          "excerpt_sha256": "d586322b231382732536de1a06840f223e91bc24096bc99b884049fe322cdb26"
+        }
+      ]
+    },
+    {
+      "id": "pitch-adobe-2026-12-16",
+      "source": "https://helpx.adobe.com/",
+      "retrieved_on": "2026-12-16",
+      "license": "unknown",
+      "decision": "accept",
+      "reason": "Check the terminology and mechanisms of text selectors and gain automation. No software requirement or copied procedure.",
+      "evidence": "evals/results/pitch-demo.md",
+      "items": [
+        {
+          "path": "after-effects/desktop/animating-text/text-animation/animating-text.html",
+          "use": "reference",
+          "destination": "skills/video-generator/references/methods/graphics.md",
+          "excerpt_sha256": "2b6e06b100be10f7bf9d6c67ce0624e7bbc885157de640d03cf2726f6e1a61fd"
+        },
+        {
+          "path": "premiere/desktop/add-audio-effects/adjust-volume-and-levels/automatically-duck-audio.html",
+          "use": "reference",
+          "destination": "skills/video-generator/references/methods/audio.md",
+          "excerpt_sha256": "d251b7250fd7168b8d6f11b6ea14226728c98dd086e534abe8ef576808dcfc7f"
+        }
+      ]
+    },
+    {
+      "id": "pitch-local-workflows-2026-12-16",
+      "source": "Maintainer-supplied references for pitch intent and external sound handoffs",
+      "retrieved_on": "2026-12-16",
+      "license": "unknown",
+      "decision": "accept",
+      "reason": "Use the intended audience response to frame the brief and refer to installed capabilities for sound. No local scripts, prompts, account settings or voices are distributed.",
+      "evidence": "evals/results/pitch-demo.md",
+      "items": [
+        {
+          "path": "rant/SKILL.md",
+          "use": "reference",
+          "destination": "skills/video-generator/references/pitch-demo.md",
+          "blob": "6d430656f2190da78b871f5b7576a20f2a03e693"
+        },
+        {
+          "path": "elevenlabs-tts/SKILL.md",
+          "use": "reference",
+          "destination": "skills/video-generator/references/methods/voice.md",
+          "blob": "9b15fc1290dd6e85fc149baa3dfd2f1f75b95e97"
+        },
+        {
+          "path": "ttsvid/SKILL.md",
+          "use": "reference",
+          "destination": "skills/video-generator/SKILL.md",
+          "blob": "936d50d282f3ae371e54756bbc7c21f93ef26f00"
+        },
+        {
+          "path": "real-sound/SKILL.md",
+          "use": "reference",
+          "destination": "skills/video-generator/references/production.md",
+          "blob": "b32ad952acf692a7810da73574ab5f6d2b7645d8"
+        },
+        {
+          "path": "earshot/SKILL.md",
+          "use": "reference",
+          "destination": "skills/video-generator/references/production.md",
+          "blob": "b04e08469037986cdbf498cf3582590d35c6b461"
+        }
+      ],
+      "revision": "Local snapshots identified by item blobs"
+    },
+    {
+      "id": "anthropic-prompting-guide-2026-12-21",
+      "source": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering",
+      "retrieved_on": "2026-12-21",
+      "revision": "Model prompting guide page, Markdown snapshot sha256 e349f6122f531ecf8caa9e2c028fd4c0cb2c532014037e3fc132ce91697f72b5",
+      "license": "unknown",
+      "decision": "accept",
+      "reason": "Used to recognize causes of seven behaviors the maintainer confirmed seeing. The local rules are independently worded; no sample prompt is copied or adapted, because reuse rights are unknown.",
+      "evidence": "https://github.com/kylecoogan/ai-instruction-system/pull/40",
+      "items": [
+        {
+          "path": "Plans and progress updates",
+          "use": "reference",
+          "destination": "SYSTEM_PROMPT.md"
+        },
+        {
+          "path": "Check-ins during agentic work",
+          "use": "reference",
+          "destination": "skills/tdd/SKILL.md"
+        },
+        {
+          "path": "Fuller detail in written work",
+          "use": "reference",
+          "destination": "skills/code-review/SKILL.md"
+        },
+        {
+          "path": "Number-only answers",
+          "use": "reference",
+          "destination": "SYSTEM_PROMPT.md"
+        },
+        {
+          "path": "Polished visual work",
+          "use": "reference",
+          "destination": "SYSTEM_PROMPT.md"
+        },
+        {
+          "path": "Narrower research",
+          "use": "exclude",
+          "reason": "The maintainer did not confirm seeing this behavior."
+        },
+        {
+          "path": "Slow commands and word limits",
+          "use": "exclude",
+          "reason": "Not among the behaviors the maintainer confirmed."
+        }
+      ]
     }
   ]
 }

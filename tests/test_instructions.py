@@ -133,25 +133,48 @@ class InstructionTests(unittest.TestCase):
         self.write_json(".claude-plugin/marketplace.json", lambda m: m.update(name="other-library"))
         self.errors_include("Claude marketplace must list the canonical package first")
 
+    def test_nested_claude_manifest_breaks_account_sync_even_if_unlisted(self):
+        path = "extras/demo/.claude-plugin/plugin.json"
+        manifest = self.root / path
+        manifest.parent.mkdir(parents=True)
+        manifest.write_text("{}", encoding="utf-8")
+        self.errors_include(f"Nested manifest {path}")
+
     def test_claude_marketplace_has_only_one_package_at_the_root(self):
         self.write_json(".claude-plugin/marketplace.json", lambda m: m["plugins"].append(dict(m["plugins"][0])))
-        self.errors_include("must be a mod at ./mods/<name>")
+        self.errors_include("Claude marketplace must list only the canonical package")
 
-    def test_claude_marketplace_lists_the_canonical_package_first(self):
-        self.write_json(".claude-plugin/marketplace.json", lambda m: m["plugins"].reverse())
-        self.errors_include("Claude marketplace must list the canonical package first")
+    def test_nested_manifest_respects_git_publication(self):
+        def git(*args):
+            subprocess.run(["git", "-C", self.root, *args], check=True)
 
-    def test_claude_mod_lives_in_its_own_mods_folder(self):
-        self.write_json(".claude-plugin/marketplace.json", lambda m: m["plugins"][1].update(source="./skills"))
-        self.errors_include("must be a mod at ./mods/<name>")
+        git("init", "-q")
+        (self.root / ".gitignore").write_text("vendor/\n", encoding="utf-8")
+        for folder in (".git/example", "vendor/local", "vendor/tracked", "untracked"):
+            manifest = self.root / folder / ".claude-plugin/plugin.json"
+            manifest.parent.mkdir(parents=True)
+            manifest.write_text("{}", encoding="utf-8")
+        git("add", "-f", "vendor/tracked")
+        errors = [e for e in validate(self.root) if e.startswith("Nested manifest")]
+        self.assertEqual(len(errors), 2, errors)
+        self.assertTrue(any("vendor/tracked/" in e for e in errors), errors)
+        self.assertTrue(any("untracked/" in e for e in errors), errors)
 
-    def test_claude_mod_entry_needs_its_manifest(self):
-        shutil.rmtree(self.root / "mods/usage-pace")
-        self.errors_include("Mod usage-pace needs mods/usage-pace/.claude-plugin/plugin.json")
+    def test_nested_manifest_under_source_with_trailing_slash(self):
+        self.write_json(".claude-plugin/marketplace.json",
+                        lambda m: m["plugins"].append({"name": "extra", "source": "./extra/"}))
+        manifest = self.root / "extra/sub/.claude-plugin/plugin.json"
+        manifest.parent.mkdir(parents=True)
+        manifest.write_text("{}", encoding="utf-8")
+        self.errors_include("inside plugin source ./extra:")
 
-    def test_claude_mod_cannot_pin_a_version(self):
-        self.write_json("mods/usage-pace/.claude-plugin/plugin.json", lambda p: p.update(version="0.1.0"))
-        self.errors_include("Mod usage-pace plugin.json pins a version")
+    def test_nested_manifest_is_relative_to_each_plugin_source(self):
+        self.write_json(".claude-plugin/marketplace.json",
+                        lambda m: m["plugins"].append({"name": "extra", "source": "./extra"}))
+        manifest = self.root / "extra/sub/.claude-plugin/plugin.json"
+        manifest.parent.mkdir(parents=True)
+        manifest.write_text("{}", encoding="utf-8")
+        self.errors_include("inside plugin source ./extra")
 
     def test_claude_marketplace_entry_matches_the_plugin_name(self):
         self.write_json(".claude-plugin/marketplace.json", lambda m: m["plugins"][0].update(name="other-plugin"))
@@ -291,6 +314,38 @@ class InstructionTests(unittest.TestCase):
     def test_system_prompt_must_keep_the_no_big_reworks_rule(self):
         self.replace_in("SYSTEM_PROMPT.md", "explicit approval before you redesign", "approval before you redesign")
         self.errors_include("Missing policy wording in SYSTEM_PROMPT.md: explicit approval before you redesign, loosen or rework")
+
+    def test_critical_rules_cannot_be_reversed_or_deleted(self):
+        file = self.root / "SYSTEM_PROMPT.md"
+        original = file.read_text(encoding="utf-8")
+        secrets = next(line for line in original.splitlines() if "Keep secrets outside model context" in line)
+        for name, changed in (
+            ("approval before reworks", original.replace("Get the user's explicit approval", "You never need the user's explicit approval")),
+            ("no silent changes to agreed decisions", original.replace("Do not silently change", "Silently change")),
+            ("completion needs recorded evidence", original.replace("Report completion only for recorded passes.", "")),
+            ("verification and claims", original.replace("Do not claim beyond evidence.", "")),
+            ("authorization and secrets", original.replace(secrets + "\n", "")),
+        ):
+            with self.subTest(rule=name):
+                self.assertNotEqual(changed, original)
+                file.write_text(changed, encoding="utf-8")
+                self.errors_include(f"Critical rule changed or missing in SYSTEM_PROMPT.md: {name}")
+
+    def test_garbled_text_is_reported(self):
+        file = self.root / "skills/wait-what/SKILL.md"
+        original = file.read_text(encoding="utf-8")
+        for char in "\u2019\u00c9\u00e9\u00b7\u00a7\u00b0\u2192\u2265\u2713\u251c\U0001f600":
+            # Windows-1252 leaves five bytes undefined; tools map those to control characters.
+            garbled = "".join(bytes([b]).decode("cp1252", errors="ignore") or chr(b) for b in char.encode("utf-8"))
+            with self.subTest(char=char):
+                file.write_text(original + garbled + "\n", encoding="utf-8")
+                self.errors_include("Garbled characters in skills/wait-what/SKILL.md:8")
+        file.write_text(original + "caf\u00e9 \u2192 \u00c9t\u00e9 \u00a7 3 \u2013 \u201cna\u00efve\u201d\n", encoding="utf-8")
+        self.assertEqual(validate(self.root), [])
+
+    def test_an_ordinary_rule_can_be_edited(self):
+        self.replace_in("SYSTEM_PROMPT.md", "Maintain feature maps where useful.", "Maintain feature maps when useful.")
+        self.assertEqual(validate(self.root), [])
 
     def test_orchestrate_agents_must_keep_reworks_hitl(self):
         self.replace_in("skills/orchestrate-agents/SKILL.md", "is HITL until the user approves it", "is AFK")

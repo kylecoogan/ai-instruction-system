@@ -55,7 +55,7 @@ Send them the file, or open it for them. They'll click through the walkthroughs 
 
 ### 5. Capture the answer and the prototype
 
-Record the decision and preserve the runnable HTML shell through the [capture procedure](SKILL.md). When production implementation is authorized, the validated reducer, state machine or functions can move behind the real moduleâ€™s public interface. Keep the experiment reproducible separately.
+Record the decision and preserve the runnable HTML shell through the [capture procedure](SKILL.md). When production implementation is authorized, the validated reducer, state machine or functions can move behind the real module’s public interface. Keep the experiment reproducible separately.
 
 ## Anti-patterns
 

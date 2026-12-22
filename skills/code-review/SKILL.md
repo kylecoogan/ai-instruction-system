@@ -16,18 +16,20 @@ Use the target project's existing issue records, tracker and conventions. If the
 
 ### 1. Pin the fixed point
 
-Whatever the user said is the fixed point (a commit SHA, branch name, tag, `main`, `HEAD~5`, etc.). If they didn't specify one, ask for it.
+Whatever the user or the calling skill said is the fixed point (a commit SHA, branch name, tag, `main`, `HEAD~5`, etc.). If they didn't specify one, ask for it.
 
 The diff is `git diff --merge-base <fixed-point>` plus the untracked files (`git ls-files --others --exclude-standard`). List the commits with `git log <fixed-point>..HEAD --oneline`.
 
 Before going further, confirm the fixed point resolves (`git rev-parse <fixed-point>`) and the diff is non-empty. A bad ref or empty diff should fail here, not inside two parallel sub-agents.
+
+In the target checkout, record the review inputs with `python -B <script> --base <resolved-commit>` using this library’s [review_scope.py](../../scripts/review_scope.py). Keep the full `scope` digest with the fixed point. If the tool is unavailable or reports `unknown` (exit 2), identify the files manually as above and report that no fingerprint was verified.
 
 ### 2. Identify the spec source
 
 Look for the originating spec, in this order:
 
 1. Issue references in the commit messages (`#123`, `Closes #45`, GitLab `!67`, etc.), opened through the project's authorized tracker.
-2. A path the user passed as an argument.
+2. A path the user passed as an argument, or the request the calling skill passed.
 3. A spec file under `docs/`, `specs/`, or `.scratch/` matching the branch name or feature.
 4. If nothing is found, ask the user where the spec is. If they say there isn't one, the **Spec** sub-agent will skip and report "no spec available".
 
@@ -57,19 +59,21 @@ Each smell reads *what it is* → *how to fix*; match it against the diff:
 
 ### 4. Spawn both sub-agents in parallel
 
-Issue both sub-agent calls together, in the foreground, and aggregate the reports they return.
+Before you start them, tell the user what will be reviewed, and the exact model and effort level the reviewers use. Look them up in the host's session details or environment when they are not already visible, and say so if one cannot be found. When the reviewers use the same model as you, say that they may share your blind spots.
+
+Issue both sub-agent calls together, in the background where the host supports it. Tell the user when each reviewer returns, what it found and what is still running. If the host blocks you until both return, say before you start that no updates will come until then. Aggregate the reports once both are in.
 
 **Standards sub-agent prompt** should include:
 
 - Both diff commands and the commit list.
 - The list of standards-source files you found in step 3, **plus the smell baseline from step 3** pasted in full (the sub-agent has no other access to it).
-- The brief: "Report, per file/hunk where relevant, (a) every place the diff violates a documented standard: cite the standard (file + the rule); and (b) any baseline smell you spot: name it and quote the hunk. Distinguish hard violations from judgement calls: documented-standard breaches can be hard, but baseline smells are always judgement calls, and a documented repo standard overrides the baseline. Skip anything tooling enforces. Under 400 words."
+- The brief: "Report, per file/hunk where relevant, (a) every place the diff violates a documented standard: cite the standard (file + the rule); and (b) any baseline smell you spot: name it and quote the hunk. Distinguish hard violations from judgement calls: documented-standard breaches can be hard, but baseline smells are always judgement calls, and a documented repo standard overrides the baseline. Skip anything tooling enforces. Report every finding, each in a sentence or two. Set no word limit and never drop a finding to save space."
 
 **Spec sub-agent prompt** should include:
 
 - Both diff commands and the commit list.
 - The path or fetched contents of the spec.
-- The brief: "Report: (a) requirements the spec asked for that are missing or partial; (b) behaviour in the diff that wasn't asked for (scope creep); (c) requirements that look implemented but where the implementation looks wrong. Quote the spec line for each finding. Under 400 words."
+- The brief: "Report: (a) requirements the spec asked for that are missing or partial; (b) behaviour in the diff that wasn't asked for (scope creep); (c) requirements that look implemented but where the implementation looks wrong. Quote the spec line for each finding. Report every finding, each in a sentence or two. Set no word limit and never drop a finding to save space."
 
 If the spec is missing, skip the Spec sub-agent and note this in the final report.
 

@@ -1,6 +1,6 @@
 # PR 16 · Real-use feedback
 
-Status: **One real-use observation recorded** (2026-12-09, below); no paired trial. The owner requested that actual use provide feedback on the revised grilling behavior. This is an opt-in candidate pilot proposal, not a completed test, a global installation or permission to merge. The [existing integration procedure](../../skills/integrate-instructions/SKILL.md) retains its validation and evaluation requirements unless the owner explicitly approves a scoped exception.
+Status: **One real-use observation recorded** (2026-12-09, below); no paired trial. The owner requested that actual use provide feedback on the revised grilling behavior. This is an opt-in candidate pilot proposal, not a completed test, a global installation or permission to merge. The [existing integration procedure](../../skills/change-prompts/SKILL.md) retains its validation and evaluation requirements unless the owner explicitly approves a scoped exception.
 
 ## How to run
 

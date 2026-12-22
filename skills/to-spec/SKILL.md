@@ -18,7 +18,7 @@ Keep the durable spec separate from temporary implementation tickets. Preserve n
 
 Check with the user that these seams match their expectations.
 
-3. Write the spec using the template below.
+3. Write the spec using the template below. Keep each point tight, but never leave one out to save space: builders use the spec as the full record and will not reread the conversation.
 
 4. Check it with a builder's eyes. The writer knows context the page leaves out, so follow [blind-review](../blind-review/SKILL.md): give a fresh agent only the draft spec and the repository, never the conversation, and ask: "Which choices would you still have to make to build this, and which facts would you have to assume without evidence?" Record each consequential choice in the Decisions list as decided (by the user) or open, and each assumed fact in Premises as supported (with evidence) or unresolved. Do not answer it yourself. Name the bias in the report. The spec is done only when this check finds no unrecorded consequential decision or premise. If no fresh agent is available, say the check was not run; do not simulate it in this context.
 
