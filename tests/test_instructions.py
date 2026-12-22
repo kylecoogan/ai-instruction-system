@@ -319,14 +319,21 @@ class InstructionTests(unittest.TestCase):
         file = self.root / "SYSTEM_PROMPT.md"
         original = file.read_text(encoding="utf-8")
         secrets = next(line for line in original.splitlines() if "Keep secrets outside model context" in line)
-        for changed in (
-            original.replace("Get the user's explicit approval before", "You never need the user's explicit approval before"),
-            original.replace(secrets + "\n", ""),
-            original.replace("Do not claim beyond evidence.", ""),
+        for name, changed in (
+            ("approval before reworks", original.replace("Get the user's explicit approval", "You never need the user's explicit approval")),
+            ("no silent changes to agreed decisions", original.replace("Do not silently change", "Silently change")),
+            ("completion needs recorded evidence", original.replace("Report completion only for recorded passes.", "")),
+            ("verification and claims", original.replace("Do not claim beyond evidence.", "")),
+            ("authorization and secrets", original.replace(secrets + "\n", "")),
         ):
-            self.assertNotEqual(changed, original)
-            file.write_text(changed, encoding="utf-8")
-            self.errors_include("Critical rule")
+            with self.subTest(rule=name):
+                self.assertNotEqual(changed, original)
+                file.write_text(changed, encoding="utf-8")
+                self.errors_include(f"Critical rule changed or missing in SYSTEM_PROMPT.md: {name}")
+
+    def test_garbled_text_is_reported(self):
+        self.replace_in("skills/wait-what/SKILL.md", "reader\u2019s", "reader\u00e2\u20ac\u2122s")
+        self.errors_include("Garbled characters in skills/wait-what/SKILL.md:7")
 
     def test_an_ordinary_rule_can_be_edited(self):
         self.replace_in("SYSTEM_PROMPT.md", "Maintain feature maps where useful.", "Maintain feature maps when useful.")

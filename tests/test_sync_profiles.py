@@ -5,6 +5,7 @@ import subprocess
 import tempfile
 from contextlib import redirect_stdout
 import unittest
+from unittest import mock
 from pathlib import Path
 
 from scripts.sync_profiles import BEGIN, END, MARKETPLACE, main
@@ -123,6 +124,29 @@ class ProfileSync(unittest.TestCase):
         self.assertIn("old line 59999\n", text)
         self.assertIn("CLAUDE.md: updated", text)
         self.assertTrue(text.startswith("old line "), "trimming must not leave a partial line")
+
+    def test_a_locked_log_does_not_fail_a_successful_sync(self):
+        log = self.claude.parent / "sync.log"
+        log.write_text("old line\n" * 60_000, encoding="utf-8")
+        replace = os.replace
+
+        def locked(source, target):
+            if Path(target).name == log.name:
+                raise PermissionError("in use")
+            return replace(source, target)
+        with redirect_stdout(io.StringIO()), mock.patch("os.replace", locked), mock.patch("time.sleep"):
+            code = main(["update", "--checkout", str(self.clone), "--claude-dir", str(self.claude),
+                         "--codex-home", str(self.codex), "--log", str(log)])
+        self.assertEqual(code, 0)
+        self.assertIn("CLAUDE.md: updated", log.read_text(encoding="utf-8"))
+
+    def test_an_unreadable_override_file_is_a_warning(self):
+        (self.codex / "AGENTS.override.md").write_bytes(b"caf\xe9")
+        out = io.StringIO()
+        with redirect_stdout(out):
+            self.assertEqual(self.sync("update"), 0)
+        self.assertIn("warning: cannot read", out.getvalue())
+        self.assertIn("plugin instruction-library", out.getvalue())
 
     def test_remove_restores_the_personal_text(self):
         self.sync("update")

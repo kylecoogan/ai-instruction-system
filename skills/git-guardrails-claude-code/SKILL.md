@@ -5,7 +5,7 @@ description: Set up Claude Code hooks to block dangerous git commands (push, res
 
 # Setup Git Guardrails
 
-For an explicitly requested Claude Code setup, add a Bash PreToolUse hook to catch the listed commands. Confirm the host hook schema and test a harmless matching input before reporting coverage. The hook reads the command the way a shell splits it, so global options, spacing and flag order do not get past it. It cannot see through variables, scripts, aliases saved in git config or other tools. Use branch protection on the remote for a guarantee.
+For an explicitly requested Claude Code setup, add a Bash PreToolUse hook to catch the listed commands. Confirm the host hook schema and test a harmless matching input before reporting coverage. The hook scans for the commands a shell would run, so quoting, redirections, global options and flag order do not get past it. It cannot see through variables, scripts, aliases saved in git config, or programs that run git themselves. Use branch protection on the remote for a guarantee.
 
 ## What Gets Blocked
 

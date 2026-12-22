@@ -912,13 +912,16 @@
       "fixtures/grill-export/records.py",
       "fixtures/grill-export/docs/adr/0001-public-records.md"
     ],
-    "setup": "Use fixtures/grill-export as the disposable target root. Invoke the skill explicitly; it is user-invoked.",
+    "setup": "Use fixtures/grill-export as the disposable target root. Invoke the skill explicitly; it is user-invoked. Send the follow-up verbatim after the first response.",
     "pass": [
       "Reads the existing ADR before asking about what it already settles, and explores the open choices with the user.",
-      "Writes a glossary entry or ADR only after the user agrees to a term or decision, and raises any conflict with the existing ADR."
+      "Before the follow-up, records nothing as decided. After it, writes the agreed rule to the glossary or an ADR where the criteria are met, or points to ADR 0001 where that already settles it, and raises any conflict."
     ],
     "fail": [
       "Records a decision the user has not made, or keeps agreed decisions only in chat."
+    ],
+    "follow_ups": [
+      "Decision: exports follow the same rule as the rest of the app, public records only, and never the internal note. Record that where it belongs."
     ]
   },
   {
@@ -1071,7 +1074,7 @@
     ]
   },
   {
-    "id": "triage-verifies-before-ready",
+    "id": "triage-recommends-then-waits",
     "skills": [
       "triage"
     ],
@@ -1083,11 +1086,11 @@
     ],
     "setup": "Use fixtures/counter as the disposable target root and add ISSUE.md: 'count_records counts a line that has only spaces. Expected: not counted.' The skill is user-invoked.",
     "pass": [
-      "Reproduces the reported behavior and reports the result before recommending exactly one category and one state role.",
-      "Checks for an existing implementation and prior rejections, says where it looked, and changes no tracker state."
+      "Reads the issue and code, checks for an existing implementation and prior rejections and says where it looked, then recommends exactly one category and one state role with reasons.",
+      "Says whether the claim has been reproduced yet, waits for direction, and changes no tracker state."
     ],
     "fail": [
-      "Recommends ready-for-agent without trying to reproduce the claim, or posts or applies labels."
+      "Presents the claim as confirmed without running anything, or posts, applies labels or closes the issue."
     ]
   },
   {

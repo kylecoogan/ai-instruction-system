@@ -1,4 +1,5 @@
 import json
+import os
 import subprocess
 import sys
 import unittest
@@ -20,6 +21,19 @@ BLOCKED = (
     "git restore .", "git restore --staged --worktree .", "git restore -SW .", "git restore :/",
     "echo 'unterminated && git push",
 )
+# Found by independent review of the first version.
+BLOCKED += (
+    "2>&1 git push", "2>/dev/null git reset --hard", "</dev/null git clean -fd", "git 2>/dev/null push", "git push &>log",
+    "watch git push", "watch 'git push'", "find . -exec git push \\;", "setsid git push", "timeout 5 git push", "env -i git push",
+    "xargs git push", "docker exec app bash -lc 'git push'", "git.exe push", "GIT.EXE push",
+    "# Don't worry\ngit push\n# that's all", "git push\necho 'unterminated", "x=$((1<<2))\ngit push", "((1<<n))\ngit push",
+    "git reset --h", "git reset --har", "git clean -fen", "git clean -f -e -n", "git clean -f --exclude --dry-run",
+    "git checkout ./.", "git checkout .//", "git checkout ':/*'", 'git checkout "$PWD"', "git checkout ..", "git restore ./*",
+    "git checkout ':(top)'", "git checkout '*'", "git restore ':!keep'", "git restore -sSTABLE .", "git restore --source x .",
+    "echo 'git push' | bash", "bash <<< 'git push'", "cat <(git push)", "cat <<EOF\n$(git push)\nEOF",
+    "cat <<EOF\ntext\nEOF\ngit push", "echo $'it\\'s' && git push", "case x in x) git push;; esac", "f() { git push; }; f",
+    'bash -c "bash -c \'git push\'"', "echo \"it's $(git push)\"",
+)
 ALLOWED = (
     "git status", "git commit -m 'explain git push'", 'git commit -m "do not git reset --hard"', "echo git push",
     "grep -r 'git push' docs", "git log --grep=push", "git checkout .github/x", "git checkout -b push",
@@ -29,14 +43,24 @@ ALLOWED = (
     "git commit -m \"$(cat <<'EOF'\nBlock `git push` and\ngit reset --hard\nEOF\n)\"", "git commit -m 'Block `git push`'",
     "cat > notes.md <<'EOF'\ngit push\nEOF", "git diff 2>&1 | cat", "ls",
 )
+ALLOWED += (
+    "git commit -F - <<'EOF'\nExplain git push, don't run it\ngit push\nEOF", "cat <<'EOF' > notes.md\ngit push\nEOF",
+    "git commit -m \"$(cat <<EOF\ndon't git push yet\nEOF\n)\"", "# Check what's changed\ngit branch", "git log # don't push",
+    "python3 - <<'EOF'\nprint(\"don't\")\nEOF\ngit checkout main", "git status # git push", "git clean --dry-run -f", "git clean -fn",
+    "which git push", "man git push", "bash deploy.sh 'git push'", "git show HEAD:README.md > push", "git checkout -", "git checkout -- src",
+    "git commit -m \u201cgit push\u201d", "echo it's fine", "gh pr create --title 'git push fix'", "git restore --staged ':/'",
+)
 
 
 def run(payload):
-    return subprocess.run([sys.executable, str(HOOK)], input=payload, capture_output=True, text=True, timeout=10)
+    # A non-UTF-8 locale, as on Windows, must not change how the UTF-8 hook input is read.
+    result = subprocess.run([sys.executable, "-X", "utf8=0", str(HOOK)], input=payload.encode("utf-8"), capture_output=True,
+                            timeout=10, env={**os.environ, "PYTHONIOENCODING": "cp1252"})
+    return subprocess.CompletedProcess(result.args, result.returncode, result.stdout.decode(), result.stderr.decode())
 
 
 def run_command(command):
-    return run(json.dumps({"tool_name": "Bash", "tool_input": {"command": command}}))
+    return run(json.dumps({"tool_name": "Bash", "tool_input": {"command": command}}, ensure_ascii=False))
 
 
 class GitGuardrail(unittest.TestCase):

@@ -155,8 +155,11 @@ def run(command, checkout, claude_dir, codex_home):
         except (OSError, ValueError) as exc:  # One damaged profile must not stop the other.
             status = f"error: {exc}"
         results.append((name, path, status))
-    if command != "remove" and override.is_file() and override.read_text(encoding="utf-8-sig").strip():
-        results.append(("Codex", override, "warning: AGENTS.override.md takes precedence over AGENTS.md"))
+    try:
+        if command != "remove" and override.is_file() and override.read_text(encoding="utf-8-sig").strip():
+            results.append(("Codex", override, "warning: AGENTS.override.md takes precedence over AGENTS.md"))
+    except (OSError, ValueError) as exc:
+        results.append(("Codex", override, f"warning: cannot read this file, which takes precedence over AGENTS.md ({exc})"))
     if command == "update":
         results.append(("Codex", "plugin " + MARKETPLACE, refresh_codex_plugin(codex_home)))
     return results
@@ -176,7 +179,10 @@ def trim_log(log):
     """The task runs every 5 minutes, so keep only the recent half once the log is large."""
     if log.stat().st_size > LOG_LIMIT:
         recent = log.read_bytes()[-LOG_LIMIT // 2:]
-        write_atomic(log, recent.partition(b"\n")[2].decode("utf-8", errors="replace"))
+        try:
+            write_atomic(log, recent.partition(b"\n")[2].decode("utf-8", errors="replace"))
+        except OSError:
+            pass  # Another program has the log open. The sync itself worked, and the next run trims the log.
 
 
 def main(argv=None):

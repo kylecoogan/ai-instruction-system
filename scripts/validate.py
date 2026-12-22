@@ -303,6 +303,18 @@ def critical_rules(root):
                    "digest in CRITICAL_RULES (scripts/validate.py) with rule_digest and name the approval in the PR")
 
 
+# UTF-8 punctuation or accents that were decoded as Windows-1252 and saved again.
+GARBLED = re.compile("\u00e2\u20ac|\u00c3[\u0080-\u00bf]|\ufffd")
+
+
+def garbled_text(root):
+    for path in [root / "SYSTEM_PROMPT.md", *sorted((root / "skills").rglob("*.md"))]:
+        for number, line in enumerate(read(path).splitlines() if path.is_file() else (), 1):
+            if GARBLED.search(line):
+                yield (f"Garbled characters in {path.relative_to(root).as_posix()}:{number}: UTF-8 text was saved through "
+                       "another encoding, so agents read broken words. Restore the character and save the file as UTF-8")
+
+
 def policy_checks(root, bodies):
     # Protect preserved, literal user policies. Behavioral compliance is graded separately.
     clauses = {
@@ -471,6 +483,7 @@ def validate(root=ROOT, source=None, base_ref=None):
         errors.extend(links(root, doc, bodies))
     errors.extend(skill_integrity(root, set(entrypoints), bodies, LINK))
     errors.extend(policy_checks(root, bodies))
+    errors.extend(garbled_text(root))
     if (root / "SYSTEM_PROMPT.md").is_file():
         errors.extend(critical_rules(root))
     errors.extend(validate_source_reviews(root, base_ref))
