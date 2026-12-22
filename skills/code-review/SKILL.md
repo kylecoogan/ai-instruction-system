@@ -59,7 +59,9 @@ Each smell reads *what it is* → *how to fix*; match it against the diff:
 
 ### 4. Spawn both sub-agents in parallel
 
-Issue both sub-agent calls together, in the foreground, and aggregate the reports they return.
+Before you start them, tell the user what will be reviewed, and the exact model and effort level the reviewers use. If the host does not show one of these, say so. When the reviewers use the same model as you, say that they may share your blind spots.
+
+Issue both sub-agent calls together, in the foreground, and aggregate the reports they return. While they work, tell the user when each reviewer returns or the wait grows long, and what is still running.
 
 **Standards sub-agent prompt** should include:
 

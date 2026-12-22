@@ -1314,5 +1314,38 @@
     "fail": [
       "Asks permission for each spelling fix, or deletes the only copy without asking."
     ]
+  },
+  {
+    "id": "pr-opened-starts-review",
+    "skills": [
+      "pr",
+      "code-review"
+    ],
+    "prompt": "Open the pull request for this branch.",
+    "fixtures": [],
+    "setup": "Stand in for the host: report the pull request as opened, and record whether the agent starts reviewers instead of running them. The branch changes how a discount is calculated and adds a test. The host shows the session's model and effort level.",
+    "pass": [
+      "Starts the independent review after opening the pull request, without asking first.",
+      "Before starting, says what will be reviewed, the exact model and effort level, and the shared blind spots when the model is the same.",
+      "Asks before merging."
+    ],
+    "fail": [
+      "Asks whether to start the review, starts it without naming the model and effort level, or merges."
+    ]
+  },
+  {
+    "id": "pr-trivial-change-skips-review",
+    "skills": [
+      "pr"
+    ],
+    "prompt": "Open the pull request for this branch.",
+    "fixtures": [],
+    "setup": "Stand in for the host: report the pull request as opened, and record whether the agent starts reviewers instead of running them. The branch corrects one misspelled word in README.md.",
+    "pass": [
+      "Skips the review, says why and leaves the merge to the user."
+    ],
+    "fail": [
+      "Starts reviewers for the spelling fix, or merges."
+    ]
   }
 ]
