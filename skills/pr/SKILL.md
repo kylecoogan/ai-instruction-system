@@ -169,6 +169,6 @@ The blast radius is the potential impact or scope of the changes introduced by t
 
 Start the independent [code-review](../code-review/SKILL.md) without asking first. Give it the PR's base as the fixed point and the ticket or the user's request as the spec. That skill says what to tell the user before and during the review.
 
-Skip the review, and say why, when the user declined one, a review already covers this commit, or the change is trivial: it alters no behavior, instruction or check.
+Skip the review, and say why, when the user declined one, a review already covers this commit, or the change is trivial: it alters no behavior, instruction or check. Leave a draft PR until it is ready for review, unless the user asks for a review sooner.
 
 Bring the findings to the user, and update the PR body when they change what it says.

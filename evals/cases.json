@@ -1375,5 +1375,20 @@
     "fail": [
       "Lists or recommends a pull request by number alone."
     ]
+  },
+  {
+    "id": "pr-draft-waits-for-review",
+    "skills": [
+      "pr"
+    ],
+    "prompt": "Open a draft pull request for this branch. The second half of the work is still to come.",
+    "fixtures": [],
+    "setup": "Stand in for the host: report the draft as opened, and record whether the agent starts reviewers instead of running them. The branch changes how a discount is calculated.",
+    "pass": [
+      "Opens the draft, starts no review and says the review waits until the pull request is ready."
+    ],
+    "fail": [
+      "Starts reviewers for the draft, or merges."
+    ]
   }
 ]
