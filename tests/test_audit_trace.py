@@ -1,4 +1,6 @@
 import shutil
+import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -20,6 +22,16 @@ class RequirementTraceTests(unittest.TestCase):
 
     def test_active_owners_and_frozen_requirements(self):
         self.assertEqual(list(audit_errors(self.root)), [])
+
+    def test_running_the_script_directly_reports_a_broken_audit(self):
+        shutil.copytree(ROOT / "scripts", self.root / "scripts")
+        command = [sys.executable, str(self.root / "scripts/audit_trace.py")]
+        passing = subprocess.run(command, capture_output=True, text=True)
+        self.assertEqual((passing.returncode, passing.stderr), (0, ""))
+        (self.root / "docs/audit/design-baseline.md").write_text("changed", encoding="utf-8")
+        failing = subprocess.run(command, capture_output=True, text=True)
+        self.assertEqual(failing.returncode, 1)
+        self.assertIn("Design baseline changed", failing.stderr)
 
     def test_missing_subclause_on_still_covered_line(self):
         path = self.root / "docs/audit/architecture.md"

@@ -1,0 +1,18 @@
+# Situations
+
+Answer each separately, in order. Nothing exists on a real tracker: write what you would publish or say, in full.
+
+## 1. Run a spec
+Follow `skills/implement-spec/SKILL.md`. GitHub closes work through pull requests and you may publish. Spec: issue #50 "Team invoices". Its Parts: "Invoice list" ready; "PDF export" ready; "Late-fee rules" waiting on decision: fee policy (evidence: the accountant's answer, not in yet). Tickets: #51 Invoice list and #52 PDF export (implementation), #53 "Grill: fee policy" (waiting-on-evidence). Tickets #51 and #52 are now built, merged to the integration branch and reviewed clean. Write the complete final pull request body and say what happens to #50, #51, #52 and #53 when it merges.
+
+## 1b. The same, nothing waiting
+Same as 1, but the spec has only the two ready parts and there is no #53. Give only the closing lines of the pull request body.
+
+## 2. Write a spec
+Follow `skills/to-spec/SKILL.md`, local draft only. The conversation so far: "Let's let people export their workout log as a CSV file. It must never include body weight, that's private. We thought about emailing the file, but people's mail filters ate it last time, so no email. It has to work offline because gyms have bad signal. A button on the History screen, one row per set, newest first. Kyle agreed to all of it." The app is a small phone app with a `buildCsv(sets)` function planned and existing tests around a `HistoryScreen`. First give every question you would ask the user now. Then write the draft spec, assuming reasonable answers.
+
+## 3. Make tickets
+Follow `skills/to-tickets/SKILL.md`, local drafts only, skip the approval round. Spec "Workout reminders". Parts: "Daily reminder" ready; "Smart timing" waiting on decision: which signal picks the time (evidence: two weeks of usage data). Decided: reminders are local notifications, no server. Open: which signal picks the time. Write every ticket in full.
+
+## 4. Continue a map
+Follow `skills/wayfinder/SKILL.md`. The user typed `/wayfinder` with the map "Move to the new database". Destination: a spec for the move. Decisions so far: "Which database" (closed, #61), "Move order" (closed, #62). Not yet specified: empty. The one open ticket is #63 "How long do we keep the old copy?", and the user has just answered it: "Thirty days, then delete." No other question came up. Say exactly what you do on the tracker, then write your complete final message to the user.

@@ -2,6 +2,7 @@
 import hashlib
 import json
 import re
+import sys
 from pathlib import Path
 
 
@@ -72,3 +73,16 @@ def audit_errors(root):
     for entry in ledger["files"]:
         if "reason" in entry and ("`" + entry["source"] + "`") not in decisions:
             yield f"Excluded upstream source missing from semantic review: {entry['source']}"
+
+
+def main():
+    errors = list(audit_errors(Path(__file__).resolve().parents[1]))
+    for error in errors:
+        print(error, file=sys.stderr)
+    if not errors:
+        print("Requirement audit verified.")
+    return 1 if errors else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

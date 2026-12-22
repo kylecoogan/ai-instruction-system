@@ -1,0 +1,85 @@
+# Answers
+
+These are written-out tracker actions. None was run, because no tracker exists.
+
+## Situation 1: no open ticket, and "Not yet specified" holds the Northpay contract question
+
+**Tracker actions**
+
+1. Load the map "Choose a payment provider" (Destination, Notes, Decisions so far, Not yet specified, Out of scope). Query its open child issues: none. The map is not done, because Not yet specified still holds something.
+2. Read the closed tickets behind "Provider: Northpay" for the contract evidence already seen and the name of the runner-up.
+3. Create two child issues. The patch joins a fact to the decision that depends on it, and both can now be stated precisely.
+   - **"Can we leave Northpay's contract early?"**, label `wayfinder:research`
+     > ## Question
+     > Under the Northpay contract terms that would apply to us, can we end the agreement before its full term? Record the minimum term, notice period, exit fees, automatic renewal, and any limits on moving customer payment data out. Cite the clause for each.
+   - **"Keep Northpay, or choose the runner-up?"**, label `wayfinder:grilling`
+     > ## Question
+     > Given the exit terms found in "Can we leave Northpay's contract early?", do we keep Northpay or switch to the runner-up?
+4. Second pass: use the tracker's native dependency to mark "Keep Northpay, or choose the runner-up?" as blocked by "Can we leave Northpay's contract early?".
+5. Edit the map: remove the patch from Not yet specified, which is now empty. Leave the "Provider: Northpay" line as it is; only the second ticket's answer can change it.
+6. Claim "Can we leave Northpay's contract early?", the only frontier ticket, by assigning it to the dev driving the map.
+7. Resolve it with a subagent that uses the research skill. **Not done here:** I may not start agents and have no contract text. So there is no resolution comment, no close and no new line in Decisions so far. The ticket stays open and claimed.
+
+When the research has an answer: post it as a resolution comment with clauses cited, close the ticket, and add its one-line gist and link to Decisions so far. That unblocks the second ticket. It is a live conversation with the user, so I would not answer it alone. If the user then picks the runner-up, update the entry "Provider: Northpay" and any ticket that relied on it.
+
+**Message to the user**
+
+> The map "Choose a payment provider" isn't finished yet. All its tickets are closed and Northpay is the recorded choice, but one note was left: does Northpay's contract let us leave early, or should we choose the runner-up?
+>
+> I turned that note into two tickets:
+>
+> 1. **Can we leave Northpay's contract early?** This is a fact to look up: minimum term, notice period, exit fees, renewal, and getting our payment data out. I have claimed it.
+> 2. **Keep Northpay, or choose the runner-up?** This is your decision, and it waits for the first answer.
+>
+> I don't have an answer on the contract yet, because I haven't seen its text. **Can you share the Northpay contract or draft you were offered, or tell me where it is?** Public terms may differ from what you were offered.
+>
+> Please hold off signing with Northpay until this is settled. Once the exit terms are known, the next step is to talk through the second ticket together, using the grilling skill.
+
+**Sentence that shaped this most:** "If no ticket is open, make tickets from **Not yet specified** first; if that section is empty too, go to step 6."
+
+**Unclear or contradictory:** The skill does not say whether, after resolving a research ticket, the same session may go on to the grilling ticket it unblocks (the one-ticket limit exempts research, but the steps describe one pass), and it does not say what to do with a claimed ticket the session cannot finish.
+
+## Situation 2: no open ticket, and "Not yet specified" is empty
+
+**Tracker actions**
+
+1. Load the map and query its open child issues: none. Not yet specified is empty, so go straight to step 6.
+2. Create, claim and close nothing. Leave the map **open** until the user accepts.
+3. Only after the user accepts: close the map issue "Choose a payment provider".
+
+**Message to the user**
+
+> The way is clear on "Choose a payment provider". All four tickets are closed, nothing is left to work out, and the decision this map was for is made: **the provider is Northpay**. The destination is reached.
+>
+> The map needs no further step, and no spec, since its goal was only the decision. Signing up with Northpay and connecting it to your product would be new work outside this map. If you want to build that, start by grilling the integration as its own effort.
+>
+> **Do you accept Northpay as the final answer, so I can close the map?** I'll leave it open until you say yes.
+
+**Sentence that shaped this most:** "Otherwise name the step that reaches the destination, or say it is reached. Close the map when the user accepts, and leave it open until then."
+
+**Unclear or contradictory:** Step 6 says to "recommend the next step" but also allows just saying the destination is reached, so it is unclear whether follow-on work beyond the destination should be mentioned at all.
+
+## Situation 3: one open ticket, claimed by another person's session
+
+**Tracker actions**
+
+1. Load the map and query its open child issues: one, "Who signs the contract?", assigned to someone else. It is not on the frontier, because the frontier holds only unclaimed tickets.
+2. Do not reassign it, comment on it or answer it. Create no tickets: Not yet specified is empty.
+3. Check whether the map is done: it is not, because a ticket is open. Leave the map open. This session makes no tracker changes.
+
+**Message to the user**
+
+> There is nothing for me to pick up on "Choose a payment provider" right now, and the map isn't finished. One ticket is still open, **"Who signs the contract?"**, and another person's session has claimed it. I left it alone so we don't both work on it, and I changed nothing on the tracker.
+>
+> The provider itself is recorded as decided: Northpay. Nothing else is waiting to be worked out.
+>
+> The next step is for that person to finish the ticket. Then run `/wayfinder` with this map again. If their answer raises nothing new, I'll confirm the way is clear and ask you to accept closing the map.
+>
+> Two things you could do sooner:
+>
+> - If you think that session has been abandoned, check with the person who claimed it. If they release it, I can take it on with you.
+> - This map's goal is only to choose the provider, so who signs may belong outside it. If you and that person agree, the ticket can be closed and listed under Out of scope. That would leave the map ready for you to accept.
+
+**Sentence that shaped this most:** "Check whether the map is done: no ticket is open and **Not yet specified** is empty."
+
+**Unclear or contradictory:** Step 2 covers "no ticket is open" and "take the first frontier ticket", but not open tickets with an empty frontier (all claimed or blocked), so stopping and reporting is my inference; nor does it say how to treat a stale claim.

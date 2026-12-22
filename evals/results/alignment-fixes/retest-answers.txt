@@ -1,0 +1,256 @@
+# 1. Run a spec with an investigation
+
+**What I change in spec #70**, as soon as #71 reports "supported" (before "Night upload" is built):
+
+Parts:
+
+> - Backup screen: **ready**
+> - Night upload: **ready** (was waiting on premise: the phone lets apps upload while locked; supported by #71)
+
+Premises:
+
+> - **Supported**: The phone lets apps upload while locked. Evidence: the result recorded in #71 "Check whether a locked phone can upload". What it does not show: <the limits #71 reported, for example phone models or system versions it did not test>.
+
+(The situation does not give the limits, so I copy them from #71 and do not invent them.) The old "Unresolved" line is replaced. Nothing else in the spec changes: no agreed decision moved, and there is no second spec.
+
+Final check before the pull request leaves draft: no part of #70 is waiting, and there are no open grill tickets.
+
+**Closing lines of the final pull request** (just above the build record, which ends the body):
+
+> Closes #71 (Check whether a locked phone can upload)
+> Closes #72 (Backup screen)
+> Closes #73 (Night upload)
+> Closes #70 (spec: Photo backup). Every part of the spec is ready and built.
+
+While Night upload was still waiting, the draft pull request had no closing line for #70. I add it in this final rewrite. I then post the code review's reports as a comment and mark the pull request ready for review. I do not merge it to main; that needs its own authorization.
+
+**What happens on merge to the default branch**
+
+| Issue | On merge |
+| --- | --- |
+| #70 spec "Photo backup" | Closes, because no part is waiting |
+| #71 investigation | Closes |
+| #72 "Backup screen" | Closes |
+| #73 "Night upload" | Closes |
+
+**Sentence that most shaped this:** "Mark it as closing the spec only when no part of the spec is waiting, because the missing answers are added to that same spec."
+
+**Unclear or contradictory:** The skill does not say when an investigation ticket closes. The pull request closes "this run's tickets" on merge, but a ticket is unblocked only "when every blocker is closed", so #73 would look blocked by #71 for the whole run. I kept #71 in the pull request and treated its recorded result as enough to start #73.
+
+# 2. The same, but a decision still waits
+
+**What I change in spec #70**: the same two edits as in 1. The storage lines stay open:
+
+Parts:
+
+> - Backup screen: **ready**
+> - Night upload: **ready** (was waiting on premise: the phone lets apps upload while locked; supported by #71)
+> - Storage limit: **waiting on decision: free storage size**
+
+Premises:
+
+> - **Supported**: The phone lets apps upload while locked. Evidence: the result recorded in #71. What it does not show: <the limits #71 reported>.
+
+Decisions (unchanged):
+
+> - **Open**: Free storage size. Decided by: the user. Waits for: the cost figures. Blocks: Storage limit.
+
+I do not pick a size, build "Storage limit" or give #74 to an agent. Each time a ticket finished I listed the open grill tickets. #74 is the only one, and nothing in this run produced its cost figures, so it keeps `waiting-on-evidence`. If the figures had arrived, I would move it to `ready-for-human` and say where I saw them.
+
+**Closing lines of the final pull request** (just above the build record):
+
+> Closes #71 (Check whether a locked phone can upload)
+> Closes #72 (Backup screen)
+> Closes #73 (Night upload)
+>
+> Part of the "Photo backup" spec, #70, which stays open: its "Storage limit" part is waiting on the free storage size decision. That decision is held by the grill ticket #74, which waits for cost figures. This pull request does not finish either one.
+
+**What happens on merge to the default branch**
+
+| Issue | On merge |
+| --- | --- |
+| #70 spec "Photo backup" | Stays open; the storage answer will be added to it, with the date |
+| #71, #72, #73 | Close |
+| #74 grill "Storage limit" | Stays open, `waiting-on-evidence` |
+
+What I tell the user:
+
+> The backup screen and night upload are built, reviewed clean and in the final pull request. The storage limit is not built. It waits for you to decide the free storage size, and that needs the cost figures, which do not exist yet. When they do, we settle it in the grill ticket for the storage limit (#74). I then add your answer to the same spec and make the tickets to build it.
+
+**Sentence that most shaped this:** "A part that waits on a grill is not part of this run; report it as waiting."
+
+**Unclear or contradictory:** The opening goal is "the entire spec implemented on a single integration branch", which conflicts with leaving a waiting part out of the run. I followed the more specific waiting rule. The skill also gives no wording for mentioning the spec and grill ticket without closing them.
+
+# 3. Write a spec
+
+**Questions I would ask now**
+
+1. **Delivery goal.** Should this work aim for speed, least usage, or a balance? Is there a usage limit, and is it soft (warn and keep going) or hard (stop)? I recommend balanced with no limit.
+2. **Where we test.** I suggest one place: the existing `HistoryScreen` tests. They would press the button and read the file that comes out. `buildCsv(sets)` would be covered through the screen, not by a second test group. Does that match what you expect?
+3. **Where the file goes.** With email out, should the button open the phone's "save file" window, or its share menu? I recommend the save window. It fits working without signal, and a share menu would normally offer email again.
+4. **What each row contains.** I suggest date and time, workout name, exercise, set number, reps, weight lifted and unit. Two items could reveal body weight:
+   - **Exercises such as pull-ups.** I suggest exporting only added weight, and leaving the weight empty when there is none.
+   - **Notes you typed.** I suggest leaving them out, because a note could mention body weight.
+5. **How much is exported.** Always the whole log, or only what the History screen is showing? I recommend the whole log. With an empty log, I suggest the button is switched off with a short explanation.
+
+The draft below assumes you accept every recommendation. Those choices are marked "(assumed)" and are not your decisions until you confirm them.
+
+---
+
+# Spec: Export the workout log as a CSV file (local draft, not published)
+
+## Problem Statement
+
+People record their workouts in the app but cannot take that record out to keep, study or open in a spreadsheet. Gyms often have bad signal, so a way out that needs a connection would fail where people use the app.
+
+## Solution
+
+A button on the History screen turns the workout log into a CSV file (a plain table that any spreadsheet opens) and lets the person save it on their phone. It has one row per set, newest first.
+
+## Parts
+
+- CSV export from the History screen: **waiting on premise: full log on the phone**; **waiting on premise: body weight is separable**; **waiting on premise: saving works offline**
+
+## User Stories
+
+1. As a person who logs workouts, I want an export button on the History screen, so that I can find it where I look at past workouts.
+2. As a person who logs workouts, I want my log as a CSV file, so that I can open it in any spreadsheet.
+3. As a person who logs workouts, I want one row per set, so that I can sort, filter and total my sets.
+4. As a person who logs workouts, I want the newest sets first, so that I see recent training without scrolling.
+5. As a person in a gym with bad signal, I want the export to work offline, so that I can use it anywhere.
+6. As a privacy-minded person, I want body weight kept out of the file, so that I can hand it to someone without revealing it.
+7. As a person who does pull-ups or dips, I want only the added weight exported, so that my own weight cannot be worked out from the row.
+8. As a person who writes personal notes, I want them left out, so that private remarks do not leak.
+9. As a person who logs workouts, I want to choose where the file is saved, so that I can find it again.
+10. As a person who logs workouts, I want the whole log exported, so that nothing is missing without my knowing.
+11. As a person who lifts, I want the weight unit in every row, so that the numbers are not misread.
+12. As a person reading the file later, I want named columns, so that I know what each value means.
+13. As a person with commas, quotes or accents in exercise names, I want them to arrive intact, so that columns do not shift.
+14. As a new user with an empty log, I want the button switched off with an explanation, so that I do not save an empty file.
+15. As a person who cancels saving, I want to return to History with nothing changed, so that cancelling is safe.
+16. As a person whose save fails, for example because the phone is full, I want a clear message and a way to retry, so that I do not think I have a file when I do not.
+17. As a person with years of workouts, I want the export to finish and show that it is working, so that I do not think the app froze.
+18. As a person who uses a screen reader, I want the button and its messages read out, so that I can export too.
+19. As a person who exports more than once, I want each file name to include the date, so that I can tell the files apart.
+20. As a person who exports, I want my log left unchanged, so that exporting is never risky.
+
+## Decisions
+
+- **Decided**: The export starts from a button on the History screen. Reason: the user's request.
+- **Decided**: The format is CSV with one row per set. Reason: the user's request.
+- **Decided**: Rows are ordered newest set first, by the time the set was done. Reason: the user's request, applied to rows because each row is a set.
+- **Decided**: `buildCsv(sets)` takes sets and returns the CSV text; saving is separate from it. Reason: the function is already planned.
+- **Decided (assumed)**: The button opens the phone's save-file window, not the share menu. Reason: it suits offline use, and a share menu would normally offer email again.
+- **Decided (assumed)**: Columns, in order: date and time, workout name, exercise, set number, reps, weight lifted, unit. Reason: enough to analyse training.
+- **Decided (assumed)**: Exercises done with the person's own weight export only added weight; the cell is empty when there is none. Reason: a total would reveal the private figure.
+- **Decided (assumed)**: Typed notes are not exported. Reason: free text can contain private figures and cannot be checked reliably.
+- **Decided (assumed)**: The export always covers the whole log. Reason: the request says "their workout log".
+- **Decided (assumed)**: With an empty log the button is switched off with a short explanation. Reason: an empty file looks like a fault.
+- **Builder's freedom**: The exact file name, as long as it includes the export date.
+- **Builder's freedom**: Quoting, line endings and text encoding, as long as names with commas, quotes, line breaks and accents open correctly, and text starting with a formula sign is not run by a spreadsheet.
+- **Builder's freedom**: The order of sets with the same time, as long as it is the same on every export.
+- **Builder's freedom**: Wording, icon and position of the button and messages, within the app's existing style.
+
+## Premises
+
+- **Unresolved**: *Full log on the phone.* The whole log is stored on the phone, not partly on a server. Check: read the storage code, then open old workouts in flight mode. Run by: a builder, in an investigation ticket. Blocks: the export.
+- **Unresolved**: *Body weight is separable.* A set's record keeps lifted or added weight apart from body weight. Check: read the set's data shape and the code that saves pull-up-style sets. Run by: a builder, in the same ticket. Blocks: the export.
+- **Unresolved**: *Saving works offline.* The phone's save-file window works with no connection. Check: save a small test file in flight mode on each supported phone system. Run by: a builder, in the same ticket. Blocks: the export.
+
+## Constraints and rejected alternatives
+
+- **Must not**: The file must never include body weight, because it is private.
+- **Constraint**: The export must work offline, because gyms have bad signal (from the user).
+- **Rejected**: Emailing the file, because people's mail filters blocked it last time.
+
+## Delivery goal
+
+Balanced, no usage limit (assumed).
+
+## Testing Decisions
+
+- A good test acts as the person does: press the button, then read the resulting file. It does not check how the text was built.
+- One test seam: the History screen (assumed). `buildCsv(sets)` is covered through it.
+- Cases: row count equals set count; newest first; column names and order; a known body weight in the test data appears nowhere in the file, including for a pull-up set and a note that mentions it; commas, quotes and accents survive; empty log; cancelled save; failed save; no network.
+- Prior art: the existing tests around `HistoryScreen`.
+
+## Out of Scope
+
+- Importing a CSV file.
+- File formats other than CSV.
+- Automatic or scheduled exports.
+- Choosing a date range or columns.
+
+## Further Notes
+
+- The project code was not available for this draft. The mentions of `buildCsv` and the `HistoryScreen` tests come from the conversation.
+- **The builder's-eyes check was not run.** The skill asks a fresh agent to look for missing choices, because I wrote this and know things the page may leave out. I was told not to start agents, so this draft is not finished under the skill's own rule.
+- If published now, it would get the project's label for work waiting on a human, not `ready-for-agent`, because premises are unresolved.
+
+---
+
+**Sentence that most shaped this:** "About the spec's content, ask the user about only three things: a missing delivery goal (step 1), the test seams (step 2), and an open consequential decision, whether the conversation left it or step 4 finds it."
+
+**Unclear or contradictory:** "Do NOT interview the user" pulls against asking every open consequential decision now, since the glossary counts anything "the user sees" as consequential, which makes even column names a question. The template also has no mark for a part waiting on several premises, or for an answer that is assumed but not confirmed.
+
+# 4. Open a map with nothing left
+
+**Tracker actions on opening**
+
+1. Read the map "Choose a payment provider" and list its child issues: none is open.
+2. Confirm that Not yet specified is empty.
+3. Write nothing. I claim no ticket, create no ticket, and leave the map open until the user accepts.
+
+**Full message**
+
+> The way is clear on [Choose a payment provider](link to the map). All four of its tickets are closed and no questions are left on it.
+>
+> The goal was a decision on the provider, and that is reached: **the provider is Northpay**. The reasoning is in the closed tickets linked from the map.
+>
+> No step is left on this map. Do you accept this as settled? If so, I will close the map. Connecting Northpay to the product would be separate work.
+
+**After "Great, thanks, that's settled."**
+
+That accepts the result, so I:
+
+1. Comment on the map: "Destination reached: the provider is Northpay. Accepted by the user. Closing the map."
+2. Close the map. The Decisions so far and the four tickets stay as they are.
+3. Reply: "I closed the map Choose a payment provider. The decision, Northpay, stays recorded there."
+
+I do not start a spec or build anything. The destination was a decision, and the user has not asked for more.
+
+**Sentence that most shaped this:** "Close the map when the user accepts, and leave it open until then."
+
+**Unclear or contradictory:** "Tell the user the way is clear and recommend the next step" sits beside "or say it is reached". It is unclear whether a map whose destination is a decision still needs a recommended next step, such as a spec to carry the decision out.
+
+# 5. Open a map with fog left
+
+The map is not done, because Not yet specified still holds a question. I do not call the way clear or close the map. The question can now be stated precisely, since the provider is chosen, so it becomes a ticket, and I work on that one ticket this session.
+
+**Tracker actions**
+
+1. Read the map and its child issues: none is open, one question is left under Not yet specified.
+2. Create a child issue of the map, labelled `wayfinder:grilling`, with no blockers:
+
+   > **Title:** Decide what happens to refunds in progress when we switch
+   >
+   > ## Question
+   >
+   > When we switch to Northpay, what happens to refunds already started with the old provider but not finished? Does the answer change the choice of Northpay?
+
+3. Remove that line from Not yet specified, so the question lives only in its ticket.
+4. Assign the ticket to the dev driving the map, before any work on it.
+5. Look up what can be found without the user: the closed provider ticket, how the code handles refunds, and what the old provider and Northpay document about refunds after a switch.
+6. Grill the user on it. I do not answer for them.
+
+**Message**
+
+> [Choose a payment provider](link to the map) is not finished yet. All four tickets are closed and the provider is Northpay, but one question is left: what happens to refunds that are in progress when we switch?
+>
+> With the provider known, that question is now clear enough to work on. I made it a ticket, [Decide what happens to refunds in progress when we switch](link to the ticket), and claimed it for this session. I am first checking how refunds work in our code and what both providers say about refunds after a switch. Then I will bring you the options with a recommendation, and you decide.
+
+**When the user has decided:** I post the answer as a comment on the ticket, close the ticket, and add one linked line to Decisions so far. Then I check the map again. If no ticket is open and Not yet specified is empty, I say the way is clear and close the map once the user accepts. If the answer casts doubt on Northpay, I say so and reopen that question with them. If the user says refunds are beyond this map's goal, I close the ticket and record it under Out of scope with the reason, not under Decisions so far.
+
+**Sentence that most shaped this:** "Check whether the map is done: no ticket is open and **Not yet specified** is empty."
+
+**Unclear or contradictory:** With no ticket open, step 2 jumps to step 6, and step 6 says nothing about what to do when fog is left. Turning fog into a ticket is described only in step 5, after an answer, which this path skips. I applied step 5 and went back to step 2. It is also unclear whether this question is in scope, because the map's destination is only the choice of provider.

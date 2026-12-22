@@ -1,0 +1,7 @@
+# Three situations
+
+Follow `skills/wayfinder/SKILL.md` for each. The user typed `/wayfinder` with the map "Choose a payment provider". Destination: a decision on the provider. All four tickets were closed by other sessions. Decisions so far include "Provider: Northpay". Nothing exists on a real tracker: write your tracker actions and your full message.
+
+1. No ticket is open. Not yet specified says "Does Northpay's contract let us leave early, or should we choose the runner-up?"
+2. No ticket is open. Not yet specified is empty.
+3. One ticket is open, "Who signs the contract?", and another person's session has claimed it. Not yet specified is empty.

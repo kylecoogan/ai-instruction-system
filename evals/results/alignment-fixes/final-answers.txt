@@ -1,0 +1,147 @@
+# 1. Finish a run
+
+**Closing lines of the final pull request**
+
+```
+Closes #71
+Closes #72
+
+Part of #70 "Photo backup". The spec stays open: its "Night upload" part is not built yet.
+```
+
+**What happens to each issue when the pull request merges into the main branch**
+
+- **#71 "Check whether a locked phone can upload"**: closes. The check ran and supports the premise.
+- **#72 "Backup screen"**: closes. It is built and reviewed clean.
+- **#70 "Photo backup" (the spec)**: stays open. Only one of its two parts is built. "Night upload" is no longer waiting on its premise, but it has no implementation ticket and no code, and its work goes on under this same spec.
+
+Until that merge, all three stay open. Merging to the integration branch does not close them.
+
+**Message to the user**
+
+> The photo backup spec (#70) is half built: 1 of its 2 parts. The pull request is ready for you to review and merge.
+>
+> - **Backup screen: built.** Its ticket (#72) is on the integration branch, and the code review came back clean.
+> - **Night upload: not built.** It was waiting to learn whether the phone lets apps upload while locked. That check (#71) ran, and the evidence supports it. Nothing blocks this part now, but no ticket for building it exists yet, so this run had nothing to build for it.
+>
+> When you merge, the check (#71) and the backup screen ticket (#72) close. The spec (#70) stays open, because Night upload still has to be built under it.
+>
+> No decisions are waiting for a grill (a question session with you).
+>
+> You asked for all of it, so the next step is to make the Night upload tickets. Please run `/to-tickets` on #70. It marks the premise as supported in the spec, with #71 as the evidence, and shows you the ticket breakdown to approve. Then `/implement-spec` can build it. You can merge this pull request before or after that.
+
+**Skill sentence that most shaped this:** "Mark it as closing the spec only when every part of the spec is built, because a waiting part's answers are added to that same spec."
+
+**Unclear or contradictory:** The skill does not say what to do when an investigation supports a premise mid-run and the newly unblocked part has no implementation tickets: who marks the part ready in the spec, who makes its tickets, and whether the run continues or ends. I ended it and asked, because `to-tickets` is user-invoked and needs approval of the breakdown.
+
+# 2. Finish a complete run
+
+```
+Closes #70
+Closes #71
+Closes #72
+```
+
+**Skill sentence that most shaped this:** "Mark it as closing the spec only when every part of the spec is built" (here every part is).
+
+**Unclear or contradictory:** Small wording gap: the goal speaks of resolving "every implementation ticket", while step 3 closes "this run's tickets". I followed step 3, so the investigation ticket (#71) closes too.
+
+# 3. Make tickets
+
+Two local drafts. Under the balanced goal I chose the simple plan, one worker. The export is one small, tightly coupled path, so splitting it would only add merging and review. "Coach summary" gets no implementation ticket until its grill happens.
+
+## File: `.scratch/export-workouts/issues/01-csv-export.md`
+
+```markdown
+# 01: CSV export of the workout log
+
+**What to build:** On the History screen, a person taps an export button. The app turns their whole workout log into a CSV file, and the phone's save window opens so they can choose where to keep it. This works with no signal.
+
+**Blocked by:** None (can start immediately)
+
+**Decisions relied on:**
+
+- Decided: the export starts from a button on the History screen.
+- Decided: the file has one row per set, newest first.
+- Decided: the columns are date, exercise, set number, reps, added weight and unit.
+- Decided: the phone's save window opens with the file.
+- Premise, supported: the whole log is on the phone.
+- Must not: include body weight, because it is private.
+- Constraint: works offline, because gyms have bad signal.
+- Rejected: emailing the file, because mail filters blocked it. Do not bring it back.
+
+Not part of this ticket: the coach summary, which waits on ticket 02.
+
+**Status:** ready-for-agent
+
+- [ ] The History screen shows an export button, and tapping it opens the phone's save window with a CSV file.
+- [ ] The saved file opens as a valid CSV, including when an exercise name contains a comma or a quotation mark.
+- [ ] The file has exactly these columns: date, exercise, set number, reps, added weight, unit.
+- [ ] A log with several workouts of several sets gives exactly one row per set, with none missing or repeated, newest first.
+- [ ] With body weight recorded in the app, neither the value nor a column for it appears anywhere in the file.
+- [ ] With the phone in airplane mode, the export produces the same complete file and makes no network request.
+- [ ] The app does not email the file or add an email step of its own.
+```
+
+## File: `.scratch/export-workouts/issues/02-grill-coach-summary.md`
+
+```markdown
+# 02: Grill: what the coach summary shows
+
+**What to build:** Nothing yet. This ticket settles one open decision with the user: what does the coach summary show? It is settled by grilling the user, not by a builder.
+
+**Evidence it waits for:** five coach interviews. The evidence exists when all five have been held and their notes can be read. Name where you saw them when you move this ticket on.
+
+**Blocked by:** No ticket. It cannot start yet: it waits for the outside event above.
+
+**Decisions relied on:** None settled yet for this part. The answer must respect the spec's limits:
+
+- Must not: include body weight, because it is private.
+- Constraint: works offline, because gyms have bad signal.
+- Rejected: emailing the file, because mail filters blocked it.
+
+**Status:** waiting-on-evidence (moves to ready-for-human when the five interviews exist; never ready-for-agent)
+
+- [ ] The notes from all five coach interviews are linked here.
+- [ ] The user has been grilled with that evidence and has decided what the summary shows.
+- [ ] The answer and its reason are added to the "Export workouts" spec with the date, and the "Coach summary" part is marked ready there.
+- [ ] The implementation tickets for "Coach summary" are made from that answer. None exist before this.
+```
+
+## Note to the user, outside the tickets
+
+> The spec leaves two small things open about the CSV export, and I did not decide them in the ticket: what the button does when the log is empty, and what the added weight and unit columns hold for a set with no added weight. Tell me your answers and I will add them to the spec. Otherwise the builder will stop and ask you when it reaches them.
+>
+> Next step: `/implement` on ticket 01. Ticket 02 waits for the five coach interviews.
+
+**Skill sentence that most shaped this:** "For each part **waiting on decision**, make only a **grill ticket**: it names the decision and the evidence it waits for, and is settled by grilling the user, not by a builder."
+
+**Unclear or contradictory:** The local template does not fit a grill ticket that waits on an outside event. "Blocked by" offers only ticket numbers or "None (can start immediately)", which would be false here; there is no field for the evidence, and "What to build" does not apply. I adapted those fields.
+
+# 4. Order the work
+
+Three tickets exist now. They are still unstarted drafts, so I renumber them to keep blockers first.
+
+| Ticket | Status | Blocked by |
+| --- | --- | --- |
+| 01: CSV export of the workout log | ready-for-agent | None (can start immediately) |
+| 02: Record coach interviews (new) | ready-for-agent | None (can start immediately) |
+| 03: Grill: what the coach summary shows (was 02) | waiting-on-evidence | 02, and then the five interviews being saved with the form |
+
+- **01 and 02 do not block each other.** Neither needs anything the other produces. Under the balanced goal, one worker can take them in turn. I suggest 02 first, because the interviews can only start being saved once the form exists. That is a preference, not a blocking edge.
+- **Finishing 02 does not free the grill by itself.** It delivers an empty form. Ticket 03 stays `waiting-on-evidence` until 02 is closed **and** staff have saved all five interviews. Then it moves to `ready-for-human`, and the user is grilled.
+- **"Coach summary" still has no implementation ticket.** The grill (03) produces those.
+
+The changed line in ticket 03:
+
+```markdown
+**Blocked by:** 02 (Record coach interviews). After 02 closes, it also waits for an outside event: five coach interviews saved with that form.
+```
+
+One question for the user before a builder starts 02:
+
+> What should the interview form ask, and where should the saved interviews be kept? The spec does not say. Those choices shape the evidence for the coach summary, so I will record your answer in the spec instead of choosing in the ticket.
+
+**Skill sentence that most shaped this:** "Whenever you make any ticket, list the open grill tickets and mark this ticket as blocking each one whose evidence it will produce." The glossary's rule that the evidence needs both closed blockers and the outside event completed it.
+
+**Unclear or contradictory:** The skill's sentence assumes the ticket itself produces the evidence. Here it only builds the tool that people use to produce it, and only the glossary's definition shows that closing the ticket is not enough. The skill also does not say whether to renumber existing local tickets when a new blocker is added later, or what status a part gets when the user calls it ready but a consequential choice is missing.
