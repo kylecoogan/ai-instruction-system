@@ -52,7 +52,7 @@ In a fresh session, check the standing policy, native skill metadata and selecte
 
 ## Keep local AI profiles current
 
-[sync_profiles.py](../scripts/sync_profiles.py) refreshes the Codex skills plugin (see above), fetches `main` in this checkout and copies `SYSTEM_PROMPT.md` into a marked section of `~/.claude/CLAUDE.md` (Claude Code, and Tandem's Claude Cloud threads) and `~/.codex/AGENTS.md` (Codex, and Tandem's Codex Cloud threads). It copies the full text because Tandem sends the Claude file to Cloud threads as text and cannot follow an `@` import. Text outside the markers stays yours. It reads the pushed commit, never your working tree, so an unpushed draft is never delivered. If GitHub can't be reached, each profile keeps its last copy and the log says why.
+[sync_profiles.py](../scripts/sync_profiles.py) refreshes the Codex skills plugin (see above), fetches `main` in this checkout and copies `SYSTEM_PROMPT.md` into a marked section of `~/.claude/CLAUDE.md` (Claude Code, and Tandem's Claude Cloud threads) and `~/.codex/AGENTS.md` (Codex, and Tandem's Codex Cloud threads). It copies the full text because Tandem sends the Claude file to Cloud threads as text and cannot follow an `@` import. Text outside the markers stays yours. It reads the pushed commit, never your working tree, so an unpushed draft is never delivered. If GitHub can't be reached, each profile keeps its last copy and the log says why. A damaged profile does not stop the other one. The exit code, shown as the task's Last Run Result, is 2 when a profile failed and 3 when only the Codex skills refresh failed. The log is trimmed once it passes 256 KB.
 
 To set it up on a new Windows PC:
 

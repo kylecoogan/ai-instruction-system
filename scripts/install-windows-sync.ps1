@@ -40,7 +40,9 @@ if ($codex) {
 
 # Run once now, in this window, so any problem shows before the task is registered.
 py -3 $script update --checkout $checkout --log $log
-if ($LASTEXITCODE -ne 0) { throw "The first sync failed (exit $LASTEXITCODE). Fix the error above, then run this again." }
+if ($LASTEXITCODE -eq 3) {
+  Write-Warning "The profiles synced, but the Codex skills refresh failed. The task will retry every 5 minutes. See the error above."
+} elseif ($LASTEXITCODE -ne 0) { throw "The first sync failed (exit $LASTEXITCODE). Fix the error above, then run this again." }
 
 $action = New-ScheduledTaskAction -Execute $pythonw -Argument "-3 `"$script`" update --checkout `"$checkout`" --log `"$log`""
 $atLogon = New-ScheduledTaskTrigger -AtLogOn -User "$env:USERDOMAIN\$env:USERNAME"

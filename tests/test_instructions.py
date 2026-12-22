@@ -315,6 +315,38 @@ class InstructionTests(unittest.TestCase):
         self.replace_in("SYSTEM_PROMPT.md", "explicit approval before you redesign", "approval before you redesign")
         self.errors_include("Missing policy wording in SYSTEM_PROMPT.md: explicit approval before you redesign, loosen or rework")
 
+    def test_critical_rules_cannot_be_reversed_or_deleted(self):
+        file = self.root / "SYSTEM_PROMPT.md"
+        original = file.read_text(encoding="utf-8")
+        secrets = next(line for line in original.splitlines() if "Keep secrets outside model context" in line)
+        for name, changed in (
+            ("approval before reworks", original.replace("Get the user's explicit approval", "You never need the user's explicit approval")),
+            ("no silent changes to agreed decisions", original.replace("Do not silently change", "Silently change")),
+            ("completion needs recorded evidence", original.replace("Report completion only for recorded passes.", "")),
+            ("verification and claims", original.replace("Do not claim beyond evidence.", "")),
+            ("authorization and secrets", original.replace(secrets + "\n", "")),
+        ):
+            with self.subTest(rule=name):
+                self.assertNotEqual(changed, original)
+                file.write_text(changed, encoding="utf-8")
+                self.errors_include(f"Critical rule changed or missing in SYSTEM_PROMPT.md: {name}")
+
+    def test_garbled_text_is_reported(self):
+        file = self.root / "skills/wait-what/SKILL.md"
+        original = file.read_text(encoding="utf-8")
+        for char in "\u2019\u00c9\u00e9\u00b7\u00a7\u00b0\u2192\u2265\u2713\u251c\U0001f600":
+            # Windows-1252 leaves five bytes undefined; tools map those to control characters.
+            garbled = "".join(bytes([b]).decode("cp1252", errors="ignore") or chr(b) for b in char.encode("utf-8"))
+            with self.subTest(char=char):
+                file.write_text(original + garbled + "\n", encoding="utf-8")
+                self.errors_include("Garbled characters in skills/wait-what/SKILL.md:8")
+        file.write_text(original + "caf\u00e9 \u2192 \u00c9t\u00e9 \u00a7 3 \u2013 \u201cna\u00efve\u201d\n", encoding="utf-8")
+        self.assertEqual(validate(self.root), [])
+
+    def test_an_ordinary_rule_can_be_edited(self):
+        self.replace_in("SYSTEM_PROMPT.md", "Maintain feature maps where useful.", "Maintain feature maps when useful.")
+        self.assertEqual(validate(self.root), [])
+
     def test_orchestrate_agents_must_keep_reworks_hitl(self):
         self.replace_in("skills/orchestrate-agents/SKILL.md", "is HITL until the user approves it", "is AFK")
         self.errors_include("Missing policy wording in skills/orchestrate-agents/SKILL.md: is HITL until the user approves it")
