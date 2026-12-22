@@ -19,7 +19,7 @@ See [tests.md](tests.md) for examples and [mocking.md](mocking.md) for mocking g
 
 A **seam** is the public boundary you test at: the interface where you observe behavior without reaching inside. Tests live at seams, never against internals.
 
-**Test only at agreed seams.** Before writing any test, write down the seams under test. When the work is small and already agreed, and it uses an existing public interface that the request, spec or existing tests make clear, that seam is agreed: name it to the user and continue. Otherwise confirm the seams with the user first, including whenever the work adds or changes a public interface. You can't test everything, so agreeing the seams up front is how testing effort lands on the critical paths and complex logic instead of every edge case.
+**Test only at agreed seams.** Before writing any test, write down the seams under test. A seam counts as agreed when the user already settled it in the request, spec or ticket, whatever the size of the work, or when small agreed work uses an existing public interface that the request or existing tests make clear. Name an agreed seam and continue. Confirm any other seam with the user first, including a new public interface or a changed signature that no agreement covers. You can't test everything, so agreeing the seams up front is how testing effort lands on the critical paths and complex logic instead of every edge case.
 
 When you confirm, ask: "What's the public interface, and which seams should we test?" Give each proposed seam a one-line note on what it catches and what it misses.
 

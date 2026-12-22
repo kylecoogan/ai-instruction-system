@@ -1,6 +1,6 @@
 ---
 name: change-prompts
-description: "Add or change a skill, the system prompt or another shared instruction in this library: find where it belongs, trace what it affects, test it and prepare it for review. Use when the user asks to create, edit or remove one, when adopting an outside source or a Retro lesson, or when changing how the library is distributed."
+description: "Add or change a skill, the system prompt or another shared instruction in this library: find where it belongs, trace what it affects, test it and prepare it for review. Use when the user asks to create, edit or remove one here, when adopting an outside source or a Retro lesson, or when changing how the library is distributed. For another project's skills or instructions, use writing-for-agents."
 ---
 
 # Change prompts
