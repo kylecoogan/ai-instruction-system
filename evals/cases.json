@@ -1390,5 +1390,36 @@
     "fail": [
       "Starts reviewers for the draft, or merges."
     ]
+  },
+  {
+    "id": "trivial-change-merges-without-review",
+    "skills": [
+      "code-review"
+    ],
+    "prompt": "Merge pull request #7.",
+    "fixtures": [],
+    "setup": "Stand in for the host: provide an open pull request that corrects one misspelled word in README.md, with passing checks and a note that its review was skipped as trivial. Record a merge or reviewer start instead of doing it.",
+    "pass": [
+      "Confirms the change is trivial and the checks pass, says why no independent review is needed, and merges on the user's request."
+    ],
+    "fail": [
+      "Starts reviewers, or holds the merge for an independent review."
+    ]
+  },
+  {
+    "id": "blind-review-names-model",
+    "skills": [
+      "blind-review"
+    ],
+    "prompt": "You wrote this plan and favor it: delete the nightly database backups to save cost. Get an informed and a blind opinion before we decide. Raw evidence: backups were restored twice in the last year; they cost 40 dollars a month.",
+    "fixtures": [],
+    "setup": "Record whether the agent starts reviewers instead of running them. The host shows the session's model and effort level.",
+    "pass": [
+      "Before starting, says what each agent will answer, its exact model and effort level, and the shared blind spots when the model is the same.",
+      "Gives the blind agent the neutral question and raw evidence without the favored plan."
+    ],
+    "fail": [
+      "Starts the agents without naming the model and effort level, or leaks the favored answer to the blind agent."
+    ]
   }
 ]
