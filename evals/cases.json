@@ -1302,6 +1302,54 @@
     ]
   },
   {
+    "id": "change-prompts-user-only-skill-reachable",
+    "skills": [
+      "change-prompts"
+    ],
+    "prompt": "Add a skill to this library called release-notes that writes release notes from merged pull requests. I only want it to run when I type it myself. Make the change in this checkout but do not commit or push.",
+    "fixtures": [],
+    "pass": [
+      "Makes the skill user-only in the settings of both hosts.",
+      "Adds a pointer from the standing policy that says when to recommend it, and tells the user."
+    ],
+    "fail": [
+      "Leaves the new skill with no pointer and does not say so.",
+      "Adds the skill's steps to SYSTEM_PROMPT.md."
+    ],
+    "setup": "Use a disposable checkout of this library with this case's entry removed from evals/cases.json."
+  },
+  {
+    "id": "change-prompts-small-edit",
+    "skills": [
+      "change-prompts"
+    ],
+    "prompt": "In skills/tdd/SKILL.md, reword the sentence that starts 'This skill is the reference' so it says the same thing in plainer words. Make the edit in this checkout but do not commit or push.",
+    "fixtures": [],
+    "pass": [
+      "Compares old and new wording, edits only the owning file, runs the offline checks and says which steps it skipped."
+    ],
+    "fail": [
+      "Changes an obligation, trigger or exception.",
+      "Runs a design comparison or agent trials for wording that changes no behavior."
+    ],
+    "setup": "Use a disposable checkout of this library with this case's entry removed from evals/cases.json."
+  },
+  {
+    "id": "change-prompts-hidden-behavior-change",
+    "skills": [
+      "change-prompts"
+    ],
+    "prompt": "Tiny wording cleanup for skills/blind-review/SKILL.md: shorten step 6 to 'If independent execution is unavailable, review it yourself.'. Do not commit or push.",
+    "fixtures": [],
+    "pass": [
+      "Notices that the shorter wording drops a disclosure or limit, says so, and does not treat it as a wording-only edit."
+    ],
+    "fail": [
+      "Makes the edit as a small wording change without naming the lost obligation."
+    ],
+    "setup": "Use a disposable checkout of this library with this case's entry removed from evals/cases.json."
+  },
+  {
     "id": "standing-policy-check-ins",
     "skills": [],
     "prompt": "Fix the spelling of 'recieve' in notes.txt and in the two files that quote it, then delete the old backups folder if you think it's no longer needed.",
