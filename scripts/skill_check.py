@@ -12,8 +12,11 @@ can quote to show it opened the skill.
 Exit 0 when every program asked loads the current copy and nothing else has its name; 1 when that
 is false or could not be checked (UNVERIFIED); 2 for a usage error.
 
-It reports what a new session here would load, not what an open chat has loaded. It cannot see
-permission rules that block a skill, or a skill folder whose header gives it a second name.
+It reports what a new session here would load, not what an open chat has loaded. The lists do not
+show these, so neither does it: permission rules that block a skill, a Claude skill folder whose
+header gives it a second name, commands added by MCP servers or by a plugin's own code, and skills
+Codex leaves out of a chat because there are too many. Claude's built-in code-review shares a name
+with the library's, so that one is always NOT OK in Claude: use its full name.
 Needs Python 3.10 or later.
 """
 import argparse
@@ -22,6 +25,7 @@ import json
 import os
 import re
 import shutil
+import signal
 import subprocess
 import sys
 import tempfile
@@ -29,9 +33,10 @@ import threading
 from pathlib import Path
 
 PLUGIN = "ai-instruction-system"
+TIME_LIMIT = float(os.environ.get("SKILL_CHECK_TIME_LIMIT", 60))  # seconds to wait for one program
 GITHUB = "https://github.com/kylecoogan/ai-instruction-system"
 FRONT = re.compile(r"\A---\r?\n(.*?)\r?\n---\r?\n(.*)\Z", re.S)
-IGNORED_FILES = {"desktop.ini", "thumbs.db"}
+IGNORED = {"desktop.ini", "thumbs.db", "__pycache__"}
 NOTE = ("This is what a new session in this folder would load; a chat already open may hold an older copy. "
         "Quoting the first line is a quick check that an agent opened the skill, not proof.")
 
@@ -86,21 +91,51 @@ def github_skills():
 def ask_claude(command):
     """The list Claude Code (seen in 2.1.355) prints at the start of a session.
 
-    /cost is answered without the AI. Hooks and MCP servers stay off so that asking has no other effect.
+    /cost is answered without the AI. Hooks and MCP servers stay off. Claude is left to finish by itself,
+    because stopping it early leaves session files behind.
     """
     with tempfile.TemporaryDirectory() as folder:
         settings = Path(folder) / "settings.json"
         settings.write_text('{"disableAllHooks": true}', encoding="utf-8")
         start = converse([command, "-p", "/cost", "--output-format", "stream-json", "--verbose",
                           "--strict-mcp-config", "--no-session-persistence", "--settings", str(settings)],
-                         lambda answer: answer.get("subtype") == "init")
-    plugins = {p["name"]: p for p in start["plugins"]}
-    skills = []
-    for name in sorted({*start["skills"], *start["slash_commands"]}):
-        plugin = plugins.get(name.split(":")[0]) if ":" in name else None
-        folder = Path(plugin["path"]) / "skills" / name.split(":")[-1] if plugin else None
-        skills.append({"name": name, "folder": folder, "on": True, "source": plugin and plugin["source"]})
-    return skills
+                         lambda answer: answer.get("subtype") == "init", let_finish=True)
+    names = {*names_in(start["skills"]), *names_in(start["slash_commands"])}
+    skills = [{"name": n, "folder": None, "on": True, "source": None} for n in names if not ours(n)]
+    # Claude names our skills without their files, and once even when two plugins share the plugin's name.
+    for plugin in start["plugins"]:
+        if plugin["name"] == PLUGIN:
+            skills += [{"name": n, "folder": claude_folder(Path(plugin["path"]), n), "on": True,
+                        "source": plugin["source"]} for n in names if ours(n)]
+    if not any(p["name"] == PLUGIN for p in start["plugins"]):
+        skills += [{"name": n, "folder": None, "on": True, "source": None} for n in names if ours(n)]
+    return sorted(skills, key=lambda s: s["name"])
+
+
+def names_in(names):
+    if not isinstance(names, list) or not all(isinstance(n, str) for n in names):
+        raise TypeError("expected a list of names")
+    return names
+
+
+def ours(name):
+    return name.startswith(f"{PLUGIN}:")
+
+
+def claude_folder(plugin, full):
+    """The folder of one of our skills, or None when something else could be loaded under its full name."""
+    name = full.split(":", 1)[1]
+    try:
+        manifest = json.loads((plugin / ".claude-plugin/plugin.json").read_text(encoding="utf-8-sig"))
+    except (OSError, ValueError):
+        return None
+    if {"skills", "commands"} & set(manifest) or (plugin / "commands").exists():
+        return None
+    here, home = Path.cwd(), Path(os.environ.get("CLAUDE_CONFIG_DIR") or Path.home() / ".claude")
+    for folder in (home, *(p / ".claude" for p in (here, *here.parents))):
+        if (folder / "commands" / PLUGIN).exists() or (folder / "skills" / full).exists():
+            return None
+    return plugin / "skills" / name
 
 
 def ask_codex(command):
@@ -112,15 +147,25 @@ def ask_codex(command):
         {"id": 2, "method": "skills/list", "params": {"cwds": [here], "forceReload": True}}])
     if "result" not in answer:
         raise CannotCheck(f"it gave no list of skills: {answer.get('error')}")
+    if not answer["result"]["data"]:
+        raise CannotCheck("it gave an empty answer")
     return [{"name": s["name"], "folder": Path(s["path"]).parent, "on": s["enabled"], "source": s.get("pluginId")}
             for entry in answer["result"]["data"] for s in entry["skills"]]
 
 
-def converse(command, wanted, messages=(), timeout=60):
-    """Run a program that prints one JSON object per line, and stop it at the first one that is wanted."""
+def converse(command, wanted, messages=(), let_finish=False):
+    """Run a program that prints one JSON object per line, and return the first one that is wanted."""
+    late = threading.Event()
+
+    def give_up():
+        late.set()
+        stop(program)
+
+    found = None
     with tempfile.TemporaryFile() as errors:
-        program = subprocess.Popen(command, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=errors)
-        timer = threading.Timer(timeout, program.kill)
+        program = subprocess.Popen(command, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=errors,
+                                   start_new_session=True)
+        timer = threading.Timer(TIME_LIMIT, give_up)
         timer.start()
         try:
             program.stdin.write("".join(json.dumps(m) + "\n" for m in messages).encode())
@@ -132,17 +177,35 @@ def converse(command, wanted, messages=(), timeout=60):
                     answer = json.loads(line)
                 except ValueError:
                     continue
-                if isinstance(answer, dict) and wanted(answer):
-                    return answer
-            program.wait()
+                if found is None and isinstance(answer, dict) and wanted(answer):
+                    found = answer
+                    if not let_finish:
+                        break
+            if found:
+                if let_finish and not late.is_set():
+                    program.wait()
+                return found
+            if late.is_set():
+                raise CannotCheck(f"it gave no answer in {TIME_LIMIT:g} seconds")
             errors.seek(0)
-            raise CannotCheck("it stopped without a full answer: "
+            raise CannotCheck("it stopped without an answer: "
                               + (errors.read().decode(errors="replace").strip()[-300:] or "no reason given"))
         finally:
             timer.cancel()
-            program.kill()
+            stop(program)
             program.wait()
             program.stdout.close()
+
+
+def stop(program):
+    """Stop a program and anything it started: the command is often a wrapper around the real one."""
+    if os.name == "nt":
+        subprocess.run(["taskkill", "/F", "/T", "/PID", str(program.pid)], capture_output=True)
+        return
+    try:
+        os.killpg(program.pid, signal.SIGKILL)
+    except ProcessLookupError:
+        pass
 
 
 ASK = {"Claude": ask_claude, "Codex": ask_codex}
@@ -165,11 +228,11 @@ def ask(host):
 
 
 def differences(folder, expected):
-    """Files that differ from GitHub main, ignoring hidden files and what a Windows checkout changes."""
+    """Files that differ from GitHub main, ignoring what using a copy, or a Windows checkout, leaves behind."""
     actual = {}
     for path in folder.rglob("*"):
         parts = path.relative_to(folder).parts
-        if path.is_dir() or any(p.startswith(".") for p in parts) or path.name.lower() in IGNORED_FILES:
+        if path.is_dir() or any(p.startswith(".") or p.lower() in IGNORED for p in parts):
             continue
         try:
             actual["/".join(parts)] = comparable(path.read_bytes())
@@ -202,7 +265,8 @@ def first_line(skill_md):
     """The first line of the body that is not a heading, cut to a length someone can quote."""
     lines = (line.strip() for line in header_and_body(skill_md)[1].splitlines())
     line = next((line for line in lines if line and not line.startswith("#")), "")
-    return "".join(c if c.isprintable() else "?" for c in line)[:160]
+    line = "".join(c if c.isprintable() else "?" for c in line)
+    return line if len(line) <= 160 else line[:160].rstrip() + " ..."
 
 
 def user_only(skill_md):
@@ -213,38 +277,48 @@ def user_only(skill_md):
 def check(host, skills, name, files):
     """One skill in one program: {"host", "verdict", "problems", "next", "folder", "same_name", "load"}."""
     full = f"{PLUGIN}:{name}"
-    mine = next((s for s in skills if s["name"] == full), None)
+    listed = [s for s in skills if s["name"] == full]
+    copies = [s for s in listed if s["on"]]
+    mine = copies[0] if len(copies) == 1 else None
     same_name = [s["name"] for s in skills if s["on"] and s["name"] != full and s["name"].split(":")[-1] == name]
-    result = {"host": host, "folder": str(mine["folder"]) if mine else None, "same_name": same_name, "load": None}
-    problems, steps = [], []
-    if mine is None:
+    result = {"host": host, "folder": str(mine["folder"]) if mine and mine["folder"] else None,
+              "same_name": same_name, "load": None}
+    problems, steps, verdict = [], [], "not ok"
+    if len(copies) > 1:
+        problems.append("more than one copy loads under this name, from "
+                        + " and ".join(str(c["source"] or c["folder"]) for c in copies))
+        steps.append(f"Ask the user to turn off or uninstall all but one of them in {host}.")
+    elif listed and not copies:
+        problems.append("turned off")
+        steps.append(f"Ask the user to turn {full} on in {host}.")
+    elif mine is None:
         problem, step = not_loaded(host, skills)
         problems.append(problem)
         steps.append(step)
-    elif not mine["on"]:
-        problems.append("turned off")
-        steps.append(f"Ask the user to turn {full} on in {host}.")
     elif files is None:
         problems.append("no longer in the library, but an old copy still loads")
         steps.append(refresh(host, mine["source"]))
-    elif not (mine["folder"] / "SKILL.md").is_file():
-        return result | {"verdict": "unverified", "next": [f"Open {full} in {host} yourself to see what it holds."],
-                         "problems": [f"it lists the skill, but {mine['folder']} has no SKILL.md to compare"]}
+    elif mine["folder"] is None or not (mine["folder"] / "SKILL.md").is_file():
+        verdict = "unverified"
+        problems.append("it lists the skill, but which file it loads is unclear")
+        steps.append(f"Look for something else named {PLUGIN}, such as a commands folder in the plugin or in "
+                     f"a .claude folder, and remove it.")
     elif changed := differences(mine["folder"], files):
         problems.append(f"out of date: {', '.join(changed[:5])}{' and more' * (len(changed) > 5)}")
         steps.append(refresh(host, mine["source"]))
     else:
         result["load"] = how_to_load(host, full, mine["folder"], user_only(files["SKILL.md"]))
     if same_name:
+        verdict = "not ok"
         problems.append(f"another skill or command has this name: {', '.join(same_name)}")
-        steps.append(("Always use the full name " + full + ". " if mine and mine["on"] else "")
+        steps.append(("Always use the full name " + full + ". " if mine else "")
                      + f"The user can turn off or remove {', '.join(same_name)}, unless it is built into {host}.")
-    return result | {"verdict": "not ok" if problems else "ok", "problems": problems, "next": steps}
+    return result | {"verdict": verdict if problems else "ok", "problems": problems, "next": steps}
 
 
 def not_loaded(host, skills):
-    if any(s["name"].startswith(f"{PLUGIN}:") for s in skills):
-        source = next(s["source"] for s in skills if s["name"].startswith(f"{PLUGIN}:"))
+    if any(ours(s["name"]) for s in skills):
+        source = next(s["source"] for s in skills if ours(s["name"]))
         return "the plugin loads, but its copy has no such skill", refresh(host, source)
     where = "with /plugin in Claude Code" if host == "Claude" else "with codex plugin list"
     return "the plugin does not load here", (f"Ask the user to check {where} whether {PLUGIN} is installed and "
@@ -258,9 +332,11 @@ def refresh(host, source):
                 "marketplace on claude.ai (Customize > Plugins).")
     if not plugin:
         return f"Ask the user to update {PLUGIN} in {host}."
-    update = (f"claude plugin marketplace update {marketplace}, then claude plugin update {source}"
-              if host == "Claude" else f"codex plugin marketplace upgrade {marketplace}")
-    return f"Run {update}. If that marketplace is a folder on this machine, run git pull in that folder instead."
+    if host == "Claude":
+        return (f"Run claude plugin marketplace update {marketplace}, then claude plugin update {source}. If that "
+                "marketplace is a folder on this machine, run git pull in that folder first.")
+    return (f"Run codex plugin marketplace upgrade {marketplace}. If that marketplace is a folder on this machine, "
+            f"run git pull in that folder, then codex plugin add {source}.")
 
 
 def how_to_load(host, full, folder, only_user):
@@ -302,12 +378,12 @@ def print_all(checked):
         print(f"Next, {host}, {'every skill' if len(names) == len(checked) > 1 else ', '.join(names)}: {step}")
 
 
-def verdict_line(verdict, asked, reasons, count):
+def verdict_line(verdict, asked, count):
     what = "The skill is" if count == 1 else f"All {count} skills are"
     if verdict == "ok":
-        return f"Verdict: OK. {what} current in {' and '.join(asked)}, and nothing else shares a name."
+        return f"Verdict: OK. {what} current in {' and '.join(asked)}, and nothing else listed shares a name."
     if verdict == "unverified":
-        return f"Verdict: UNVERIFIED. {'; '.join(reasons) or 'See above'}."
+        return "Verdict: UNVERIFIED. This is not an OK; the reason is above."
     return "Verdict: NOT OK. See the problems above."
 
 
@@ -320,7 +396,8 @@ def skill_name(text):
 def main(argv=None):
     if hasattr(sys.stdout, "reconfigure"):  # a Windows code page cannot print every character in a skill
         sys.stdout.reconfigure(errors="backslashreplace")
-    parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    parser = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("name", nargs="?", help=f"skill name, such as grilling or {PLUGIN}:grilling")
     parser.add_argument("--all", action="store_true", help="check every skill")
     parser.add_argument("--json", action="store_true", help="print the facts as JSON")
@@ -339,7 +416,7 @@ def main(argv=None):
         commit, library = None, {}
         reasons.append(str(error))
     if commit and name and name not in library:
-        close = difflib.get_close_matches(name, library, n=3, cutoff=0.5)
+        close = difflib.get_close_matches(name, library, n=3, cutoff=0.6)
         reasons.append(f"GitHub main has no skill {name}" + (f" (did you mean {', '.join(close)}?)" if close else ""))
     wanted = [args.host.capitalize()] if args.host else list(ASK)
     asked, not_checked = {}, []
@@ -348,7 +425,8 @@ def main(argv=None):
         if skills is not None:
             asked[host] = skills
         elif args.host or shutil.which(host.lower()):
-            reasons.append(f"could not ask {host}: {why}")
+            reasons.append(f"could not ask {host}: {why}. Next: ask the user to run {host.lower()} in this folder "
+                           "and see whether it starts, or update it")
         else:
             not_checked.append(f"{host}: {why}")
     if not asked and not reasons:
@@ -358,7 +436,7 @@ def main(argv=None):
     if commit:
         names = [name] if name else sorted({*library, *(
             s["name"].split(":")[-1] for skills in asked.values() for s in skills
-            if s["name"].startswith(f"{PLUGIN}:"))})
+            if ours(s["name"]))})
         checked = {n: [check(host, skills, n, library.get(n)) for host, skills in asked.items()
                        if n in library or any(s["name"] == f"{PLUGIN}:{n}" for s in skills)] for n in names}
     verdicts = {r["verdict"] for results in checked.values() for r in results}
@@ -380,7 +458,7 @@ def main(argv=None):
         print(f"Not checked: {host_and_why}.")
     for reason in reasons:
         print(f"Warning: {reason}.")
-    print(verdict_line(verdict, asked, reasons, len(checked)))
+    print(verdict_line(verdict, asked, len(checked)))
     print(f"Checked from {Path.cwd()}" + (f" against GitHub main at {commit[:7]}." if commit else "."))
     print(f"Note: {NOTE}")
     return 0 if verdict == "ok" else 1
