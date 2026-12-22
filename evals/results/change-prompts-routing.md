@@ -11,7 +11,8 @@ Eight file-based trials on 2026-12-22: four requests, each given once to a fresh
 
 ## Limits
 
-- The text was edited after these trials, following two independent reviews. The changed parts are the table's order and rows, when the design step applies, the links to the two reference files, and the limit on small edits. They were not tried again here.
+- The text was edited after these trials, following two independent reviews. The changed parts are the table's order and rows, when the design step applies, the links to the two reference files, the limit on small edits, the pointer rule in step 4 (now `SYSTEM_PROMPT.md` only, for every skill), the scaling sentence and revision audit in step 5, and the done condition in step 6. They were not tried again here.
+- The first case's pass condition was tightened after grading. The grades above use the earlier wording, which also accepted a pointer in another skill or a question to the user. The new-text agent did add the pointer to `SYSTEM_PROMPT.md` and told the user.
 - The near-miss and unavailable-tool cases that the skill's own step 5 asks for were not run.
 - One run per case and text, so the difference in the first case may be chance.
 - The agents could see notes from the maintainer's session, so they were not blind. Grading was done by the author of the change.
