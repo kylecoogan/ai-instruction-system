@@ -318,6 +318,15 @@ def garbled_text(root):
                        "another encoding, so agents read broken words. Restore the character and save the file as UTF-8")
 
 
+def skill_pointers(root, names):
+    """Hosts may hide user-only skills from the agent, so it learns of a skill for certain only from the standing policy."""
+    linked = set(re.findall(r"\]\(skills/([a-z0-9-]+)/SKILL\.md\)", prose(read(root / "SYSTEM_PROMPT.md"))))
+    for name in sorted(set(names) - linked):
+        yield (f"No pointer to {name} in SYSTEM_PROMPT.md: an agent may never use or recommend it. Link "
+               f"skills/{name}/SKILL.md beside the rule it serves and say when it applies. Write \"recommend\" for a "
+               "skill only the user can start and \"use\" or \"follow\" for the others")
+
+
 def policy_checks(root, bodies):
     # Protect preserved, literal user policies. Behavioral compliance is graded separately.
     clauses = {
@@ -489,6 +498,7 @@ def validate(root=ROOT, source=None, base_ref=None):
     errors.extend(garbled_text(root))
     if (root / "SYSTEM_PROMPT.md").is_file():
         errors.extend(critical_rules(root))
+        errors.extend(skill_pointers(root, names))
     errors.extend(validate_source_reviews(root, base_ref))
     readme = bodies.get(root / "README.md", "")
     markdown_image = re.search(r"!\[[^\]]*\]\((?:\./)?docs/architecture\.svg\)", readme)
