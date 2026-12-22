@@ -208,7 +208,7 @@ class SkillCheck(unittest.TestCase):
                 code, out = self.run_check("grilling")
                 self.assertEqual(code, 1, out)
                 self.assertIn(f"another skill or command has this name: {other}", out)
-                self.assertIn(f"turn off or remove {other}, unless it is built into Claude", out)
+                self.assertIn(f"turn off or remove {other}. If it is built into Claude, that means setting", out)
                 self.assertIn("Always use the full name ai-instruction-system:grilling.", out)
                 self.assertIn("call the Skill tool with ai-instruction-system:grilling", out)
 
@@ -235,6 +235,7 @@ class SkillCheck(unittest.TestCase):
             return lambda: (copy / ".claude-plugin/plugin.json").write_text(text)
         cases = {"personal command": (home / f"commands/{PLUGIN}/grilling.md").mkdir,
                  "project command": (work / f"commands/{PLUGIN}/sub").mkdir,
+                 "command with the full name": (home / f"commands/{PLUGIN}:grilling.md").mkdir,
                  "project skill": (work / f"skills/{PLUGIN}:grilling").mkdir,
                  "command in the plugin": (copy / "commands").mkdir}
         for label, make in cases.items():
@@ -251,6 +252,19 @@ class SkillCheck(unittest.TestCase):
             with self.subTest(text):
                 manifest(text)()
                 self.assertEqual(self.run_check("grilling")[0], 1)
+
+    def test_folders_above_and_other_homes_can_take_the_full_name(self):
+        self.claude(self.installed())
+        main = self.root / "main"
+        (main / ".git/worktrees/w").mkdir(parents=True)
+        (self.work / ".git").write_text(f"gitdir: {main}/.git/worktrees/w\n")
+        self.env["CLAUDE_CONFIG_DIR"] = str(self.root / "other-home")
+        self.assertEqual(self.run_check("grilling")[0], 0)
+        for folder in (self.root / ".claude", self.root / "other-home", main / ".claude"):
+            with self.subTest(folder.name):
+                (folder / f"commands/{PLUGIN}").mkdir(parents=True)
+                self.assertIn("UNVERIFIED", self.run_check("grilling")[1])
+                shutil.rmtree(folder)
 
     def test_clash_is_not_ok_even_when_our_file_is_unclear(self):
         self.claude(self.root / "nowhere", extra=["grilling"])
@@ -359,7 +373,11 @@ class SkillCheck(unittest.TestCase):
         self.assertEqual(call["args"][:2], ["-p", "/cost"])
         self.assertIn("--strict-mcp-config", call["args"])
         self.assertIn("--no-session-persistence", call["args"])
-        self.assertEqual(call["settings"], {"disableAllHooks": True})
+        asked = call["settings"]
+        self.assertTrue(asked["disableAllHooks"] and asked["disableSkillShellExecution"])
+        self.assertEqual(asked["env"], {
+            "ANTHROPIC_BASE_URL": "http://127.0.0.1:9", "CLAUDE_CODE_MAX_RETRIES": "0", "CLAUDE_CODE_USE_BEDROCK": "0",
+            "CLAUDE_CODE_USE_VERTEX": "0", "CLAUDE_CODE_USE_FOUNDRY": "0"}, "a skill named cost could reach the AI")
         self.assertEqual(call["cwd"], str(self.work))
         self.assertTrue(Path(self.env["CALLS"] + ".finished").exists(), "Claude was stopped before it finished")
 

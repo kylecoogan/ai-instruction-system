@@ -16,8 +16,7 @@ It reports what a new session here would load, not what an open chat has loaded.
 show these, so neither does it: permission rules that block a skill, a Claude skill folder whose
 header gives it a second name, commands added by MCP servers or by a plugin's own code, and skills
 Codex leaves out of a chat because there are too many. Claude's built-in code-review shares a name
-with the library's, so that one is always NOT OK in Claude: use its full name.
-Needs Python 3.10 or later.
+with the library's. Use the full name, or turn the built-in one off in Claude's settings.
 """
 import argparse
 import difflib
@@ -91,12 +90,13 @@ def github_skills():
 def ask_claude(command):
     """The list Claude Code (seen in 2.1.355) prints at the start of a session.
 
-    /cost is answered without the AI. Hooks and MCP servers stay off. Claude is left to finish by itself,
+    /cost is answered without the AI. A user's own skill can take that name, so the AI is also put out of
+    reach. Hooks and MCP servers stay off. Claude is left to finish by itself,
     because stopping it early leaves session files behind.
     """
     with tempfile.TemporaryDirectory() as folder:
         settings = Path(folder) / "settings.json"
-        settings.write_text('{"disableAllHooks": true}', encoding="utf-8")
+        settings.write_text(json.dumps(CLAUDE_SETTINGS), encoding="utf-8")
         start = converse([command, "-p", "/cost", "--output-format", "stream-json", "--verbose",
                           "--strict-mcp-config", "--no-session-persistence", "--settings", str(settings)],
                          lambda answer: answer.get("subtype") == "init", let_finish=True)
@@ -122,6 +122,15 @@ def ours(name):
     return name.startswith(f"{PLUGIN}:")
 
 
+def main_checkout(here):
+    """The main checkout when here is in a linked Git worktree: Claude reads its .claude folder too."""
+    for folder in (here, *here.parents):
+        if (folder / ".git").is_file():
+            git_folder = (folder / ".git").read_text(encoding="utf-8").removeprefix("gitdir:").strip()
+            return [p.parent for p in Path(folder, git_folder).resolve().parents if p.name == ".git"]
+    return []
+
+
 def claude_folder(plugin, full):
     """The folder of one of our skills, or None when something else could be loaded under its full name."""
     name = full.split(":", 1)[1]
@@ -132,10 +141,17 @@ def claude_folder(plugin, full):
     if {"skills", "commands"} & set(manifest) or (plugin / "commands").exists():
         return None
     here, home = Path.cwd(), Path(os.environ.get("CLAUDE_CONFIG_DIR") or Path.home() / ".claude")
-    for folder in (home, *(p / ".claude" for p in (here, *here.parents))):
-        if (folder / "commands" / PLUGIN).exists() or (folder / "skills" / full).exists():
+    for folder in (home, *(p / ".claude" for p in (here, *here.parents, *main_checkout(here)))):
+        if any((folder / taken).exists() for taken in (f"commands/{PLUGIN}", f"commands/{full}.md", f"skills/{full}")):
             return None
     return plugin / "skills" / name
+
+
+# These win over the user's own settings and environment, for this one question.
+CLAUDE_SETTINGS = {
+    "disableAllHooks": True, "disableSkillShellExecution": True,
+    "env": {"ANTHROPIC_BASE_URL": "http://127.0.0.1:9", "CLAUDE_CODE_MAX_RETRIES": "0",
+            "CLAUDE_CODE_USE_BEDROCK": "0", "CLAUDE_CODE_USE_VERTEX": "0", "CLAUDE_CODE_USE_FOUNDRY": "0"}}
 
 
 def ask_codex(command):
@@ -312,7 +328,9 @@ def check(host, skills, name, files):
         verdict = "not ok"
         problems.append(f"another skill or command has this name: {', '.join(same_name)}")
         steps.append(("Always use the full name " + full + ". " if mine else "")
-                     + f"The user can turn off or remove {', '.join(same_name)}, unless it is built into {host}.")
+                     + f"The user can turn off or remove {', '.join(same_name)}."
+                     + (" If it is built into Claude, that means setting its name to \"off\" under skillOverrides "
+                        "in ~/.claude/settings.json." if host == "Claude" else ""))
     return result | {"verdict": verdict if problems else "ok", "problems": problems, "next": steps}
 
 
