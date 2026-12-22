@@ -278,6 +278,31 @@ def native_packages(root):
 REWORK_AREAS = "rule, setting, gate, verification step, shared check, process or the product's design"
 
 
+# Rules whose meaning must not drift. Phrase checks miss a reversed sentence, so the whole rule is pinned:
+# a short name and the SHA-256 prefix of its text with whitespace normalized.
+CRITICAL_RULES = {
+    "approval before reworks": "9d794abc6a12dc50",
+    "no silent changes to agreed decisions": "3ff7b2f19dcbd22d",
+    "completion needs recorded evidence": "de811161f4ee7ef6",
+    "verification and claims": "f5ba9740078ff2ac",
+    "authorization and secrets": "71d5768312c37b06",
+}
+
+
+def rule_digest(line):
+    return hashlib.sha256(" ".join(line.split()).encode()).hexdigest()[:16]
+
+
+def critical_rules(root):
+    lines = read(root / "SYSTEM_PROMPT.md").splitlines()
+    present = {rule_digest(line) for line in lines}
+    for name, digest in CRITICAL_RULES.items():
+        if digest not in present:
+            yield (f"Critical rule changed or missing in SYSTEM_PROMPT.md: {name}. Agents in every project follow this "
+                   "rule, so its exact text is pinned. Restore it, or if the user approved the new wording, update its "
+                   "digest in CRITICAL_RULES (scripts/validate.py) with rule_digest and name the approval in the PR")
+
+
 def policy_checks(root, bodies):
     # Protect preserved, literal user policies. Behavioral compliance is graded separately.
     clauses = {
@@ -336,6 +361,8 @@ def bare_ledger_lines(text):
         if not (LEDGER_BEFORE.search(text[max(0, match.start() - 40):match.start()])
                 or LEDGER_AFTER.match(text[match.end():match.end() + 40])):
             yield text.count("\n", 0, match.start()) + 1
+
+
 LEDGER_FIELDS = "skills/code-review/references/failure-ledger-fields.json"
 LEDGER_KINDS = {"ledger_entry": "ledger-entry", "build_record": "build-record"}
 LEDGER_WRITERS = {"finder", "author", "retro"}
@@ -444,6 +471,8 @@ def validate(root=ROOT, source=None, base_ref=None):
         errors.extend(links(root, doc, bodies))
     errors.extend(skill_integrity(root, set(entrypoints), bodies, LINK))
     errors.extend(policy_checks(root, bodies))
+    if (root / "SYSTEM_PROMPT.md").is_file():
+        errors.extend(critical_rules(root))
     errors.extend(validate_source_reviews(root, base_ref))
     readme = bodies.get(root / "README.md", "")
     markdown_image = re.search(r"!\[[^\]]*\]\((?:\./)?docs/architecture\.svg\)", readme)

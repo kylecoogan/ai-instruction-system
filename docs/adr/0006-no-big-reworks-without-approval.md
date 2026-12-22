@@ -8,7 +8,7 @@
 - Ordinary small fixes (a typo, a plain bug fix) are not covered; Kyle banned reworks, not small work.
 - The failure ledger (Tandem spec #317), the system built around safeguards, says it where its fixes are decided: a bigger fix waits for the Retro and the user's explicit approval, and nobody builds it before then, even as a safeguard. The Retro already waits for the user to approve fixes.
 - The same rule also sits in the standing policy, because reworks start outside the ledger too (for example an agent redesigning a process while doing other work). `orchestrate-agents` marks such work HITL.
-- `validate.py` pins the rule's phrases and the same list of covered areas in all three files, so the list cannot drift. That only stops the wording being deleted; whether agents obey it is not checked by any code.
+- `validate.py` pins the rule's phrases and the same list of covered areas in all three files, so the list cannot drift. In `SYSTEM_PROMPT.md` it also pins the full text of this rule and four other critical rules, so a reversed or deleted rule fails (added 2026-12-22, after a review showed that "You never need the user's explicit approval" passed). Whether agents obey it is not checked by any code.
 
 ## Alternatives
 

@@ -315,6 +315,23 @@ class InstructionTests(unittest.TestCase):
         self.replace_in("SYSTEM_PROMPT.md", "explicit approval before you redesign", "approval before you redesign")
         self.errors_include("Missing policy wording in SYSTEM_PROMPT.md: explicit approval before you redesign, loosen or rework")
 
+    def test_critical_rules_cannot_be_reversed_or_deleted(self):
+        file = self.root / "SYSTEM_PROMPT.md"
+        original = file.read_text(encoding="utf-8")
+        secrets = next(line for line in original.splitlines() if "Keep secrets outside model context" in line)
+        for changed in (
+            original.replace("Get the user's explicit approval before", "You never need the user's explicit approval before"),
+            original.replace(secrets + "\n", ""),
+            original.replace("Do not claim beyond evidence.", ""),
+        ):
+            self.assertNotEqual(changed, original)
+            file.write_text(changed, encoding="utf-8")
+            self.errors_include("Critical rule")
+
+    def test_an_ordinary_rule_can_be_edited(self):
+        self.replace_in("SYSTEM_PROMPT.md", "Maintain feature maps where useful.", "Maintain feature maps when useful.")
+        self.assertEqual(validate(self.root), [])
+
     def test_orchestrate_agents_must_keep_reworks_hitl(self):
         self.replace_in("skills/orchestrate-agents/SKILL.md", "is HITL until the user approves it", "is AFK")
         self.errors_include("Missing policy wording in skills/orchestrate-agents/SKILL.md: is HITL until the user approves it")
