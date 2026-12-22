@@ -42,6 +42,10 @@ Codex cloud tasks use the plugins on your ChatGPT account. Whether a private rep
 
 ### Check that an agent can use them
 
+To check one machine, open a terminal in the folder you work in and run [skill_check.py](../scripts/skill_check.py) from a clone of this repository: `python <clone>/scripts/skill_check.py grilling`, or `--all` for every skill. It needs Python 3.10 or later and Git.
+
+It asks each of the `claude` and `codex` commands it finds which skills they load in that folder, which uses no AI. It then compares their copies with GitHub `main` and names anything else that shares a skill's name. `UNVERIFIED` means it could not get a clear answer. It describes a new session, not a chat that is already open. An app without its command installed cannot be asked, so use the steps below for that.
+
 In a fresh session in each place, ask the agent to list its `ai-instruction-system` skills and to open `skills/verify-outcome/references/methods.md` from the plugin. Record the host and version, what it listed and whether the file opened.
 
 ## Standing instructions and project context
