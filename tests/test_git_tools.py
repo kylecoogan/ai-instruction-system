@@ -444,3 +444,62 @@ class GitTools(unittest.TestCase):
                 ref = self.cli("ref_check.py", "origin", "main", "--expect", "HEAD")
                 self.assertIn("caller_dirty=no", ref)
                 self.assertIn("tracked=0", self.cli("review_scope.py", "--base", "HEAD"))
+
+    def test_filter_named_like_a_disabled_state_is_still_a_filter(self):
+        # check-attr prints the same word for "-filter" and for a driver called "unset".
+        self.publish()
+        marker = self.repo / ".git/clean-called"
+        for name in ("unset", "unspecified"):
+            with self.subTest(name=name):
+                self.git("config", f"filter.{name}.clean", "touch .git/clean-called && echo start")
+                (self.repo / ".git/info/attributes").write_text(f"file filter={name}\n")
+                (self.repo / "file").write_bytes(b"UNREVIEWED evil")
+                output = self.cli("review_scope.py", "--base", self.base, code=2)
+                self.assertIn("filter", output)
+                self.assertNotIn("scope=", output)
+                ref = self.cli("ref_check.py", "origin", "main", "--expect", "HEAD")
+                self.assertIn("caller_dirty=unknown", ref)
+                self.assertFalse(marker.exists())
+                self.git("config", "--remove-section", f"filter.{name}")
+
+    def test_filter_on_a_new_file_is_reported_without_its_name(self):
+        (self.repo / ".git/info/attributes").write_text("private* filter=swap\n")
+        (self.repo / "private name").write_bytes(b"new")
+        output = self.cli("review_scope.py", "--base", self.base, code=2)
+        self.assertIn("git check-attr", output)
+        self.assertNotIn("private name", output)
+
+    def test_changed_submodule_is_reported_as_unsupported(self):
+        nested = self.repo / "nested"
+        self.git("init", "-qb", "main", str(nested))
+        self.git("commit", "--allow-empty", "-qm", "other repository", cwd=nested)
+        self.git("-c", "advice.addEmbeddedRepo=false", "add", "nested")
+        self.git("commit", "-qm", "submodule")
+        self.assertEqual(self.git("status", "--porcelain"), "")
+        output = self.cli("review_scope.py", "--base", self.base, code=2)
+        self.assertIn("nested repository", output)
+        self.assertNotIn("missing HEAD blob", output)
+
+    def test_commit_during_the_check_never_yields_a_scope(self):
+        # Run one Git command right after the script first reads HEAD.
+        race = ("import runpy, subprocess, sys; sys.path.insert(0, sys.argv[1]); import _git_read; "
+                "read, steps = _git_read.commit, [c.split('|') for c in sys.argv[2].split(';')]\n"
+                "def commit(ref):\n"
+                "    result = read(ref)\n"
+                "    while ref == 'HEAD' and steps: subprocess.run(['git', *steps.pop(0)], check=True)\n"
+                "    return result\n"
+                "_git_read.commit = commit; sys.argv = sys.argv[3:]; "
+                "runpy.run_path(sys.argv[0], run_name='__main__')")
+        for steps, reason in (("commit|--allow-empty|-qm|empty", "HEAD moved"),
+                              ("add|added;commit|-qm|add", "missing HEAD blob"),
+                              ("rm|-q|file;commit|-qm|remove", "deleted path still exists")):
+            with self.subTest(reason=reason):
+                if "added" in steps:
+                    (self.repo / "added").write_bytes(b"new\n")
+                result = subprocess.run(
+                    [sys.executable, "-B", "-c", race, str(SCRIPTS), steps,
+                     str(SCRIPTS / "review_scope.py"), "--base", self.base],
+                    cwd=self.repo, env=self.env, capture_output=True, text=True)
+                self.assertEqual(result.returncode, 2, result.stdout + result.stderr)
+                self.assertIn(reason, result.stdout)
+                self.assertNotIn("scope=", result.stdout)

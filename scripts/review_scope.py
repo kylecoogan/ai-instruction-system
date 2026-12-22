@@ -11,6 +11,9 @@ import sys
 from _git_read import commit, git, has_filters, worktree_root
 
 
+NESTED = "unsupported nested repository or special file. Review it separately."
+
+
 class UnsupportedInput(Exception):
     pass
 
@@ -120,8 +123,10 @@ def fingerprint(base, head):
     index = read_index(root)
     new_paths = git("ls-files", "--others", "--exclude-standard", "-z", cwd=root)
     if has_filters(root, b"".join(name + b"\0" for name in index) + new_paths):
-        raise UnsupportedInput("Git filter attributes can change the committed bytes. "
-                               "Verify in a checkout without filters.")
+        raise UnsupportedInput("Git filters, such as Git LFS, can change the committed bytes. "
+                               "To list the filtered paths, pipe git ls-files --cached --others "
+                               "--exclude-standard into git check-attr --stdin filter. Review "
+                               "the files directly and report that no scope was verified.")
     point = git("merge-base", "--all", commit(base), head).strip()
     if b"\n" in point:
         raise ValueError("ambiguous merge base")
@@ -141,13 +146,15 @@ def fingerprint(base, head):
                 raise UnsupportedInput("committed=unknown: deleted path still exists in HEAD.")
             digest.update(name + b"\0deleted\0")
             continue
+        if mode == b"160000":
+            raise UnsupportedInput(NESTED)
         if not dirty and name not in blobs:
             raise UnsupportedInput("committed=unknown: missing HEAD blob. Verify the checkout.")
         if path.is_symlink():
             mode = b"120000"
             content = content_digest(io.BytesIO(os.fsencode(os.readlink(path))), blobs.get(name))
-        elif not path.is_file() or mode == b"160000":
-            raise UnsupportedInput("unsupported nested repository or special file. Review it separately.")
+        elif not path.is_file():
+            raise UnsupportedInput(NESTED)
         else:
             if not mode or mode == b"000000":
                 executable = os.name != "nt" and path.stat().st_mode & 0o100
