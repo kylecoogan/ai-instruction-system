@@ -124,7 +124,7 @@ Open the entry point the user will receive. Repeat the stage 1 task and awkward 
 | `craft/motion/review-animations` | Review Animations | Observe onset, interruption, reversal and reduced motion on the shipped path. |
 | `craft/impeccable/critique-rubric` | Impeccable Critique Rubric | Rank remaining problems by their consequence and revisit the weakest decision. |
 | `craft/uizze/finish-gate` | Uizze Measurable Finish Gate | Check real controls, required states, token consistency, viewport overflow, contrast and focus; preserve fresh visual evidence and report counted defects. |
-| `craft/uizze/blind-critique` | Uizze Independent Critique | Tell the user who is reviewing as [blind-review](../blind-review/SKILL.md) requires. Give an uninvolved reviewer the contract, captures and test evidence; fix the highest-impact supported difference, recapture and retain the best result in at most three rounds. |
+| `craft/uizze/blind-critique` | Uizze Independent Critique | Before each round, tell the user the reviewer's exact model and effort level, as step 3 of [blind-review](../blind-review/SKILL.md) describes. Give an uninvolved reviewer the contract, captures and test evidence; fix the highest-impact supported difference, recapture and retain the best result in at most three rounds. |
 
 ## Deliver and account for the work
 
