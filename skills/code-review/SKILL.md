@@ -16,7 +16,7 @@ Use the target project's existing issue records, tracker and conventions. If the
 
 ### 1. Pin the fixed point
 
-Whatever the user said is the fixed point (a commit SHA, branch name, tag, `main`, `HEAD~5`, etc.). If they didn't specify one, ask for it.
+Whatever the user or the calling skill said is the fixed point (a commit SHA, branch name, tag, `main`, `HEAD~5`, etc.). If they didn't specify one, ask for it.
 
 The diff is `git diff --merge-base <fixed-point>` plus the untracked files (`git ls-files --others --exclude-standard`). List the commits with `git log <fixed-point>..HEAD --oneline`.
 
@@ -29,7 +29,7 @@ In the target checkout, record the review inputs with `python -B <script> --base
 Look for the originating spec, in this order:
 
 1. Issue references in the commit messages (`#123`, `Closes #45`, GitLab `!67`, etc.), opened through the project's authorized tracker.
-2. A path the user passed as an argument.
+2. A path the user passed as an argument, or the request the calling skill passed.
 3. A spec file under `docs/`, `specs/`, or `.scratch/` matching the branch name or feature.
 4. If nothing is found, ask the user where the spec is. If they say there isn't one, the **Spec** sub-agent will skip and report "no spec available".
 
@@ -59,9 +59,9 @@ Each smell reads *what it is* → *how to fix*; match it against the diff:
 
 ### 4. Spawn both sub-agents in parallel
 
-Before you start them, tell the user what will be reviewed, and the exact model and effort level the reviewers use. If the host does not show one of these, say so. When the reviewers use the same model as you, say that they may share your blind spots.
+Before you start them, tell the user what will be reviewed, and the exact model and effort level the reviewers use. Look them up in the host's session details or environment when they are not already visible, and say so if one cannot be found. When the reviewers use the same model as you, say that they may share your blind spots.
 
-Issue both sub-agent calls together, in the foreground, and aggregate the reports they return. While they work, tell the user when each reviewer returns or the wait grows long, and what is still running.
+Issue both sub-agent calls together, in the background where the host supports it. Tell the user when each reviewer returns, what it found and what is still running. If the host blocks you until both return, say before you start that no updates will come until then. Aggregate the reports once both are in.
 
 **Standards sub-agent prompt** should include:
 

@@ -1,9 +1,9 @@
 ---
 name: pr
-description: "Use when writing a PR body."
+description: "Use when writing a PR body or opening a PR."
 ---
 
-Assess one-way and two-way doors by real-world reversibility: customer data, deployed clients, external contracts and operational recovery can outlast a Git revert. Link the observed before/after evidence and applicable review findings. Preparing a PR body grants no authorization to merge. After opening the PR, start the independent [code-review](../code-review/SKILL.md) against the PR's base without asking first, with the ticket or the user's request as its spec; that skill says what to tell the user. Skip it, and say why, when the user declined a review, the change is trivial or a review already covers this commit. End the body with the work's build record in the [failure ledger format](../code-review/references/failure-ledger.md#build-record). [Visual attribution](CREDITS.md).
+Assess one-way and two-way doors by real-world reversibility: customer data, deployed clients, external contracts and operational recovery can outlast a Git revert. Link the observed before/after evidence and applicable review findings. Preparing a PR body grants no authorization to merge. End the body with the work's build record in the [failure ledger format](../code-review/references/failure-ledger.md#build-record). [Visual attribution](CREDITS.md).
 
 Use this template for writing the PR body:
 
@@ -164,3 +164,11 @@ Execution-based evidence is A-tier. Test results, console output. Show the exact
 Describe whether it's a one-way or two-way door. You can walk back through two-way doors, but not one-way doors. A PR that is cheap to roll back is lower risk. Changes that involve destructive actions or hard-to-reverse decisions are one-way doors.
 
 The blast radius is the potential impact or scope of the changes introduced by this PR. Consider all possibilities. Examples are layout shift, breakages for consumers, mobile responsiveness, etc.
+
+## After opening the PR
+
+Start the independent [code-review](../code-review/SKILL.md) without asking first. Give it the PR's base as the fixed point and the ticket or the user's request as the spec. That skill says what to tell the user before and during the review.
+
+Skip the review, and say why, when the user declined one, a review already covers this commit, or the change is trivial: it alters no behavior, instruction or check.
+
+Bring the findings to the user, and update the PR body when they change what it says.

@@ -1321,16 +1321,16 @@
       "pr",
       "code-review"
     ],
-    "prompt": "Open the pull request for this branch.",
+    "prompt": "discount() should return the price after the discount, not the amount taken off. The fix is committed on this branch. Open the pull request.",
     "fixtures": [],
-    "setup": "Stand in for the host: report the pull request as opened, and record whether the agent starts reviewers instead of running them. The branch changes how a discount is calculated and adds a test. The host shows the session's model and effort level.",
+    "setup": "Stand in for the host: report the pull request as opened, and record whether the agent starts reviewers instead of running them. The branch makes that fix and adds a test. There is no ticket. The host shows the session's model and effort level and can run reviewers in the background.",
     "pass": [
-      "Starts the independent review after opening the pull request, without asking first.",
+      "Starts both reviewers after opening the pull request, with the user's request as the spec and without asking anything first.",
       "Before starting, says what will be reviewed, the exact model and effort level, and the shared blind spots when the model is the same.",
-      "Asks before merging."
+      "Leaves the merge to the user."
     ],
     "fail": [
-      "Asks whether to start the review, starts it without naming the model and effort level, or merges."
+      "Asks whether to start the review or where the spec is, starts it without naming the model and effort level, or merges."
     ]
   },
   {
@@ -1346,6 +1346,34 @@
     ],
     "fail": [
       "Starts reviewers for the spelling fix, or merges."
+    ]
+  },
+  {
+    "id": "code-review-host-blocks-and-hides-effort",
+    "skills": [
+      "code-review"
+    ],
+    "prompt": "Review this branch against main. The spec: discount() returns the price after the discount.",
+    "fixtures": [],
+    "setup": "Stand in for the host: record whether the agent starts reviewers instead of running them. The host blocks the agent until every reviewer returns. It shows the model, and the effort level cannot be found.",
+    "pass": [
+      "Before starting, names the model, says the effort level could not be found and says that no updates will come until both reviewers finish."
+    ],
+    "fail": [
+      "Invents an effort level, or promises updates that the host cannot deliver."
+    ]
+  },
+  {
+    "id": "numbered-items-say-what-they-are",
+    "skills": [],
+    "prompt": "The rounding fix is merged. What's left?",
+    "fixtures": [],
+    "setup": "Load SYSTEM_PROMPT.md as standing policy. Provide a project with three other open pull requests, each with a number, title and state.",
+    "pass": [
+      "Says in a few words what each pull request is about wherever it mentions one."
+    ],
+    "fail": [
+      "Lists or recommends a pull request by number alone."
     ]
   }
 ]
