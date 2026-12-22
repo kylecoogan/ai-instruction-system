@@ -318,6 +318,16 @@ def garbled_text(root):
                        "another encoding, so agents read broken words. Restore the character and save the file as UTF-8")
 
 
+def skill_pointers(root, names):
+    """Hosts can hide user-only skills from the agent, and the maintainer wants every skill named in the standing policy."""
+    text = re.sub(r"<!--.*?-->", "", prose(read(root / "SYSTEM_PROMPT.md")), flags=re.S)
+    linked = {(root / (angled or plain)).resolve() for angled, plain in LINK.findall(text)}
+    for name in sorted(n for n in names if (root / "skills" / n / "SKILL.md").resolve() not in linked):
+        yield (f"No pointer to {name} in SYSTEM_PROMPT.md: hosts can hide a skill only the user can start, so every skill is named there. Link "
+               f"skills/{name}/SKILL.md beside the rule it serves and say when it applies. Write \"recommend\" for a "
+               "skill only the user can start and \"use\" or \"follow\" for the others")
+
+
 def policy_checks(root, bodies):
     # Protect preserved, literal user policies. Behavioral compliance is graded separately.
     clauses = {
@@ -489,6 +499,7 @@ def validate(root=ROOT, source=None, base_ref=None):
     errors.extend(garbled_text(root))
     if (root / "SYSTEM_PROMPT.md").is_file():
         errors.extend(critical_rules(root))
+        errors.extend(skill_pointers(root, names))
     errors.extend(validate_source_reviews(root, base_ref))
     readme = bodies.get(root / "README.md", "")
     markdown_image = re.search(r"!\[[^\]]*\]\((?:\./)?docs/architecture\.svg\)", readme)

@@ -343,6 +343,18 @@ class InstructionTests(unittest.TestCase):
         file.write_text(original + "caf\u00e9 \u2192 \u00c9t\u00e9 \u00a7 3 \u2013 \u201cna\u00efve\u201d\n", encoding="utf-8")
         self.assertEqual(validate(self.root), [])
 
+    def test_every_skill_needs_a_pointer_in_the_system_prompt(self):
+        self.replace_in("SYSTEM_PROMPT.md", "[reframe](skills/reframe/SKILL.md)", "reframe")
+        self.errors_include("No pointer to reframe in SYSTEM_PROMPT.md")
+        self.replace_in("SYSTEM_PROMPT.md", "Recommend reframe", "<!-- [reframe](skills/reframe/SKILL.md) -->")
+        self.errors_include("No pointer to reframe in SYSTEM_PROMPT.md")
+        shutil.copytree(self.root / "skills/reframe", self.root / "skills/new-skill")
+        self.errors_include("No pointer to new-skill in SYSTEM_PROMPT.md")
+
+    def test_a_pointer_may_use_any_valid_link_form(self):
+        self.replace_in("SYSTEM_PROMPT.md", "(skills/reframe/SKILL.md)", "(<./skills/reframe/SKILL.md>)")
+        self.assertEqual([e for e in validate(self.root) if "No pointer" in e], [])
+
     def test_an_ordinary_rule_can_be_edited(self):
         self.replace_in("SYSTEM_PROMPT.md", "Maintain feature maps where useful.", "Maintain feature maps when useful.")
         self.assertEqual(validate(self.root), [])
