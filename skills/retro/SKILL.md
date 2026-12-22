@@ -1,12 +1,14 @@
 ---
 name: retro
-description: "Run a Retro: look back at a coding session or batch of work, pick fixes, hand them off, check them and share general lessons."
+description: "Run a Retro: look back at a chat or batch of work, pick fixes, hand them off, check them and share general lessons. Includes a review of the chat for changes to your system prompt and skills; /retro prompts runs only that."
 disable-model-invocation: true
 ---
 
-The user has asked for a **Retro**: the whole process of looking back at real work and making future runs better. A Retro finds problems and picks fixes. It does not build them. Use "Retro" only for the whole process; each step below has its own name.
+The user has asked for a **Retro**: the whole process of looking back at real work and making future runs better. A Retro finds problems and picks fixes. It does not build them, except for a really small change or prompt edits the user confirms. Use "Retro" only for the whole process; each step below has its own name.
 
 Typing `/retro` is the only command the user needs. It authorizes every step below, including the code part of Look back, which follows the [improve-codebase-architecture](../improve-codebase-architecture/SKILL.md) procedure in this same Retro.
+
+`/retro prompts` runs only **Our prompts** below, through its own confirm and apply steps, and skips the rest of the Retro.
 
 Use [writing-for-agents](../writing-for-agents/SKILL.md) for the style of any steering file you propose.
 
@@ -17,6 +19,7 @@ Use [writing-for-agents](../writing-for-agents/SKILL.md) for the style of any st
 Look back starts with the failure ledger: read every entry in it whose Retro result is "not reviewed" before anything else, so no recorded mistake is skipped. The format is in the [failure ledger format](../code-review/references/failure-ledger.md). Then read primary sources: session logs, diffs, PRs, failing checks, the user's corrections. If the user names no session, use the current one. Look back has these parts:
 
 - **How we worked** (always). Look for candidates in the categories under [Where to look](#where-to-look). Note each incident, its recurrence, severity and future cost.
+- **Our prompts** (always). Review the chat for changes to the system prompt, project instructions and skills. Read and follow the [prompt review](references/prompt-review.md). In a full Retro, bring its proposals into Pick fixes and ask the user to confirm them there.
 - **Rule coverage** (always). List every requirement in the standing policy ([SYSTEM_PROMPT.md](../../SYSTEM_PROMPT.md)) and the project's instructions. Mark each one: *enforced by an automatic check* (name the check), *judged by a reviewer* (name who), or *not covered*. Every "not covered" rule is a finding, and so is a rule that is only words but could be checked automatically.
 - **Open grill tickets** (always). List each one and whether the evidence it waits for now exists; move any that has it to `ready-for-human` (evidence as the [grill ticket](../../GLOSSARY.md) defines).
 - **The code** (after a big batch of work, such as a finished spec or several merged PRs; skip for a small Retro; if unsure, ask the user in one line). The user can force it: `/retro with code` always includes it, `/retro no code` always skips it. Read and follow the [improve-codebase-architecture](../improve-codebase-architecture/SKILL.md) procedure through its report; the user's `/retro` is its invocation. Bring its candidates into Pick fixes instead of starting its grilling loop.
@@ -56,9 +59,10 @@ Present the fixes to the user in order of severity.
 
 ### 3. Hand off
 
-A Retro does not implement. Once the user approves fixes:
+A Retro hands its fixes off, with two exceptions listed first. Once the user approves fixes:
 
 - A really small change (one file, obvious, easy to undo) may be made in this session if the user agrees.
+- Prompt edits the user confirmed may be applied in this session, following the [prompt review](references/prompt-review.md#5-apply-what-was-confirmed).
 - Everything else goes to separate implementing agents. Recommend [to-spec](../to-spec/SKILL.md), then [to-tickets](../to-tickets/SKILL.md), then [implement](../implement/SKILL.md) in fresh sessions, and obtain each one's required invocation. Each ticket carries its `Done when:` check.
 
 ### 4. Check
@@ -71,7 +75,7 @@ Count matching ledger entries before and after each fix, and the days from each 
 
 ### 5. Share
 
-When a lesson applies beyond this project, route it to a maintenance agent working on the instruction repository with [integrate-instructions](../integrate-instructions/SKILL.md). Where applicable existing authorized project-memory or handoff records exist, you must check them for retained instructional Catalog proposals and include the relevant generalizable ones in Share. You may reuse their prior assessment; you need not search unrelated records. Approved changes pass review and evaluation and reach future sessions through native distribution.
+When a lesson applies beyond this project, route it to a maintenance agent working on the instruction repository with [change-prompts](../change-prompts/SKILL.md). Where applicable existing authorized project-memory or handoff records exist, you must check them for retained instructional Catalog proposals and include the relevant generalizable ones in Share. You may reuse their prior assessment; you need not search unrelated records. Approved changes pass review and evaluation and reach future sessions through native distribution.
 
 ## Where to look
 

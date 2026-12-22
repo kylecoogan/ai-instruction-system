@@ -27,7 +27,7 @@ The [UI catalog](skills/ui-design/CATALOG.md) names two techniques that matter h
 | Plan | Turns decisions into a spec and breaks it into small tickets. | [to-spec](skills/to-spec/SKILL.md) · [to-tickets](skills/to-tickets/SKILL.md) |
 | Build | Implements the change, writes tests, and investigates failures. | [implement](skills/implement/SKILL.md) · [tdd](skills/tdd/SKILL.md) · [diagnosing-bugs](skills/diagnosing-bugs/SKILL.md) |
 | Check | Reviews the code and verifies the behavior you asked for. | [code-review](skills/code-review/SKILL.md) · [verify-outcome](skills/verify-outcome/SKILL.md) |
-| Improve | Identifies what caused rework and proposes fixes for next time. | [retro](skills/retro/SKILL.md) |
+| Improve | Identifies what caused rework and proposes fixes for next time, including changes to your system prompt and skills. | [retro](skills/retro/SKILL.md) |
 
 For creative work, [ui-design](skills/ui-design/SKILL.md) covers interface design and critique. [video-generator](skills/video-generator/SKILL.md) takes a film from shot planning through export. Both ask the agent to read the full [UI](skills/ui-design/CATALOG.md) or [film](skills/video-generator/CATALOG.md) vocabulary before choosing a method, then read the relevant guides in full.
 
@@ -68,7 +68,7 @@ Codex or Claude lists the available skills. The agent opens the selected skill, 
 | See why an agent selected a skill and what it reads | [Skill routing](docs/skill-routing.md) · [Glossary](GLOSSARY.md) |
 | Browse methods or check for missing references | [Catalog reader](docs/creative-methods.md) · [Package checks](evals/results/creative-catalogs.md) |
 | Understand a design decision | [Decision records](docs/adr/) · [Policy coverage](docs/coverage-map.md) |
-| Propose a change to the library | [Integration procedure](skills/integrate-instructions/SKILL.md) · [Source reviews](provenance/source-reviews.json) |
+| Propose a change to the library | [change-prompts](skills/change-prompts/SKILL.md) · [Source reviews](provenance/source-reviews.json) |
 | Explore optional Claude Code add-ons | [AI Instruction Mods](https://github.com/kylecoogan/ai-instruction-mods) |
 
 ## Check a change

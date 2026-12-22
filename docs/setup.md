@@ -80,4 +80,4 @@ For a source review, provide a local Git checkout containing the [reviewed revis
 python scripts/validate.py --source-checkout "/path/to/reviewed-source"
 ```
 
-Inspect the [README diagram](architecture.svg) in an SVG-capable viewer. Use the [behavioral scenarios](../evals/) and retain actual transcripts or explicit unrun results. Record the source revision and dispositions together when accepting future changes through [integrate-instructions](../skills/integrate-instructions/SKILL.md).
+Inspect the [README diagram](architecture.svg) in an SVG-capable viewer. Use the [behavioral scenarios](../evals/) and retain actual transcripts or explicit unrun results. Record the source revision and dispositions together when accepting future changes through [change-prompts](../skills/change-prompts/SKILL.md).

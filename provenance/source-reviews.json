@@ -1394,6 +1394,53 @@
         }
       ],
       "revision": "Local snapshots identified by item blobs"
+    },
+    {
+      "id": "anthropic-prompting-guide-2026-12-21",
+      "source": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering",
+      "retrieved_on": "2026-12-21",
+      "revision": "Model prompting guide page, Markdown snapshot sha256 e349f6122f531ecf8caa9e2c028fd4c0cb2c532014037e3fc132ce91697f72b5",
+      "license": "unknown",
+      "decision": "accept",
+      "reason": "Used to recognize causes of seven behaviors the maintainer confirmed seeing. The local rules are independently worded; no sample prompt is copied or adapted, because reuse rights are unknown.",
+      "evidence": "https://github.com/kylecoogan/ai-instruction-system/pull/40",
+      "items": [
+        {
+          "path": "Plans and progress updates",
+          "use": "reference",
+          "destination": "SYSTEM_PROMPT.md"
+        },
+        {
+          "path": "Check-ins during agentic work",
+          "use": "reference",
+          "destination": "skills/tdd/SKILL.md"
+        },
+        {
+          "path": "Fuller detail in written work",
+          "use": "reference",
+          "destination": "skills/code-review/SKILL.md"
+        },
+        {
+          "path": "Number-only answers",
+          "use": "reference",
+          "destination": "SYSTEM_PROMPT.md"
+        },
+        {
+          "path": "Polished visual work",
+          "use": "reference",
+          "destination": "SYSTEM_PROMPT.md"
+        },
+        {
+          "path": "Narrower research",
+          "use": "exclude",
+          "reason": "The maintainer did not confirm seeing this behavior."
+        },
+        {
+          "path": "Slow commands and word limits",
+          "use": "exclude",
+          "reason": "Not among the behaviors the maintainer confirmed."
+        }
+      ]
     }
   ]
 }

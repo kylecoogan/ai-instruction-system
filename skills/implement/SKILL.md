@@ -10,7 +10,7 @@ Before changing code, record a short plan with dependencies and an independently
 
 If the user passes a ticket reference, fetch it (and its spec, if any) from the issue tracker and state its title before starting. If the reference is ambiguous, ask.
 
-Use [tdd](../tdd/SKILL.md) where possible, at pre-agreed seams.
+Use [tdd](../tdd/SKILL.md) where possible, at agreed seams, including those the spec or ticket records.
 
 Run typechecking regularly, single test files regularly, and the full test suite once at the end.
 

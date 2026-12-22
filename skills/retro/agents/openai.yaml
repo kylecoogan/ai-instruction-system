@@ -1,5 +1,5 @@
 interface:
   display_name: "Retro"
-  short_description: "Look back at real work, pick fixes, hand them off, check and share lessons."
+  short_description: "Look back at a chat or batch of work, pick fixes and review your prompts."
 policy:
   allow_implicit_invocation: false
