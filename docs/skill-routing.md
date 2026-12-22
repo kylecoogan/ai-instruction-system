@@ -1,6 +1,6 @@
 # How routing works
 
-At the start of a configured session, the available input is the user request, applicable standing and project instructions, and the native catalog. The agent reasons over the task, current phase, risk and uncertainty. Discovery metadata identifies candidate skills. The selected SKILL.md body supplies its procedure and the conditions for retrieving resources. Follow the host's invocation restrictions. A simple request may require no skill.
+At the start of a configured session, the available input is the user request, applicable standing and project instructions, and the native catalog. The agent reasons over the task, current phase, risk and uncertainty. Discovery metadata identifies candidate skills. The standing policy also points to every skill, because a host can hide the ones only the user can start. The selected SKILL.md body supplies its procedure and the conditions for retrieving resources. Follow the host's invocation restrictions. A simple request may require no skill.
 
 ## Creative work
 

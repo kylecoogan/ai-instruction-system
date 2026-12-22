@@ -23,3 +23,5 @@ Keep canonical source in `skills/<capability>/`. The host supplies discovery and
 ## Consequences and reconsideration
 
 Local maintainers now own divergence, license notices, source reviews and regression checks. A host may truncate descriptions, apply its own precedence, or lack independent workers. Test these conditions in the target environment. Reopen a boundary if repeated tasks miss the same skill, need unrelated resources, or lose a permission or evidence requirement. Compare concrete runs before adding another entry.
+
+**Amended 2026-12-22.** This decision assumed that the host shows every skill. Hosts can hide the ones only the user can start, and four of those had no pointer in the standing policy. The maintainer asked for a pointer to every skill, so `scripts/validate.py` now requires one. Each is a short mention beside the rule it serves, not a routing table. Descriptions still do the routing for skills an agent may start.

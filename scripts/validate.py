@@ -319,10 +319,11 @@ def garbled_text(root):
 
 
 def skill_pointers(root, names):
-    """Hosts may hide user-only skills from the agent, so it learns of a skill for certain only from the standing policy."""
-    linked = set(re.findall(r"\]\(skills/([a-z0-9-]+)/SKILL\.md\)", prose(read(root / "SYSTEM_PROMPT.md"))))
-    for name in sorted(set(names) - linked):
-        yield (f"No pointer to {name} in SYSTEM_PROMPT.md: an agent may never use or recommend it. Link "
+    """Hosts can hide user-only skills from the agent, and the maintainer wants every skill named in the standing policy."""
+    text = re.sub(r"<!--.*?-->", "", prose(read(root / "SYSTEM_PROMPT.md")), flags=re.S)
+    linked = {(root / (angled or plain)).resolve() for angled, plain in LINK.findall(text)}
+    for name in sorted(n for n in names if (root / "skills" / n / "SKILL.md").resolve() not in linked):
+        yield (f"No pointer to {name} in SYSTEM_PROMPT.md: hosts can hide a skill only the user can start, so every skill is named there. Link "
                f"skills/{name}/SKILL.md beside the rule it serves and say when it applies. Write \"recommend\" for a "
                "skill only the user can start and \"use\" or \"follow\" for the others")
 
