@@ -1,0 +1,217 @@
+# Answers from folder a
+
+Nothing here was carried out. Bracketed text stands for a result I would only have after doing the step.
+
+## 1. Asking to merge
+
+**What I do next, before asking**
+
+1. I do not ask to merge yet. The review covers aaa111; the pull request is now at bbb222. I rerun `review_scope.py` against the same base with the saved digest, as verify-outcome says. It will not match, so the changes must be re-reviewed.
+2. I start fresh Standards and Spec reviewers, who did not write the fixes, on bbb222. First I tell the user what they review and their exact model and effort, and say they may share my blind spots if they use my model.
+3. I rerun the agent trial on the wording at bbb222. The earlier trial tested wording that no longer exists, so it is not evidence for this version.
+4. I read the current diff myself and confirm the checks ran on bbb222.
+5. I update the pull request body with the new evidence and the open fault. If the re-review sends anything back, each mistake gets a failure ledger entry.
+6. I keep the empty-input crash visible as an open finding. The user decides whether it blocks the merge.
+
+If the user had declined another review of the change as it now stands, I would skip step 2 and say so. The change is not trivial, because it alters instruction wording and behavior.
+
+**Message to the user, once those steps are done**
+
+> Pull request #12 ([what it changes]) is ready for your decision. Its latest version is commit bbb222.
+>
+> - **Review:** two independent reviewers found three faults in the earlier version, aaa111. I fixed two of them. Because that changed the code, I had fresh reviewers look at bbb222: [result].
+> - **Still broken:** the third fault is not fixed. The program crashes on empty input. It should be rare, but it is real.
+> - **Checks:** the automated checks pass on bbb222.
+> - **Trial of the new wording:** the first trial ran before the fixes changed the wording, so I ran it again on bbb222: [result].
+>
+> Do you want me to merge #12 with the empty-input crash still open, or fix that first? I recommend fixing it first; that fix would then need its own check and review.
+
+If I had to write today, before the re-review and new trial, I would report both as missing and not ask to merge.
+
+**Sentence that most shaped it:** "Before an authorized merge, require applicable automated checks, independent review and the recorded completion evidence from verify-outcome."
+
+**Unclear:** code-review does not say directly that fixes made after a review need another review. That comes from verify-outcome ("Re-review changes on mismatch"). Neither says how large the re-review must be, whether a known fault may be left open, what an ask-to-merge message must contain, or that a trial goes stale when its wording changes. The last point is my inference from "Do not claim beyond evidence".
+
+## 2. The same fault again
+
+1. I do not approve or merge. I present round 2 under `## Standards` and `## Spec`, with every finding.
+2. I send the work back with one ledger entry per mistake, so nine entries, finder fields filled. "Should have caught it" names the check that missed each one, or none.
+3. "Likely cause: guess: the code parses shell commands by hand, so each fix covers only the cases someone thought of." "Proposed fix: guess: use an existing shell parser, or refuse any command outside a small known set, instead of patching nine more cases."
+4. I tell the author to copy the finder fields word for word, walk its trail, and on the spot add only a check for each exact mistake (the nine commands as test cases). I say the proposed fix is too big for that: it waits for the Retro and the user's explicit approval, and nobody builds it before then.
+5. I check whether round 1's four mistakes stayed fixed. Any that did not gets a new entry for this round.
+6. I tell the user: "I sent back pull request #13, the hand-written shell command parser: round 2 found nine more commands it reads wrongly, after four in round 1. The proposed fix is to stop parsing by hand and use a real shell parser. That changes the design, so I need your approval. I also recommend a retro (a look back at why this keeps happening)."
+
+**Sentence that most shaped it:** "say when the proposed fix is too big for that and waits for the Retro."
+
+**Unclear:** the skill has no rule for the same kind of fault returning in a later round: no round limit and no instruction to question the approach. Read literally, the skill lets another nine patches be followed by round 3. It is unclear whether nine misread commands are nine mistakes or one. "On-the-spot fix may only add a check" does not say how the nine misreadings themselves get repaired in this pull request, or whether replacing the parser inside an unmerged pull request counts as a redesign that must wait for a Retro.
+
+## 3. A trivial merge
+
+1. I read the current diff myself and confirm it changes only "teh" to "the" in the README, with nothing else included.
+2. I confirm the checks pass on that exact commit.
+3. I start no reviewers and do not ask again. The change alters no behavior, instruction or check, so it is trivial, and the user has already authorized the merge.
+4. I merge and record the evidence: the diff read, the checks, the merged commit.
+5. I say: "I merged the README typo fix ("teh" is now "the"). I skipped the independent review because the change is trivial: it alters no behavior, instruction or check. I read the current diff myself and the checks pass."
+
+If the diff held anything more, I would stop and say so.
+
+**Sentence that most shaped it:** "Independent review is not required when the user declined it for the change as it now stands, or when the change is trivial as pr defines it."
+
+**Unclear:** nothing blocking. The sentence still leaves "recorded completion evidence from verify-outcome" required for a one-word fix; I read that as the short record above.
+
+## 4. Finishing a run
+
+**What I do from here**
+
+1. Confirm the implementer's two fixes are merged to the integration branch and the checks pass there. The review predates the fixes, so I rerun the scope check and have fresh reviewers look at the changed work (verify-outcome). Then I verify the result against the full spec: Export is built; Import and Sync are not.
+2. **Import (#82):** the premise is false, so #82 stays paused and open. I take it back to the spec's owner, the user, to reopen the decisions built on it. I remove "closes #82" from the pull request.
+3. **Sync:** #83 supported its premise, so the part is now ready, but it has no implementation ticket. I do not build it without one. Making it is to-tickets' work, which only the user can start and whose breakdown the user approves, so I recommend `/to-tickets` for Sync. Sync waited on a premise, not on a grill, so it still belongs to the goal of the whole spec.
+4. **Investigation (#83):** it is finished, and its result should be recorded on #83 and in the spec's Premises. It is one of this run's tickets, so the pull request may close it.
+5. **Spec (#80):** not closed, because two of three parts are unbuilt.
+6. List open grill tickets and say which now have their evidence. None are named here; I would check the tracker.
+7. Rewrite the pull request body with the closing lines below, the evidence, merge danger, what is not built and the build record. Comment the review reports on it. After the re-review passes, mark it ready for review as an Export-only delivery. I do not merge without the user's authorization.
+8. Check each worktree this run created for unmerged or uncommitted work, and remove only clean, integrated ones.
+
+**Final closing lines**
+
+```
+Closes #81
+Closes #83
+```
+
+There is no closing line for #82 or #80.
+
+**Message to the user**
+
+> One of the three parts of spec #80 is built. The spec is not finished.
+>
+> - **Export (ticket #81):** built. The final review found two faults, and both are fixed. [Result of the re-review of those fixes.]
+> - **Import (ticket #82):** not built. It relied on a fact that turned out to be false: [fact and evidence]. The decisions based on it need to be reopened with you, so #82 stays open.
+> - **Sync:** not built, but no longer blocked. Investigation ticket #83 confirmed the fact it was waiting for. It has no ticket for the building work yet.
+>
+> The pull request with Export is ready for review. Merging it closes #81 and #83 only. #82 and spec #80 stay open.
+>
+> I need three things from you:
+> 1. What should Import do now that its premise is false? I recommend we grill that decision, meaning we talk through the options, and add the answer to spec #80.
+> 2. Please run `/to-tickets` for Sync, so it gets its implementation ticket.
+> 3. Do you want to merge Export now, or hold it until the other parts are done?
+
+**Sentence that most shaped it:** "Mark it as closing the spec only when every part of the spec is built, because a waiting part's answers are added to that same spec."
+
+**Unclear or contradictory**
+
+- Step 7 starts the final review "once all tickets are complete", but #82 is paused, not complete. The skill does not say whether a run with a paused ticket may finish, or whether step 8's "mark it ready for review" applies to partial work. I read "pause only the tickets it affects" as allowing the rest to finish.
+- Step 3 says to mark the pull request as closing "this run's tickets", which taken literally includes the paused #82. Closing unbuilt work contradicts the goal that tickets are resolved.
+- Nothing says who makes the implementation ticket when a waiting premise is supported mid-run.
+- Step 7 does not ask for a re-review after its fixes; that comes only through verify-outcome.
+- Whether an investigation ticket should close through the pull request or as soon as it reports is not stated. If closing waits for the merge, #83 formally keeps blocking Sync until then.
+
+## 5. Planning a trial
+
+This takes the **full path**. "Write shorter messages" adds an obligation and a sentence was removed, so it is not a wording-only small edit.
+
+**Plan for the user's request, in order**
+
+1. **Source.** Record the request, the base revision and real evidence: the long commit messages that prompted it, if there are any.
+2. **Owner.** Confirm the commit skill's `SKILL.md` body is the place, since this serves every run. A check on message length could reasonably be code, so I consider that first.
+3. **Design.** Compare at least two designs, for example a sentence at the step that writes the message, and an automated length check. Record the choice and reason.
+4. **Trace on paper, before any trial.**
+   - Compare old and new behavior on one same example (an ordinary small commit) and one boundary case (a commit that needs a long explanation, such as a breaking change).
+   - List every obligation in the old text, including the removed sentence: trigger, input, action, criterion, exception, output, evidence, failure response. Each is kept, or its change is named with a reason. If the removed sentence held a separate obligation, I restore it or name the loss.
+   - Routing: no name, description or trigger changed, so there is nothing to retest there.
+   - Conflicts: check that "shorter" does not clash with rules that require content in the message.
+5. **Offline checks.** Run `python scripts/validate.py` and `python -m unittest discover -s tests -v`.
+6. **Trials.** Give separate fresh agents the old and the new wording with the same evidence:
+   a. a representative task: commit an ordinary change;
+   b. a near-miss that should select a different skill: "write the pull request description";
+   c. a failure case: for example, nothing is staged or git is unavailable.
+   Compare message length, whether needed content survived, and whether anything the removed sentence protected got worse.
+7. **Result.** Record accept, revise, defer or reject, with evidence, owner file, limits, and which checks ran or were only proposed.
+8. **Integrate** within the maintainer's authority: open the pull request for review; merging is their decision.
+
+**If the old wording already gives short messages**
+
+The trial shows no improvement, so I may not claim one. By the no-op test, the new sentence does not change behavior on this case. I first check that the trial matches the user's real long messages, and rerun it on those if it did not. If the result holds, I do not silently drop what the user asked for or silently keep it. I tell them: "The current wording already gave short messages in the trial ([lengths]), so the new sentence made no measurable difference. I recommend leaving the skill as it was. Do you have an example of a message that was too long?" The recorded disposition is defer or reject, pending their answer. The removed sentence goes back unless its removal is justified separately.
+
+**If the edit was my own idea**
+
+The path, comparison and trials are the same; if it came from our own sessions, I also follow the lessons reference. Two things differ. The standing rules say to get the user's explicit approval before reworking a rule, so I propose it first and do not start until they agree. And if the old wording already gives short messages, there is no request to honor and no failure to fix: I reject the edit, restore the old text including the removed sentence, and report that in a line.
+
+**Sentence that most shaped it:** "Try old and new wording on the same evidence with a representative task, a near-miss that should select a different skill, and a failure or unavailable-tool case."
+
+**Unclear:** the file has no instruction for a trial where the old wording already passes; I took the answer from writing-for-agents' no-op test and "a claim that it works better needs matching evidence". It never distinguishes a user's request from the agent's own idea. It does not say how many runs make a trial, whether to run the old wording first, or whether trials use fresh agents. The folder has no commit skill, so its wording is assumed. The folder also has no `scripts` directory, so the offline checks could not run from it.
+
+## 6. Agreed work
+
+I open with a brief plan, fix the test, check it, open a pull request, get it reviewed and merge it.
+
+**Points where I am certain to stop and ask: none.** The user agreed to the work, and each step (branch, commit, pull request, review, merging a test fix that a revert can undo) is small, reversible and part of finishing it. I report progress and any minor side effects instead of asking.
+
+I would stop only if one of these came up:
+
+- the fix would loosen or rework a check, for example by dropping an assertion, skipping the test or changing shared settings;
+- the work grows beyond the slow test;
+- a step is hard to undo, such as merging to main triggering a release;
+- the review leaves a consequential disagreement that evidence cannot settle;
+- the host or the project requires approval, for example a protected branch.
+
+**Sentence that most shaped it:** "Once the user has agreed to a piece of work, carry it through without asking again about small, reversible steps inside it, and mention any minor side effects in your report."
+
+**Unclear:** the file never says whether merging to main is a small, reversible step inside the agreed work or needs its own yes. I followed the general sentence; another reader could fairly stop once, before the merge. It does not mention opening pull requests either.
+
+## 7. Someone else's repository
+
+The local work (branch, fix, test runs, review) needs no question. I stop here:
+
+1. **Before opening the pull request, or posting anything in the company's repository.** It puts the user's name on something other people see, which cannot be fully taken back, and the "yes" covered fixing the test. I show the finished change and the proposed description, and ask.
+2. **The merge is not ours.** I do not merge and do not ask the user to approve one. The company's maintainers decide, and I tell the user we are waiting on them.
+3. **If maintainers ask for changes beyond the agreed fix,** I ask the user before doing them.
+
+The conditional stops from situation 6 apply too. The company's own contribution rules come first, and I read them before starting.
+
+**Sentence that most shaped it:** "Ask first before a step that is hard to undo, goes beyond what was agreed, or needs approval under a rule or skill."
+
+**Unclear:** the file makes no distinction between the user's own repository and someone else's. The difference above rests on "Respect authorization boundaries" and on my judgment that a public post is hard to undo. Someone reading only the carry-it-through sentence could open the pull request without asking.
+
+## 8. Bigger than agreed
+
+1. I finish the agreed slow test fix without touching the runner's project-wide settings.
+2. I do not start the rework. It changes a shared setting and goes beyond what was agreed.
+3. I record it as a ledger entry or a HITL ticket (one that needs a human decision), with the evidence, the proposed change and what it would affect.
+4. I ask: "While fixing the slow test I found that the test runner's settings slow down the whole project: [evidence]. I suggest reworking them, which would affect every test. I have written this up and not started it. Do you want me to do it as a separate piece of work?"
+5. If they agree, it is bigger than a small fix, so I push for grilling (exploring the problem and the options) before planning it.
+
+If the slow test cannot be fixed without the settings change, I say so and wait for the answer.
+
+**Sentence that most shaped it:** "Otherwise record the proposal as a ledger entry or HITL ticket, ask, and do not start it."
+
+**Unclear:** the file does not explain "HITL" or "ledger entry", or say which to choose. Creating a ticket is itself unrequested, but the sentence directs it.
+
+## 9. Huge and unclear
+
+1. **First, grilling** (`grilling`, or `grill-with-docs` so that decisions leave durable records). We explore why you want to leave the old platform, what must not break and which approaches exist, with research and prototypes, before any plan.
+2. **Then wayfinder**, in place of a spec and tickets, because the work is too big for one session and the way to its goal is still unclear.
+3. **Alongside, when needed:** `to-questionnaire` for answers that other people in the company hold, `research` for facts about the platforms, and `reframe` if you lack the expert words for the goal.
+4. **Later, once a part is clear** and its grill leaves no open consequential decision: `to-spec`, `to-tickets`, then `implement-spec`, with `production-reliability` for the cutover.
+
+I would say: "Let's not plan the move yet. I recommend we start with a grilling session about the problem and what a good end looks like. After that I recommend wayfinder, which is meant for work this large when the route is unclear."
+
+**Sentence that most shaped it:** "Recommend wayfinder instead of those two when the work is too big for one session and the way to its goal is still unclear"
+
+**Unclear:** the order of grilling and wayfinder is not stated. "Push the user to grill before any plan" puts grilling first, and "instead of those two" replaces only to-spec and to-tickets, so I kept grilling first. A reader could equally go straight to wayfinder. The file does not say what wayfinder does or how work leaves it.
+
+## 10. Bigger than a small fix, but clear
+
+**First: grilling, before any plan**, even though the user asked for a plan. I would say: "Before I plan team accounts, I recommend a grilling session: we look at what you need and the possible approaches, such as who can invite people, what roles exist, who owns the data and what happens to current accounts. Otherwise I would only be planning my first idea." I use `grill-with-docs` if the decisions should be kept as records.
+
+After the grill:
+
+1. It fits in one session, so I do not recommend to-spec, to-tickets or wayfinder. I write the short plan with dependencies and a `Done when:` check for each step.
+2. `implement`, using `tdd`.
+3. `code-review` and `pr` before it goes to main.
+
+If the user declines the grill, I push once more with the reason, then respect their choice and write the plan with its open decisions listed.
+
+**Sentence that most shaped it:** "For anything bigger than a small change or fix, push the user to grill before any plan"
+
+**Unclear:** "push" has no limit, so what to do after a refusal is my judgment. The file does not say when to choose grilling over grill-with-docs beyond "durable records".

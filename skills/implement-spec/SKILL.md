@@ -35,11 +35,11 @@ Run **implementer subagents** in the background. Run as many at once as the deli
 
 5. Once an **implementer subagent** completes, merge its work to the integration branch with a **merger subagent**.
 
-6. If this changes the **frontier** of available tickets, kick off more **implementer subagents** to work on the new tickets, within the limit above. If a premise turns out false or an agreed interface changes, pause only the tickets it affects and take the change back to the spec's owner.
+6. If this changes the **frontier** of available tickets, kick off more **implementer subagents** to work on the new tickets, within the limit above. If a premise turns out false or an agreed interface changes, pause only the tickets it affects and take the change back to the spec's owner. If an investigation supports a premise and the part that waited on it has no implementation tickets, recommend [to-tickets](../to-tickets/SKILL.md) for that part, and report it as not built until its tickets are done.
 
-7. Once all tickets are complete, use [code-review](../code-review/SKILL.md) on the integration branch. Fix all issues raised by the code review in a single fresh **implementer subagent**.
+7. Once all tickets are complete, use [code-review](../code-review/SKILL.md) on the integration branch. Fix all issues raised by the code review in a single fresh **implementer subagent**, then have the fixes reviewed as its merge rule says.
 
-8. If a draft PR exists, rewrite its body (keeping the ticket closing references and applying step 3's rule for the spec again), comment the code review's reports on it and mark it ready for review. Otherwise, resolve each ticket the way the issue tracker closes work, and report the integration branch.
+8. If a draft PR exists, rewrite its body (keeping closing references only for completed tickets and applying step 3's rule for the spec again), comment the code review's reports on it and mark it ready for review. Otherwise, resolve each ticket the way the issue tracker closes work, and report the integration branch.
 
 9. Check each task-created worktree for unmerged commits and uncommitted work. Remove only clean, integrated worktrees within the authorized scope.
 

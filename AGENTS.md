@@ -12,3 +12,5 @@ These are read-only operations. Preserve the saved checkout and any local edits.
 ## Other environments and repository maintenance
 
 In other environments, read [SYSTEM_PROMPT.md](SYSTEM_PROMPT.md) before working in this repository and apply its standing policies. Follow the [instruction integration procedure](skills/change-prompts/SKILL.md) when changing shared methodology. The design baseline and audit tables under `docs/audit/` are maintenance evidence. Open them when tracing a requirement or reviewing a source change.
+
+This repository's [failure ledger](skills/code-review/references/failure-ledger.md) is the `ledger-entry` blocks in its pull request descriptions, plus the ones in pull request comments that no description repeats. An entry without a Retro result counts as not reviewed. The Retro writes its result into the entry.

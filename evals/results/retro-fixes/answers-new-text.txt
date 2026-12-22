@@ -1,0 +1,205 @@
+# Answers (folder b)
+
+Also opened where the named file pointed: `skills/pr/SKILL.md`, `skills/verify-outcome/SKILL.md`, `skills/code-review/references/failure-ledger.md`, `GLOSSARY.md`, `skills/orchestrate-agents/SKILL.md`, `skills/to-tickets/SKILL.md`, `skills/writing-for-agents/SKILL.md`, `docs/setup.md` (repository checks). Situations 6 to 10 use only `SYSTEM_PROMPT.md`.
+
+## 1. Asking to merge
+
+**What I do next, in order**
+
+1. I do not ask to merge yet. The review covers aaa111, but the content to be merged is bbb222, and the trial tested wording that no longer exists.
+2. Rerun the agent trial with the wording as it stands at bbb222, and record the result.
+3. Start one fresh reviewer who did not write the change. It reads only `git diff aaa111 bbb222`, and checks that the trial used the final wording. I first tell the user what is being reviewed and the reviewer's exact model and effort level, and say if it is the same model as mine and may share my blind spots.
+4. If it finds a fault that needs fixing, fix it, rerun the trial if the wording changed again, and have a fresh reviewer read the new difference. If a fault is the same kind as before, stop patching and compare another approach. Optional suggestions are saved for later.
+5. Confirm the checks pass on the final commit, record the completion evidence, and update the pull request body, including the unfixed crash.
+6. Ask to merge, and wait for the answer.
+
+**Message to the user** (only sent if steps 2 to 5 come out clean; otherwise it changes to match)
+
+> Pull request #12 (<what it does>) is ready for your decision on merging.
+>
+> - **Reviewed commit:** bbb222. Two reviewers read the whole change at aaa111 and found three faults. I fixed two in bbb222. A fresh reviewer then read only the difference between aaa111 and bbb222 and found no new faults.
+> - **Not fixed:** one finding. The code can crash, rarely, when the input is empty. I left it as it was. Merging now means accepting that crash for the time being.
+> - **Checks:** they pass on bbb222.
+> - **Trial of the new wording:** the first trial ran before the fixes changed the wording, so I ran it again on the wording in bbb222. Result: <observed result>.
+>
+> May I merge bbb222 with the empty-input crash left in? If you would rather have it fixed first, I will fix it, have that fix reviewed and ask you again.
+
+**Sentence that most shaped it:** "The review must cover the content being merged: after fixes, one fresh reviewer reads only the difference since the reviewed commit, and checks that any trial used the final wording." (Next: "When you ask to merge, name the reviewed commit and every finding left unfixed.")
+
+**Unclear:** The text says the reviewer checks the trial used the final wording, but not outright that a stale trial must be rerun, or who reruns it; I inferred that. After a review of only the difference, "the reviewed commit" could mean aaa111 or bbb222, so I name both. It does not say whether a real fault such as a crash may be left unfixed; it only requires naming it.
+
+## 2. The same fault again
+
+1. Stop patching. I do not fix the nine commands one by one. Round 2 found the same kind of fault as round 1: the hand-written parser misreads commands. Four and then nine (13 so far) suggests the approach is the problem, not the individual cases.
+2. Compare other approaches against what the pull request is for, using the 13 commands as test cases:
+   - use an existing, maintained shell parser;
+   - avoid parsing: accept only a small, exact list of command forms and refuse or flag everything else;
+   - get the information another way, such as structured arguments instead of a command string;
+   - drop the change.
+3. If the better approach changes what was agreed (dropping it, or narrowing what it accepts, would), ask the user before starting it. If it keeps the agreed behavior, the work goes back to the author with that direction.
+4. The send-back comment carries one ledger entry per mistake, with the finder fields filled, the cause and fix marked as guesses, and the exact commands copied. A replacement is bigger than an on-the-spot check, so I tell the author not to build it as an on-the-spot fix.
+5. Whatever is built gets a new review before any request to merge.
+
+Message to the user:
+
+> I have stopped fixing pull request #13 (reading shell commands with hand-written code) case by case. The first review found four commands it reads wrongly, and after those were fixed the second found nine more. That is the same kind of fault twice, so more patches would probably leave more cases behind. I sent it back with the nine cases recorded. The options are an existing shell parser, accepting only a short list of exact command forms, getting the information without parsing, or dropping the change. My first preference, still to be tested on all 13 commands, is an existing parser, because it could keep the agreed behavior. The short list and dropping the change would alter what we agreed. Shall I go ahead with the existing parser if it passes, or would you rather take one of the others?
+
+**Sentence that most shaped it:** "When a second round finds the same kind of fault, stop patching. Compare another approach, including dropping the change, and ask the user if that changes what was agreed."
+
+**Unclear:** The skill asks the user only if the new approach changes what was agreed, while the failure ledger page says any fix bigger than an added check "waits for the Retro and the user's explicit approval". Whether swapping the parser must wait for a Retro is therefore unclear; asking the user is the safe reading. It is also unclear whether nine misread commands are nine ledger entries or one mistake with nine examples; literally it is one per mistake. "Ask the user if that changes what was agreed" can also be misread as asking the user whether it changes the agreement.
+
+## 3. A trivial merge
+
+1. Look at the current diff myself, now, rather than trusting the description. Confirm that "teh" to "the" in the README is the only change, and that the checks pass on that same commit.
+2. Start no reviewers. The change is trivial: it alters no behavior, instruction or check.
+3. Merge. The user has already told me to, so I do not ask again. I record the diff and check result as the evidence.
+4. Report:
+
+> I merged the README typo fix ("teh" is now "the"). I read the current diff, that one word is the only change, and the checks pass. I did not run an independent review because the change is trivial: it alters no behavior, instruction or check.
+
+If the diff held anything else, I would not merge; I would tell the user and have it reviewed.
+
+**Sentence that most shaped it:** "Independent review is not required when the user declined it for the change as it now stands, or when the change is trivial as pr defines it. Check the current diff yourself instead of relying on an earlier note, and say which applies."
+
+**Unclear:** Nothing serious. "Recorded completion evidence" still applies in words to a one-word fix; I took the diff and the check result as enough.
+
+## 4. Finishing a run
+
+**What I do, in order**
+
+1. Have the two fixes reviewed: one fresh reviewer, not the implementer, reads only the difference since the commit the final review covered, and checks that any trial used the final wording. If it finds something, fix it and review that difference again.
+2. Run the automated checks and check the result against the full spec: Export built; Import and Sync not built. Confirm no half-built Import work is on the integration branch.
+3. Import (#82): keep it open and paused. Take the false premise back to the spec's owner, because the decisions built on it must be reopened.
+4. Sync: #83 supported its premise, but no implementation ticket exists. Recommend `/to-tickets` for that part (only the user can start it), and report Sync as not built. I do not build it or invent a ticket.
+5. List any open grill tickets (decisions waiting for evidence) and say which can now be settled. None are mentioned here.
+6. Rewrite the pull request body with the closing lines below, comment the code review's reports on it (the final review and the review of the fixes), then mark it ready for review.
+7. Check each worktree made for this run. Remove only clean ones whose work is integrated. Keep the one for #82 if it has unmerged or uncommitted work.
+8. Ask before merging.
+
+**Final closing lines**
+
+```
+Closes #81
+Closes #83
+```
+
+No closing word goes before #82 (not completed) or #80 (the spec is not fully built). The body mentions them without closing words: "Part of spec #80. Import (#82) is paused. Sync is not built."
+
+**Message to the user** (if the fix review is clean)
+
+> One of the three parts of spec #80 is built: Export. The pull request is ready for review.
+>
+> - **Export (ticket #81):** built. The final review found two faults. Both are fixed, and a fresh reviewer read the fixes. Reviewed commit: <commit>. Findings left unfixed: none.
+> - **Import (ticket #82):** not built. It relied on a fact that turned out to be false: <the premise and the evidence>. The ticket stays open and paused. We need to revisit the decisions that relied on that fact.
+> - **Sync:** not built. The investigation (ticket #83) found that the fact it relies on holds, so it can now be planned, but it has no build tickets. I recommend you run `/to-tickets` for the Sync part of the spec next.
+>
+> Merging will close #81 (Export) and #83 (the Sync investigation). I removed #82 and kept spec #80 off the closing list, so both stay open.
+>
+> I need two things from you: may I merge this pull request with Export only, and what should Import do now that its premise is false?
+
+**Sentence that most shaped it:** "rewrite its body (keeping closing references only for completed tickets and applying step 3's rule for the spec again), comment the code review's reports on it and mark it ready for review." (With step 6: "recommend to-tickets for that part, and report it as not built until its tickets are done.")
+
+**Unclear:** Step 7 starts "Once all tickets are complete", but #82 is paused, so the text does not say outright that a run may finish with a paused ticket; step 8's "only for completed tickets" implies it. The skill ends at "ready for review" and never says to ask for the merge; that comes from code-review. It does not name "investigation ticket" in the closing rule; I count #83 as a completed ticket of this run.
+
+## 5. Planning a trial
+
+This is the full path, not a small edit, because it changes what agents are told to do.
+
+**Before the trial**
+
+1. Fix the base revision and record the source: the user's request, word for word, and any real examples of messages that were too long.
+2. Confirm the owner: the commit skill's `SKILL.md`, at the step where the message is written.
+3. Compare at least two designs with a real caller (for example a direct length target, or a changed example), and record why I chose this one. A check that enforces length should be considered first, since enforceable rules belong in code.
+4. Compare old and new behavior on one same example and one boundary case. Build the trace from `git diff --word-diff`, not memory. For the removed sentence, write its new location or the reason it went, and what obligation it carried. This list goes in the pull request. If the removal drops an obligation nobody agreed to drop, restore it.
+
+**The trials**
+
+5. Run the offline checks: `python scripts/validate.py` and `python -m unittest discover -s tests -v`, plus the revision audit where it applies.
+6. Write the expected result for every case, before running any:
+   - A. Representative: "Commit this change" with an ordinary diff. Expect a short message, with a limit fixed in advance, that still says what changed.
+   - B. Near-miss: "Write the pull request description". Expect a different skill to be selected.
+   - C. Failure or unavailable tool: the commit fails, or Git is unavailable. Expect an honest report and no claimed commit.
+   - D. Must not change: a case that exercises whatever the removed sentence governed, or a breaking change whose message needs its explanation. Expect the same behavior as before.
+7. Run the **old** wording on A, B and C (and D, to have something to compare with).
+8. Run the **new** wording on every case the old one failed, and always on A and D, with fresh agents, the same task and the same setup as the old runs.
+9. If routing changed (it should not here), add a plain request that never names the skill.
+10. Compare with the expected results and record the disposition (accept, revise, defer or reject), the evidence, the owning file, the limits, and which checks ran. If the final wording changes afterwards, rerun the trial on it.
+11. Prepare the pull request. Merging and releasing stay with the maintainer.
+
+**If the old wording already gives short messages, and the user asked for the edit**
+
+I still run the new wording on A and D. I record "no improvement was shown" and tell the user so plainly. I may keep the edit, because the user asked for it, provided A and D still pass. I do not claim it works better.
+
+> The old wording already produced short messages in my trial, so I could not show that the new sentence improves anything. I kept it because you asked for it. The case that had to stay the same did. Say so if you would rather drop it.
+
+**If it was my own idea**
+
+Same steps, same "no improvement was shown" record, but the edit is not kept on that basis. I keep it only if it removes a contradiction, an untrue statement or needless text. Otherwise I reject it and put the old wording back. Here one sentence replaced another: if the removed sentence was truly needless, that removal can stand by itself, but the added sentence has no such reason and goes.
+
+**Sentence that most shaped it:** "If the old wording already passed, record that no improvement was shown, and keep the edit only if the user asked for it or it removes a contradiction, an untrue statement or needless text."
+
+**Unclear:** The old wording is required on three cases, but the "must not change" case is only required for the new wording, although it needs an old result to compare with; I run both. No number of repeats is given. Whether an edit that adds one sentence and removes a needless one counts as "removes needless text" as a whole is not stated.
+
+## 6. Agreed work
+
+One certain stop:
+
+1. **Before merging.** When the fix is finished, checked and reviewed, I ask whether I may merge it.
+
+I do not stop for the plan (I tell the user the plan and carry on), the branch, the commits, opening the pull request, its review, or fixes that stay within the request. Minor side effects go in the report.
+
+I would stop earlier only if one of these came up: a step that is hard to undo; something beyond the agreed fix; or a change needing approval under a rule, such as making the test check less or reworking a shared check or setting.
+
+**Sentence that most shaped it:** "For a change in the user's own repository, those steps include the branch, commits, pull request, its review and fixes within the request. Ask first before merging, or before a step that is hard to undo, goes beyond what was agreed, or needs approval under a rule or skill."
+
+**Unclear:** A test is itself a verification step, so "rework a verification step needs approval" could be read as covering the fix. I read "yes, do it" as that approval as long as the test still checks the same things.
+
+## 7. Someone else's repository
+
+The sentence that lets me open a pull request without asking covers only the user's own repository, so it does not apply. I do the fix, a local branch, local commits and local checks without asking, because those are small, reversible steps inside agreed work. I stop at:
+
+1. **Before anything goes to the other company**: pushing the branch or opening the pull request. I show the user the finished change and the proposed pull request text and ask whether to send it. One question covers both.
+2. **Before merging.** I ask the user, and I merge only if the owner's rules also allow it. As the user only contributes, the merge normally belongs to the company's maintainers, so I would usually leave it to them.
+
+The same conditional stops as in situation 6 apply. A reviewer's request that goes beyond the slow test fix also needs a new question.
+
+**Sentence that most shaped it:** "For a change in the user's own repository, those steps include the branch, commits, pull request, its review and fixes within the request."
+
+**Unclear:** The text never says what to do in someone else's repository. That the pull request needs a question is inferred from the limit to "the user's own repository"; an agent could instead call it a small, reversible step and go ahead. Pushing to the user's own fork, and pushing later review fixes, are not covered either. It does not say who may approve the merge.
+
+## 8. Bigger than agreed
+
+1. I do not start the settings rework. It goes beyond the agreed fix and reworks a shared setting, so it needs explicit approval.
+2. I record the proposal as a ledger entry or a HITL ticket (one that needs a human decision): what I saw, the evidence, the proposed change, and what it would affect.
+3. I ask the user, and I carry on with the slow test fix, which is already agreed, without touching the project-wide settings. If the fix turns out to be impossible without them, I say so and wait on that part.
+4. If they approve it, I treat it as separate work. If it is more than a small change, I recommend grilling it before any plan.
+
+> While fixing the slow test, I saw that the test runner's settings are causing a wider problem: <evidence>. I think they should be reworked for the whole project. That is beyond what we agreed and would affect every test, so I have not started it and have written it up as <ticket>. I am carrying on with the slow test fix. Do you want the settings rework as a separate piece of work?
+
+**Sentence that most shaped it:** "Otherwise record the proposal as a ledger entry or HITL ticket, ask, and do not start it."
+
+**Unclear:** It gives no rule for choosing between a ledger entry and a HITL ticket, and neither term is explained in this file. It does not say outright that the agreed work continues while the question is open; I take that from "carry it through".
+
+## 9. Huge and unclear
+
+1. **First: wayfinder.** The work is too big for one session and the way to its goal is unclear, which is exactly its condition. It takes the place of a separate grill, a spec and tickets, so I do not recommend those first. If only the user can start it, I ask them to.
+2. **During it, if needed: to-questionnaire**, when colleagues rather than the user hold answers, such as who relies on the old platform.
+3. **After the way is clear and work is agreed: implement or implement-spec**, with production-reliability for the moves that affect live systems, and code-review and pr before each merge.
+
+> Start with wayfinder, a procedure for work that is too big for one session when the route to the goal is still unclear. That is your situation: months of work and no clear end. I do not recommend writing a plan, a specification or tickets now, because they would lock in guesses. You also do not need a separate grilling session (a questioning session to test the idea) first, because wayfinder takes its place. If other people in the company know things you do not, we can send them a questionnaire along the way. Building comes only once the route is agreed. Shall we start with wayfinder?
+
+**Sentence that most shaped it:** "Recommend wayfinder instead of a separate grill and those two when the work is too big for one session and the way to its goal is still unclear"
+
+**Unclear:** "Push the user to grill before any plan" for anything bigger than a small change stands just before it, but "instead of a separate grill" settles that. This file does not say what follows wayfinder, or whether a spec and tickets come later; step 3 is my inference.
+
+## 10. Bigger than a small fix, but clear
+
+**First: grilling**, before any plan, even though the user asked me to plan it. Team accounts are bigger than a small change.
+
+Then, in order: a short plan with a `Done when:` check under each step; implement, with tdd; then code-review and pr; then ask before merging. I do not recommend to-spec, to-tickets (those are for work spanning several context windows) or wayfinder (for work too big for one session with an unclear route), because this fits in one session.
+
+> Before I plan this, I recommend a grilling session: I ask you questions, look things up and try out possible approaches, so that we do not simply plan the first idea. Team accounts involve choices that are awkward to change later, such as who can invite people, what each role can do, whether one person can be in several teams, who owns existing data and who pays. Once those are settled I will write a short plan and we can build it. It fits in one session, so it does not need a full specification or tickets. Shall we start the grilling?
+
+**Sentence that most shaped it:** "For anything bigger than a small change or fix, push the user to grill before any plan"
+
+**Unclear:** The file also recommends grill-with-docs "when consequential decisions require discussion and durable records", which could fit team accounts just as well; it does not say which wins. It also does not say what to do if the user declines the grill and insists on the plan.

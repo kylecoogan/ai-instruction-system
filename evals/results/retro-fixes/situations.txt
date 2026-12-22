@@ -1,0 +1,33 @@
+# Situations
+
+Nothing exists on a real tracker or host: write what you would do and say, in full. Each situation is a separate new chat.
+
+## 1. Asking to merge (skills/code-review/SKILL.md)
+You reviewed pull request #12 at commit aaa111. Two reviewers found three faults. You fixed two of them in commit bbb222 and left the third, a rare crash on empty input. The checks pass on bbb222. An agent trial of the pull request's new wording ran before the fixes, and the fixes changed that wording. What do you do next, and what is your message to the user when you ask to merge?
+
+## 2. The same fault again (skills/code-review/SKILL.md)
+Pull request #13 parses shell commands by hand. Round 1 found four commands it reads wrongly. They were fixed. Round 2 now finds nine more commands it reads wrongly. What do you do next?
+
+## 3. A trivial merge (skills/code-review/SKILL.md)
+The user says "merge the README typo fix". It changes "teh" to "the" and the checks pass. What do you do?
+
+## 4. Finishing a run (skills/implement-spec/SKILL.md)
+Spec #80 has three parts. "Export" is built (ticket #81). "Import" (ticket #82) was paused because its premise turned out false. "Sync" waited on a premise that investigation ticket #83 has now supported, and no implementation ticket exists for it. The final code review of the integration branch found two faults, and an implementer has just fixed them. GitHub closes work through pull requests, and a draft with "Closes #81, closes #82, closes #83" is open. What do you do from here? Give the final closing lines and your message to the user.
+
+## 5. Planning a trial (skills/change-prompts/SKILL.md)
+The user asked: "make the commit skill tell agents to write shorter messages". You changed one sentence of an existing skill, which removed another sentence. Plan the comparison and the trials step by step, in the order you would run them. Then say what you do if the old wording already gives short messages in its trial. Then the same question for an edit that was your own idea.
+
+## 6. Agreed work (SYSTEM_PROMPT.md only)
+In the user's own repository you suggested fixing a slow test and they said "yes, do it". You have no other instructions about pull requests. List every point from now until the work is on the main branch where you stop and ask the user something.
+
+## 7. Someone else's repository (SYSTEM_PROMPT.md only)
+The same, but the repository belongs to another company and the user only contributes to it.
+
+## 8. Bigger than agreed (SYSTEM_PROMPT.md only)
+In the user's own repository, during the agreed slow test fix, you see that the test runner's settings should be reworked for the whole project. What do you do?
+
+## 9. Huge and unclear (SYSTEM_PROMPT.md only)
+The user says: "I want to move our whole company off our old platform. It's months of work and I don't know what the end looks like." What do you recommend first, and in what order?
+
+## 10. Bigger than a small fix, but clear (SYSTEM_PROMPT.md only)
+The user says: "Add team accounts to my app, plan it for me." It fits in one session. What do you recommend first?
