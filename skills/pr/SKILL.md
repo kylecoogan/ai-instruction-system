@@ -171,4 +171,6 @@ Start the independent [code-review](../code-review/SKILL.md) without asking firs
 
 Skip the review, and say why, when the user declined one, a review already covers this commit, or the change is trivial: it alters no behavior, instruction or check. Leave a draft PR until it is ready for review, unless the user asks for a review sooner.
 
+Before you tell the user that a push passes, wait for its checks on GitHub to finish, or say that they are still running.
+
 Bring the findings to the user, and update the PR body when they change what it says.
