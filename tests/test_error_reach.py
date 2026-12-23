@@ -44,7 +44,7 @@ class ErrorReach(unittest.TestCase):
             '''
         found = self.findings(source, "list(check(-1))")
         self.assertEqual(len(found), 1, found)
-        self.assertTrue(found[0].startswith("scripts/example.py:5: no test reaches the error 'Large value ...: use one digit'"), found)
+        self.assertTrue(found[0].startswith("example.py:5: no test reaches the error text or statement 'Large value ...: use one digit'"), found)
         self.assertIn("Add a test that plants this fault", found[0])
         self.assertIn("# Untested error: ", found[0])
         self.assertEqual(self.findings(source, "list(check(-1)); list(check(10))"), [])
@@ -61,7 +61,7 @@ class ErrorReach(unittest.TestCase):
         for statement in statements:
             with self.subTest(statement):
                 line = source[:source.index(statement)].count("\n") + 1 + statement.count("\n")
-                self.assertTrue(any(error.startswith(f"scripts/example.py:{line}: no test") for error in found), found)
+                self.assertTrue(any(error.startswith(f"example.py:{line}: no test") for error in found), found)
         self.assertEqual(len(found), len(statements) + 2, found)  # One statement holds three messages.
 
     def test_a_message_that_one_line_builds_only_sometimes_is_seen(self):
@@ -70,8 +70,39 @@ class ErrorReach(unittest.TestCase):
         source = "\n".join(f"def check{number}(value):\n    return {expression}" for number, expression in enumerate(expressions))
         found = self.findings(source, "for number in range(4): globals()[f'check{number}'](1)")
         self.assertEqual([error.split(" error")[0] for error in found],
-                         [f"scripts/example.py:{line}: no test reaches the" for line in (2, 4, 6, 8)])
+                         [f"example.py:{line}: no test reaches the" for line in (2, 4, 6, 8)])
         self.assertTrue(all("'Second error" in error for error in found), found)
+
+    def test_an_error_in_code_that_python_drops_is_unreached(self):
+        for code in ("return []\n    yield 'Dead error'", "if 0:\n        yield 'Dead error'",
+                     "if not __debug__:\n        raise ValueError('Dead error')"):
+            with self.subTest(code):
+                found = self.findings(f"def check():\n    {code}\n", "check()")
+                self.assertEqual(len(found), 1, found)
+
+    def test_a_list_of_errors_may_belong_to_an_object(self):
+        found = self.findings("def check(it, value):\n    if value:\n        it.errors.append(value)\n", "check(None, 0)")
+        self.assertEqual(len(found), 1, found)
+
+    def test_the_command_fails_for_an_unreached_error_and_for_a_failing_test(self):
+        for value, expected, code, words in ((1, 1, 0, "The tests reach every error message"),
+                                             (0, 0, 1, "scripts/more/example.py:3: no test reaches"),
+                                             (1, 2, 1, "Tests failed, so it was not checked")):
+            with self.subTest(words), tempfile.TemporaryDirectory() as directory:
+                root = Path(directory).resolve()
+                (root / "scripts/more").mkdir(parents=True)
+                (root / "tests").mkdir()
+                (root / "scripts/more/example.py").write_text(
+                    "def check(value):\n    if value:\n        yield 'Planted error'\n", encoding="utf-8")
+                (root / "tests/test_example.py").write_text(
+                    "import runpy, unittest\nclass Example(unittest.TestCase):\n    def test(self):\n"
+                    f"        check = runpy.run_path({str(root / 'scripts/more/example.py')!r})['check']\n"
+                    f"        self.assertEqual(len(list(check({value}))), {expected})\n", encoding="utf-8")
+                done = subprocess.run([sys.executable, "-B", "-c", "import sys; from pathlib import Path; from tests.error_reach "
+                                       "import main; main(Path(sys.argv[1]))", str(root)], cwd=ROOT,
+                                      capture_output=True, text=True, encoding="utf-8", timeout=60)
+                self.assertEqual(done.returncode, code, done.stderr)
+                self.assertIn(words, done.stdout + done.stderr)
 
     def test_text_that_reports_no_error_is_left_alone(self):
         source = '''\

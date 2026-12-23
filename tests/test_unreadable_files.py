@@ -1,4 +1,7 @@
-"""One unreadable file gives one error that names it, and a crash names its check, while every other error still shows."""
+"""A bad byte gives one error that names its file and hides no other error, and a crash names its check.
+
+A file that cannot be opened at all is named once too, but it ends the checks that read it.
+"""
 import subprocess
 import sys
 import tempfile
@@ -61,6 +64,34 @@ class UnreadableFiles(unittest.TestCase):
             self.assertEqual(sum(error.startswith(expected) for error in errors), 1, (expected, errors))
         self.assertEqual(len(errors), 6, errors)
 
+    def test_a_bad_byte_in_a_data_or_audit_file_hides_no_error_in_another_file(self):
+        def edit(file, old, new):
+            path = self.root / file
+            text = path.read_text(encoding="utf-8")
+            self.assertIn(old, text)
+            path.write_text(text.replace(old, new, 1), encoding="utf-8")
+
+        edit("skills/retro/SKILL.md", "```ledger-entry\n", "```ledger-entry\nPlanted: field\n")
+        edit(".claude-plugin/plugin.json", "{", '{"version": "1",')
+        edit("evals/cases.json", '"skills": [', '"skills": ["imaginary", ')
+        edit("provenance/source-reviews.json", '"license": "', '"license": "", "was": "')
+        with (self.root / "docs/audit/upstream-decisions.md").open("w", encoding="utf-8") as stream:
+            stream.write("No decisions\n")
+        planted = validate(self.root)
+        for start in ("Field 'Planted' in the ledger-entry", "Claude plugin.json pins a version", "Unknown evaluation skill",
+                      "Excluded upstream source missing", "Invalid source review register: "):
+            self.assertTrue(any(error.startswith(start) for error in planted), (start, planted))
+        for file in ("skills/code-review/references/failure-ledger-fields.json", ".codex-plugin/plugin.json",
+                     "docs/audit/practices.md", "provenance/source-reviews.json", "evals/cases.json", "provenance/upstream.json"):
+            path = self.root / file
+            original = path.read_bytes()
+            with self.subTest(file):
+                start = self.plant_byte(file)
+                errors = validate(self.root)
+                self.assertEqual([error for error in errors if not error.startswith(start)], planted)
+                self.assertEqual(len(errors), len(planted) + 1)
+            path.write_bytes(original)
+
     def test_a_check_that_runs_alone_names_the_file_too(self):
         start = self.plant_byte("skills/tdd/SKILL.md")
         for check in ("links", "skill metadata", "garbled text"):
@@ -80,8 +111,17 @@ class UnreadableFiles(unittest.TestCase):
                                           capture_output=True, text=True, encoding="utf-8", timeout=120)
                     self.assertEqual(done.returncode, 1)
                     self.assertEqual(len(done.stderr.splitlines()), 1, done.stderr)
-                    self.assertIn(start, done.stderr)
+                    self.assertTrue(done.stderr.startswith(start), done.stderr)
             path.write_bytes(original)
+
+    def test_the_commands_report_broken_data_without_a_traceback(self):
+        for file, script in (("provenance/upstream.json", "audit_trace.py"), ("provenance/source-reviews.json", "source_reviews.py")):
+            (self.root / file).write_text("{", encoding="utf-8")
+            with self.subTest(script):
+                done = subprocess.run([sys.executable, "-B", str(self.root / "scripts" / script)],
+                                      capture_output=True, text=True, encoding="utf-8", timeout=120)
+                self.assertEqual((done.returncode, len(done.stderr.splitlines())), (1, 1), done.stderr)
+                self.assertTrue(done.stderr.startswith("Invalid "), done.stderr)
 
     def test_a_missing_file_that_several_checks_read_is_named_once(self):
         path = self.root / "evals/cases.json"

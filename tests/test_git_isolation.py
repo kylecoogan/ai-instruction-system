@@ -209,6 +209,22 @@ class ThrowawayGit(unittest.TestCase):
         git(copy, "push", "-q", source, "HEAD:refs/heads/planted")
         self.assertNotEqual(git(source, "for-each-ref"), before[0])
 
+    def test_a_copy_that_fails_halfway_has_no_remote_either(self):
+        source, _ = self.source_repository()
+        (source / "lost.txt").write_text("lost\n", encoding="utf-8")
+        git(source, "add", "lost.txt")
+        git(source, "commit", "-qm", "Lost")
+        blob = git(source, "rev-parse", "HEAD:lost.txt")
+        (source / ".git/objects" / blob[:2] / blob[2:]).unlink()
+        copy = self.root / "copy"
+        done = subprocess.run([sys.executable, "-B", str(ROOT / "evals/throwaway_git.py"), str(source), str(copy)],
+                              env=environment(), capture_output=True, text=True)
+        self.assertEqual(done.returncode, 1)
+        self.assertNotIn("Traceback", done.stderr)
+        self.assertIn(blob, done.stderr)  # Git's own reason.
+        self.assertTrue((copy / ".git").is_dir(), "nothing was left behind, so this proves nothing")
+        self.assertEqual(git(copy, "remote"), "")
+
     def test_the_command_makes_a_disconnected_copy_whatever_repository_surrounds_it(self):
         source, _ = self.source_repository()
         other, copy = self.root / "other", self.root / "copy"

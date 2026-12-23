@@ -8,6 +8,7 @@ import argparse
 import os
 from pathlib import Path
 import subprocess
+import sys
 
 
 def environment(base=None, **changes):
@@ -39,12 +40,14 @@ def disconnected_copy(source, target):
 
     A plain clone keeps its source as origin, so a push from an experiment would change the source. Uncommitted files
     stay behind, and of the branches only the current one has a name in the copy: check out others by commit ID.
-    This is not isolation: a push to a path or address that a command names still works.
+    This is not isolation: a push to a path or address that a command names still works. A copy of a partial clone lacks
+    what its source lacks. When a file cannot be copied, the folder stays behind, also without remotes.
     """
     source, target = Path(source).resolve(), Path(target).resolve()
-    git(target.parent, "clone", "--quiet", "--no-hardlinks", source, target)
+    git(target.parent, "clone", "--quiet", "--no-hardlinks", "--no-checkout", source, target)
     for remote in git(target, "remote").splitlines():
         git(target, "remote", "remove", remote)
+    git(target, "reset", "--quiet", "--hard")  # Only now, because Git keeps the folder when writing the files fails.
 
 
 if __name__ == "__main__":
@@ -52,5 +55,8 @@ if __name__ == "__main__":
     parser.add_argument("source", type=Path, help="repository whose commits to copy")
     parser.add_argument("new_directory", type=Path, help="new folder with an existing parent")
     args = parser.parse_args()
-    disconnected_copy(args.source, args.new_directory)
+    try:
+        disconnected_copy(args.source, args.new_directory)
+    except subprocess.CalledProcessError as error:
+        sys.exit(f"No complete copy: {error.stderr.strip()}")
     print(f"{args.new_directory} has no remotes. A push to a path or address that a command names still works.")

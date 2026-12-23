@@ -73,7 +73,7 @@ Codex or Claude lists the available skills. The agent opens the selected skill, 
 
 ## Check a change
 
-From the repository root, run the [validator](scripts/validate.py) and [test suite](tests/) with Python 3.12 or newer.
+From the repository root, run the [validator](scripts/validate.py) and [test suite](tests/) with Python 3.12 or newer. The setup guide says [what runs on 3.11](docs/setup.md#repository-checks).
 
 ```sh
 python scripts/validate.py
@@ -81,7 +81,7 @@ python -m ruff check
 python -m tests.error_reach
 ```
 
-[Install ruff first](docs/setup.md#repository-checks). The last command runs every test and checks that together they [reach every error message](tests/error_reach.py) of the checking scripts. These checks cover the package, links, and scripts. See the [evaluation scenarios](evals/) for ways to check how agents use the instructions on representative tasks.
+[Install ruff first](docs/setup.md#repository-checks). These checks cover the package, links, and scripts. See the [evaluation scenarios](evals/) for ways to check how agents use the instructions on representative tasks.
 
 ## Credits
 

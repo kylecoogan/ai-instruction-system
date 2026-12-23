@@ -69,10 +69,10 @@ class Library:
         self.source, self.base_ref = source, base_ref
         self.unreadable = {}  # {path: UnreadableFile}, which the runner reports once for all checks.
 
-    def text(self, path):
+    def text(self, path, encoding="utf-8-sig"):
         """Read a file. Bytes that are no UTF-8 are left out and noted, so that the other errors in the library still show."""
         try:
-            return read(path)
+            return read(path, encoding)
         except UnreadableFile as error:
             if error.text is None:
                 raise
@@ -207,11 +207,11 @@ def skill_integrity(library):
 
 
 def source_reviews(library):
-    yield from validate_source_reviews(library.root, library.base_ref)
+    yield from validate_source_reviews(library.root, library.base_ref, library.text)
 
 
 def requirement_audit(library):
-    yield from audit_errors(library.root)
+    yield from audit_errors(library.root, library.text)
 
 
 def scoped(name):
@@ -242,7 +242,7 @@ def inventory_fingerprint(files):
 
 def provenance(library):
     root = library.root
-    manifest = json.loads(read(root / "provenance/upstream.json"))
+    manifest = json.loads(library.text(root / "provenance/upstream.json"))
     if (manifest["repository"].removesuffix(".git") != "https://github.com/mattpocock/skills"
             or manifest["revision"] != REVISION):
         yield "Review the archive revision and recompute its independent source inventory"
@@ -281,7 +281,7 @@ def provenance(library):
 
 def evaluations(library):
     root = library.root
-    cases = json.loads(read(root / "evals/cases.json"))
+    cases = json.loads(library.text(root / "evals/cases.json"))
     ids = set()
     for case in cases:
         ident = case["id"]
@@ -340,14 +340,14 @@ def nested_manifests(root, entries):
 
 def native_packaging(library):
     root = library.root
-    marketplace = json.loads(read(root / ".agents/plugins/marketplace.json"))
+    marketplace = json.loads(library.text(root / ".agents/plugins/marketplace.json"))
     entries = marketplace["plugins"]
-    codex_name = json.loads(read(root / ".codex-plugin/plugin.json"))["name"]
+    codex_name = json.loads(library.text(root / ".codex-plugin/plugin.json"))["name"]
     if (len(entries) != 1 or entries[0]["name"] != codex_name or
             entries[0]["source"] != {"source": "local", "path": "./"}):
         yield "Marketplace entry must point at the canonical local package"
-    claude_market = json.loads(read(root / ".claude-plugin/marketplace.json"))
-    claude_name = json.loads(read(root / ".claude-plugin/plugin.json"))["name"]
+    claude_market = json.loads(library.text(root / ".claude-plugin/marketplace.json"))
+    claude_name = json.loads(library.text(root / ".claude-plugin/plugin.json"))["name"]
     claude_entries = claude_market.get("plugins") or []
     if (claude_market.get("name") != marketplace["name"] or not claude_entries or
             claude_entries[0].get("name") != claude_name or claude_entries[0].get("source") != "./"):
@@ -361,7 +361,7 @@ def native_packaging(library):
         yield "Claude marketplace entry pins a version: remove it so installs follow each commit on main"
     for harness in ("codex", "claude"):
         file = root / f".{harness}-plugin/plugin.json"
-        package = json.loads(read(file))
+        package = json.loads(library.text(file))
         if not SKILL_NAME.fullmatch(package["name"]):
             yield f"Invalid {harness} plugin name"
         path = package.get("skills", "./skills/" if harness == "claude" else "")
@@ -528,9 +528,9 @@ LEDGER_BLOCK_OWNERS = {"finder": "skills/code-review/SKILL.md", "retro": "skills
 SEND_BACK_EVAL = "send-back-ledger-block"
 
 
-def ledger_field_list(root):
+def ledger_field_list(library):
     """Read the one field list. Returns ({kind: {label: row}}, errors)."""
-    data = json.loads(read(root / LEDGER_FIELDS))
+    data = json.loads(library.text(library.root / LEDGER_FIELDS))
     fields, errors = {}, []
     for kind in LEDGER_KINDS:
         fields[kind] = {}
@@ -560,8 +560,7 @@ def ledger_blocks(library):
 
 def failure_ledger(library):
     """One field list: every template field must be in it, and code review and Retro keep their blocks."""
-    root = library.root
-    fields, errors = ledger_field_list(root)
+    fields, errors = ledger_field_list(library)
     yield from errors
     used = {kind: set() for kind in LEDGER_KINDS}
     shown = {}
@@ -585,11 +584,11 @@ def failure_ledger(library):
             continue
         for label in sorted(wanted - shown[file]):
             yield f"Ledger block in {file} lacks {writer} field {label!r}: the {writer} fills it, so add it to the block"
-    yield from send_back_eval(root, fields)
+    yield from send_back_eval(library, fields)
 
 
-def send_back_eval(root, fields):
-    cases = {case["id"]: case for case in json.loads(read(root / "evals/cases.json"))}
+def send_back_eval(library, fields):
+    cases = {case["id"]: case for case in json.loads(library.text(library.root / "evals/cases.json"))}
     if SEND_BACK_EVAL not in cases:
         yield f"Missing evaluation {SEND_BACK_EVAL}: a send-back must be tested for a complete ledger block"
         return

@@ -151,30 +151,40 @@ def historical_reviews(root, ref):
     return old["reviews"]
 
 
-def validate_source_reviews(root, base_ref=None):
+def validate_source_reviews(root, base_ref=None, read=read):
     root = Path(root).resolve()
+    text = read(root / REGISTER)
     try:
-        document = json.loads(read(root / REGISTER))
-        if not isinstance(document, dict) or not isinstance(document.get("reviews"), list):
-            return ["Invalid source review register: expected a reviews list"]
-        rows = document["reviews"]
-        errors = [f"Invalid source review register: {error}" for error in review_errors(root, rows)]
-        if base_ref is not None:
-            try:
-                old = historical_reviews(root, base_ref)
-            except (OSError, ValueError, subprocess.SubprocessError) as exc:
-                return [*errors, f"Cannot read source review history at {base_ref}: {exc}"]
-            # Compare JSON values with types preserved; whitespace and object key order may vary.
-            if json.dumps(rows[:len(old)], sort_keys=True) != json.dumps(old, sort_keys=True):
-                errors.append(f"Source review history changed since {base_ref}: restore earlier rows in order "
-                              "and append new decisions, using supersedes when appropriate.")
-        return errors
-    except (OSError, ValueError) as exc:
-        return [f"Invalid source review register: {exc}"]
+        document = json.loads(text)
+    except json.JSONDecodeError as exc:
+        yield f"Invalid source review register: {exc}"
+        return
+    if not isinstance(document, dict) or not isinstance(document.get("reviews"), list):
+        yield "Invalid source review register: expected a reviews list"
+        return
+    rows = document["reviews"]
+    for error in review_errors(root, rows):
+        yield f"Invalid source review register: {error}"
+    if base_ref is None:
+        return
+    try:
+        old = historical_reviews(root, base_ref)
+    except (OSError, ValueError, subprocess.SubprocessError) as exc:
+        yield f"Cannot read source review history at {base_ref}: {exc}"
+        return
+    # Compare JSON values with types preserved; whitespace and object key order may vary.
+    if json.dumps(rows[:len(old)], sort_keys=True) != json.dumps(old, sort_keys=True):
+        yield (f"Source review history changed since {base_ref}: restore earlier rows in order "
+               "and append new decisions, using supersedes when appropriate.")
 
 
 def main():
-    errors = validate_source_reviews(Path(__file__).resolve().parents[1])
+    # validate.py imports this module, so it can only be imported once this one is complete.
+    if __package__:
+        from .validate import validate
+    else:
+        from validate import validate
+    errors = validate(check="source reviews")
     if errors:
         sys.exit("\n".join(errors))
     print("Source reviews verified.")

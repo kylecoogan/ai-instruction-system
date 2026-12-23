@@ -1,6 +1,6 @@
 name: Validate instruction library
-# A pull request covers its branch. A push to a branch also ran here once: it checked every commit twice, and failed after
-# a forced push, because the commit before it was gone.
+# Not for pushes to other branches: their pull request covers them, and after a forced push the commit before it is gone.
+# A forced push to main must fail, because its source review history cannot be compared.
 on:
   push:
     branches: [main]

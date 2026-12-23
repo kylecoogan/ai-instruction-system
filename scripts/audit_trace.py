@@ -6,9 +6,9 @@ import sys
 from pathlib import Path
 
 if __package__:
-    from ._read import UnreadableFile, read
+    from ._read import read
 else:
-    from _read import UnreadableFile, read
+    from _read import read
 
 
 BASELINE = "0739ad16467126116ceabfe8b368aa6264fc17dd7463910167f5361c5c1aff51"
@@ -33,7 +33,7 @@ def operative_owner(root, path):
     return path.suffix.lower() == ".md" or parts[1] == "scripts"
 
 
-def audit_errors(root):
+def audit_errors(root, read=read):
     root = Path(root).resolve()
     audit = root / "docs/audit"
     baseline = read(audit / "design-baseline.md", "utf-8")
@@ -81,16 +81,16 @@ def audit_errors(root):
 
 
 def main():
-    try:
-        errors = list(audit_errors(Path(__file__).resolve().parents[1]))
-    except UnreadableFile as error:
-        errors = [error]
-    for error in errors:
-        print(error, file=sys.stderr)
-    if not errors:
-        print("Requirement audit verified.")
-    return 1 if errors else 0
+    # validate.py imports this module, so it can only be imported once this one is complete.
+    if __package__:
+        from .validate import validate
+    else:
+        from validate import validate
+    errors = validate(check="requirement audit")
+    if errors:
+        sys.exit("\n".join(errors))
+    print("Requirement audit verified.")
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    main()

@@ -57,7 +57,7 @@ class NamedChecks(unittest.TestCase):
 
 
 # Scripts that no check uses, each with the reason why its messages are not errors of this library.
-# A check that is added later to one of these scripts is not noticed.
+# A check that is added later to one of these scripts is not noticed, and tests/error_reach.py leaves these scripts out.
 NOT_CHECKS = {
     "creative_catalog": "prints the method catalogs of two skills for an agent to read",
     "pacific_time": "prints the current time",
