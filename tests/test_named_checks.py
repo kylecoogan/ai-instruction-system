@@ -57,6 +57,7 @@ class NamedChecks(unittest.TestCase):
 
 
 # Scripts that no check uses, each with the reason why its messages are not errors of this library.
+# A check that is added later to one of these scripts is not noticed.
 NOT_CHECKS = {
     "creative_catalog": "prints the method catalogs of two skills for an agent to read",
     "pacific_time": "prints the current time",
@@ -88,8 +89,22 @@ def writes_errors(function):
     return False
 
 
+def outside_functions(tree):
+    """The nodes that run when the script is loaded, except its imports, which use nothing yet."""
+    nodes, waiting = [], [tree]
+    while waiting:
+        node = waiting.pop()
+        if not isinstance(node, (ast.FunctionDef, ast.Import, ast.ImportFrom)):
+            nodes.append(node)
+            waiting += ast.iter_child_nodes(node)
+    return nodes
+
+
 def unregistered(folder, registered):
-    """Scripts that no registered check uses, and functions that write errors, although no registered check is or calls them."""
+    """Scripts that no registered check uses, and functions that write errors, although no registered check is or calls them.
+
+    A check uses a script when it, a function it calls or the code outside functions beside them names something from there.
+    """
     trees = {path.relative_to(folder).with_suffix("").as_posix().replace("/", "."): ast.parse(path.read_text(encoding="utf-8"))
              for path in sorted(folder.rglob("*.py"))}
     functions, methods, imports = {}, {}, {}
@@ -108,30 +123,32 @@ def unregistered(folder, registered):
             elif isinstance(node, (ast.Import, ast.ImportFrom)):
                 imports |= {(module, name.asname or name.name): (name.name, None) for name in node.names}
 
-    def calls(key):
-        module, nodes = key[0], list(ast.walk(functions[key]))
+    def references(module, nodes):
         names = [node for node in nodes if isinstance(node, ast.Name)]
         local = {node.arg for node in nodes if isinstance(node, ast.arg)}
         local |= {node.id for node in names if isinstance(node.ctx, ast.Store)}
         for name in {node.id for node in names} - local:
-            target = imports.get((module, name), (module, name))
-            yield target
-            # Python itself calls these methods of a class.
-            yield from (key for key in functions if key[0] == target[0] and key[1].startswith(f"{target[1]}.__"))
+            yield imports.get((module, name), (module, name))
         for node in nodes:
             if isinstance(node, ast.Attribute):
-                yield from methods.get(node.attr, ())
+                if not node.attr.startswith("__"):  # super().__init__() would reach every class.
+                    yield from methods.get(node.attr, ())
                 source = imports.get((module, getattr(node.value, "id", None)), (None, ""))
                 if source[1] is None:  # The name stands for a whole module.
                     yield source[0], node.attr
 
-    reached, waiting = set(), list(registered)
+    reached, used, waiting = set(), set(), list(registered)
     while waiting:
         key = waiting.pop()
+        if key[0] in trees and key[0] not in used:
+            used.add(key[0])
+            waiting += [(module, None) for module, _ in references(key[0], outside_functions(trees[key[0]]))]
         if key in functions and key not in reached:
             reached.add(key)
-            waiting += calls(key)
-    used = {module for module, _ in reached}
+            waiting += references(key[0], list(ast.walk(functions[key])))
+        # Python itself calls these methods of a class.
+        waiting += [method for method in functions.keys() - reached
+                    if method[0] == key[0] and method[1].startswith(f"{key[1]}.__")]
     for module in sorted(trees.keys() - used - NOT_CHECKS.keys()):
         yield (f"scripts/{module.replace('.', '/')}.py is used by no registered check, so the validator would skip any check in "
                "it. If it checks this library, call it from a check in CHECKS in scripts/validate.py. If it does something "
@@ -198,6 +215,19 @@ class Registration(unittest.TestCase):
                                        'def beside(library):\n    yield "Planted"\n'}
                 errors = self.planted("validate", f"{how}\n\n\n{start}{called}", old=start, files=files)
                 self.assertEqual([error.split(" writes")[0] for error in errors], ["scripts/_new_check.py: beside()"])
+
+    def test_a_script_whose_constant_or_class_a_check_uses_is_used(self):
+        start = "def links(library):\n"
+        files = {"_new": 'LIMIT = 3\n\n\nclass Limits:\n    def __init__(self):\n        raise ValueError("Wrong limits")\n'}
+        for before, used in (("from _new import LIMIT", "LIMIT"), ("import _new", "_new.LIMIT"), ("import _new", "_new.Limits()"),
+                             ("from _new import Limits", "Limits()"), ("import _new\n\nHIGHEST = _new.LIMIT", "HIGHEST")):
+            with self.subTest(before=before, used=used):
+                errors = self.planted("validate", f"{before}\n\n\n{start}    used = {used}\n", old=start, files=files)
+                found = [error.split(" writes")[0] for error in errors]
+                # The class writes an error, which only a check that uses the class can report.
+                self.assertEqual(found, [] if "Limits" in used else ["scripts/_new.py: Limits.__init__()"])
+        errors = self.planted("validate", "import _new", files=files)
+        self.assertEqual([error.split(",")[0] for error in errors], ["scripts/_new.py is used by no registered check"])
 
     def test_every_exception_names_a_script(self):
         self.assertEqual([name for name in NOT_CHECKS if not (ROOT / f"scripts/{name}.py").is_file()], [],
