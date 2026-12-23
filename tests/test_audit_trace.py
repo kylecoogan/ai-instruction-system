@@ -33,6 +33,41 @@ class RequirementTraceTests(unittest.TestCase):
         self.assertEqual(failing.returncode, 1)
         self.assertIn("Design baseline changed", failing.stderr)
 
+    def edit_trace(self, change):
+        """Change the rows of one trace file, given as lists of cells, and return the audit's errors."""
+        path = self.root / "docs/audit/architecture.md"
+        lines = path.read_text(encoding="utf-8").splitlines()
+        first = next(i for i, line in enumerate(lines) if line.startswith("| L12 |"))
+        rows = [line.split("|") for line in lines[first:]]
+        change(rows)
+        path.write_text("\n".join(lines[:first] + ["|".join(row) for row in rows]), encoding="utf-8")
+        return list(audit_errors(self.root))
+
+    def test_changed_design_baseline(self):
+        with (self.root / "docs/audit/design-baseline.md").open("a", encoding="utf-8") as stream:
+            stream.write("\n")
+        self.assertEqual(list(audit_errors(self.root)),
+                         ["Design baseline changed: review the supplied source and stable trace line numbers"])
+
+    def test_malformed_trace(self):
+        errors = self.edit_trace(lambda rows: rows.insert(0, ["", " L12 ", " Only an obligation ", ""]))
+        self.assertEqual(errors, ["Malformed requirement trace in architecture.md: | L12 | Only an obligation |"])
+
+    def test_duplicated_trace(self):
+        errors = self.edit_trace(lambda rows: rows.insert(0, rows[0]))
+        self.assertEqual(len(errors), 1, errors)
+        self.assertTrue(errors[0].startswith("Invalid or duplicated requirement trace in architecture.md: L12 "), errors)
+
+    def test_unknown_starting_assessment(self):
+        errors = self.edit_trace(lambda rows: rows[0].__setitem__(3, " Fine "))
+        self.assertEqual(errors, ["Unknown starting assessment in architecture.md: Fine"])
+
+    def test_untraced_baseline_line(self):
+        def drop_line(rows):
+            rows[:] = [row for row in rows if row[1:2] != [" L12 "]]
+
+        self.assertIn("Untraced design baseline line L12", self.edit_trace(drop_line))
+
     def test_missing_subclause_on_still_covered_line(self):
         path = self.root / "docs/audit/architecture.md"
         lines = path.read_text(encoding="utf-8").splitlines()

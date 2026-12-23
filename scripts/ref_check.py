@@ -5,7 +5,10 @@ import re
 import subprocess
 import sys
 
-from _git_read import commit, git, has_filters, worktree_root
+if __package__:
+    from ._git import commit, git, has_filters, worktree_root
+else:
+    from _git import commit, git, has_filters, worktree_root
 
 
 def remote_tip(remote, branch):
@@ -14,7 +17,7 @@ def remote_tip(remote, branch):
     if remote.encode() not in git("remote").splitlines():
         raise ValueError("unknown remote")
     try:
-        output = git("ls-remote", "--exit-code", "--refs", "--", remote, ref)
+        output = git("ls-remote", "--exit-code", "--refs", "--", remote, ref, remote=True)
     except subprocess.CalledProcessError as error:
         if error.returncode == 2:
             return None

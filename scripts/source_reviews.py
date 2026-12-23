@@ -3,9 +3,15 @@ import hashlib
 import json
 import re
 import subprocess
+import sys
 from datetime import date
 from pathlib import Path
 from urllib.parse import urlsplit
+
+if __package__:
+    from ._git import git_in
+else:
+    from _git import git_in
 
 
 ID = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
@@ -133,16 +139,10 @@ REGISTER = "provenance/source-reviews.json"
 
 def historical_reviews(root, ref):
     """Use a resolved commit ID so a ref cannot be interpreted as an option or object path."""
-    commit = subprocess.check_output(
-        ["git", "-C", str(root), "rev-parse", "--verify", "--end-of-options", f"{ref}^{{commit}}"],
-        stderr=subprocess.PIPE, text=True,
-    ).strip()
-    tree_entry = subprocess.check_output(["git", "-C", str(root), "ls-tree", commit, "--", REGISTER],
-                                         stderr=subprocess.PIPE)
-    if not tree_entry:
+    commit = git_in(root, "rev-parse", "--verify", "--end-of-options", f"{ref}^{{commit}}").decode().strip()
+    if not git_in(root, "ls-tree", commit, "--", REGISTER):
         return []  # This commit predates the register.
-    raw = subprocess.check_output(["git", "-C", str(root), "show", f"{commit}:{REGISTER}"],
-                                  stderr=subprocess.PIPE)
+    raw = git_in(root, "show", f"{commit}:{REGISTER}")
     old = json.loads(raw.decode("utf-8-sig"))
     if not isinstance(old, dict) or not isinstance(old.get("reviews"), list):
         raise ValueError(f"invalid review register at {commit}")
@@ -160,7 +160,7 @@ def validate_source_reviews(root, base_ref=None):
         if base_ref is not None:
             try:
                 old = historical_reviews(root, base_ref)
-            except (OSError, ValueError, subprocess.CalledProcessError) as exc:
+            except (OSError, ValueError, subprocess.SubprocessError) as exc:
                 return [*errors, f"Cannot read source review history at {base_ref}: {exc}"]
             # Compare JSON values with types preserved; whitespace and object key order may vary.
             if json.dumps(rows[:len(old)], sort_keys=True) != json.dumps(old, sort_keys=True):
@@ -169,3 +169,14 @@ def validate_source_reviews(root, base_ref=None):
         return errors
     except (OSError, ValueError) as exc:
         return [f"Invalid source review register: {exc}"]
+
+
+def main():
+    errors = validate_source_reviews(Path(__file__).resolve().parents[1])
+    if errors:
+        sys.exit("\n".join(errors))
+    print("Source reviews verified.")
+
+
+if __name__ == "__main__":
+    main()

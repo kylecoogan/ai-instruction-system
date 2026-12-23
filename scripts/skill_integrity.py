@@ -1,5 +1,6 @@
 """Offline authoring checks for native skills. Nothing here selects a skill at runtime."""
 import re
+import sys
 from urllib.parse import unquote, urlsplit
 
 
@@ -130,3 +131,22 @@ def skill_integrity(root, entries, bodies, markdown_link):
                 remaining.append(target)
     for path in sorted(resources - reached):
         yield f"Unreachable skill resource: {path.relative_to(root)}"
+
+
+def main():
+    """Check this library's skill resources and invocation settings."""
+    # validate.py imports this module, so it can only be imported once this one is complete.
+    if __package__:
+        from .validate import Library, ROOT, invocation_settings, skill_header, validate
+    else:
+        from validate import Library, ROOT, invocation_settings, skill_header, validate
+    errors = validate(ROOT, check="skill integrity")
+    for entry in Library(ROOT).entrypoints:
+        errors.extend(invocation_settings(entry, skill_header(entry)))
+    if errors:
+        sys.exit("\n".join(errors))
+    print("Skill integrity and invocation settings verified.")
+
+
+if __name__ == "__main__":
+    main()

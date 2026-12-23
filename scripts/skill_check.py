@@ -31,6 +31,11 @@ import tempfile
 import threading
 from pathlib import Path
 
+if __package__:
+    from ._git import git_in
+else:
+    from _git import git_in
+
 PLUGIN = "ai-instruction-system"
 TIME_LIMIT = float(os.environ.get("SKILL_CHECK_TIME_LIMIT", 60))  # seconds to wait for one program
 GITHUB = "https://github.com/kylecoogan/ai-instruction-system"
@@ -49,26 +54,23 @@ class CannotCheck(Exception):
 
 def github_skills():
     """GitHub main's commit and its skills, as {name: {file: bytes}}, without touching any checkout."""
-    env = {k: v for k, v in os.environ.items() if k not in ("GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE")}
-    # Never stop to ask for a password: the library is public.
-    env |= {"GIT_TERMINAL_PROMPT": "0", "GCM_INTERACTIVE": "never", "GIT_ASKPASS": "", "SSH_ASKPASS": ""}
 
     def git(*args, **options):
-        done = subprocess.run(["git", "-C", folder, *args], capture_output=True, env=env, timeout=60, **options)
-        if done.returncode:
-            raise CannotCheck("could not read GitHub main: " + done.stderr.decode(errors="replace").strip()[:300])
-        return done.stdout
+        return git_in(folder, *args, sign_in=False, **options)  # The library is public.
 
     with tempfile.TemporaryDirectory() as folder:
         try:
             git("init", "--quiet", "--bare")
-            git("fetch", "--quiet", "--depth=1", "--no-tags", GITHUB, "refs/heads/main")
+            git("fetch", "--quiet", "--depth=1", "--no-tags", GITHUB, "refs/heads/main", remote=True)
             commit = git("rev-parse", "FETCH_HEAD").decode().strip()
             blobs = []
             for entry in filter(None, git("ls-tree", "-rz", commit, "--", "skills").split(b"\0")):
                 meta, path = entry.split(b"\t", 1)
                 blobs.append((path.decode(), meta.split()[2]))
-            batch = git("cat-file", "--batch", input=b"\n".join(blob for _, blob in blobs) + b"\n")
+            batch = git("cat-file", "--batch", data=b"\n".join(blob for _, blob in blobs) + b"\n")
+        except subprocess.CalledProcessError as error:
+            raise CannotCheck("could not read GitHub main: "
+                              + error.stderr.decode(errors="replace").strip()[:300]) from error
         except (OSError, subprocess.TimeoutExpired) as error:
             raise CannotCheck(f"could not read GitHub main: {error}") from error
     skills, at = {}, 0

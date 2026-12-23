@@ -9,6 +9,8 @@ import time
 import unittest
 from pathlib import Path
 
+from evals import throwaway_git
+
 SCRIPT = Path(__file__).resolve().parents[1] / "scripts/skill_check.py"
 GITHUB = "https://github.com/kylecoogan/ai-instruction-system"
 PLUGIN = "ai-instruction-system"
@@ -68,11 +70,12 @@ class SkillCheck(unittest.TestCase):
         self.library, self.bin, self.work = (self.root / n for n in ("library", "bin", "work folder"))
         for folder in (self.library, self.bin, self.work, self.root / "home"):
             folder.mkdir()
-        self.env = {"PATH": f"{self.bin}{os.pathsep}{os.defpath}", "HOME": str(self.root / "home"),
-                    "CALLS": str(self.root / "calls"), "GIT_CONFIG_NOSYSTEM": "1"}
-        (self.root / "home/.gitconfig").write_text(
-            f'[url "{self.library.as_uri()}"]\n insteadOf = {GITHUB}\n'
-            "[user]\n name = Fixture\n email = fixture@localhost\n")
+        # These settings send the checker's fetch from GitHub to the local repository.
+        settings = self.root / "home/.gitconfig"
+        settings.write_text(f'[url "{self.library.as_uri()}"]\n insteadOf = {GITHUB}\n')
+        self.env = throwaway_git.environment(
+            {"PATH": f"{self.bin}{os.pathsep}{os.defpath}", "HOME": str(self.root / "home"),
+             "CALLS": str(self.root / "calls")}, GIT_CONFIG_GLOBAL=str(settings))
         self.git("init", "-q", "-b", "main")
         self.git("commit", "-q", "--allow-empty", "-m", "start")
         self.skills = {"grilling": {"SKILL.md": GRILLING, "references/methods.md": "Methods.\n"},
@@ -81,7 +84,7 @@ class SkillCheck(unittest.TestCase):
         self.git("checkout", "-q", "-b", "other-branch", "HEAD~1")
 
     def git(self, *args):
-        subprocess.run(["git", *args], cwd=self.library, env=self.env, check=True, capture_output=True)
+        throwaway_git.git(self.library, *args, env=self.env)
 
     def write(self, folder, skills):
         for name, files in skills.items():
@@ -127,7 +130,7 @@ class SkillCheck(unittest.TestCase):
         return copy
 
     def run_check(self, *args, **env):
-        done = subprocess.run([sys.executable, str(SCRIPT), *args], cwd=self.work, env=self.env | env,
+        done = subprocess.run([sys.executable, "-B", str(SCRIPT), *args], cwd=self.work, env=self.env | env,
                               capture_output=True, timeout=60)
         return done.returncode, done.stdout.decode() + done.stderr.decode()
 
@@ -387,13 +390,26 @@ class SkillCheck(unittest.TestCase):
         seen = self.root / "git-env"
         (self.bin / "git").write_text(f'#!/bin/sh\nenv > "{seen}"\nexec {real} "$@"\n')
         (self.bin / "git").chmod(0o755)
-        code, out = self.run_check("grilling", GIT_DIR=str(self.library / ".git"), GIT_ASKPASS="ask", SSH_ASKPASS="ask",
+        other = self.root / "other"
+        throwaway_git.git(self.root, "init", "-q", other)
+        code, out = self.run_check("grilling", GIT_DIR=str(other / ".git"), GIT_COMMON_DIR=str(other / ".git"),
+                                   GIT_OBJECT_DIRECTORY=str(other / ".git/objects"), GIT_ASKPASS="ask", SSH_ASKPASS="ask",
                                    GIT_TERMINAL_PROMPT="1")
         self.assertEqual(code, 0, out)
         lines = seen.read_text().splitlines()
         for line in ("GIT_TERMINAL_PROMPT=0", "GCM_INTERACTIVE=never", "GIT_ASKPASS=", "SSH_ASKPASS="):
             self.assertIn(line, lines)
-        self.assertFalse([line for line in lines if line.startswith("GIT_DIR=")])
+        self.assertFalse([line for line in lines if line.startswith(("GIT_DIR=", "GIT_COMMON_DIR=", "GIT_OBJECT_DIRECTORY="))])
+        self.assertFalse((other / ".git/FETCH_HEAD").exists())
+
+    def test_git_settings_passed_in_variables_reach_the_fetch(self):
+        self.claude(self.installed())
+        settings = {"GIT_CONFIG_GLOBAL": os.devnull, "GIT_CONFIG_COUNT": "1", "GIT_CONFIG_VALUE_0": GITHUB,
+                    "GIT_CONFIG_KEY_0": f"url.{self.library.as_uri()}.insteadOf"}
+        code, out = self.run_check("grilling", **settings)
+        self.assertEqual(code, 0, out)
+        code, out = self.run_check("grilling", **settings | {"GIT_CONFIG_COUNT": "0"})
+        self.assertIn("could not read GitHub main: fatal: transport 'https' not allowed", out)
 
     # ---- what to do next
 

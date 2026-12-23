@@ -1,19 +1,14 @@
 import io
 import os
 import shutil
-import subprocess
 import tempfile
 from contextlib import redirect_stdout
 import unittest
 from unittest import mock
 from pathlib import Path
 
+from evals.throwaway_git import git
 from scripts.sync_profiles import BEGIN, END, MARKETPLACE, main
-
-
-def git(cwd, *args):
-    subprocess.run(["git", "-c", "user.name=Fixture", "-c", "user.email=fixture@localhost", "-c", "init.defaultBranch=main",
-                    *args], cwd=cwd, check=True, capture_output=True)
 
 
 class ProfileSync(unittest.TestCase):
@@ -24,7 +19,7 @@ class ProfileSync(unittest.TestCase):
         self.addCleanup(temp.cleanup)
         root = Path(temp.name)
         self.origin, self.author, self.clone = root / "origin.git", root / "author", root / "clone"
-        git(root, "init", "--bare", "-q", str(self.origin))
+        git(root, "init", "--bare", "-q", "-b", "main", str(self.origin))
         git(root, "clone", "-q", str(self.origin), str(self.author))
         self.publish("Rule A\n")
         git(root, "clone", "-q", str(self.origin), str(self.clone))
@@ -60,6 +55,33 @@ class ProfileSync(unittest.TestCase):
             self.assertNotIn("Rule A", text)
         self.assertTrue(self.files()[1].endswith("My own Codex rule.\r\n"))
         self.assertEqual(self.sync("check"), 0)
+
+    def test_another_repository_in_gits_variables_is_not_used_or_changed(self):
+        other = self.clone.with_name("other")
+        git(other.parent, "clone", "-q", str(self.origin), str(other))
+        self.publish("Rule B\n")
+        with mock.patch.dict(os.environ, GIT_DIR=str(other / ".git"), GIT_INDEX_FILE=str(other / ".git/index")):
+            self.assertEqual(self.sync("update"), 0)
+        self.assertIn("Rule B", self.files()[0])
+        self.assertNotEqual(git(other, "rev-parse", "origin/main"), git(self.clone, "rev-parse", "origin/main"))
+        self.assertFalse((other / ".git/FETCH_HEAD").exists())
+
+    def test_git_settings_passed_in_variables_reach_the_fetch(self):
+        git(self.clone, "remote", "set-url", "origin", "https://github.invalid/library")
+        settings = {"GIT_CONFIG_COUNT": "1", "GIT_CONFIG_KEY_0": f"url.{self.origin.as_uri()}.insteadOf",
+                    "GIT_CONFIG_VALUE_0": "https://github.invalid/library", "GIT_ALLOW_PROTOCOL": "file"}
+        with mock.patch.dict(os.environ, settings):
+            self.assertEqual(self.sync("update"), 0)
+            self.assertIn("Rule A", self.files()[0])
+            os.environ["GIT_CONFIG_COUNT"] = "0"
+            self.assertEqual(self.sync("update"), 2)
+
+    def test_a_partial_clone_can_still_get_the_prompt(self):
+        git(self.origin, "config", "uploadpack.allowFilter", "true")
+        shutil.rmtree(self.clone, onerror=lambda remove, path, _: (os.chmod(path, 0o700), remove(path)))
+        git(self.origin.parent, "clone", "-q", "--no-checkout", "--filter=blob:none", self.origin.as_uri(), str(self.clone))
+        self.assertEqual(self.sync("update"), 0)
+        self.assertIn("Rule A", self.files()[0])
 
     def test_a_stale_profile_is_reported_and_a_repeat_update_changes_nothing(self):
         self.sync("update")
@@ -165,9 +187,11 @@ class CodexPluginRefresh(ProfileSync):
         self.calls = self.claude.parent / "codex-calls.txt"
         self.exit = self.claude.parent / "codex-exit.txt"
         self.exit.write_text("0")
+        self.seen = self.claude.parent / "codex-env.txt"
         if os.name == "nt":
             self.stub = bin_dir / "codex.cmd"
             self.stub.write_text('@echo off\n'
+                                 f'set > "{self.seen}"\n'
                                  f'>>"{self.calls}" echo %CODEX_HOME% %*\n'
                                  f'set /p result=<"{self.exit}"\n'
                                  'if "%result%"=="0" exit /b 0\n'
@@ -175,7 +199,7 @@ class CodexPluginRefresh(ProfileSync):
                                  'exit /b 1\n')
         else:
             self.stub = bin_dir / "codex"
-            self.stub.write_text(f'#!/bin/sh\necho "$CODEX_HOME $*" >> "{self.calls}"\n'
+            self.stub.write_text(f'#!/bin/sh\nenv > "{self.seen}"\necho "$CODEX_HOME $*" >> "{self.calls}"\n'
                                  f'[ "$(cat "{self.exit}")" = 0 ] || {{ echo "fatal: could not read Username" >&2; exit 1; }}\n')
             self.stub.chmod(0o755)
         old = os.environ["PATH"]
@@ -198,6 +222,18 @@ class CodexPluginRefresh(ProfileSync):
         self.assertEqual(code, 0)
         self.assertIn(f"plugin {MARKETPLACE}: refreshed", out)
         self.assertEqual(self.calls.read_text().split(), [str(self.codex), "plugin", "marketplace", "upgrade", MARKETPLACE])
+
+    def test_the_refresh_gets_git_settings_but_no_repository(self):
+        self.install_plugin()
+        other = str(self.author / ".git")
+        cleared = {"GIT_DIR": other, "GIT_WORK_TREE": other, "GIT_INDEX_FILE": other, "GIT_COMMON_DIR": other,
+                   "GIT_OBJECT_DIRECTORY": other, "GIT_PREFIX": "sub/", "GIT_CONFIG": other}
+        with mock.patch.dict(os.environ, cleared | {"GIT_CONFIG_COUNT": "0", "GIT_SSL_NO_VERIFY": "0"}):
+            self.assertEqual(self.update()[0], 0)
+        seen = dict(line.partition("=")[::2] for line in self.seen.read_text().splitlines())
+        self.assertEqual(cleared.keys() & seen.keys(), set())
+        self.assertEqual({"GIT_CONFIG_COUNT", "GIT_SSL_NO_VERIFY"} - seen.keys(), set())
+        self.assertEqual((seen["GIT_TERMINAL_PROMPT"], seen["GCM_INTERACTIVE"]), ("0", "never"))
 
     def test_no_install_means_no_codex_call(self):
         code, out = self.update()

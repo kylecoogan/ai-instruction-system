@@ -1,12 +1,12 @@
 import copy
 import hashlib
 import json
-import subprocess
 import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
 
+from evals import throwaway_git
 from scripts.source_reviews import validate_source_reviews
 from scripts.validate import ROOT, validate
 
@@ -62,11 +62,7 @@ class SourceReviewTests(unittest.TestCase):
 
     def test_preserve_prior_rows_and_append_new_decisions(self):
         def git(*args):
-            return subprocess.check_output(
-                ["git", "-C", str(self.root), "-c", "user.name=Fixture",
-                 "-c", "user.email=fixture@example.invalid", *args],
-                stderr=subprocess.PIPE, text=True,
-            ).strip()
+            return throwaway_git.git(self.root, *args)
 
         git("init", "--quiet")
         git("add", "--", "accepted.md")
@@ -114,6 +110,46 @@ class SourceReviewTests(unittest.TestCase):
         self.first["decision"] = "accept"
         self.first["items"][0]["destination"] = "../outside.md"
         self.assertIn("missing or unsafe destination", self.check(self.first))
+
+    def test_each_planted_fault_in_a_review_is_named(self):
+        item = self.first["items"][0]
+        for message, fault in (
+            ("source-a-first: expected a nonempty list of reviewed items", {"items": []}),
+            ("source-a-first: each reviewed item needs a source path", {"items": [{"use": "exclude", "reason": "Unused."}]}),
+            ("source-a-first: duplicate source item findings", {"items": [item, item]}),
+            ("source-a-first: findings needs an exclusion reason", {"items": [{"path": "findings", "use": "exclude"}]}),
+            ("source-a-first: findings needs a canonical destination", {"items": [{"path": "findings", "use": "reference"}]}),
+            ("expected a review with a lowercase hyphenated ID", {"id": "Source A"}),
+            ("source-a-first needs source", {"source": " "}),
+            ("source-a-first needs license", {"license": ""}),
+            ("source-a-first needs reason", {"reason": None}),
+            ("source-a-first needs evidence", {"evidence": ""}),
+            ("source-a-first has an invalid retrieval date", {"revision": "v1", "retrieved_on": "yesterday"}),
+            ("source-a-first has an invalid review decision", {"decision": "maybe", "items": [
+                {"path": "findings", "use": "exclude", "reason": "Unused."}]}),
+            ("source-a-first has a missing or invalid evidence pointer", {"evidence": "missing.md"}),
+        ):
+            with self.subTest(message):
+                errors = self.check(self.first | fault).splitlines()
+                self.assertEqual(len(errors), 1, errors)
+                self.assertIn(f"Invalid source review register: {message}", errors[0])
+
+    def test_register_must_hold_a_reviews_list(self):
+        for document in ([], {"reviews": {}}):
+            with self.subTest(document=document):
+                self.register.write_text(json.dumps(document), encoding="utf-8")
+                self.assertEqual(validate_source_reviews(self.root),
+                                 ["Invalid source review register: expected a reviews list"])
+
+    def test_invalid_register_in_history(self):
+        throwaway_git.git(self.root, "init", "--quiet")
+        self.register.write_text("{}", encoding="utf-8")
+        throwaway_git.git(self.root, "add", "--", "provenance/source-reviews.json")
+        throwaway_git.git(self.root, "commit", "--quiet", "-m", "Damaged register")
+        base = throwaway_git.git(self.root, "rev-parse", "HEAD")
+        self.assertEqual(self.check(self.first), "")
+        self.assertEqual(validate_source_reviews(self.root, base), [
+            f"Cannot read source review history at {base}: invalid review register at {base}"])
 
     def test_invalid_history_and_document(self):
         self.assertIn("duplicate review ID", self.check(self.first, copy.deepcopy(self.first)))

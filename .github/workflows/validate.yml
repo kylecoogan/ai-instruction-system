@@ -30,5 +30,12 @@ jobs:
             # Initial root or an orphan branch has no predecessor in scope.
             python3 scripts/validate.py
           fi
+      - name: Reject syntax errors, undefined names and unused code
+        run: |
+          # Ubuntu's own Python refuses pip installs, so ruff gets a virtual environment. Reading --group needs pip 25.1.
+          python3 -m venv "$RUNNER_TEMP/lint"
+          "$RUNNER_TEMP/lint/bin/python" -m pip install --quiet pip==25.1.1
+          "$RUNNER_TEMP/lint/bin/python" -m pip install --quiet --group dev
+          "$RUNNER_TEMP/lint/bin/python" -m ruff check
       - name: Exercise validator regression tests
         run: python3 -m unittest discover -s tests -v

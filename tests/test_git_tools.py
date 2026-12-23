@@ -3,13 +3,16 @@
 import hashlib
 import os
 from pathlib import Path
+import shlex
 import subprocess
 import sys
 import tempfile
 import unittest
 
+from evals import throwaway_git
 
-SCRIPTS = Path(__file__).resolve().parents[1] / "scripts"
+ROOT = Path(__file__).resolve().parents[1]
+SCRIPTS = ROOT / "scripts"
 
 
 class GitTools(unittest.TestCase):
@@ -17,10 +20,7 @@ class GitTools(unittest.TestCase):
         directory = tempfile.TemporaryDirectory()
         self.addCleanup(directory.cleanup)
         self.root = Path(directory.name)
-        self.env = {k: v for k, v in os.environ.items() if not k.upper().startswith("GIT_")}
-        self.env.update(GIT_CONFIG_NOSYSTEM="1", GIT_CONFIG_GLOBAL=os.devnull,
-                        GIT_ALLOW_PROTOCOL="file", GIT_AUTHOR_NAME="Test", GIT_COMMITTER_NAME="Test",
-                        GIT_AUTHOR_EMAIL="test@example.invalid", GIT_COMMITTER_EMAIL="test@example.invalid")
+        self.env = throwaway_git.environment()
         self.repo = self.root / "worker a"
         self.git("init", "-q", "-b", "main", str(self.repo), cwd=self.root)
         (self.repo / "file").write_bytes(b"start\n")
@@ -29,8 +29,7 @@ class GitTools(unittest.TestCase):
         self.base = self.git("rev-parse", "HEAD")
 
     def git(self, *args, cwd=None):
-        return subprocess.check_output(["git", *args], cwd=cwd or self.repo, env=self.env,
-                                       stderr=subprocess.PIPE, text=True).strip()
+        return throwaway_git.git(cwd or self.repo, *args, env=self.env)
 
     def cli(self, name, *args, cwd=None, code=0):
         result = subprocess.run([sys.executable, "-B", str(SCRIPTS / name), *args],
@@ -249,6 +248,35 @@ class GitTools(unittest.TestCase):
     def test_ref_requires_python_310_before_accessing_git(self):
         self.publish()
         self.assert_python_required("ref_check.py", 10, "origin", "main", "--expect", "0" * 40)
+
+    def test_both_checks_follow_inherited_variables_to_the_callers_checkout(self):
+        self.publish()
+        other = self.root / "other"
+        self.git("clone", "-q", str(self.remote), str(other))
+        self.git("commit", "--allow-empty", "-qm", "elsewhere", cwd=other)
+        head = self.git("rev-parse", "HEAD", cwd=other)
+        self.env["GIT_DIR"] = str(other / ".git")
+        self.assertIn(f"head={head}", self.cli("ref_check.py", "origin", "main", "--base"))
+        self.assertIn(f"head={head}", self.cli("review_scope.py", "--base", "HEAD"))
+
+    def test_checks_in_a_commit_hook_read_the_index_being_committed(self):
+        self.publish()
+        # git commit <file> commits from a temporary index, which lacks this other staged file.
+        (self.repo / "added").write_bytes(b"new\n")
+        self.git("add", "added")
+        (self.repo / "file").write_bytes(b"edited\n")
+        log, hook = self.root / "hook.log", self.repo / ".git/hooks/pre-commit"
+        hook.parent.mkdir(exist_ok=True)
+        python = shlex.join([Path(sys.executable).as_posix(), "-B"])
+        scope, ref = (shlex.quote((SCRIPTS / name).as_posix()) for name in ("review_scope.py", "ref_check.py"))
+        hook.write_text(f'#!/bin/sh\nexec > {shlex.quote(log.as_posix())} 2>&1\necho "index=$GIT_INDEX_FILE"\n'
+                        f'{python} {scope} --base HEAD\n{python} {ref} origin main --base\n', newline="\n")
+        hook.chmod(0o755)
+        self.git("commit", "-qm", "one file", "file")
+        output = log.read_text()
+        self.assertRegex(output, r"index=.*next-index")
+        self.assertIn("tracked=1 new=1", output)
+        self.assertIn("behind=0 ahead=0", output)
 
     def test_expect_labels_the_callers_local_edits(self):
         self.publish()
@@ -482,13 +510,13 @@ class GitTools(unittest.TestCase):
 
     def test_commit_during_the_check_never_yields_a_scope(self):
         # Run one Git command right after the script first reads HEAD.
-        race = ("import runpy, subprocess, sys; sys.path.insert(0, sys.argv[1]); import _git_read; "
-                "read, steps = _git_read.commit, [c.split('|') for c in sys.argv[2].split(';')]\n"
+        race = ("import runpy, sys; sys.path[:0] = sys.argv[1].split('|'); import _git, throwaway_git; "
+                "read, steps = _git.commit, [c.split('|') for c in sys.argv[2].split(';')]\n"
                 "def commit(ref):\n"
                 "    result = read(ref)\n"
-                "    while ref == 'HEAD' and steps: subprocess.run(['git', *steps.pop(0)], check=True)\n"
+                "    while ref == 'HEAD' and steps: throwaway_git.git('.', *steps.pop(0))\n"
                 "    return result\n"
-                "_git_read.commit = commit; sys.argv = sys.argv[3:]; "
+                "_git.commit = commit; sys.argv = sys.argv[3:]; "
                 "runpy.run_path(sys.argv[0], run_name='__main__')")
         for steps, reason in (("commit|--allow-empty|-qm|empty", "HEAD moved"),
                               ("add|added;commit|-qm|add", "missing HEAD blob"),
@@ -497,7 +525,7 @@ class GitTools(unittest.TestCase):
                 if "added" in steps:
                     (self.repo / "added").write_bytes(b"new\n")
                 result = subprocess.run(
-                    [sys.executable, "-B", "-c", race, str(SCRIPTS), steps,
+                    [sys.executable, "-B", "-c", race, f"{SCRIPTS}|{ROOT / 'evals'}", steps,
                      str(SCRIPTS / "review_scope.py"), "--base", self.base],
                     cwd=self.repo, env=self.env, capture_output=True, text=True)
                 self.assertEqual(result.returncode, 2, result.stdout + result.stderr)
