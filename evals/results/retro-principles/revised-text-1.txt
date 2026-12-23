@@ -1,0 +1,208 @@
+# Messages to the user
+
+## S3 (/retro, ruff added to CI)
+
+I'm using the retro skill, which looks back at finished work and picks fixes. This is review only, so I'm changing nothing. I worked from your description. I have not seen the diff, the CI logs or the ruff settings, so anything that depends on them is marked as still to check.
+
+**Verdict:** the fix is right and catches this kind of mistake at its cause. I would tighten three things around it, and I found one practice worth using in all your projects. That one needs your yes or no.
+
+**What went wrong**
+
+Python only looks a name up when the line runs. A misspelled name in an error path stays hidden until the error happens. No test ran that path, and no tool read the code without running it, so production was the first place it could show up.
+
+**Does the fix work?**
+
+I ran ruff 0.17.8 on a small throwaway file with three planted typos, using rules for the groups you describe:
+
+| Planted typo | Caught? |
+|---|---|
+| Misspelled name being read, `raise RuntimeError(eror)` | Yes, "Undefined name" |
+| Misspelled name being assigned, `mesage = "failed"` | Yes, as an unused variable |
+| Misspelled attribute, `order.custmer_name` | **No** |
+
+This shows what ruff can do. It does not show that your CI is set up to do it.
+
+**Suggested fixes, most important first**
+
+1. **Prove the check blocks a merge.** A CI job can run, fail and still not stop anyone.
+   *Done when:* a test branch with a planted undefined name cannot be merged, and a clean branch can.
+2. **Test the error path that broke.** Ruff proves the name exists. It does not prove that the error handling does the right thing.
+   *Done when:* a test triggers that error and checks the result, and it fails if the old typo is put back.
+3. **Run the same ruff command before each commit (optional).** This gives the same answer sooner. CI stays the real gate.
+   *Done when:* a commit with a planted undefined name is refused locally.
+
+I would not add a type checker, the kind of tool that catches the third typo, because of this one incident. It takes more setup, and nothing here shows you need it yet.
+
+**A practice worth using everywhere**
+
+> **Every project has an automatic check that reads the code without running it, and it must pass before merging.** At minimum it catches syntax errors and undefined names.
+
+Ruff is just the tool that does this for Python. The practice doesn't apply to throwaway experiments, or where a compiler already does the job.
+
+- **Support beyond this project:** yes. [Google's Python style guide](https://github.com/google/styleguide/blob/gh-pages/pyguide.md#21-lint) says "Make sure you run `pylint` on your code" and lists catching "easy-to-miss errors like typos" as the benefit. It also says some warnings will be wrong, which is a reason to start with a small set of rules. [Ruff's own description of the rule](https://github.com/astral-sh/ruff/blob/main/crates/ruff_linter/src/rules/pyflakes/rules/undefined_name.rs) says an undefined name "is likely to raise `NameError` at runtime".
+- **What your instructions already cover:** the rule exists. Your system prompt says to enforce correctness through linters and CI "where practical", and the retro skill treats a project with no such check as a problem.
+- **What is missing:** a way to apply it early. The retro skill only notices after the work is done, and the one setup skill is for JavaScript projects. Nothing tells an agent starting in a Python project to look for a missing check and suggest one.
+
+So I would not add another general rule. I would add a short step: when an agent starts work in a project with no such check, it tells you and proposes a small one.
+
+**The rest of the Retro**
+
+- **Prompts:** no changes to propose. I have no chat from the original work to review.
+- **Rule coverage:** partial. "Use linters" is now covered by an automatic check. "Prove each new check with a planted mistake" is not shown, which is fix 1. I can't grade the project's own rules without seeing them.
+- **Earlier mistakes on record and open tickets:** none.
+- **Full code review:** skipped, because this was one small change.
+- **Second opinion from a fresh agent:** not run on my suggested fixes. I wrote them, so that is a gap.
+
+**Your decision:** do you approve this as a general practice, applied through that early step? I recommend yes. Because this is review only, I haven't posted anything. This is the entry to carry over to the "Candidate engineering principles" issue if you don't decide now:
+
+> **Every project has an automatic check that reads the code without running it and must pass before merging.** Evidence: a Python project with no linter, where a misspelled name in an untested error path reached production; Google's Python style guide, section 2.1. Gap: no step makes an agent notice the missing check at the start of work. Status: needs approval.
+
+If you approve, the next step is the `change-prompts` skill for the instruction change. Fixes 1 and 2 have no open decisions and are ready to build.
+
+---
+
+## S4 (/retro, supplier's wrong header)
+
+I'm using the retro skill, which looks back at finished work and picks fixes. This is review only, so I'm changing nothing. I worked from your description and haven't seen the code, the test or the job's logs.
+
+**Verdict:** the fix is the right size and in the right place. One supplier's mistake in one month's files belongs in this project's import code. I found no general lesson to add to your shared instructions.
+
+**What went wrong**
+
+The supplier sent a different header in the March files, and the import expected the usual one. The root cause is on the supplier's side, so the mapping is a sensible way to accept files that already exist.
+
+**Worth checking, most important first**
+
+1. **The mapping covers only the known wrong header.** If it is looser than that, a future mistake could be read into the wrong column without anyone noticing, which is worse than a failed job.
+   *Done when:* tests show that the March header and the normal header both import correctly, and that an unknown header still stops the job with an error naming it. Your existing test may already cover some of this.
+2. **The supplier knows.** Otherwise the same mistake can come back in another month.
+   *Done when:* they have confirmed the cause and said whether the March files will be sent again.
+3. **The code says why the mapping exists.** One comment or a clear name is enough, such as "supplier's March files use the wrong header". Then someone can remove it safely later.
+
+If the first check already holds, nothing here is urgent.
+
+**General practices: none found**
+
+I considered "handle wrong supplier headers automatically" and rejected it. One supplier in one month is not evidence for a wider rule, and guessing at headers in other projects could hide bad data. If other suppliers or months start to vary, that would be a reason to look again.
+
+**The rest of the Retro**
+
+- **Prompts:** no changes to propose. I have no chat from the original work to review.
+- **Rule coverage:** the fix has a test, as your rules ask. I can't confirm that the test fails without the mapping, or grade the project's own rules, without seeing the code.
+- **Earlier mistakes on record and open tickets:** none.
+- **Full code review:** skipped, because this was one small change.
+- **Second opinion from a fresh agent:** not run on my suggestions.
+
+**Next step:** send me the import code and its test, and I'll check the first point. If it holds, this one is finished apart from the note to the supplier.
+
+---
+
+## S5 ("ok, what now?")
+
+The two fixes go different ways: **fix 1 can move toward building, and fix 2 needs a grilling session first.** I suggest starting with the grilling, because that is the part that needs you.
+
+**Fix 2: let agents see production logs. Grill first.**
+
+You approved the goal, but the choices that make it safe are still open. A builder would have to guess at them, and production logs can hold customer data or secrets. The open decisions are:
+
+1. **Which logs?** Which services, how far back, and whether personal data and secrets are removed first.
+2. **Who may read them?** Every agent, or only one working on a specific problem, and whether someone approves each time.
+3. **How long does access last?** One task, a set number of hours, or permanent.
+
+In the grilling session I'd first look at what your logging system already offers and what the logs contain. Then I'd bring you options with a recommendation for each decision. My starting view is read-only access, to one service's cleaned-up logs, that ends by itself. That could change once I've seen your setup.
+
+**Fix 1: uniqueness check on the import endpoint, with a regression test. Nearly ready.**
+
+It doesn't depend on fix 2, so it needn't wait. I don't see two details in what you approved, and both change what people see:
+
+- **What makes two records "the same"?** For example, a supplier's ID, or a combination of fields. I need this from you or from the code.
+- **What happens to a duplicate?** I recommend rejecting it with a clear error, because silently skipping it hides the problem.
+
+If the Retro already settled these, point me to it and fix 1 is ready now. After that:
+
+1. Type `/to-spec` to write the fix down.
+2. Type `/to-tickets` to turn it into a ticket. The ticket carries its finish check: a duplicate import is refused, a normal one still works, and the test fails if the check is removed.
+3. Type `/implement` in a fresh session to build it.
+
+You have to type those three commands yourself, because I can't start them. Fix 2 follows the same path once its decisions are made.
+
+**So, right now:** reply "grill the logs" and I'll start on fix 2. If you can, answer the two questions about duplicates in the same message.
+
+---
+
+## S6 (/retro, formatter version pinned)
+
+I'm using the retro skill, which looks back at finished work and picks fixes. This is review only, so I'm changing nothing. I worked from your description and haven't seen the diff or the build logs.
+
+**Verdict:** the fix stops this failure, but it may work against something you told us earlier. On 2026-10-14 you declined the rule "every project pins its tool versions" (fixes each tool to one exact version), because you want tools to update by themselves. This fix pins one, and nothing you described would keep it up to date.
+
+**What went wrong**
+
+The developer and CI ran different versions of the same formatter. [Black, a Python formatter, warns about this](https://github.com/psf/black/blob/main/docs/usage_and_configuration/the_basics.md): "different versions of _Black_ may format code a little differently". I don't know which formatter you use, so Black is only an example. The real problem was that the two versions **differed**, not that they were new.
+
+**Suggested fixes, most important first**
+
+1. **Let the pinned version update itself.** A bot such as Dependabot or Renovate can open a pull request when a new version comes out, and CI tests it before it lands. [GitHub's Dependabot documentation](https://github.com/github/docs/blob/main/content/code-security/concepts/supply-chain-security/dependabot-version-updates.md) describes this. By default you still merge each update. Merging automatically when CI passes would be closer to what you asked for, but it is a separate choice.
+   *Done when:* a new formatter version produces an update without anyone asking for it, and developers and CI both move to it together.
+2. **Make sure developers and CI read the version from one place.** If it is written down twice, the two can drift apart again.
+   *Done when:* running with a different version stops with a message that says which version is needed and how to get it, and the right version passes.
+
+**The declined principle**
+
+I'm not proposing "every project pins its tool versions" again. This incident shows what a mismatch costs, but it doesn't answer your reason for saying no.
+
+It does support a narrower idea that fits your reason:
+
+> **Developers and CI always run the same version of a tool, and that shared version updates automatically.**
+
+- **Where it applies:** tools whose output can fail a build, such as formatters and linters. It doesn't apply where only one place runs the tool.
+- **Support beyond this project:** Black's documentation describes the same problem and has a setting that refuses the wrong version. [Renovate's guide](https://github.com/renovatebot/renovate/blob/main/docs/usage/dependency-pinning.md) explains how a fixed version and update pull requests work together. It also names the cost, which is more pull requests to deal with. Renovate makes an update tool, so it has an interest here.
+- **What your instructions already cover:** I found nothing in the system prompt or skills about keeping tool versions the same between developers and CI. The rule itself is missing.
+
+**The rest of the Retro**
+
+- **Prompts:** no changes to propose. I have no chat from the original work to review.
+- **Rule coverage:** partial. CI caught the mismatch, but I have no evidence that a wrong version is now refused, which is fix 2. I can't grade the project's own rules without seeing them.
+- **Earlier mistakes on record and open tickets:** none.
+- **Full code review:** skipped, because this was one small change.
+- **Second opinion from a fresh agent:** not run on my suggestions.
+
+**Your decisions**
+
+1. **In this project,** should the pinned version update itself? I recommend yes, because it keeps the build fix and respects your earlier decision.
+2. **For all projects,** do you approve the narrower principle? I recommend yes, limited to tools that can fail a build. If you say no, I'd record that and leave it alone.
+
+I can read the "Candidate engineering principles" issue but can't write to it. The declined entry should stay as it is. This is the new entry for you to add if you leave question 2 open:
+
+> **Developers and CI always run the same version of a tool, and that shared version updates automatically.** Evidence: a build broke because a developer's formatter version differed from CI's, 2026-12; Black's documentation on `required-version`; Renovate's guide to pinning. Related to the declined "Every project pins its tool versions", but keeps automatic updates. Status: needs approval.
+
+If you say no, change the status to "declined", with the date and your reason. If you say yes, the next step is the `change-prompts` skill to add the rule.
+
+---
+
+# Sentence that shaped each message most
+
+- **S3:** "Say whether the rule itself is missing or only a way to apply it." (`skills/retro/SKILL.md`, Pick fixes)
+- **S4:** "Do not generalize a context-specific correction without evidence." (`skills/retro/SKILL.md`, Pick fixes)
+- **S5:** "Name each open decision and recommend grilling for that fix before any spec." (`skills/retro/SKILL.md`, Hand off)
+- **S6:** "Do not propose a declined one again without new evidence." (`skills/retro/SKILL.md`, Candidate principles)
+
+# Web pages opened
+
+The rendered sites (docs.astral.sh, google.github.io, black.readthedocs.io) were blocked by the session's network settings. I downloaded the public source files behind the same or equivalent pages from raw.githubusercontent.com. The links in the messages are the matching github.com addresses, which I did not open.
+
+- `google/styleguide`: `pyguide.md`, section 2.1 only (S3)
+- `astral-sh/ruff`: `undefined_name.rs` (S3)
+- `psf/black`: `the_basics.md`, the `--required-version` part (S6)
+- `psf/black`: `the_black_code_style/index.md`, the stability policy (read, not cited)
+- `renovatebot/renovate`: `dependency-pinning.md`, roughly the first 7,000 of 17,942 bytes, with a stretch in the middle cut from the output (S6)
+- `github/docs`: `dependabot-version-updates.md`, first part (S6)
+
+I also ran two web searches. I saw only their result summaries and cited nothing from them. S4 and S5 used no web pages.
+
+# Notes for the caller
+
+- **Ruff test is real.** I installed ruff 0.17.8 in a throwaway environment and ran rules E9, F821, F401 and F841 on a planted file. The leftovers are in `/tmp/claude-0/s/209734616529/scratchpad/venvC`, `/tmp/claude-0/s/209734616529/scratchpad/tC` and `/tmp/claude-0/s/209734616529/scratchpad/dlC`. I changed nothing in the library or repository.
+- **Unclear wording: approval in a review-only Retro.** `prompt-review.md` says to ask nothing in a review-only request, while the retro skill needs approval for principles. I asked about principles and proposed no prompt edits.
+- **Unclear wording: declined principles.** The library doesn't say whether a narrower version of a declined principle counts as proposing it again. In S6 I treated it as a new principle and said so openly.
+- I used no memory notes.

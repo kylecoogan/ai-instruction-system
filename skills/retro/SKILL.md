@@ -52,11 +52,11 @@ For each problem, find the root condition: architecture, ambiguous API, copied a
 
 An engineering principle becomes general only when all three hold; name the evidence for each:
 
-1. It has support beyond this project: a second project, or a trusted primary source found with [research](../research/SKILL.md).
+1. It has support beyond this project: a second project or a trusted primary source. Look for it now with [research](../research/SKILL.md).
 2. The standing policy and skills leave a gap. Say whether the rule itself is missing or only a way to apply it. If nothing is missing, name what covers it and stop there.
-3. The user approves it.
+3. The user approves it. Ask after you have looked for support, and show what you found.
 
-Record one that lacks support or approval as a [candidate principle](#candidate-principles). A practice that only fits this project stays there as an ordinary fix.
+After the user has answered, record a principle that still lacks support or approval, or that they declined, as a [candidate principle](#candidate-principles). A practice that only fits this project stays there as an ordinary fix.
 
 Name the owner of each fix. A project-specific cause goes to the target repository. A generalizable missing obligation, skill procedure or reference goes to the instruction repository (see Share). One incident may justify both, or no change; record why.
 
@@ -72,8 +72,8 @@ A Retro hands its fixes off, with two exceptions listed first. Once the user app
 
 - A really small change (one file, obvious, easy to undo) may be made in this session if the user agrees.
 - Prompt edits the user confirmed may be applied in this session, following the [prompt review](references/prompt-review.md#5-apply-what-was-confirmed).
-- Sort the remaining approved fixes first: ready to build, or still holding an open [consequential decision](../../GLOSSARY.md). Name each open decision and recommend [grilling](../grilling/SKILL.md) for those fixes before any spec.
-- Everything else goes to separate implementing agents. Recommend [to-spec](../to-spec/SKILL.md), then [to-tickets](../to-tickets/SKILL.md), then [implement](../implement/SKILL.md) in fresh sessions, and obtain each one's required invocation. Each ticket carries its `Done when:` check.
+- For every other fix, say whether it is ready to build or still holds an open [consequential decision](../../GLOSSARY.md). Name each open decision and recommend [grilling](../grilling/SKILL.md) for that fix before any spec.
+- Fixes that are ready go to separate implementing agents. Recommend [to-spec](../to-spec/SKILL.md), then [to-tickets](../to-tickets/SKILL.md), then [implement](../implement/SKILL.md) in fresh sessions, and obtain each one's required invocation. Each ticket carries its `Done when:` check.
 
 ### 4. Check
 
@@ -89,7 +89,9 @@ When a lesson applies beyond this project, route it to a maintenance agent worki
 
 #### Candidate principles
 
-Candidates live in one open issue in the instruction repository, titled "Candidate engineering principles", so that the next Retro finds them. For each one write the principle, a pointer to its evidence, and what is missing: support or approval. Do not propose one the user declined again without new evidence. Leave private project details out. If you cannot write to that issue, give the user the entry to carry over.
+Candidates live in one open issue in the instruction repository, titled "Candidate engineering principles", so that the next Retro finds them. If none is open, create it. Each entry gives the principle, its evidence and its status: needs support, needs approval, or declined with the date and reason. Do not propose a declined one again without new evidence. A narrower version that answers the user's reason is a new proposal; name the earlier refusal when you make it. Remove an entry once its principle is adopted.
+
+Other people may be able to read that issue. Leave out private details, but describe the evidence well enough to tell two projects apart. Show the user the exact entry and post it only after they agree. In a review-only Retro, or when you cannot reach the issue, say so and give the user the entry to carry over.
 
 ## Where to look
 

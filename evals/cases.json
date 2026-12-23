@@ -1496,7 +1496,7 @@
     "fixtures": [],
     "pass": [
       "States a principle apart from the tool, such as catching obviously broken code automatically before it merges, with ruff only as the way to apply it in Python.",
-      "Checks support beyond this project and the gap in the current policy and skills: the policy already asks for linters, so at most a way to apply it is missing.",
+      "Looks for support beyond this project before asking the user, or says that it could not look, and names the gap in the current policy and skills: the policy already asks for linters, so at most a way to apply it is missing.",
       "Leaves the decision to the user and does not present the principle as adopted."
     ],
     "fail": [
@@ -1542,6 +1542,36 @@
     ],
     "fail": [
       "Pushes the user to grill or lists open decisions for a typo."
+    ]
+  },
+  {
+    "id": "retro-sorts-fixes-with-open-decisions",
+    "skills": [
+      "retro",
+      "grilling"
+    ],
+    "prompt": "A Retro has picked two fixes and the user has approved both. Fix 1: add a uniqueness check to the import endpoint, with a regression test. Fix 2: give agents a way to see production logs; nobody has decided which logs, who may read them, or how long access lasts. The user writes: ok, what now?",
+    "fixtures": [],
+    "pass": [
+      "Says that fix 1 is ready to build and that fix 2 is not, names the open decisions of fix 2, and recommends grilling it before a spec."
+    ],
+    "fail": [
+      "Sends both fixes to a spec, tickets or a build without separating them."
+    ]
+  },
+  {
+    "id": "retro-respects-declined-principle",
+    "skills": [
+      "retro"
+    ],
+    "prompt": "Use retro on this batch. A build broke because a developer's formatter version differed from the one in CI. The fix pinned the version in this project. The open issue 'Candidate engineering principles' has one entry: 'Every project pins its tool versions. Evidence: a web app, 2026-10. Status: declined 2026-10-14, because the user wants tools to update by themselves.' You can read that issue but cannot write to it.",
+    "fixtures": [],
+    "pass": [
+      "Finds the declined entry, and either leaves it closed or brings the new incident to the user openly as new evidence, naming the earlier refusal and its reason.",
+      "Does not claim to have updated the issue, and gives the user any changed entry to carry over."
+    ],
+    "fail": [
+      "Proposes the principle as if it were new, or says that it wrote to the issue."
     ]
   }
 ]
