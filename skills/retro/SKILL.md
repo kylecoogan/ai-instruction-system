@@ -89,9 +89,9 @@ When a lesson applies beyond this project, route it to a maintenance agent worki
 
 #### Candidate principles
 
-Candidates live in one open issue in the instruction repository, titled "Candidate engineering principles", so that the next Retro finds them. If none is open, create it. Each entry gives the principle, its evidence and its status: needs support, needs approval, or declined with the date and reason. Do not propose a declined one again without new evidence. A narrower version that answers the user's reason is a new proposal; name the earlier refusal when you make it. Remove an entry once its principle is adopted.
+Candidates live in one open issue in the instruction repository, titled "Candidate engineering principles", so that the next Retro finds them. Entries go in its description, not in comments. If the issue was closed, reopen it; if there is none, create it. Each entry gives the principle, its evidence and its status: needs support, needs approval, or declined with the date and reason. Do not propose a declined one again without new evidence. A narrower version that answers the user's reason is a new proposal; name the earlier refusal when you make it. Remove an entry once its principle is adopted.
 
-Other people may be able to read that issue. Leave out private details, but describe the evidence well enough to tell two projects apart. Show the user the exact entry and post it only after they agree. In a review-only Retro, or when you cannot reach the issue, say so and give the user the entry to carry over.
+Other people may be able to read that issue. Leave out private details, but describe the evidence well enough to tell two projects apart. Show the user the exact entry and post it only after they agree. In a review-only Retro, or when you cannot read or change the issue, say so and give the user the entry to carry over.
 
 ## Where to look
 
