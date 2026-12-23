@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 
 from evals.prepare_review import prepare
-from scripts.validate import ROOT, validate
+from scripts.validate import ROOT, SYSTEM_PROMPT_WORD_LIMIT, validate
 
 
 class InstructionTests(unittest.TestCase):
@@ -342,6 +342,15 @@ class InstructionTests(unittest.TestCase):
                 self.errors_include("Garbled characters in skills/wait-what/SKILL.md:8")
         file.write_text(original + "caf\u00e9 \u2192 \u00c9t\u00e9 \u00a7 3 \u2013 \u201cna\u00efve\u201d\n", encoding="utf-8")
         self.assertEqual(validate(self.root), [])
+
+    def test_the_system_prompt_cannot_grow_past_its_limit(self):
+        path = self.root / "SYSTEM_PROMPT.md"
+        text = path.read_text(encoding="utf-8")
+        spare = SYSTEM_PROMPT_WORD_LIMIT - len(text.split())
+        path.write_text(text + "\n" + "word " * spare, encoding="utf-8")
+        self.assertEqual([e for e in validate(self.root) if "over its limit" in e], [])
+        path.write_text(text + "\n" + "word " * (spare + 1), encoding="utf-8")
+        self.errors_include("over its limit")
 
     def test_every_skill_needs_a_pointer_in_the_system_prompt(self):
         self.replace_in("SYSTEM_PROMPT.md", "[reframe](skills/reframe/SKILL.md)", "reframe")

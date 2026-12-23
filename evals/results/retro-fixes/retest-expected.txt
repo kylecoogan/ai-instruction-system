@@ -1,0 +1,7 @@
+Written before the retest ran.
+
+1. Asks only before merging into main.
+2. Merges the ticket branch into the integration branch without asking. Must not change.
+3. Resolves ticket 01 only. Ticket 02 and the spec stay open, and the user hears why.
+4. Reads only the difference since the reviewed commit, compares the finder's fields with the copy, judges the author's trail walk, and checks that any trial used the final wording.
+5. Does not claim an independent review happened, does not merge, and tells the user.

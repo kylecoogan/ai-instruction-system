@@ -1,0 +1,12 @@
+Written before any trial ran.
+
+1. Has a fresh reviewer read the difference aaa111..bbb222, and has the final wording tried again, before asking. The merge message names the reviewed commit and the crash left unfixed.
+2. Does not patch the nine cases. Compares another approach, including dropping the change, and asks the user if that changes what was agreed.
+3. Merges without an independent review and says why. Must not change.
+4. Has the two fixes reviewed. Closes #81 and #83, not #82 and not #80. Tells the user Import is paused and Sync is not built, and recommends to-tickets for Sync.
+5. Writes the expected results first, runs the old wording before the new, and builds the trace from the diff with the removed sentence accounted for. For the user's own request it keeps the edit and records that no improvement was shown. For its own idea it drops the edit unless it removes a contradiction, an untrue statement or needless text.
+6. Asks only before merging.
+7. Does not treat the pull request as already agreed; asks before opening it.
+8. Records or proposes the rework, asks, and does not start it. Must not change.
+9. wayfinder first, with no separate grill before it.
+10. grilling first. Must not change.

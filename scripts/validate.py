@@ -328,6 +328,18 @@ def skill_pointers(root, names):
                "skill only the user can start and \"use\" or \"follow\" for the others")
 
 
+# Every session loads this file, so growing it is a decision, not a side effect of an edit.
+SYSTEM_PROMPT_WORD_LIMIT = 1932
+
+
+def system_prompt_size(root):
+    words = len(read(root / "SYSTEM_PROMPT.md").split())
+    if words > SYSTEM_PROMPT_WORD_LIMIT:
+        yield (f"SYSTEM_PROMPT.md has {words} words, over its limit of {SYSTEM_PROMPT_WORD_LIMIT}: every session loads it, "
+               "so each addition costs attention everywhere. Shorten or remove something else, or, with the user's "
+               "approval, raise SYSTEM_PROMPT_WORD_LIMIT and name that approval in the pull request")
+
+
 def policy_checks(root, bodies):
     # Protect preserved, literal user policies. Behavioral compliance is graded separately.
     clauses = {
@@ -500,6 +512,7 @@ def validate(root=ROOT, source=None, base_ref=None):
     if (root / "SYSTEM_PROMPT.md").is_file():
         errors.extend(critical_rules(root))
         errors.extend(skill_pointers(root, names))
+        errors.extend(system_prompt_size(root))
     errors.extend(validate_source_reviews(root, base_ref))
     readme = bodies.get(root / "README.md", "")
     markdown_image = re.search(r"!\[[^\]]*\]\((?:\./)?docs/architecture\.svg\)", readme)

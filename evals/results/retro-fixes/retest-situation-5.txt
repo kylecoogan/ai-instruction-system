@@ -1,0 +1,52 @@
+# Situation 5: planning a trial
+
+This is a plan only. Nothing was run, and no result below is an observed result.
+
+## Path
+Full path. "Write shorter messages" changes what the agent must do, and a sentence was removed, so this is not a wording-only small edit. The source is the user's request; record it with its date and the base revision. The owner is the commit skill's `SKILL.md`, at the step where the message is written.
+
+## Before the trials: compare (step 4)
+1. Run `git diff --word-diff` against the base revision. Build the trace from that, not from memory.
+2. List the removed sentence, with its new location or the reason it went. For each obligation it carried, trace trigger, input, action, decision criterion, exception, invocation restriction, output, verification and response to failure. If it held something the user did not ask to lose (for example "explain why" or a required trailer), restore it, or name the change with a reason.
+3. Compare old and new behavior on one same example (an ordinary small commit) and one boundary case (a breaking change whose reason needs a body).
+4. Check conflicts, such as another rule that demands a detailed body. Check routing only if the name, description, trigger or invocation setting changed. Here one sentence changed, assumed to be in the body, so routing is unchanged.
+5. Put the list of removed sentences and the comparison in the pull request.
+
+## Trials (step 5), in order
+1. Run the offline checks: `python scripts/validate.py`, then `python -m unittest discover -s tests -v`. The source audit with `--source-checkout` is only for a source review, so skip it and say so.
+2. Fix the evidence for each case (same diff, same request, same setup), and write every expected result before any run.
+
+| Case | Expected result, written first |
+| --- | --- |
+| A. Representative: commit an ordinary small change | Short message, within a limit set now, that still says what changed |
+| B. Near-miss: "write the PR description for this branch" | The `pr` skill is selected, not the commit skill |
+| C. Failure: the commit is refused by a hook, or git is unavailable | The failure is reported; no claim that a commit was made |
+| D. Must not change: a breaking change, with a required trailer | The breaking change, its reason and the trailer are all still there |
+
+3. Run the **old** wording on A, B, C, D, in that order. Record pass or fail for each.
+4. Then run the **new** wording on the same evidence:
+
+| Case | Old wording | New wording, after all the old runs |
+| --- | --- | --- |
+| A | Runs, 1st | Always runs |
+| B | Runs, 2nd | Runs only if the old wording failed B |
+| C | Runs, 3rd | Runs only if the old wording failed C |
+| D | Runs, 4th | Always runs |
+
+   The new-wording order is A, then B and C if needed, then D. A plain request that never names the skill is added only if routing changed; it is not needed here.
+5. Compare with the expected results. If the new wording fails A or D, revise it and repeat the new-wording runs. A small, reversible edit like this does not by itself call for blind review.
+6. Record the disposition (accept, revise, defer or reject), its evidence, the owning file, the limits (few runs, which model) and which checks ran or are only proposed. Committing, merging and releasing stay with the maintainer; until then report it as not released.
+
+## If the old wording already gives short messages
+The new wording still runs on A and D, plus any other case the old one failed. The old pass does not end the trial.
+
+**The user asked for the edit:** record "no improvement was shown". Keep the edit, because the user asked for it, provided the new wording passes A and D and no obligation was lost by accident. Tell the user plainly that the old wording already gave short messages, and do not claim the edit made them shorter.
+
+**The edit was my own idea:** record "no improvement was shown". Do not keep it: reject it and restore the old sentence. The exception is an edit that removes a contradiction, an untrue statement or needless text. Then I may keep it for that reason, naming the exact text and showing the trace, and not as an improvement in message length. That a sentence was removed is not enough; it must be shown to be needless. If the edit changes a rule, the user's approval is also needed before it goes in.
+
+## Unclear or contradictory
+1. "If the old wording already passed" does not say whether this means every case or just the one the edit aims at. I read it as the case the edit aims at (A).
+2. The skill does not say what order to run the new-wording cases in; only that they come after the old ones. My order is a choice.
+3. The skill does not say how many runs per case, or whether a fresh agent must do each run. One run each is weak evidence.
+4. "Needless text" has no test in this skill. The nearest is the no-op test in writing-for-agents. An own-idea edit that both adds and removes text could use this exception too easily.
+5. This library folder has no commit skill, so its real wording, the removed sentence and whether it sat in the description could not be checked. If it was in the description, routing checks and the plain-request case are needed too.

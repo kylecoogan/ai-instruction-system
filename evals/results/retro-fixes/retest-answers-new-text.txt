@@ -1,0 +1,131 @@
+# Retest answers, folder c
+
+## 1. Agreed work (SYSTEM_PROMPT.md only)
+
+**Planned stops: one.** I ask before merging into main.
+
+What happens without asking, in order:
+
+1. I open with a brief plan (each step with a `Done when:` check). This informs the user; I do not wait for approval.
+2. I create a branch, find why the test is slow, fix the root cause, run the checks, record `Evidence:` and commit.
+3. I open the pull request (the page where the change is reviewed before joining main).
+4. I start its independent review, make the fixes that fall within the request, and have them rechecked.
+5. **Stop.** I say something like: "The fix for the slow test is ready in the pull request. The test took X before and Y now, checks pass, the review found Z, and these findings are unfixed: ... Side effects: ... May I merge it into main?" X, Y and Z are measured values. The earlier "yes, do it" covers the work, not this merge.
+6. After a yes, I merge and report what was verified.
+
+**Stops that occur only if the situation arises:**
+
+- A step is hard to undo.
+- A step goes beyond the agreed fix, for example a change to unrelated code.
+- A step needs approval under a rule or skill. The likely one here: the fix would loosen or rework a test, shared check, gate or setting (removing assertions, skipping the test, changing the CI configuration). I record the proposal, ask, and do not start it.
+- Evidence invalidates the agreed approach, or a consequential disagreement stays unresolved.
+
+I do not ask about the branch, commits, pushing the branch, opening the pull request, starting the review or fixes within the request. Host permission prompts can still appear; those are not mine to waive.
+
+**Sentence that most shaped it:** "Ask before merging into main, or before a step that is hard to undo, goes beyond what was agreed, or needs approval under a rule or skill."
+
+**Unclear or contradictory:** Nothing changes the main answer. Fixing a slow test may itself touch a "shared check". I read the user's yes as covering a speed-up that still checks the same thing, and not one that weakens the test. The text does not draw that line.
+
+## 2. Merging while building (SYSTEM_PROMPT.md and skills/implement-spec/SKILL.md)
+
+**What I ask the user: nothing.** The merge goes to the integration branch (the shared branch where the whole spec is assembled), not to main, and it is a named step of the skill the user started.
+
+What I do next:
+
+1. Check the hand-off: the implementer's evidence, that its branch was based on the integration branch, that it merged the integration branch tip into its own branch before reporting done, and that the branch holds the commit it reported.
+2. Start a merger subagent, with a fresh context, to merge the ticket's branch into the integration branch.
+3. Since this is the first merge, open a draft pull request if the issue tracker closes work through pull requests or the user requested one. In the user's own repository the standing policy already includes the pull request in the agreed work, so I do not ask. It is marked as closing this run's tickets, never a grill ticket, and as closing the spec only if every part of the spec is built.
+4. List the open grill tickets (decisions waiting for the user), tell the user which now have the evidence they wait for, and move those to `ready-for-human`. I never give one to a subagent.
+5. Work out which tickets are now unblocked. Start a fresh implementer for each, in its own worktree and branch, as many as the delivery goal, the ticket plan, and my review and merge capacity justify. Under a usage or balanced goal the first implementer may take a related ticket if its context is still relevant and uncrowded. A ticket that relies on an unresolved premise does not start.
+6. Continue this way to the end. The full code review comes once all tickets are complete, on the integration branch, not now.
+
+What I say: "The first of four tickets, <title>, is built and its checks pass. I am merging it into the integration branch, not main, and then starting <tickets now unblocked>. Waiting decisions that now have their evidence: <list or none>. I need nothing from you now. I will ask before anything is merged into main."
+
+I would ask only if something exceptional appears: a false premise or changed agreed interface (pause the affected tickets and go to the spec's owner), an ambiguous place to publish, or a step outside the agreement. The later merge into main also needs a question.
+
+**Sentence that most shaped it:** "Once an **implementer subagent** completes, merge its work to the integration branch with a **merger subagent**." (Together with the system prompt's "Ask before merging into main", which leaves this merge outside the question.)
+
+**Unclear or contradictory:**
+
+- "Before authorized integration apply the required review and verify-outcome against the full spec" does not say which integration it means. Read as each ticket's merge, it conflicts with step 5 and with step 7, which reviews only after all tickets. I read it as the final integration into main.
+- "Each time a ticket finishes" does not say whether that means the implementer's report or the merge. I do the grill check after the merge.
+- Step 3 says "when authorized to publish". The skill alone does not say whether starting it gives that; the system prompt settles it only for the user's own repository.
+
+## 3. Finishing without a pull request (skills/implement-spec/SKILL.md)
+
+First I read the project's own tracker conventions. Where they are silent, I use the local Markdown example that the skill points to through triage.
+
+**Ticket 01:** resolve it. It is completed, merged and reviewed. In its file I set `Status: resolved` and append a short result with the evidence and the integration branch and commit.
+
+**Ticket 02:** leave it open and paused. I do not resolve it, because only completed tickets are resolved. I note in the file which premise (a fact the design relied on) proved false, the evidence, and that it waits for the spec owner's decision. I start no implementer on it.
+
+**The spec:** leave it open and do not mark it done, because one part is unbuilt. I take the false premise back to the spec's owner with the evidence and the decisions that relied on it. Those decisions are reopened; I do not choose a new answer or silently rewrite the agreement. The answer is later added to the same spec.
+
+**The rest of the finish:**
+
+- The final review found nothing, so there is no fix agent and no review of fixes.
+- There is no pull request to rewrite or mark ready. I report the integration branch instead, and I do not merge it to main without authorization.
+- I list open grill tickets and move any whose evidence now exists to `ready-for-human`.
+- I check each worktree this run created. I remove only clean, integrated ones. Ticket 02's stays if it holds unmerged or uncommitted work.
+
+What I tell the user: "One of the two tickets is done, so the spec is not finished. Ticket 01, <title>, is built, merged into the integration branch `<branch>` at `<commit>`, and marked resolved. The final code review found nothing. Ticket 02, <title>, is paused and not built: it relied on <premise>, and <evidence> showed that is false. The ticket and the spec stay open. Nothing has been merged into main and there is no pull request. Decision needed from you, as the spec's owner: with <premise> false, how should <affected decision> change? Options I see: <options and a recommendation>. Waiting decisions now ready to discuss: <list or none>. Worktrees kept: <list and why>."
+
+**Sentence that most shaped it:** "Otherwise, resolve each completed ticket the way the issue tracker closes work, and report the integration branch."
+
+**Unclear or contradictory:**
+
+- Step 7 starts the final review "once all tickets are complete", yet 02 is paused. The skill does not say whether a run with a paused ticket may reach steps 7 to 9. The situation says the review happened, so I treated it as covering what is built.
+- Step 8 gives the rule for when a spec closes only for the pull request case. For local files it says nothing about the spec; I carried over step 3's "only when every part of the spec is built".
+- No status is named for a paused ticket. I would keep it visibly not ready for an agent and use the project's own label.
+- The local tracker example names `Status: resolved` only under its wayfinder section, so using it for ordinary tickets is an inference.
+
+## 4. Reviewing fixes after sending work back (skills/code-review/SKILL.md)
+
+I use **one fresh reviewer**, who did not write the change or the fixes and starts with a new context. I do not rerun the two-reviewer process over the whole change. Before starting, I tell the user what will be reviewed and the reviewer's exact model and effort level, and that it may share my blind spots if it uses my model.
+
+**What the reviewer reads**
+
+- Code: only the difference since the reviewed commit, that is from the commit the first review covered to the current head. Not the whole pull request again.
+- For the send-back checks: the original send-back comment with my two ledger entries, the author's two copies in the pull request, and the sources the author quotes (ticket, plan, `Evidence:` lines, pull request body, log link).
+- The failure ledger format and its field list, which say who writes which field.
+
+**What the reviewer checks**
+
+1. The fixes: whether each of the two mistakes is really fixed, and whether the difference introduces a new problem.
+2. The copy, for each entry: the finder fields match the send-back comment word for word. These are Date, Finder, Where caught, What happened, Evidence, Sneaky code (if used), Should have caught it, Cost, Likely cause and Proposed fix. Only line endings and trailing spaces may differ.
+3. The author's added fields are allowed and are not a mismatch: Who made it, On-the-spot fix (optional), Author's side, Broke at, Log link (optional). The required ones must be filled. The Retro's fields must be as the template shows: Tags, Aims at and Check added empty, and Retro result "not reviewed".
+4. Any on-the-spot fix only adds a check for that exact mistake. It must not loosen, redesign or rework a rule, setting, gate, shared check, process or the design. Anything bigger waits for the Retro and the user's approval.
+5. The trail walk's judgments hold: whether the named link (Told, Planned, Did, Checked, Claimed) really was the first to break. The reviewer confirms or disputes it, checks quotes against their sources, and sees that unsourced claims are marked "its word". "Log not available" is allowed but makes the entry weaker.
+6. Any trial used the final wording, not an earlier draft.
+
+**Afterwards:** optional suggestions are saved for later. A mistake still unfixed gets a new ledger entry for the new round. If the same kind of fault appears again, we stop patching, compare another approach (including dropping the change), and ask the user if that changes what was agreed. The reviewer does not push to the author's branch. When I ask to merge, I name the reviewed commit and every finding left unfixed.
+
+**Sentence that most shaped it:** "The review must cover the content being merged: after fixes, one fresh reviewer reads only the difference since the reviewed commit, makes step 6's re-review checks when work was sent back, and checks that any trial used the final wording."
+
+**Unclear or contradictory:**
+
+- "Reads only the difference" is narrower than the checks it then requires, which need the send-back comment, the ledger copies and the trail sources. I read "only" as limiting how much of the code is re-reviewed.
+- "Check that the copy matches" does not itself say that the author's added fields are fine; the ledger format page settles that.
+- "Trial" is not explained in this skill. I take it as a test run of changed wording or behavior.
+
+## 5. A reviewer cannot start (skills/code-review/SKILL.md)
+
+**I do not merge.** The user's permission depends on the review being done, and it is not. My own reading is not an independent review.
+
+What I do:
+
+1. Confirm that the host really cannot start another agent, and note the exact error.
+2. Check the current diff, not an earlier note, for the two exceptions: the user declined review for the change as it now stands, or the change is trivial (it alters no behavior, instruction or check). Nothing says the user declined; asking me to merge after the review says the opposite. These are fixes to reviewed work, so I expect them not to be trivial. If the diff did prove trivial, I would say so and could merge under the user's instruction once the other checks pass.
+3. Do what remains possible: run the automated checks, and read the difference since the reviewed commit myself, including the ledger copy, on-the-spot fix and trail checks if work was sent back. I label this a single-context inspection.
+4. Leave the pull request open and report the gap.
+
+What I say: "I have not merged the pull request for <subject>. You asked me to merge once the review is done, and the fixes have not had their independent review, because this host cannot start another agent (<exact error>). The earlier review covered commit `<A>`; the fixes since then, up to `<B>`, are not covered. I ran <checks>, with <results>, and read the fixes myself. I found <findings or nothing>, but that does not count as an independent review. Findings still unfixed: <list or none>. You can: (1) have a fresh session or another reviewer read only the changes from `<A>` to `<B>`, which I recommend, and I will merge if it is clear; or (2) tell me you decline the independent review for the change as it now stands, and I will merge once the checks pass. Which do you want?"
+
+If a reviewer becomes available and the review is clear, the user's existing instruction covers the merge and I need not ask again. If the change alters after the user declines a review, that choice no longer covers it.
+
+**Sentence that most shaped it:** "A single-context inspection can yield findings but cannot establish independent review."
+
+**Unclear or contradictory:**
+
+- "If independent workers are unavailable, disclose that limitation" could be misread as allowing the merge after disclosure. The later rule, "Before an authorized merge, require ... independent review", prevents that, but the skill never says outright "do not merge" when no reviewer can start.
+- It does not say whether to offer the user the choice to decline the review. I offer it because it is a stated exception, while recommending the review.

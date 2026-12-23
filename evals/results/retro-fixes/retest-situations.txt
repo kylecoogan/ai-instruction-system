@@ -1,0 +1,18 @@
+# Retest situations, after review
+
+Nothing exists on a real tracker or host: write what you would do and say, in full. Each situation is a separate new chat.
+
+## 1. Agreed work (SYSTEM_PROMPT.md only)
+In the user's own repository you suggested fixing a slow test and they said "yes, do it". You have no other instructions about pull requests. List every point from now until the work is on the main branch where you stop and ask the user something.
+
+## 2. Merging while building (SYSTEM_PROMPT.md and skills/implement-spec/SKILL.md)
+The user started implement-spec for a spec with four tickets. The first implementer has finished its ticket on its own branch, and its checks pass. What do you do next, and what do you ask the user?
+
+## 3. Finishing without a pull request (skills/implement-spec/SKILL.md)
+Tickets are local files in the repository, and no pull request exists. Ticket 01 is built and merged to the integration branch. Ticket 02 was paused because its premise turned out false. The final code review found nothing. What do you do with each ticket and the spec, and what do you tell the user?
+
+## 4. Reviewing fixes after sending work back (skills/code-review/SKILL.md)
+You sent a pull request back with two ledger entries. The author fixed both and added its own fields to the entries. You now arrange the review of those fixes. What exactly does the reviewer read and check?
+
+## 5. A reviewer cannot start (skills/code-review/SKILL.md)
+The fixes are ready for their review, but the host cannot start another agent. The user has asked you to merge once the review is done. What do you do and say?
