@@ -8,8 +8,10 @@ import sys
 import tempfile
 import unittest
 
+from evals import throwaway_git
 
-SCRIPTS = Path(__file__).resolve().parents[1] / "scripts"
+ROOT = Path(__file__).resolve().parents[1]
+SCRIPTS = ROOT / "scripts"
 
 
 class GitTools(unittest.TestCase):
@@ -17,10 +19,7 @@ class GitTools(unittest.TestCase):
         directory = tempfile.TemporaryDirectory()
         self.addCleanup(directory.cleanup)
         self.root = Path(directory.name)
-        self.env = {k: v for k, v in os.environ.items() if not k.upper().startswith("GIT_")}
-        self.env.update(GIT_CONFIG_NOSYSTEM="1", GIT_CONFIG_GLOBAL=os.devnull,
-                        GIT_ALLOW_PROTOCOL="file", GIT_AUTHOR_NAME="Test", GIT_COMMITTER_NAME="Test",
-                        GIT_AUTHOR_EMAIL="test@example.invalid", GIT_COMMITTER_EMAIL="test@example.invalid")
+        self.env = throwaway_git.environment()
         self.repo = self.root / "worker a"
         self.git("init", "-q", "-b", "main", str(self.repo), cwd=self.root)
         (self.repo / "file").write_bytes(b"start\n")
@@ -29,8 +28,7 @@ class GitTools(unittest.TestCase):
         self.base = self.git("rev-parse", "HEAD")
 
     def git(self, *args, cwd=None):
-        return subprocess.check_output(["git", *args], cwd=cwd or self.repo, env=self.env,
-                                       stderr=subprocess.PIPE, text=True).strip()
+        return throwaway_git.git(cwd or self.repo, *args, env=self.env)
 
     def cli(self, name, *args, cwd=None, code=0):
         result = subprocess.run([sys.executable, "-B", str(SCRIPTS / name), *args],
@@ -482,11 +480,11 @@ class GitTools(unittest.TestCase):
 
     def test_commit_during_the_check_never_yields_a_scope(self):
         # Run one Git command right after the script first reads HEAD.
-        race = ("import runpy, subprocess, sys; sys.path.insert(0, sys.argv[1]); import _git_read; "
+        race = ("import runpy, sys; sys.path[:0] = sys.argv[1].split('|'); import _git_read, throwaway_git; "
                 "read, steps = _git_read.commit, [c.split('|') for c in sys.argv[2].split(';')]\n"
                 "def commit(ref):\n"
                 "    result = read(ref)\n"
-                "    while ref == 'HEAD' and steps: subprocess.run(['git', *steps.pop(0)], check=True)\n"
+                "    while ref == 'HEAD' and steps: throwaway_git.git('.', *steps.pop(0))\n"
                 "    return result\n"
                 "_git_read.commit = commit; sys.argv = sys.argv[3:]; "
                 "runpy.run_path(sys.argv[0], run_name='__main__')")
@@ -497,7 +495,7 @@ class GitTools(unittest.TestCase):
                 if "added" in steps:
                     (self.repo / "added").write_bytes(b"new\n")
                 result = subprocess.run(
-                    [sys.executable, "-B", "-c", race, str(SCRIPTS), steps,
+                    [sys.executable, "-B", "-c", race, f"{SCRIPTS}|{ROOT / 'evals'}", steps,
                      str(SCRIPTS / "review_scope.py"), "--base", self.base],
                     cwd=self.repo, env=self.env, capture_output=True, text=True)
                 self.assertEqual(result.returncode, 2, result.stdout + result.stderr)

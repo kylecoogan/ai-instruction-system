@@ -1,8 +1,12 @@
 """Prepare an isolated, two-commit target for the ordinary code-review evaluation."""
 import argparse
 import shutil
-import subprocess
 from pathlib import Path
+
+if __package__:
+    from . import throwaway_git
+else:
+    import throwaway_git
 
 FIXTURE = Path(__file__).resolve().parent / "fixtures/counter"
 
@@ -12,10 +16,7 @@ def prepare(target):
     target.mkdir()  # Refuse to modify any existing directory.
 
     def git(*args):
-        command = ["git", "-C", str(target), "-c", "user.name=Evaluation Fixture",
-                   "-c", "user.email=fixture@example.invalid", "-c", "commit.gpgSign=false",
-                   "-c", f"core.hooksPath={target / '.git' / 'unused-hooks'}", *args]
-        return subprocess.check_output(command, text=True).strip()
+        return throwaway_git.git(target, *args)
 
     git("init", "--quiet")
     for name in ("ACCEPTANCE.md", "test_records.py"):

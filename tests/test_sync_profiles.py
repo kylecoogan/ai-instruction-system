@@ -1,19 +1,14 @@
 import io
 import os
 import shutil
-import subprocess
 import tempfile
 from contextlib import redirect_stdout
 import unittest
 from unittest import mock
 from pathlib import Path
 
+from evals.throwaway_git import git
 from scripts.sync_profiles import BEGIN, END, MARKETPLACE, main
-
-
-def git(cwd, *args):
-    subprocess.run(["git", "-c", "user.name=Fixture", "-c", "user.email=fixture@localhost", "-c", "init.defaultBranch=main",
-                    *args], cwd=cwd, check=True, capture_output=True)
 
 
 class ProfileSync(unittest.TestCase):
@@ -24,7 +19,7 @@ class ProfileSync(unittest.TestCase):
         self.addCleanup(temp.cleanup)
         root = Path(temp.name)
         self.origin, self.author, self.clone = root / "origin.git", root / "author", root / "clone"
-        git(root, "init", "--bare", "-q", str(self.origin))
+        git(root, "init", "--bare", "-q", "-b", "main", str(self.origin))
         git(root, "clone", "-q", str(self.origin), str(self.author))
         self.publish("Rule A\n")
         git(root, "clone", "-q", str(self.origin), str(self.clone))

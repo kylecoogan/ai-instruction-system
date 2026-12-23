@@ -1,11 +1,11 @@
 import json
 import shutil
-import subprocess
 import tempfile
 import unittest
 from pathlib import Path
 
 from evals.prepare_review import prepare
+from evals.throwaway_git import git
 from scripts.validate import ROOT, SYSTEM_PROMPT_WORD_LIMIT, validate
 
 
@@ -30,12 +30,9 @@ class InstructionTests(unittest.TestCase):
         target = self.root.parent / "counter-review"
         base, head = prepare(target)
         self.assertNotEqual(base, head)
-
-        def git(*args):
-            return subprocess.check_output(["git", "-C", str(target), *args], text=True).strip()
-        self.assertEqual(git("rev-parse", "fixture-base"), base)
-        self.assertEqual(git("rev-list", "--count", "fixture-base..HEAD"), "1")
-        self.assertEqual(git("diff", "--name-only", "fixture-base..HEAD"), "records.py")
+        self.assertEqual(git(target, "rev-parse", "fixture-base"), base)
+        self.assertEqual(git(target, "rev-list", "--count", "fixture-base..HEAD"), "1")
+        self.assertEqual(git(target, "diff", "--name-only", "fixture-base..HEAD"), "records.py")
         with self.assertRaises(FileExistsError):
             prepare(target)
 
@@ -145,16 +142,13 @@ class InstructionTests(unittest.TestCase):
         self.errors_include("Claude marketplace must list only the canonical package")
 
     def test_nested_manifest_respects_git_publication(self):
-        def git(*args):
-            subprocess.run(["git", "-C", self.root, *args], check=True)
-
-        git("init", "-q")
+        git(self.root, "init", "-q")
         (self.root / ".gitignore").write_text("vendor/\n", encoding="utf-8")
         for folder in (".git/example", "vendor/local", "vendor/tracked", "untracked"):
             manifest = self.root / folder / ".claude-plugin/plugin.json"
             manifest.parent.mkdir(parents=True)
             manifest.write_text("{}", encoding="utf-8")
-        git("add", "-f", "vendor/tracked")
+        git(self.root, "add", "-f", "vendor/tracked")
         errors = [e for e in validate(self.root) if e.startswith("Nested manifest")]
         self.assertEqual(len(errors), 2, errors)
         self.assertTrue(any("vendor/tracked/" in e for e in errors), errors)

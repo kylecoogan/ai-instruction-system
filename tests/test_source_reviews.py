@@ -1,12 +1,12 @@
 import copy
 import hashlib
 import json
-import subprocess
 import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
 
+from evals import throwaway_git
 from scripts.source_reviews import validate_source_reviews
 from scripts.validate import ROOT, validate
 
@@ -62,11 +62,7 @@ class SourceReviewTests(unittest.TestCase):
 
     def test_preserve_prior_rows_and_append_new_decisions(self):
         def git(*args):
-            return subprocess.check_output(
-                ["git", "-C", str(self.root), "-c", "user.name=Fixture",
-                 "-c", "user.email=fixture@example.invalid", *args],
-                stderr=subprocess.PIPE, text=True,
-            ).strip()
+            return throwaway_git.git(self.root, *args)
 
         git("init", "--quiet")
         git("add", "--", "accepted.md")

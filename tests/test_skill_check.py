@@ -9,6 +9,8 @@ import time
 import unittest
 from pathlib import Path
 
+from evals import throwaway_git
+
 SCRIPT = Path(__file__).resolve().parents[1] / "scripts/skill_check.py"
 GITHUB = "https://github.com/kylecoogan/ai-instruction-system"
 PLUGIN = "ai-instruction-system"
@@ -68,11 +70,12 @@ class SkillCheck(unittest.TestCase):
         self.library, self.bin, self.work = (self.root / n for n in ("library", "bin", "work folder"))
         for folder in (self.library, self.bin, self.work, self.root / "home"):
             folder.mkdir()
-        self.env = {"PATH": f"{self.bin}{os.pathsep}{os.defpath}", "HOME": str(self.root / "home"),
-                    "CALLS": str(self.root / "calls"), "GIT_CONFIG_NOSYSTEM": "1"}
-        (self.root / "home/.gitconfig").write_text(
-            f'[url "{self.library.as_uri()}"]\n insteadOf = {GITHUB}\n'
-            "[user]\n name = Fixture\n email = fixture@localhost\n")
+        # These settings send the checker's fetch from GitHub to the local repository.
+        settings = self.root / "home/.gitconfig"
+        settings.write_text(f'[url "{self.library.as_uri()}"]\n insteadOf = {GITHUB}\n')
+        self.env = throwaway_git.environment(
+            {"PATH": f"{self.bin}{os.pathsep}{os.defpath}", "HOME": str(self.root / "home"),
+             "CALLS": str(self.root / "calls")}, GIT_CONFIG_GLOBAL=str(settings))
         self.git("init", "-q", "-b", "main")
         self.git("commit", "-q", "--allow-empty", "-m", "start")
         self.skills = {"grilling": {"SKILL.md": GRILLING, "references/methods.md": "Methods.\n"},
@@ -81,7 +84,7 @@ class SkillCheck(unittest.TestCase):
         self.git("checkout", "-q", "-b", "other-branch", "HEAD~1")
 
     def git(self, *args):
-        subprocess.run(["git", *args], cwd=self.library, env=self.env, check=True, capture_output=True)
+        throwaway_git.git(self.library, *args, env=self.env)
 
     def write(self, folder, skills):
         for name, files in skills.items():
