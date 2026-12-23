@@ -5,7 +5,6 @@ import os
 from pathlib import Path
 import re
 import shlex
-import shutil
 import subprocess
 import sys
 import tempfile
@@ -14,6 +13,7 @@ from unittest.mock import patch
 import warnings
 
 from evals.throwaway_git import environment, git
+from evals.throwaway_library import copy_library
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -39,16 +39,17 @@ class Sacrifice:
         self.main, self.linked, self.remote = root / "main", root / "linked", root / "remote.git"
         # Fixed dates give two sacrifices the same commit IDs.
         self.env = environment(GIT_AUTHOR_DATE="2026-01-01T00:00:00Z", GIT_COMMITTER_DATE="2026-01-01T00:00:00Z")
-        shutil.copytree(ROOT, self.main, ignore=shutil.ignore_patterns(".git", "__pycache__", "upstream", ".env*"))
+        copy_library(self.main)
         self.git(self.main, "init", "-q", "-b", "main")
-        self.git(self.main, "add", "-A")
-        self.git(self.main, "commit", "-qm", "Working files")
+        self.git(self.main, "commit", "-q", "--allow-empty", "-m", "Last fetched")
         self.git(root, "init", "-q", "--bare", "-b", "main", self.remote)
         self.git(self.main, "remote", "add", "origin", self.remote)
         self.git(self.main, "push", "-q", "origin", "main")
-        # The remote moves on, so that a fetch into this repository moves origin/main. Pushing to the path does not.
-        later = self.git(self.main, "commit-tree", "-p", "HEAD", "-m", "Later", "HEAD^{tree}")
-        self.git(self.main, "push", "-q", self.remote, f"{later}:refs/heads/main")
+        # An escape must show. Pushing to the path leaves origin/main behind the remote, so a stray fetch moves it. The
+        # remote is not ahead of this repository's own commits, so it accepts a stray push.
+        self.git(self.main, "add", "-A")
+        self.git(self.main, "commit", "-qm", "Working files")
+        self.git(self.main, "push", "-q", self.remote, "main")
         self.git(self.main, "worktree", "add", "-q", "-b", "task", self.linked)
         (self.linked / "staged.txt").write_text("staged\n", encoding="utf-8")
         self.git(self.linked, "add", "staged.txt")
@@ -90,6 +91,16 @@ class Sacrifice:
         return found
 
 
+def modules_outside_the_hook(folder):
+    selected = {name.split(".")[1] for name in SELECTION}
+    for path in sorted(folder.glob("test_*.py")):
+        if (path.stem not in selected | {Path(__file__).stem}
+                and "throwaway_git" in path.read_text(encoding="utf-8")):
+            yield (f"tests/{path.name} creates repositories, but the hook test runs none of its tests, so a Git command that "
+                   "follows a surrounding hook's variables there could reach a real repository unnoticed. Add one of its "
+                   "tests that creates a repository to SELECTION in tests/test_git_isolation.py.")
+
+
 class HookIsolation(unittest.TestCase):
     maxDiff = 4000
 
@@ -111,19 +122,36 @@ class HookIsolation(unittest.TestCase):
         self.assertIn(f"\nRan {selected} test", log)
         self.assertNotIn("_FailedTest", log, "the hook could not load a selected test")
 
-        self.assertNotEqual(hooked.git(hooked.main, "rev-parse", "main"), hooked.git(hooked.remote, "rev-parse", "main"),
-                            "a stray fetch would not show")
         expected, actual = plain.state(), hooked.state()
         for part, value in expected.items():
             with self.subTest(part):
                 self.assertEqual(actual[part], value)
         self.assertEqual(result, "", "the user's commit failed:\n" + log[-4000:])
 
+    def test_a_stray_push_and_a_stray_fetch_show(self):
+        # The comparison above proves nothing about an escape that its repositories refuse or hide.
+        sacrifice = self.sacrifice()
+        before = sacrifice.state()
+        sacrifice.git(sacrifice.linked, "fetch", "-q", "origin", "main")
+        fetched = sacrifice.state()
+        self.assertEqual({part for part in before if fetched[part] != before[part]}, {"refs", "fetches"})
+        sacrifice.git(sacrifice.linked, "commit", "-q", "--allow-empty", "-m", "Stray")
+        committed = sacrifice.state()
+        sacrifice.git(sacrifice.linked, "push", "-q", "origin", "HEAD:main")
+        self.assertNotEqual(sacrifice.state()["remote refs"], committed["remote refs"])
+
     def test_the_hook_runs_a_test_from_every_module_that_uses_the_helper(self):
-        users = {path.stem for path in (ROOT / "tests").glob("test_*.py")
-                 if "throwaway_git" in path.read_text(encoding="utf-8")} - {Path(__file__).stem}
-        self.assertEqual(users - {name.split(".")[1] for name in SELECTION}, set(),
-                         "Add a test that creates a repository from each of these modules to SELECTION.")
+        errors = list(modules_outside_the_hook(ROOT / "tests"))
+        self.assertEqual(errors, [], "\n".join(errors))
+
+    def test_a_planted_module_that_the_hook_does_not_run_gets_the_reason_and_the_fix(self):
+        with tempfile.TemporaryDirectory() as directory:
+            for name, code in {"test_new": "from evals.throwaway_git import git", "test_plain": "import json",
+                               "test_sync_profiles": "from evals.throwaway_git import git"}.items():
+                (Path(directory) / f"{name}.py").write_text(code, encoding="utf-8")
+            errors = list(modules_outside_the_hook(Path(directory)))
+        self.assertEqual([error.split()[0] for error in errors], ["tests/test_new.py"])
+        self.assertIn("could reach a real repository unnoticed. Add one of its tests", errors[0])
 
 
 class ThrowawayGit(unittest.TestCase):
@@ -166,8 +194,13 @@ GUARDED = {
 }
 STARTS_PROCESS = {"run", "Popen", "call", "check_call", "check_output", "getoutput", "getstatusoutput",
                   "system", "popen", "create_subprocess_exec", "create_subprocess_shell"}
+# These take the program as a separate argument, in different places.
+STARTS_PROGRAM = re.compile(r"(?:exec|spawn)[lv]p?e?|posix_spawnp?|spawn")
 GIT_PROGRAM = re.compile(r"(?:.*[/\\])?git(?:\.exe)?")
-GIT_IN_SHELL = re.compile(r"(?:^|[;&|(\n]|\b(?:exec|env)\s)\s*git(?:\.exe)?(?:\s|$)")
+GIT_IN_SHELL = re.compile(
+    r"(?:^|[;&|(\n`]|\b(?:exec|env|time|if|then|elif|else|while|until|do)\s)\s*"  # Where a command can begin.
+    r"""(?:\w+=(?:'[^']*'|"[^"]*"|[^\s'"])*\s+)*"""  # Variables set for that command.
+    r"(?:[^\s;&|()`]*/)?git(?:\.exe)?(?:[\s;&|)`]|$)")
 
 
 def text(node):
@@ -177,19 +210,45 @@ def text(node):
 def direct_git_calls(source):
     """Lines that write out a Git command, also inside Python code held in a string.
 
-    A program name that is only known when the code runs is not seen.
+    This catches mistakes, not evasion. A name stands for the text assigned to it anywhere in the same file. Not seen: a
+    program or command from another file, an attribute, a function's result or a changed variable; Git behind another
+    program, such as sudo or xargs; Git started by a library. A list of plain words that the file only loops over or
+    searches, such as ["git", "svn"], is no command; one that is used in any other way counts, even when it is harmless.
     """
+    nodes = list(ast.walk(ast.parse(source)))
+    written, assigned, searched = {}, {}, set()
+    for node in nodes:
+        if isinstance(node, ast.Assign):
+            for target in node.targets:
+                if isinstance(target, ast.Name):
+                    assigned.setdefault(target.id, []).append(node.value)
+                    if isinstance(node.value, (ast.Constant, ast.JoinedStr)):
+                        written.setdefault(target.id, []).extend(filter(None, map(text, ast.walk(node.value))))
+        elif isinstance(node, (ast.For, ast.comprehension)):
+            searched.add(node.iter)
+        elif isinstance(node, ast.Compare):
+            searched.update(node.comparators)
+    used = {node.id for node in nodes
+            if isinstance(node, ast.Name) and isinstance(node.ctx, ast.Load) and node not in searched}
+    searched.update(value for name, values in assigned.items() if name not in used for value in values)
+
+    def texts(node):
+        return written.get(node.id, []) if isinstance(node, ast.Name) else filter(None, [text(node)])
+
     lines = set()
-    for node in ast.walk(ast.parse(source)):
+    for node in nodes:
         if isinstance(node, (ast.List, ast.Tuple)) and node.elts:
-            if GIT_PROGRAM.fullmatch(text(node.elts[0]) or ""):
+            words = all(text(item) and not text(item).startswith("-") for item in node.elts)
+            if any(map(GIT_PROGRAM.fullmatch, texts(node.elts[0]))) and not (words and node in searched):
                 lines.add(node.lineno)
         elif isinstance(node, ast.Call):
-            name = getattr(node.func, "attr", getattr(node.func, "id", None))
-            command = node.args[:1] + [item.value for item in node.keywords if item.arg == "args"]
-            if name in STARTS_PROCESS and any(GIT_IN_SHELL.search(text(part) or "")
-                                              for argument in command for part in ast.walk(argument)):
-                lines.add(node.lineno)
+            name = getattr(node.func, "attr", getattr(node.func, "id", None)) or ""
+            command = node.args if STARTS_PROGRAM.fullmatch(name) else node.args[:1] if name in STARTS_PROCESS else None
+            if command is not None:
+                command = command + [item.value for item in node.keywords if item.arg in ("args", "executable")]
+                if any(GIT_IN_SHELL.search(value) for argument in command
+                       for part in ast.walk(argument) for value in texts(part)):
+                    lines.add(node.lineno)
         elif "git" in (text(node) or ""):
             try:
                 with warnings.catch_warnings(action="ignore"):
@@ -216,9 +275,22 @@ class GitGuard(unittest.TestCase):
                'check_output(["/usr/bin/GIT", "status"])', 'subprocess.run("GIT init", shell=True)',
                'os.system("cd folder && GIT init")', 'subprocess.run(["sh", "-c", "exec GIT init"])',
                'subprocess.run(args="GIT init", shell=True)',
-               """code = "import subprocess; subprocess.run(['GIT', 'init'])" """)
+               """code = "import subprocess; subprocess.run(['GIT', 'init'])" """,
+               'tool = "GIT"; subprocess.run([tool, "init"])', 'command = "GIT init"; subprocess.run(command, shell=True)',
+               'command = f"GIT -C {folder} init"; os.system(command)',
+               'command = ["GIT", "init"]; subprocess.run(command)', 'start(["GIT", "init"])',
+               'command = ["GIT"]; command.append("init")', 'subprocess.run(options, executable="GIT")',
+               'subprocess.run("/usr/bin/GIT")', 'os.execvp("GIT", options)', 'os.execlp("GIT", "x", "init")',
+               'os.spawnlp(os.P_WAIT, "GIT", "x", "init")', 'os.spawnv(os.P_WAIT, "/usr/bin/GIT", options)',
+               'os.posix_spawn("/usr/bin/GIT", options, {})', 'pty.spawn("GIT")',
+               'os.system("TRACE=1 X=\'a b\' GIT init")',
+               'os.system("if true; then GIT init; fi")', 'os.system("time GIT status")', 'os.system("echo `GIT status`")',
+               'os.system("echo $(GIT status)")', 'os.system("/usr/bin/GIT status")')
     LEGITIMATE = ('git(folder, "init")', 'subprocess.run([sys.executable, script], env=environment())',
-                  'shutil.which("GIT")', 'text = "Run GIT init first"', 'hook("GIT push")')
+                  'shutil.which("GIT")', 'text = "Run GIT init first"', 'hook("GIT push")',
+                  'tools = ["GIT", "svn"]', 'tools = ("GIT", "svn"); found = [which(tool) for tool in tools]',
+                  'for tool in ["GIT", "svn"]: which(tool)', 'known = name in ("GIT", "svn")',
+                  'os.system("echo GIT status")', 'os.system("time ls legit")', 'tool = "GIT"; shutil.which(tool)')
 
     def test_python_files_start_git_through_the_module_for_their_folder(self):
         errors = list(guard_errors(ROOT))
