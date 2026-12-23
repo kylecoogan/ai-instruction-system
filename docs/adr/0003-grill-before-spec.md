@@ -4,7 +4,7 @@
 
 ## Decision
 
-- For anything bigger than a small change or fix, agents push the user to grill before any plan, and when one step ends they tell the user the next step and its skill.
+- For anything bigger than a small change or fix, agents push the user to grill before any plan, and when one step ends they tell the user the next step and its skill. *Amended 2026-12-22, after Kyle's correction:* the moment also includes offering to build, and the agent names each open decision. An agent had answered a design question and twice offered to build the answer, without saying what was still undecided.
 - A grill is exploration: widen the options (including unproposed ones and changing nothing), and use research and prototypes to see what is possible before narrowing.
 - Before a grill counts as done, the agent lists the choices a builder would still face and sorts each as **decided**, **builder's freedom** or **open**. It recommends `to-spec` only when no open **consequential decision** is left (see the glossary). "Basics plus freedom": settle what matters, leave cheap in-module choices to builders on purpose.
 - A spec has a **Decisions** list with every choice a builder would face, each marked. An open consequential decision blocks the tickets that rely on it.

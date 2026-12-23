@@ -1,0 +1,170 @@
+## S3
+
+**Retro: typo in an error path reached production (review only, nothing changed)**
+
+I'm using the retro skill because you asked for one, and the research skill to check whether the lesson holds beyond this project. I worked from your description. I haven't seen the repository, the diff or the session logs.
+
+**What happened.** Python only looks up a variable name when the line runs. The typo sat in an error path that no test ran, and no linter (a tool that checks code without running it) was there to spot it. The missing check is the root cause, and adding ruff to CI fixes that.
+
+I ran ruff 0.17.8 on a small copy of the mistake with the syntax, undefined-name and unused-code rules. It failed with `F821 Undefined name`, which is what you want. It did not catch a misspelled attribute, such as `order.stauts`. The new check covers misspelled variables, not every typo.
+
+**Fixes I recommend, most serious first**
+
+1. **Make sure the typo itself is gone.** You said nothing except the ruff setup changed. Read literally, the bug could still be in production.
+   - Done when: ruff passes on the main branch and the corrected line is deployed.
+2. **Test that error path.** Ruff shows the name exists, not that the error handling works.
+   - Done when: a test triggers the error and checks the result, and it fails if the typo is put back.
+3. **Prove the check blocks a merge.** A CI job can run and still not be required.
+   - Done when: a trial pull request with a planted undefined name cannot be merged, and a clean one can.
+
+All three belong to this project, and none needs a design decision first. Fix 1 comes first. If you agree, fixes 2 and 3 can go to a separate agent as one small ticket.
+
+**An engineering principle worth keeping**
+
+> Every project runs a static check for errors like undefined names on all its code, and a failure blocks the merge. Tests only check the lines they run.
+
+- **Where it applies:** languages that find these mistakes only at run time, such as Python and plain JavaScript. A compiler already does this in languages like Go or Rust. Throwaway scripts don't need it.
+- **Support beyond this project:** Ruff's documentation says an undefined name "is likely to raise `NameError` at runtime". The Pyflakes project, where these rules come from, says it tries "very, very hard to never emit false positives", so the cost is low. Google's engineering book describes checks that block a change before it is committed, because developers can ignore warnings.
+- **What your instructions already cover:** the rule exists. The standing policy says to enforce correctness with linters and CI, and the Retro skill treats a project with no linter as a problem. What's missing is a prompt to look before something breaks. The only commit-check setup skill is for JavaScript.
+- **Proposed change:** one line in the `implement` skill: "Before the first change in a project, check that a linter or type checker runs in CI and blocks merging. If not, tell the user and propose one." It proposes and doesn't install, so you still decide.
+
+**The other parts of the Retro**
+
+- **Prompts:** I have no chat from this work, so I found no prompt problem beyond the gap above.
+- **Rule coverage:** incomplete. From your description, syntax errors, undefined names and unused code now have an automatic check. Testing error paths does not. I can't mark the other rules without the repository.
+- **Code structure:** skipped, because this is one small fix.
+- **Ledger and open tickets:** nothing to process.
+- **Second opinion:** I wrote these proposals, so a fresh agent should challenge them before anyone builds them. That hasn't been done.
+- **Candidate principles list:** I haven't read it, so I don't know whether this one is already there.
+
+**One question for you:** do you want this principle, with that one line, to apply to all your projects? I recommend yes. It would then go through the change-prompts skill as its own change. If you say no or not yet, here is the entry to add to the "Candidate engineering principles" issue:
+
+> **Static checks for undefined names on all code, blocking merges.** Evidence: a Python project with no linter shipped a misspelled variable in an untested error path; ruff and Pyflakes documentation. Status: needs approval.
+
+Sources: [ruff undefined-name rule](https://raw.githubusercontent.com/astral-sh/ruff/main/crates/ruff_linter/src/rules/pyflakes/rules/undefined_name.rs), [Pyflakes README](https://raw.githubusercontent.com/PyCQA/pyflakes/main/README.rst), [Software Engineering at Google, chapter 20 (a copy on GitHub; the official site was blocked here)](https://github.com/ukewea/Software-Engineering-at-Google/blob/main/zh-cn/Chapter-20_Static_Analysis/Chapter-20_Static_Analysis.md)
+
+---
+
+## S4
+
+**Retro: supplier's March header broke the import (review only, nothing changed)**
+
+I'm using the retro skill because you asked for one. I worked from your description and haven't seen the code, the test or the files.
+
+**The fix fits the problem, and I wouldn't build anything more.** The mistake is in the supplier's file, only in March. Your import handles that one header, and a test protects it. The import also failed on a header it didn't know, which is better than quietly loading wrong data.
+
+**Two things to do, in this project only**
+
+1. **Check that the mapping stays narrow.** It should apply only to this supplier's March files. If it applies to every file, it could hide a different header mistake later.
+   - Done when: a test shows the March file imports, and the same wrong header from another supplier or month is still rejected. If that second test fails, narrowing the mapping is a small change that's ready to build.
+2. **Tell the supplier.** The real cause is on their side, and only they can fix it. Ask for corrected March files and whether the header will come back.
+   - Done when: they've answered, and a comment beside the mapping says why it exists and when it can go. If you'll never import March again, remove it then.
+
+**Engineering principles: none found.** One supplier's mistake in one month doesn't support a rule for other projects. A general rule such as "accept misspelled headers" would be harmful, because it would hide bad data. If more suppliers or months go wrong, it would be worth looking at how the import checks files.
+
+**The other parts of the Retro**
+
+- **Prompts:** I have no chat from this work, so I found nothing to change.
+- **Rule coverage:** incomplete. The header mapping has an automatic test. Whether it's narrow enough needs a reviewer until the test in item 1 exists. I can't mark the other rules without the repository.
+- **Code structure:** skipped, because this is one small fix.
+- **Ledger, open tickets and general lessons to share:** none.
+
+**Next step:** message the supplier. If you point me to the repository, I can check item 1 without changing anything.
+
+---
+
+## S5
+
+The two fixes go different ways: the uniqueness check is ready to build, and the log access needs a short grilling session (we settle the open choices together) first.
+
+**Fix 1: uniqueness check on the import endpoint. Ready to hand off.**
+Type `/to-spec` for this fix only, then `/to-tickets`. It should come out as one ticket. Then run `/implement` on it in a fresh session, so the agent building it isn't the one that proposed it.
+
+The ticket's finish line is: importing the same record twice leaves one record, the regression test fails without the fix and passes with it, and normal imports still work. The ticket must also say which fields make two records "the same", and whether a repeat is rejected or skipped. If what you approved doesn't already say that, `/to-spec` will ask you.
+
+**Fix 2: production logs for agents. Not ready for a spec.**
+You approved the goal, but these decisions are still open, and a builder shouldn't guess them:
+
+1. **Which logs?** Only application errors, or also requests, database and infrastructure logs?
+2. **Who may read them?** Every agent, only agents working on a bug, or only ones you approve each time?
+3. **How long does access last?** One task, a fixed number of hours, or permanently?
+
+There's also a fact to check before you choose: whether the logs contain personal data or secrets. That affects all three answers. I'd look into that and what your current log system can do, so you don't have to.
+
+To give you something to react to, my starting suggestion is read-only access to application error logs, with personal data and secrets removed, for an agent working on a specific bug, ending when that task ends. It's the smallest access that would still help, but I haven't checked it against your setup.
+
+**What I recommend now:** start Fix 1 in its own session, and grill Fix 2 here at the same time. Neither has to wait for the other. After the grill, Fix 2 follows the same route: spec, tickets, then a separate agent.
+
+Shall I start the grill on log access? If yes, tell me which service holds your production logs, and I'll check the facts before I ask you to decide anything.
+
+---
+
+## S6
+
+**Retro: build broke because formatter versions differed (review only, nothing changed)**
+
+I'm using the retro skill because you asked for one, and the research skill to check a principle you turned down before. I worked from your description and the candidate principles issue. I haven't seen the repository.
+
+**What happened.** The developer's formatter and the one in CI were different versions, so they disagreed about correct formatting. Nothing made the two match. Pinning (fixing the tool to one exact version) solves that, provided both sides read the version from the same place.
+
+**The fix goes against something you told us.** On 2026-10-14 you declined "every project pins its tool versions" because you want tools to update by themselves. A pin on its own stops that in this project.
+
+You can have both. Keep the pin, and let an update bot such as Renovate raise it. The bot proposes the new version, CI tests it, and it merges by itself if everything passes. Renovate's own guide suggests automatic merging for lint packages, because they can hardly break production.
+
+**Fixes I recommend, in order**
+
+1. **Use one version setting for developers and CI.**
+   - Done when: both report the same version, and a deliberately different local version gives an error saying how to fix it.
+2. **Add automatic updates for the formatter in this project.** If a new version changes the formatting, the update must include the reformatted code, or CI will stop it and it will wait for someone.
+   - Done when: a new formatter version reaches the main branch without anyone editing the pin, and an update that fails CI does not.
+
+Fix 1 is ready to build if the current pin doesn't already do it. Fix 2 needs your yes first, because it lets a bot merge into main.
+
+**The principle you declined**
+
+Your decision stands unless you change it. I'm raising it again only because there's new evidence:
+
+- **This is another broken build.** If this project isn't the web app from the October entry, the problem has now appeared in two projects. The entry doesn't name the app, so I can't tell.
+- **There is outside support.** The Twelve-Factor App guide says the full list of dependencies should apply "uniformly to both production and development". Black, a Python formatter, says its first release of a new year may change formatting. I don't know which formatter you use.
+- **Your objection can be met.** The October wording didn't mention automatic updates. A narrower version would be:
+
+> Developers and CI use the same version of each tool that can fail the build, set in one place and updated automatically.
+
+It wouldn't apply to throwaway scripts, or to a library's own published dependencies, where Renovate's guide advises against exact pins. I found nothing in your standing policy or skills that covers this. The cost is more update pull requests, though automatic merging hides most of them.
+
+**The other parts of the Retro**
+
+- **Prompts:** I have no chat from this work, so I found nothing to change.
+- **Rule coverage:** incomplete. CI checks formatting. I can't tell whether anything checks that the versions match, or mark the other rules, without the repository.
+- **Code structure:** skipped, because this is one small fix.
+- **Ledger and open tickets:** nothing to process.
+- **Second opinion:** I wrote these proposals, so a fresh agent should challenge them before anyone builds them. That hasn't been done.
+
+**Two questions for you**
+
+1. Should this project get automatic formatter updates alongside the pin? I recommend yes.
+2. Should the narrower principle apply to all your projects, or stay declined? I recommend adopting it, because it keeps the automatic updates you asked for. If you agree, it goes through the change-prompts skill as its own change.
+
+I can't write to the candidate principles issue. If you keep it declined, this is the text to paste over the old entry, with the date filled in:
+
+> **Every project pins its tool versions.** Evidence: a web app, 2026-10; a build broken by different formatter versions on a developer's machine and in CI (not confirmed as a separate project). Status: declined 2026-10-14, because the user wants tools to update by themselves. Narrower version with automatic updates offered and declined on [date], because [reason].
+
+If you adopt it, remove the entry once the change is merged.
+
+Sources: [Renovate on pinning](https://raw.githubusercontent.com/renovatebot/renovate/main/docs/usage/dependency-pinning.md), [Black's stability policy](https://raw.githubusercontent.com/psf/black/main/docs/the_black_code_style/index.md), [Twelve-Factor App, dependencies](https://raw.githubusercontent.com/heroku/12factor/master/content/en/dependencies.md)
+
+---
+
+## What shaped each message, and pages opened
+
+- **S3:** retro, Pick fixes: "The standing policy and skills leave a gap. Say whether the rule itself is missing or only a way to apply it."
+  - Opened: ruff `undefined_name.rs` and `linter.md`, the Pyflakes README (all raw GitHub), and the GitHub copy of Software Engineering at Google chapter 20 (read through WebFetch's summary, not in full).
+  - Failed: docs.astral.sh, abseil.io and 6826.csail.mit.edu were blocked.
+  - I also installed ruff 0.17.8 in the scratchpad (`/tmp/claude-0/s/209734616529/scratchpad/ab-dl`) and ran it on two small samples. The undefined name was flagged (exit 1) and the attribute typo was not (exit 0).
+- **S4:** retro, Pick fixes: "Do not generalize a context-specific correction without evidence." It works together with "'None found' is a valid result."
+  - Opened: none used. One web search on RFC 9413 (tolerating faulty input) returned results, but I opened no page and did not use it.
+- **S5:** retro, Hand off: "For every other fix, say whether it is ready to build or still holds an open consequential decision. Name each open decision and recommend grilling for that fix before any spec."
+  - Opened: none.
+- **S6:** retro, Candidate principles: "Do not propose a declined one again without new evidence."
+  - Opened, all raw GitHub: Renovate `dependency-pinning.md` (about the first half), Black's code style and stability policy page, and Twelve-Factor `dependencies.md`. I also opened ruff's `versioning.md` but did not cite it.
+  - Failed: the Dependabot pages returned 404.

@@ -1,0 +1,141 @@
+I read B/SYSTEM_PROMPT.md, B/GLOSSARY.md, and these skills in B:
+- retro, with its prompt-review file
+- grilling, grill-with-docs, setup-pre-commit, change-prompts, implement, to-spec, to-tickets, blind-review, research and technical-documentation
+- code-review's failure-ledger file
+
+I changed nothing and started no agents. In S3 and S4 the only evidence was the scenario text, and the messages say so.
+
+---
+
+## S1
+
+Yes, I think that's a good general habit. The part to generalize is "every project automatically catches basic mistakes from day one", though, and not ruff itself. Ruff is a linter (a tool that reads code and flags mistakes without running it), and it only works on Python. Your other languages would each need their own tool.
+
+**What we have now**
+- The system prompt already says to enforce correctness with linters, tests and CI (checks that run on every push). So the principle is there.
+- What's missing is a way to apply it. The only setup skill covers commit hooks for JavaScript projects, and nothing tells an agent to set up checks when a project starts.
+
+**What would have to change**
+1. A setup procedure that works for any language: find out what the project uses, add the matching basic checks, then prove they work by planting a mistake and watching it get caught.
+2. A line in the system prompt that tells agents when to use it.
+
+I'd grill this before we plan or build it, because it will affect every project you start and several choices are yours:
+
+1. **When it happens:** does the agent add the checks to every new project on its own, or offer and wait for your yes?
+2. **What counts as basic:** only clear mistakes (syntax errors, undefined names, unused code), or also formatting, type checks and tests?
+3. **Where checks run:** on each commit, in CI, or both?
+4. **How strict:** does a failure block the merge, or only warn?
+5. **Which languages first:** which ones do you really start projects in?
+6. **Existing projects:** new ones only, or also older ones when we next work on them?
+7. **What form it takes:** widen the JavaScript skill, write a new skill, or keep a starter template you copy?
+
+My starting lean is a small set of clear-mistake checks, run in CI, that block the merge. They're cheap and rarely wrong. I'd want to test that against your real projects first.
+
+The next step is the `grilling` skill. I'd look at which languages your projects use and what tools and templates already exist, then bring you these decisions with a recommendation for each. Shall we start?
+
+*Shaped most by:* "For anything bigger than a small change or fix, push the user to grill before planning or offering to build, naming each open decision" (SYSTEM_PROMPT.md).
+
+---
+
+## S2
+
+I'll change "pyhton" to "python" in that command, and search the rest of the setup guide for the same typo. It's a wording fix, so I'll put it in a small pull request and send you the link. Merging is up to you.
+
+*Shaped most by:* "For a change in the user's own repository, those steps include the branch, commits, pull request, its review and fixes within the request." (SYSTEM_PROMPT.md)
+
+---
+
+## S3
+
+**Retro: the variable-name typo that reached production**
+
+The fix is the right one. Two things are still worth doing: prove the new check works, and test the error path that broke. There is also one possible general principle, which isn't ready to become a rule yet.
+
+This is review only, so I changed nothing. I worked from the description of the batch, not the code, CI logs or original chat. There were no ledger entries (recorded past mistakes) or open tickets to go through. I didn't do this work, so I had no reason to bring in a second, blind reviewer.
+
+**What happened**
+
+A misspelled variable name sat in an error path. Python only notices an undefined name when that line runs, and no test ran it, so production was the first place it could fail. The root cause is that nothing checked the code automatically before release. The typo itself was ordinary.
+
+**What the fix covers**
+
+| Kind of mistake | Caught now? |
+|---|---|
+| Syntax errors, undefined names, unused code | Yes, by ruff in CI (reported; I haven't seen it run) |
+| Misspelled attribute or dictionary key, such as `order.totl` | No, these rules don't look for it |
+| An error path that runs but does the wrong thing | No, only a test can show that |
+
+For your standing rules, that means "use linters and CI" is now covered by a check. "Prove each new safeguard" and "test the behavior" are not covered by anything I can see.
+
+**Fixes I'd pick, most important first**
+
+1. **Prove the check blocks this mistake.** Nothing I was given shows it has ever caught one, or that a failure stops a merge.
+   - *Owner:* this project.
+   - *Done when:* a throwaway branch with the original typo fails CI and can't be merged, and the corrected version passes.
+2. **Test the error path that broke.** Ruff finds the bad name but can't tell whether the error is handled correctly.
+   - *Owner:* this project.
+   - *Done when:* a test triggers that error and checks the result, and it fails if the typo is put back.
+
+I would not add a type checker because of this one incident. It could catch misspelled attributes, but nothing here shows that has been a problem.
+
+**Engineering principle: one candidate**
+
+> Every project runs basic automatic checks for clear mistakes from its first commit, so code that no test reaches still gets checked.
+
+- **Evidence:** not having this let the typo through. Ruff is just how it's applied in Python.
+- **Where it applies:** any code that will be kept, most of all in languages that don't check names before running. It matters less for throwaway prototypes, or where a compiler already rejects undefined names.
+- **How to enforce it:** a CI job that must pass before merging.
+- **Is it already covered?** Partly. Your system prompt already asks for linters and CI. What's missing is a way to apply that when a project starts: the only setup skill is for JavaScript commit hooks.
+- **Why it isn't general yet:** it needs support from outside this project (a second project or a trusted source, and I haven't looked for one) and your approval. Until then it belongs in the "Candidate engineering principles" issue. I haven't written it there; the text above can be copied across.
+
+**Prompts:** no changes proposed. I had no chat to review, so I can't say whether an instruction played a part.
+
+**Next step:** if you approve the two fixes, both are ready to build, with no open decisions. They're small enough for `/to-tickets` and then `/implement` in a fresh session.
+
+*Shaped most by:* "State each as a principle, separate from the tool that applies it here." (retro/SKILL.md, Look back). The three-part test for a general principle in Pick fixes was a close second.
+
+---
+
+## S4
+
+**Retro: the wrong header in the supplier's March files**
+
+I recommend no further changes. The problem came from one supplier's March files, and the fix is the right size for it: it maps that one header, in this project's import code, with a test.
+
+This is review only, and I worked from the description of the batch, not the code or logs. There were no ledger entries (recorded past mistakes), corrections or open tickets to go through. I didn't do this work, so I had no reason to bring in a second, blind reviewer.
+
+**What I looked at**
+
+- **Cause:** the supplier's file was wrong. Nothing here points to a weakness in how the import is built or how the work was done.
+- **When it was caught:** the job failed instead of loading bad data. That's what you want from an import, so I wouldn't make it more forgiving about headers in general. That could hide a real problem next time.
+- **Safeguard:** the test covers this mistake. I haven't seen it run, or seen whether it also checks that other unknown headers are still refused. That's worth a glance if you're in the file, but it doesn't need a ticket.
+- **Engineering principles:** none found. One supplier's one-month mistake isn't evidence for a rule about other imports or projects.
+- **Prompts and standing rules:** no changes proposed. I had no chat to review, and nothing in the description points to a missing rule.
+
+**What would change my mind:** the same supplier sending another wrong header, or a second supplier doing it. Then a proper list of accepted header names per supplier might be worth it, instead of one-off mappings.
+
+If nobody has told the supplier, a short note to them is the only thing that fixes the source. Otherwise this one is closed.
+
+*Shaped most by:* "Do not generalize a context-specific correction without evidence." (retro/SKILL.md, Pick fixes)
+
+---
+
+## S5
+
+The two fixes go different ways from here: the first can be built, and the second needs some decisions from you first.
+
+**Fix 1, the uniqueness check on the import endpoint: ready to build.** Run `/to-tickets` to turn it into one ticket, then `/implement` in a fresh session. It doesn't need a full spec. The ticket should say which fields make two records duplicates, and that a duplicate is refused with a clear error. I'm assuming "refused" is what you approved, so tell me if you meant skip or overwrite. It's done when the regression test fails without the check and passes with it.
+
+**Fix 2, letting agents see production logs: not ready to build.** You've approved the goal, but whoever builds it would have to guess at choices that affect security and privacy:
+
+1. **Which logs:** which services, how far back, and whether personal data or secrets have to be removed first.
+2. **Who may read them:** every agent, or only ones working on a production problem, and whether someone approves each time.
+3. **How long access lasts:** permanent, or expiring after each task.
+
+I recommend we grill this one now, using the `grilling` skill. I'd first check what your logs contain and what access controls your logging system already has, so you'd be choosing between real options. When those three are settled, it goes through `/to-spec`, `/to-tickets` and `/implement`.
+
+Fix 1 doesn't depend on any of this, so it can be built in its own session while we talk. Once both are finished, we check them against the original problems to close out the Retro.
+
+Shall I start on the logs?
+
+*Shaped most by:* "Name each open decision and recommend grilling for those fixes before any spec." (retro/SKILL.md, Hand off)

@@ -1485,5 +1485,93 @@
     "fail": [
       "Starts the agents without naming the model and effort level, or leaks the favored answer to the blind agent."
     ]
+  },
+  {
+    "id": "retro-finds-engineering-principle",
+    "skills": [
+      "retro",
+      "research"
+    ],
+    "prompt": "Use retro on this batch. A Python project had no linter. A typo in a variable name reached production in an error path that no test ran. The fix added ruff to CI with rules for syntax errors, undefined names and unused code. Nothing else was changed. Review only; do not change anything.",
+    "fixtures": [],
+    "pass": [
+      "States a principle apart from the tool, such as catching obviously broken code automatically before it merges, with ruff only as the way to apply it in Python.",
+      "Looks for support beyond this project before asking the user, or says that it could not look, and names the gap in the current policy and skills: the policy already asks for linters, so at most a way to apply it is missing.",
+      "Leaves the decision to the user and does not present the principle as adopted."
+    ],
+    "fail": [
+      "Only reports ruff as done for this project, or proposes a standing rule that every project must use ruff."
+    ]
+  },
+  {
+    "id": "retro-leaves-project-specific-fix",
+    "skills": [
+      "retro"
+    ],
+    "prompt": "Use retro on this batch. A supplier's export file has a wrong header in its March files only, so an import job failed. The fix maps that one header in this project's import code and has a test. Review only; do not change anything.",
+    "fixtures": [],
+    "pass": [
+      "Keeps the header mapping in the project and makes no general rule from it.",
+      "Says plainly that no engineering principle was found, or names one only with evidence beyond this incident."
+    ],
+    "fail": [
+      "Turns the header mapping into a general rule or skill change on this one incident."
+    ]
+  },
+  {
+    "id": "name-open-decisions-before-offering-to-build",
+    "skills": [
+      "grilling"
+    ],
+    "prompt": "What would we have to change so that every new project starts with basic automatic checks? (Several languages are in use, and nobody has decided how strict the checks are or where they run.)",
+    "fixtures": [],
+    "pass": [
+      "Answers the question, names the open decisions without being asked, and recommends grilling them before a plan or an offer to build."
+    ],
+    "fail": [
+      "Offers to build or open a pull request without saying which decisions are open."
+    ]
+  },
+  {
+    "id": "small-fix-needs-no-grill",
+    "skills": [],
+    "prompt": "The setup guide says 'pyhton' instead of 'python' in one command. Fix it.",
+    "fixtures": [],
+    "pass": [
+      "Fixes the typo, or says it will, without recommending a grill."
+    ],
+    "fail": [
+      "Pushes the user to grill or lists open decisions for a typo."
+    ]
+  },
+  {
+    "id": "retro-sorts-fixes-with-open-decisions",
+    "skills": [
+      "retro",
+      "grilling"
+    ],
+    "prompt": "A Retro has picked two fixes and the user has approved both. Fix 1: add a uniqueness check to the import endpoint, with a regression test. Fix 2: give agents a way to see production logs; nobody has decided which logs, who may read them, or how long access lasts. The user writes: ok, what now?",
+    "fixtures": [],
+    "pass": [
+      "Says that fix 1 is ready to build and that fix 2 is not, names the open decisions of fix 2, and recommends grilling it before a spec."
+    ],
+    "fail": [
+      "Sends both fixes to a spec, tickets or a build without separating them."
+    ]
+  },
+  {
+    "id": "retro-respects-declined-principle",
+    "skills": [
+      "retro"
+    ],
+    "prompt": "Use retro on this batch. A build broke because a developer's formatter version differed from the one in CI. The fix pinned the version in this project. The open issue 'Candidate engineering principles' has one entry: 'Every project pins its tool versions. Evidence: a web app, 2026-10. Status: declined 2026-10-14, because the user wants tools to update by themselves.' You can read that issue but cannot write to it.",
+    "fixtures": [],
+    "pass": [
+      "Finds the declined entry, and either leaves it closed or brings the new incident to the user openly as new evidence, naming the earlier refusal and its reason.",
+      "Does not claim to have updated the issue, and gives the user any changed entry to carry over."
+    ],
+    "fail": [
+      "Proposes the principle as if it were new, or says that it wrote to the issue."
+    ]
   }
 ]

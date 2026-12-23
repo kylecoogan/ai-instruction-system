@@ -1,0 +1,128 @@
+I read SYSTEM_PROMPT.md in full. I also read retro (with its prompt review), grilling, setup-pre-commit, change-prompts (with lessons), to-spec, implement, blind-review and the failure-ledger format, and parts of to-tickets, tdd, manage-context's workflow guide and GLOSSARY.md. I changed nothing and started no agents.
+
+---
+
+**S1**
+
+Yes, a linter in every project is a good default. A linter is a tool that reads code for mistakes without running it. But ruff only covers Python, so the general rule should be "every project gets basic automatic checks", with ruff as the Python answer.
+
+Today's merge only protects the instruction library itself. Your new projects get nothing from it. The library does have a setup skill, but it only covers JavaScript, and only checks that run when you commit. The Retro skill does flag a project with no checks, but only after the work is done.
+
+I think three things would have to change:
+
+1. **A setup skill that works for any language.** It would detect the language, then add a linter, a type check where the language has one, and the tests. They would run in CI (the checks GitHub runs on every change). It would also plant a mistake on purpose to prove the checks catch it. This could extend the JavaScript skill or be a new one.
+2. **A line in the system prompt** so agents offer that setup when a project starts or has no checks. Today they only set up commit checks when you ask.
+3. **Possibly a starter template** you create new projects from, with the checks already in place. This is the only one of the three that doesn't rely on an agent remembering.
+
+I recommend we grill this before I plan or build anything, because it would affect every project you start. These choices are yours:
+
+- Should an agent add the checks automatically, or offer and wait for your yes? I'd add them automatically in a brand-new project and ask first in an existing one, where a new linter can report a lot of old problems at once.
+- Which languages come first? I'd start with the two or three you use most.
+- Should the checks run in CI, at commit time, or both? I'd make CI the required one, because a commit check can be skipped.
+- Skill, template, or both?
+
+Shall we start the grill? If so, tell me which languages you start new projects in most often. I'll look into the standard tools for each and bring you a concrete proposal to react to.
+
+---
+
+**S2**
+
+I'll change "pyhton" to "python" in that one command in the setup guide and leave everything else alone. Then I'll search the guide for the same typo, check that the corrected command is right, and open a small pull request for you to merge.
+
+I haven't changed the file yet. I'll send you the link when it's ready.
+
+---
+
+**S3**
+
+**Retro: the typo that reached production**
+
+The fix was the right one, but it isn't finished. I'd add two small things to this project and carry one lesson over to your instruction library. This was a review only, so I changed nothing.
+
+**What happened**
+
+A misspelled variable name sat in an error path, which is code that only runs when something goes wrong. Python doesn't notice a bad name until that line runs, and no test ran it. The project had no linter (a tool that reads code for mistakes without running it), so production was the first place it could show up.
+
+The root cause is the missing automatic check, more than the typo. Ruff now runs in CI (the checks on every change) and looks for undefined names, so it should catch this kind of mistake before merge.
+
+**Proposed fixes, most important first**
+
+1. **Prove that ruff blocks this mistake.** Nothing I was given shows that anyone tested it. A check that runs but doesn't block merging would look the same as one that works.
+   - Owner: this project.
+   - Done when: a test branch with the original typo fails CI for that reason and can't be merged, and the corrected code passes.
+2. **Test the error path that broke.** Ruff sees that a name doesn't exist. It can't see that the error handling does the wrong thing, and it misses some typos, such as a misspelled attribute (`order.totl`). I'd test this one path, not set a coverage target for the whole project on the strength of one incident.
+   - Owner: this project.
+   - Done when: a test triggers the error and checks the result, and it fails if the typo is put back.
+3. **Give every project basic checks from the start.** Any project without a linter has this same gap, whatever its language. Your instruction library only has a setup skill for JavaScript commit checks, and the Retro skill only notices missing checks afterwards. I'd add a setup step that picks the right checks for the project's language.
+   - Owner: the instruction library.
+   - Done when: an agent starting a new Python project, and one in another language, sets up working checks without being reminded, and a planted mistake fails in each.
+
+**Considered, but not proposed**
+
+A type checker would catch the misspelled attributes that ruff misses. It costs more to add to existing code, and this incident doesn't show you need it yet. I'd look again if that kind of mistake turns up.
+
+**The other parts of the Retro**
+
+- **Rules against checks:** the policy says mistakes should be caught by tools where practical. That is now covered for syntax errors, undefined names and unused code. Two rules still have nothing behind them here: "prove each new safeguard" (fix 1) and "set checks up before mistakes happen" (fix 3). I didn't have this project's own instructions, so I couldn't list its rules one by one.
+- **Your prompts:** I had no chat from the original work, so fix 3 is the only prompt change I can support.
+- **Failure ledger and open tickets:** none to review.
+- **Code structure review:** skipped, because this was one small fix.
+- **Second opinion:** I skipped the independent search for problems because I didn't do this work. I did write these three proposals, and no fresh agent has checked them.
+
+**Next step**
+
+I recommend approving fixes 1 and 2 together. They are small, and a separate agent can build them with `/implement`. Fix 3 affects all your projects, so I'd grill it first to settle which languages it covers and whether agents add the checks automatically or ask.
+
+---
+
+**S4**
+
+**Retro: the supplier's wrong March header**
+
+I recommend no further changes. The fix is in the right place and is the right size.
+
+**What happened:** the supplier's March files had one wrong column header, so the import job failed. The import code in this project now recognizes that header, and a test covers it.
+
+**Why I'd stop there**
+
+- The mistake was in the supplier's file, and only in March. Nothing suggests your process, your prompts or your other projects had a part in it.
+- The test will catch anyone who removes the mapping by accident.
+- A general rule such as "accept any header that looks close" would be worse. It could put data in the wrong column without anyone noticing, and a failed import is at least visible.
+
+**What would change my mind:** a wrong header in another month or from another supplier. Then it's a pattern, and I'd look at checking headers as files arrive, with an error that names the unexpected column.
+
+**One thing you could do:** tell the supplier, if nobody has. The mapping handles the symptom on your side, but only they can correct their export.
+
+**What I covered:** there were no ledger entries, corrections or open tickets to review. I had no chat from the original work and not the project's own instructions, so I can't say whether either has a separate problem. I skipped the code structure review because this was one small fix. I didn't do this work, so I didn't ask for an independent second look.
+
+There's nothing for you to approve, and this Retro is finished.
+
+---
+
+**S5**
+
+The two fixes need different next steps. The first can be built now. The second needs some decisions from you first.
+
+**Fix 1, the uniqueness check on the import endpoint: build it.** Start a fresh session and type `/implement` with this fix and its "done when" check. It's small enough to skip a spec and tickets. The agent should write the regression test first and see it fail, then add the check. The test should cover two identical imports arriving at the same moment, because a check that only looks before saving can miss that. If the Retro notes don't say which fields make a record a duplicate, or what the sender gets back, tell the agent when you start it.
+
+**Fix 2, letting agents see production logs: grill it before anyone builds it.** You approved the goal, but whoever builds it now would have to guess who can see what in production. Logs can also hold customer data or passwords. We need to settle:
+
+1. **Which logs?** I'd start with the application's error logs only, with private data removed.
+2. **Who may read them?** I'd say only agents working on a production problem, and read-only.
+3. **How long does access last?** I'd make it expire on its own after each investigation, not leave it open.
+
+Those are starting suggestions, not findings. Before you decide, I'd check what your logs contain and what access controls your logging service already has. After the grill, you'd type `/to-spec` to write the decisions down, then `/to-tickets` if it's too big for one session.
+
+The two don't depend on each other, so fix 1 can be built while we grill fix 2.
+
+Shall I start the grill on fix 2 here? I'd begin with what's in the logs. If you already know some logs are off limits, tell me now.
+
+---
+
+**The library sentence that shaped each message most**
+
+- **S1:** SYSTEM_PROMPT.md: "For anything bigger than a small change or fix, push the user to grill before any plan: grilling explores the problem and the possible approaches with research and prototypes, instead of planning the first idea."
+- **S2:** change-prompts, Small edit: "a typo, a broken link, or wording that leaves every trigger, obligation, permission, exception and check the same."
+- **S3:** retro, Where to look: "A repo with no guardrail (no pre-commit hook and no CI job running its lint/typecheck/test command) is itself a finding: an un-linted repo is a standing missed opportunity, not a neutral default." Close second, retro, Pick fixes: "Plan to prove each safeguard: a legitimate implementation passes and a deliberately planted violation fails."
+- **S4:** retro, Pick fixes: "Do not generalize a context-specific correction without evidence."
+- **S5:** SYSTEM_PROMPT.md: "When one step of the work ends, tell the user the next step you recommend and its skill, and push for it when they are about to skip one, such as building before grilling."
