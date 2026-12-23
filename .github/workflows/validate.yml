@@ -1,5 +1,10 @@
 name: Validate instruction library
-on: [push, pull_request]
+# A pull request covers its branch. A push to a branch also ran here once: it checked every commit twice, and failed after
+# a forced push, because the commit before it was gone.
+on:
+  push:
+    branches: [main]
+  pull_request:
 permissions:
   contents: read
 
