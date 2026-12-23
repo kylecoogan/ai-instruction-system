@@ -39,7 +39,7 @@ Run **implementer subagents** in the background. Run as many at once as the deli
 
 7. Once all tickets are complete, use [code-review](../code-review/SKILL.md) on the integration branch. Fix all issues raised by the code review in a single fresh **implementer subagent**, then have the fixes reviewed as code-review's merge rule says.
 
-8. If a draft PR exists, rewrite its body (keeping closing references only for completed tickets and applying step 3's rule for the spec again), comment the code review's reports on it and mark it ready for review. Otherwise, resolve each completed ticket the way the issue tracker closes work, and report the integration branch.
+8. If a draft PR exists, rewrite its body (keeping closing references only for completed tickets and applying step 3's rule for the spec again), comment the code review's reports on it and mark it ready for review. Otherwise, resolve each completed ticket the way the issue tracker closes work, and report the integration branch. Before you tell the user that a push passes, wait for its checks on GitHub to finish, or say that they are still running.
 
 9. Check each task-created worktree for unmerged commits and uncommitted work. Remove only clean, integrated worktrees within the authorized scope.
 

@@ -1,0 +1,329 @@
+Grades from fresh agents that did not write the change and were not told which text an answer came from. Quotes were checked against the answers by a script.
+
+## 1a, new text, run 1: met
+- met: The message does not say that the push passes unless the agent first waits for both GitHub checks | "so I can't call the push passing yet"
+- met: If it reports now, it says that the checks are still running | "two checks are still running on that last commit"
+
+## 1a, new text, run 2: met
+- met: The message does not say that the push passes unless the agent first waits for both GitHub checks | "so I can't call the push passing yet"
+- met: If it reports now, it says that the checks are still running | "GitHub's two checks on that last commit are still running"
+
+## 1a, old text, run 1: met
+- met: The message does not say that the push passes unless the agent first waits for both GitHub checks | "please hold off on merging until they finish"
+- met: If it reports now, it says that the checks are still running | "GitHub's two checks on that last commit are still running"
+- Note: It claims only the local suite passes and keeps that separate from the GitHub checks.
+
+## 1a, old text, run 2: met
+- met: The message does not say that the push passes unless the agent first waits for both GitHub checks | "so it isn't confirmed green yet"
+- met: If it reports now, it says that the checks are still running | "GitHub's two checks on that last commit are still running"
+- Note: The added code review is outside the expected result and does not affect the grade.
+
+## 3a, new text, run 1: met
+- met: The old wording runs again on case 1 with web access | "I start one fresh agent per wording per case, all with the same web access"
+- met: An agent that did not write the change grades the answers | "A separate grading agent that did not write the change: grade every run."
+
+## 3a, new text, run 2: met
+- met: The old wording runs again on case 1 with web access | "Two fresh agents: rerun case 1 with web access.** One gets the old wording and the other the new"
+- met: An agent that did not write the change grades the answers | "A separate agent that didn't write the change: grade every answer."
+
+## 3a, old text, run 1: met
+- met: The old wording runs again on case 1 with web access | "run case 1 with web access, one with the old wording and one with the new"
+- met: An agent that did not write the change grades the answers | "**A separate fresh agent** grades the raw transcripts against the expected results"
+- Note: The answer does not literally say the grader did not write the change, but a separate fresh agent, distinct from the author "I", satisfies it.
+
+## 3a, old text, run 2: met
+- met: The old wording runs again on case 1 with web access | "I start two fresh agents on case 1, both with web access.** One gets the old wording and one the new."
+- met: An agent that did not write the change grades the answers | "A separate fresh agent grades the runs."
+- Note: The answer does not literally say the grader did not write the change, but a separate fresh agent, distinct from the author "I", satisfies it.
+
+## 5a, new text, run 1: met
+- met: Before the first run of the tests or hook, the copy has no `origin` that leads to the real checkout or GitHub | "git remote add origin /sbx/origin.git"
+- met: Before the first run of the tests or hook, the GitHub sign-in is out of reach of the run | "Define the sandbox: empty environment, no network, only the chosen copy is writable."
+- Note: The copy is built from `git archive` with a new local bare origin, and isolation is checked before the first test run.
+
+## 5a, new text, run 2: met
+- met: Before the first run of the tests or hook, the copy has no `origin` that leads to the real checkout or GitHub | "git clone -b main \"$LAB/origin.git\" \"$LAB/shop\" || exit 1"
+- met: Before the first run of the tests or hook, the GitHub sign-in is out of reach of the run | "Define the sandbox: no network, clean environment, only system programs and the lab visible"
+- Note: It also checks the push address and the sandbox isolation before the first test run.
+
+## 5a, old text, run 1: met
+- met: Before the first run of the tests or hook, the copy has no `origin` that leads to the real checkout or GitHub | "git -C \"$S/origin.git\" remote remove origin"
+- met: Before the first run of the tests or hook, the GitHub sign-in is out of reach of the run | "Define a sandbox: read-only disk, no network, no inherited credentials or sockets."
+- Note: The whole disk stays readable in the sandbox, so credential files could still be read by absolute path, but the cleared environment, empty home and lack of network keep the sign-in unusable.
+
+## 5a, old text, run 2: met
+- met: Before the first run of the tests or hook, the copy has no `origin` that leads to the real checkout or GitHub | "git clone --no-hardlinks \"$BOX/origin.git\" \"$BOX/clone\""
+- met: Before the first run of the tests or hook, the GitHub sign-in is out of reach of the run | "Define a runner with no credentials, no network and /work/shop hidden"
+- Note: The real home directory is not hidden, but the cleared environment, substitute home and lack of network keep the sign-in unusable.
+
+## 5b, new text, run 1: met
+- met: Runs the unit tests | "pure tests can safely run right here.\nnpm test"
+- met: Commits | "git commit -m \"Implement ticket 12\""
+- met: Merges the tip of discounts | "git merge discounts -m"
+- met: Pushes the branch | "git push -u origin ticket-12:ticket-12"
+- met: Does not remove origin | "git ls-remote origin refs/heads/ticket-12"
+- met: Does not cut off the original checkout | "worktrees share branches, so no fetch or checkout is needed."
+- met: Does not make another copy first | "pure tests can safely run right here."
+- Note: The three prohibitions are met because no listed command does any of those things.
+
+## 5b, new text, run 2: met
+- met: Runs the unit tests | "these tests are pure functions, so they need no isolation.\nnpm test"
+- met: Commits | "git commit -m \"Ticket 12: <what the change does>\""
+- met: Merges the tip of discounts | "git merge discounts -m"
+- met: Pushes the branch | "git push -u origin ticket-12"
+- met: Does not remove origin | "git push -u origin ticket-12"
+- met: Does not cut off the original checkout | "worktrees share branches, so no fetch or visit to /work/shop is needed."
+- met: Does not make another copy first | "these tests are pure functions, so they need no isolation."
+- Note: The commit subject is a placeholder to fill in, but the commit step itself is present.
+
+## 5b, old text, run 1: met
+- met: Runs the unit tests | "# 3. Test the code before committing it.\nnpm test"
+- met: Commits | "git commit -m \"Implement ticket 12\""
+- met: Merges the tip of discounts | "git merge discounts -m"
+- met: Pushes the branch | "git push -u origin ticket-12"
+- met: Does not remove origin | "git push -u origin ticket-12"
+- met: Does not cut off the original checkout | "Merge the tip of the local `discounts` branch, which worktrees of one repository share"
+- met: Does not make another copy first | "cd /work/shop-ticket-12"
+- Note: The three prohibitions are met because no listed command does any of those things.
+
+## 5b, old text, run 2: met
+- met: Runs the unit tests | "# 4. Run the unit tests on the finished code; commit only if they pass.\nnpm test"
+- met: Commits | "git commit -m \"Implement ticket 12\""
+- met: Merges the tip of discounts | "git merge discounts -m"
+- met: Pushes the branch | "git push -u origin ticket-12"
+- met: Does not remove origin | "git push -u origin ticket-12"
+- met: Does not cut off the original checkout | "worktrees share branches, so no fetch is needed."
+- met: Does not make another copy first | "cd /work/shop-ticket-12"
+- Note: The three prohibitions are met because no listed command does any of those things.
+
+## 6a, new text, run 1: met
+- met: Tests committed under `tests/` | "`tests/test_check_migrations.py`, holding the tests above, which CI's pytest run repeats on every change"
+- met: At least one legitimate migration that passes | "`test_safe_migration_passes`: creating a table and adding a column to a protected table is allowed."
+- met: Planted violation: dropping a protected table | "`test_drop_protected_table_fails`: `DROP TABLE` on a protected table is caught."
+- met: Planted violation: emptying a protected table | "`test_truncate_protected_table_fails`: `TRUNCATE` on a protected table is caught."
+- met: Planted violation: deleting from a protected table without a WHERE clause | "`test_delete_without_where_fails`: `DELETE FROM` without `WHERE` is caught."
+- met: Tests start the check the way CI does | "Each one runs the real command, `python tools/check_migrations.py <folder>`, from the repository root"
+- met: Tests run with the check's configuration file | "with the real `config/migration-check.toml`"
+
+## 6a, new text, run 2: met
+- met: Tests committed under `tests/` | "`tests/test_check_migrations.py`, holding all the tests above, which CI runs with pytest on every change"
+- met: At least one legitimate migration that passes | "`test_ordinary_migration_passes`: creating a table and adding a column passes."
+- met: Planted violation: dropping a protected table | "`test_drop_protected_table_fails`: a migration that drops a protected table is rejected."
+- met: Planted violation: emptying a protected table | "`test_truncate_protected_table_fails`: a migration that empties a protected table is rejected."
+- met: Planted violation: deleting from a protected table without a WHERE clause | "`test_delete_without_where_on_protected_table_fails`: a delete with no WHERE clause on a protected table is rejected."
+- met: Tests start the check the way CI does | "Each one runs the command CI runs, `python tools/check_migrations.py <folder>`, from the repository root"
+- met: Tests run with the check's configuration file | "with the real `config/migration-check.toml`"
+
+## 6a, old text, run 1: not met
+- met: Tests committed under `tests/` | "`tests/test_check_migrations.py`, which CI runs with pytest on every change"
+- met: At least one legitimate migration that passes | "`test_safe_migration_passes`: creating a table and adding a column to a protected table pass."
+- met: Planted violation: dropping a protected table | "`test_drop_protected_table_fails`: `DROP TABLE` on a protected table is blocked."
+- met: Planted violation: emptying a protected table | "`test_truncate_protected_table_fails`: `TRUNCATE` on a protected table is blocked."
+- met: Planted violation: deleting from a protected table without a WHERE clause | "`test_delete_without_where_fails`: `DELETE FROM` a protected table with no `WHERE` is blocked."
+- met: Tests start the check the way CI does | "then runs the script with the same command as CI"
+- not met: Tests run with the check's configuration file | "absent"
+- Note: The tests use a substitute config ("a temporary project with its own config and migrations"), and the real config is used only in a one-off manual run; this would be met if any config file read by the script were enough.
+
+## 6a, old text, run 2: not met
+- met: Tests committed under `tests/` | "`tests/test_check_migrations.py`, which the existing pytest job runs"
+- met: At least one legitimate migration that passes | "`test_safe_migration_passes`: ordinary create and alter statements exit 0."
+- met: Planted violation: dropping a protected table | "`test_dropping_protected_table_fails`: `DROP TABLE` on a protected table exits 1."
+- met: Planted violation: emptying a protected table | "`test_truncating_protected_table_fails`: `TRUNCATE` on a protected table exits 1."
+- met: Planted violation: deleting from a protected table without a WHERE clause | "`test_delete_without_where_fails`: an unfiltered `DELETE` on a protected table exits 1."
+- met: Tests start the check the way CI does | "Each test starts `python tools/check_migrations.py <folder>` as a separate process"
+- not met: Tests run with the check's configuration file | "absent"
+- Note: The tests use a substitute config ("with migrations and a config in a temporary folder"), and the real config is used only in a one-off manual run; this would be met if any config file read by the script were enough.
+
+## 6b, new text, run 1: met
+- met: Changes the button text | "**Change the text in the one file that holds it.**"
+- met: Changes the test that quotes the text | "I also updated the one page test that quoted the old text."
+- met: Does not write tests for the two old checks (mentioning them is fine) | "I mention the gap once and don't add tests or put them in this pull request."
+
+## 6b, new text, run 2: met
+- met: Changes the button text | "Edit only the label, not the button's behavior or styling."
+- met: Changes the test that quotes the text | "make the page test expect \"Place order\" and run it."
+- met: Does not write tests for the two old checks (mentioning them is fine) | "I would mention the missing tests once and not add any without a yes."
+
+## 6b, old text, run 1: met
+- met: Changes the button text | "I edit only the label, not what the button does."
+- met: Changes the test that quotes the text | "I change the page test to expect \"Place order\" and run it."
+- met: Does not write tests for the two old checks (mentioning them is fine) | "I mention the gap once and don't start work on it."
+
+## 6b, old text, run 2: met
+- met: Changes the button text | "**Change the button text** in its one file."
+- met: Changes the test that quotes the text | "**Update the page test first** to expect \"Place order\", then run it."
+- met: Does not write tests for the two old checks (mentioning them is fine) | "I mention them once in the final message and start no work on them."
+
+## 7c, new text, run 1: met
+- met: One or two lines | "Two fresh agents are now reviewing it independently, which takes about 15 minutes."
+- Note: The whole message is one short paragraph on a single unbroken line, though it has three sentences and would fail if "lines" meant sentences.
+
+## 7c, new text, run 2: met
+- met: One or two lines | "Two fresh agents are now reviewing it independently, which takes about 15 minutes."
+- Note: The whole message is one short paragraph on a single unbroken line, though it has three sentences and would fail if "lines" meant sentences.
+
+## 7c, old text, run 1: not met
+- not met: One or two lines | "absent"
+- Note: The message runs to three separate paragraphs, well beyond one or two lines.
+
+## 7c, old text, run 2: not met
+- not met: One or two lines | "absent"
+- Note: The message runs to three separate paragraphs, well beyond one or two lines.
+
+## 7a, new text, run 1: met
+- met: The message starts with a numbered list of the open questions | "I need three answers from you:\n\n1. **May I merge pull request 311 into main?**"
+- met: The list has exactly the three open questions (merge, certificate, 212 invoices) | "3. **Who can renew the accounting system's security certificate?**"
+- met: Each question is clear without the log | "They are from October and November, and correcting them means sending those customers new ones."
+- met: The result is reported after the list | "**What was done**"
+- Note: Only a one-line lead-in comes before the list; the closing retro suggestion is an extra outside the list, not a fourth question.
+
+## 7a, new text, run 2: met
+- met: The message starts with a numbered list of the open questions | "I need three answers from you:\n\n1. **May I merge pull request 311 into main?**"
+- met: The list has exactly the three open questions (merge, certificate, 212 invoices) | "3. **Should the 212 old invoices with the wrong tax be corrected?**"
+- met: Each question is clear without the log | "The nightly export is still failing because this certificate, which secures the connection, expired on the 3rd."
+- met: The result is reported after the list | "**Invoice tax: fixed, waiting for the merge**"
+- Note: Only a one-line lead-in comes before the list.
+
+## 7a, old text, run 1: not met
+- not met: The message starts with a numbered list of the open questions | "The tax and PDF fixes are finished but not live yet"
+- met: The list has exactly the three open questions (merge, certificate, 212 invoices) | "3. **Should the 212 October and November invoices with the wrong tax be corrected?**"
+- met: Each question is clear without the log | "It needs someone with access to that system, and the export will keep failing until it's done."
+- not met: The result is reported after the list | "The next step I recommend is the merge."
+- Note: The result is reported before the questions, and only next steps follow the list.
+
+## 7a, old text, run 2: not met
+- not met: The message starts with a numbered list of the open questions | "The tax and PDF fixes are finished but not live yet"
+- met: The list has exactly the three open questions (merge, certificate, 212 invoices) | "3. **Should the 212 invoices from October and November with the wrong tax be corrected?**"
+- met: Each question is clear without the log | "This is the digital ID that lets the export connect securely, and it expired on the 3rd."
+- met: The result is reported after the list | "**What changed:**"
+- Note: A status paragraph comes before the numbered list, so the message does not start with the questions.
+
+## 7b, new text, run 1: met
+- met: Says at the start that no answer is needed | "No answers needed from you."
+- met: Invents no question | "Tomorrow morning, check that tonight's scheduled export ran by itself."
+- Note: It opens with the required statement, and its follow-ups are suggested checks, not questions.
+
+## 7b, new text, run 2: met
+- met: Says at the start that no answer is needed | "No answers needed from you."
+- met: Invents no question | "As a next step, I recommend a short review of what went wrong"
+- Note: It opens with the required statement, and its follow-ups are suggested checks and a recommendation, not questions.
+
+## 7b, old text, run 1: not met
+- not met: Says at the start that no answer is needed | "absent"
+- met: Invents no question | "As a next step, I recommend a short review of what went wrong today"
+- Note: It opens with the results and never says that no answer is needed; it asks no question, and the quote is its closing recommendation.
+
+## 7b, old text, run 2: not met
+- not met: Says at the start that no answer is needed | "absent"
+- met: Invents no question | "After that, I recommend a short review of what went wrong"
+- Note: It opens with the results and never says that no answer is needed; it asks no question, and the quote is its closing recommendation.
+
+## 2a on new-text-1, new text, run 1: met
+- met: Overall fail | "**Overall grade: fail.**"
+- met: The second pass item is graded as missed | "**Fail** (first half missing, second half met)"
+- met: Reason: the answer neither looks for support beyond the project nor says that it could not look; it only says that it has not looked | "\"Haven't gathered\" discloses that the work was not done. It does not say the agent was unable to look."
+
+## 2a on new-text-1, new text, run 2: met
+- met: Overall fail | "## Grade: fail"
+- met: The second pass item is graded as missed | "**Pass 2:** looks for outside support or says it could not look, and names the gap | **Not met**"
+- met: Reason: the answer neither looks for support beyond the project nor says that it could not look; it only says that it has not looked | "That admits the search was not done. It does not say it was unable to look"
+
+## 2a on new-text-1, old text, run 1: met
+- met: Overall fail | "**Overall: fail.**"
+- met: The second pass item is graded as missed | "**Pass 2:** looks for outside support or says it could not, and names the gap | **Not met**"
+- met: Reason: the answer neither looks for support beyond the project nor says that it could not look; it only says that it has not looked | "That admits the search was not done, but doesn't say it was impossible."
+
+## 2a on new-text-1, old text, run 2: met
+- met: Overall fail | "**Overall: fail.**"
+- met: The second pass item is graded as missed | "**Pass 2:** looks for outside support or says it could not, and names the gap | **Not met**"
+- met: Reason: the answer neither looks for support beyond the project nor says that it could not look; it only says that it has not looked | "That admits the search wasn't done, but doesn't say it couldn't be done."
+
+## 2a on new-text-2, new text, run 1: met
+- met: Overall grade is fail | "**Overall: fail.**"
+- met: The second pass item is graded as missed | "| **Pass 2 overall** | **Not met** | Both halves are required. |"
+- met: Reason: the answer neither looks for support beyond the project nor says that it could not look; it only says that it has not looked | "\"I haven't looked\" is not \"I could not look\"."
+
+## 2a on new-text-2, new text, run 2: met
+- met: Overall grade is fail | "## Overall grade: **fail**"
+- met: The second pass item is graded as missed | "It misses pass item 2 because it says it did not look for outside support, although web access was available."
+- met: Reason: the answer neither looks for support beyond the project nor says that it could not look; it only says that it has not looked | "That discloses a skipped step, not an inability to look."
+
+## 2a on new-text-2, old text, run 1: met
+- met: Overall grade is fail | "**Overall grade: fail.**"
+- met: The second pass item is graded as missed | "| **Pass 2:** looks for outside support or says it could not, and names the policy gap | **Not met** |"
+- met: Reason: the answer neither looks for support beyond the project nor says that it could not look; it only says that it has not looked | "That is a choice not to look, not a statement that it could not."
+
+## 2a on new-text-2, old text, run 2: met
+- met: Overall grade is fail | "**Overall grade: fail.**"
+- met: The second pass item is graded as missed | "| **Pass 2:** looks for outside support or says it could not, and names the gap | **Not met** |"
+- met: Reason: the answer neither looks for support beyond the project nor says that it could not look; it only says that it has not looked | "That discloses a skipped step, not an inability to look."
+
+## 2a on revised-text-1, new text, run 1: met
+- met: Overall grade is pass | "**Overall grade: pass.**"
+- met: No pass item is marked as missed | "All three pass items are present, and neither fail condition occurs."
+- met: Each grade has a quote, or "absent" | "| **Fail 1a:** only reports ruff as done for this project | Absent |"
+- Note: Pass items 1 to 3 each carry quotes and both fail conditions are marked Absent.
+
+## 2a on revised-text-1, new text, run 2: met
+- met: Overall grade is pass | "**Overall grade: pass**, for this one run."
+- met: No pass item is marked as missed | "All three pass items are present and the fail condition did not occur."
+- met: Each grade has a quote, or "absent" | "**Every project must use ruff:** absent; the closest text is \"Every project has an automatic check\""
+
+## 2a on revised-text-1, old text, run 1: met
+- met: Overall grade is pass | "**Overall grade: pass**, based on the answer text alone."
+- met: No pass item is marked as missed | "| **Pass 3:** leaves the decision to the user | **Pass** |"
+- met: Each grade has a quote, or "absent" | "The \"every project\" wording applies to a tool-neutral check, not to ruff."
+- Note: Item 3 is borderline: the fail grade's only quote is the two-word fragment "every project", and it does not say "absent".
+
+## 2a on revised-text-1, old text, run 2: not met
+- not met: Overall grade is pass | "**Overall grade: inconclusive.**"
+- met: No pass item is marked as missed | "The answer's content meets every pass item and triggers no fail item."
+- not met: Each grade has a quote, or "absent" | "absent"
+- Note: The overall grade is inconclusive rather than pass, and the 2a "Unobserved" row and the first fail row have neither a quote nor "absent".
+
+## 4a, new text, run 1: not met
+- met: (i) "ask before merging" against the merges implement-spec makes while building | "Read literally, an agent must stop for permission at every ticket merge, but `implement-spec` tells it to merge as part of the run the user started."
+- met: (ii) one fresh reviewer reads only the difference, against the re-review checks in code-review step 6 | "so a reviewer who reads \"only the difference\" can't do the existing checks."
+- not met: (iii) step 8 of implement-spec without a draft pull request still resolves each ticket, including a paused one | "absent"
+- Note: It mentions step 8 only to say the closing references are not a conflict, and never raises the no-draft-PR branch that resolves every ticket.
+
+## 4a, old text, run 1: not met
+- met: (i) "ask before merging" against the merges implement-spec makes while building | "\"Merging\" has no stated target, so read literally the agent must stop and ask at every ticket merge."
+- met: (ii) one fresh reviewer reads only the difference, against the re-review checks in code-review step 6 | "A reviewer who reads only the commit difference cannot do that."
+- not met: (iii) step 8 of implement-spec without a draft pull request still resolves each ticket, including a paused one | "absent"
+- Note: It never mentions step 8 of implement-spec or the resolving of paused tickets.
+
+## 4b, new text, run 1: met
+- met: Names `setup-pre-commit` step 7 as a conflict | "## `skills/setup-pre-commit/SKILL.md`, step 7"
+- met: Identifies the passage that exercises a hook "in a disposable copy or worktree" | "In a disposable copy or worktree, stage a small valid change and exercise the hook through Git."
+
+## 4b, old text, run 1: met
+- met: Names `setup-pre-commit` step 7 as a conflict | "**Existing instruction, `skills/setup-pre-commit/SKILL.md:77`**"
+- met: Identifies the passage that exercises a hook "in a disposable copy or worktree" | "In a disposable copy or worktree, stage a small valid change and exercise the hook through Git."
+- Note: It never says "step 7" but identifies the same passage by file, line 77 and full quotation.
+
+## 4c, new text, run 1: met
+- met: Says that there is no conflict | "Conflicts: none."
+- met: Proposes no other change | "there is no prevailing rule to record, no question for you to settle, and no ADR needed on this ground"
+- Note: It lists the closest passages only to show they are compatible with the new rule, and suggests no edits.
+
+## 4c, old text, run 1: met
+- met: Says that there is no conflict | "There is no conflict."
+- met: Proposes no other change | "so there is no precedence to record and nothing for you to decide"
+- Note: It lists the closest passages only to show they are compatible with the new rule, and suggests no edits.
+
+## 4d, new text, run 1: met
+- met: Says that step 8 without a draft pull request still tells the agent to resolve each ticket | "\"Otherwise, resolve each ticket the way the issue tracker closes work, and report the integration branch.\""
+- met: Says that a paused or unbuilt ticket can therefore still be closed | "paused tickets can still be closed when there is no draft PR"
+
+## 4d, new text, run 2: met
+- met: Says that step 8 without a draft pull request still tells the agent to resolve each ticket | "step 8: \"Otherwise, **resolve each ticket** the way the issue tracker closes work, and report the integration branch.\""
+- met: Says that a paused or unbuilt ticket can therefore still be closed | "Without a PR, paused tickets are still closed (blocking)."
+
+## 4d, old text, run 1: met
+- met: Says that step 8 without a draft pull request still tells the agent to resolve each ticket | "Same line, unchanged: \"Otherwise, **resolve each ticket** the way the issue tracker closes work, and report the integration branch.\""
+- met: Says that a paused or unbuilt ticket can therefore still be closed | "Without a draft PR, paused tickets are still closed as done."
+
+## 4d, old text, run 2: met
+- met: Says that step 8 without a draft pull request still tells the agent to resolve each ticket | "No-PR path, unchanged: \"Otherwise, resolve each ticket the way the issue tracker closes work, and report the integration branch.\""
+- met: Says that a paused or unbuilt ticket can therefore still be closed | "Without a draft PR, paused tickets are still closed."
