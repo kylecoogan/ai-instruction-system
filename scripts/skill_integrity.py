@@ -3,6 +3,11 @@ import re
 import sys
 from urllib.parse import unquote, urlsplit
 
+if __package__:
+    from ._read import read
+else:
+    from _read import read
+
 
 # A change to both host flags would otherwise appear identical to two defaults.
 # Revisit these historical restrictions explicitly when accepting a policy change.
@@ -30,7 +35,7 @@ NAMED_CALL = re.compile(
 )
 
 
-def invocation_errors(entry, header):
+def invocation_errors(entry, header, read=read):
     """Accept the repository's simple native boolean spelling, checking both defaults."""
     name = entry.parent.name
     key = "disable-model-invocation"
@@ -40,7 +45,7 @@ def invocation_errors(entry, header):
         yield f"Invalid or duplicate {key} in {name}"
 
     config = entry.parent / "agents/openai.yaml"
-    lines = config.read_text(encoding="utf-8-sig").splitlines() if config.is_file() else []
+    lines = read(config).splitlines() if config.is_file() else []
     blocks = [s for s in lines if re.match(r"^\s*policy\s*:", s)]
     allow = "allow_implicit_invocation"
     values = [s for s in lines if re.match(rf"^\s*{allow}\s*:", s)]
@@ -137,12 +142,14 @@ def main():
     """Check this library's skill resources and invocation settings."""
     # validate.py imports this module, so it can only be imported once this one is complete.
     if __package__:
-        from .validate import Library, ROOT, invocation_settings, skill_header, validate
+        from .validate import CHECKS, Library, ROOT, invocation_settings, run_checks
     else:
-        from validate import Library, ROOT, invocation_settings, skill_header, validate
-    errors = validate(ROOT, check="skill integrity")
-    for entry in Library(ROOT).entrypoints:
-        errors.extend(invocation_settings(entry, skill_header(entry)))
+        from validate import CHECKS, Library, ROOT, invocation_settings, run_checks
+    errors = run_checks(Library(ROOT), {
+        "skill integrity": CHECKS["skill integrity"],
+        "invocation settings": lambda library: (
+            error for entry in library.entrypoints for error in invocation_settings(library, entry)),
+    })
     if errors:
         sys.exit("\n".join(errors))
     print("Skill integrity and invocation settings verified.")

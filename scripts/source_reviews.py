@@ -10,8 +10,10 @@ from urllib.parse import urlsplit
 
 if __package__:
     from ._git import git_in
+    from ._read import read
 else:
     from _git import git_in
+    from _read import read
 
 
 ID = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
@@ -152,7 +154,7 @@ def historical_reviews(root, ref):
 def validate_source_reviews(root, base_ref=None):
     root = Path(root).resolve()
     try:
-        document = json.loads((root / REGISTER).read_text(encoding="utf-8-sig"))
+        document = json.loads(read(root / REGISTER))
         if not isinstance(document, dict) or not isinstance(document.get("reviews"), list):
             return ["Invalid source review register: expected a reviews list"]
         rows = document["reviews"]
