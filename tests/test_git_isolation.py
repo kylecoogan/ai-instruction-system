@@ -12,7 +12,7 @@ import unittest
 from unittest.mock import patch
 import warnings
 
-from evals.throwaway_git import environment, git
+from evals.throwaway_git import disconnected_copy, environment, git
 from evals.throwaway_library import copy_library
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -177,6 +177,49 @@ class ThrowawayGit(unittest.TestCase):
             git(repository, "commit", "-q", "--allow-empty", "-m", "Example")
             self.assertEqual(git(repository, "log", "--format=%an %cn"), "Fixture Fixture")
         self.assertTrue((repository / ".git").is_dir())
+
+    def source_repository(self):
+        """A repository with a second branch and an uncommitted file, whose own origin is a bare repository."""
+        source, remote = self.root / "source", self.root / "remote.git"
+        source.mkdir()
+        git(self.root, "init", "-q", "--bare", remote)
+        git(source, "init", "-q", "-b", "main")
+        git(source, "commit", "-q", "--allow-empty", "-m", "Example")
+        git(source, "branch", "other")
+        git(source, "remote", "add", "origin", remote)
+        git(source, "push", "-q", "origin", "main")
+        (source / "uncommitted.txt").write_text("not copied\n", encoding="utf-8")
+        return source, remote
+
+    def test_a_disconnected_copy_takes_commits_but_cannot_push_to_its_source(self):
+        source, remote = self.source_repository()
+        before = [git(folder, "for-each-ref") for folder in (source, remote)]
+        copy = self.root / "copy"
+        disconnected_copy(source, copy)
+        self.assertEqual(git(copy, "remote"), "")
+        self.assertEqual(git(copy, "rev-parse", "main"), git(source, "rev-parse", "main"))
+        self.assertFalse((copy / "uncommitted.txt").exists())
+        git(copy, "commit", "-q", "--allow-empty", "-m", "Experiment")
+        self.assertEqual(git(copy, "rev-list", "--count", "main"), "2")
+        for push in (("push", "origin", "HEAD:refs/heads/planted"), ("push",)):
+            with self.subTest(push), self.assertRaises(subprocess.CalledProcessError):
+                git(copy, *push)
+        self.assertEqual([git(folder, "for-each-ref") for folder in (source, remote)], before)
+        # The documented limit: a path still works. If this ever fails, correct what disconnected_copy() says.
+        git(copy, "push", "-q", source, "HEAD:refs/heads/planted")
+        self.assertNotEqual(git(source, "for-each-ref"), before[0])
+
+    def test_the_command_makes_a_disconnected_copy_whatever_repository_surrounds_it(self):
+        source, _ = self.source_repository()
+        other, copy = self.root / "other", self.root / "copy"
+        other.mkdir()
+        git(other, "init", "-q")
+        done = subprocess.run([sys.executable, "-B", str(ROOT / "evals/throwaway_git.py"), str(source), str(copy)],
+                              cwd=self.root, env=environment(GIT_DIR=str(other / ".git")), capture_output=True, text=True)
+        self.assertEqual((done.returncode, done.stderr), (0, ""))
+        self.assertIn("no remotes", done.stdout)
+        self.assertEqual(git(copy, "remote"), "")
+        self.assertEqual(git(copy, "rev-parse", "HEAD"), git(source, "rev-parse", "HEAD"))
 
     def test_the_review_fixture_command_ignores_a_surrounding_repository(self):
         other, target = self.root / "other", self.root / "fixture"
