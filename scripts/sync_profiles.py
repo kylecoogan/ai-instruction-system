@@ -29,6 +29,11 @@ import sys
 import tempfile
 import time
 
+if __package__:
+    from ._git import git_in, without_repository
+else:
+    from _git import git_in, without_repository
+
 BEGIN = "<!-- ai-instruction-system:begin -->"
 END = "<!-- ai-instruction-system:end -->"
 REF = "origin/main"
@@ -40,18 +45,12 @@ def profiles(claude_dir, codex_home):
     return [("Claude", claude_dir / "CLAUDE.md"), ("Codex", codex_home / "AGENTS.md")]
 
 
-def git(checkout, *args):
-    # No console in a scheduled task: never wait for a password prompt.
-    env = {**os.environ, "GIT_TERMINAL_PROMPT": "0", "GCM_INTERACTIVE": "never"}
-    return subprocess.run(["git", "-C", str(checkout), *args], check=True, capture_output=True,
-                          timeout=60, env=env).stdout
-
-
 def latest_prompt(checkout, fetch):
     if fetch:
-        git(checkout, "fetch", "--quiet", "origin", "main")
-    commit = git(checkout, "rev-parse", REF).decode().strip()
-    text = git(checkout, "show", f"{commit}:SYSTEM_PROMPT.md").decode("utf-8")
+        git_in(checkout, "fetch", "--quiet", "origin", "main", remote=True)
+    commit = git_in(checkout, "rev-parse", REF).decode().strip()
+    # A partial clone can lack the text and gets it from the remote now.
+    text = git_in(checkout, "show", f"{commit}:SYSTEM_PROMPT.md", remote=True).decode("utf-8")
     if not text.strip() or BEGIN in text or END in text:
         raise ValueError("SYSTEM_PROMPT.md at origin/main is empty or contains a sync marker. Profiles left alone.")
     return commit, text
@@ -130,7 +129,7 @@ def refresh_codex_plugin(codex_home):
     codex = shutil.which("codex")
     if not codex:
         return "error: codex is not on PATH, skills keep their last copy"
-    env = {**os.environ, "CODEX_HOME": str(codex_home), "GIT_TERMINAL_PROMPT": "0", "GCM_INTERACTIVE": "never"}
+    env = {**without_repository(), "CODEX_HOME": str(codex_home)}  # Codex runs Git in its own copy.
     try:
         done = subprocess.run([codex, "plugin", "marketplace", "upgrade", MARKETPLACE], capture_output=True,
                               timeout=60, env=env)

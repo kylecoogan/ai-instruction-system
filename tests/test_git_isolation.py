@@ -1,4 +1,4 @@
-"""Tests and evaluation scripts leave the repository around them alone, even when a Git hook starts them."""
+"""Tests and scripts leave the repository around them alone, even when a Git hook starts them."""
 import ast
 import hashlib
 import os
@@ -20,6 +20,7 @@ ROOT = Path(__file__).resolve().parents[1]
 # What the hook runs: together, every way the tests create a repository. Never add HookIsolation: it would start itself.
 SELECTION = (
     "tests.test_source_reviews",
+    "tests.test_git_module.NamedFolder",
     "tests.test_instructions.InstructionTests.test_real_review_fixture",
     "tests.test_instructions.InstructionTests.test_nested_manifest_respects_git_publication",
     "tests.test_sync_profiles.ProfileSync.test_a_stale_profile_is_reported_and_a_repeat_update_changes_nothing",
@@ -45,6 +46,9 @@ class Sacrifice:
         self.git(root, "init", "-q", "--bare", "-b", "main", self.remote)
         self.git(self.main, "remote", "add", "origin", self.remote)
         self.git(self.main, "push", "-q", "origin", "main")
+        # The remote moves on, so that a fetch into this repository moves origin/main. Pushing to the path does not.
+        later = self.git(self.main, "commit-tree", "-p", "HEAD", "-m", "Later", "HEAD^{tree}")
+        self.git(self.main, "push", "-q", self.remote, f"{later}:refs/heads/main")
         self.git(self.main, "worktree", "add", "-q", "-b", "task", self.linked)
         (self.linked / "staged.txt").write_text("staged\n", encoding="utf-8")
         self.git(self.linked, "add", "staged.txt")
@@ -59,9 +63,8 @@ class Sacrifice:
         log = shlex.quote(self.log.as_posix())
         tests = shlex.join([Path(sys.executable).as_posix(), "-B", "-m", "unittest", "-v", *SELECTION])
         # A test that escapes into this repository can commit here, which starts the hook again: stop at the first level.
-        # The scripts still follow Git's variables, so these tests may fail here. The hook ignores that.
         hook.write_text('#!/bin/sh\n[ -z "$INSIDE_HOOK" ] || exit 0\nexport INSIDE_HOOK=1\n'
-                        f'echo "GIT_DIR=$GIT_DIR" > {log}\n{tests} >> {log} 2>&1\nexit 0\n',
+                        f'echo "GIT_DIR=$GIT_DIR" > {log}\n{tests} >> {log} 2>&1\n',
                         encoding="utf-8", newline="\n")
         hook.chmod(0o755)
 
@@ -75,7 +78,8 @@ class Sacrifice:
     def state(self):
         found = {"remote refs": self.observe(self.remote, "for-each-ref"),
                  "refs": self.observe(self.main, "for-each-ref"),
-                 "config": self.observe(self.main, "config", "--local", "--list")}
+                 "config": self.observe(self.main, "config", "--local", "--list"),
+                 "fetches": [path.relative_to(self.main).as_posix() for path in (self.main / ".git").rglob("FETCH_HEAD")]}
         for folder in (self.main, self.linked):
             found |= {f"{folder.name} HEAD": self.observe(folder, "symbolic-ref", "HEAD"),
                       f"{folder.name} index": self.observe(folder, "ls-files", "--stage"),
@@ -107,11 +111,13 @@ class HookIsolation(unittest.TestCase):
         self.assertIn(f"\nRan {selected} test", log)
         self.assertNotIn("_FailedTest", log, "the hook could not load a selected test")
 
+        self.assertNotEqual(hooked.git(hooked.main, "rev-parse", "main"), hooked.git(hooked.remote, "rev-parse", "main"),
+                            "a stray fetch would not show")
         expected, actual = plain.state(), hooked.state()
         for part, value in expected.items():
             with self.subTest(part):
                 self.assertEqual(actual[part], value)
-        self.assertEqual(result, "", "the user's commit failed")
+        self.assertEqual(result, "", "the user's commit failed:\n" + log[-4000:])
 
     def test_the_hook_runs_a_test_from_every_module_that_uses_the_helper(self):
         users = {path.stem for path in (ROOT / "tests").glob("test_*.py")
@@ -156,6 +162,7 @@ class ThrowawayGit(unittest.TestCase):
 GUARDED = {
     "tests": ("evals/throwaway_git.py", "Use git() or environment() from evals/throwaway_git.py."),
     "evals": ("evals/throwaway_git.py", "Use git() or environment() from evals/throwaway_git.py."),
+    "scripts": ("scripts/_git.py", "Use git_in() from scripts/_git.py, or its git() to read the caller's own checkout."),
 }
 STARTS_PROCESS = {"run", "Popen", "call", "check_call", "check_output", "getoutput", "getstatusoutput",
                   "system", "popen", "create_subprocess_exec", "create_subprocess_shell"}
@@ -213,7 +220,7 @@ class GitGuard(unittest.TestCase):
     LEGITIMATE = ('git(folder, "init")', 'subprocess.run([sys.executable, script], env=environment())',
                   'shutil.which("GIT")', 'text = "Run GIT init first"', 'hook("GIT push")')
 
-    def test_tests_and_evaluation_scripts_start_git_through_the_helper(self):
+    def test_python_files_start_git_through_the_module_for_their_folder(self):
         errors = list(guard_errors(ROOT))
         self.assertEqual(errors, [], "\n".join(errors))
 
@@ -228,14 +235,16 @@ class GitGuard(unittest.TestCase):
     def test_a_planted_call_in_each_folder_gets_the_reason_and_the_fix(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            for name in ("tests/test_new.py", "evals/sub/new.py", "evals/throwaway_git.py"):
+            for name in ("tests/test_new.py", "evals/sub/new.py", "scripts/new.py",
+                         "evals/throwaway_git.py", "scripts/_git.py"):
                 (root / name).parent.mkdir(parents=True, exist_ok=True)
                 (root / name).write_text("\n" + self.PLANTED[0].replace("GIT", "git"), encoding="utf-8")
             errors = list(guard_errors(root))
-        self.assertEqual([error.split()[0] for error in errors], ["tests/test_new.py:2", "evals/sub/new.py:2"])
-        for error in errors:
+        self.assertEqual([error.split()[0] for error in errors],
+                         ["tests/test_new.py:2", "evals/sub/new.py:2", "scripts/new.py:2"])
+        for error, fix in zip(errors, ("evals/throwaway_git.py", "evals/throwaway_git.py", "Use git_in() from scripts/_git.py")):
             self.assertIn("follows GIT_DIR and GIT_INDEX_FILE", error)
-            self.assertIn("Use git() or environment() from evals/throwaway_git.py", error)
+            self.assertIn(fix, error)
 
 
 if __name__ == "__main__":

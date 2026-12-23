@@ -10,10 +10,12 @@ from pathlib import Path, PurePosixPath
 from urllib.parse import unquote, urlsplit
 
 if __package__:
+    from ._git import git_in
     from .audit_trace import audit_errors
     from .source_reviews import validate_source_reviews
     from .skill_integrity import invocation_errors, skill_integrity
 else:
+    from _git import git_in
     from audit_trace import audit_errors
     from source_reviews import validate_source_reviews
     from skill_integrity import invocation_errors, skill_integrity
@@ -123,10 +125,7 @@ def safe_path(name):
 
 
 def git_blobs(source, revision):
-    raw = subprocess.check_output(
-        ["git", "-C", str(source), "ls-tree", "-rz", revision, "--"],
-        stderr=subprocess.PIPE,
-    )
+    raw = git_in(source, "ls-tree", "-rz", revision, "--")
     entries = {}
     for record in raw.rstrip(b"\0").split(b"\0"):
         info, path = record.decode().split("\t", 1)
@@ -211,10 +210,8 @@ def plugin_manifests(root):
     if not (root / ".git").exists():
         # Exported copies have no Git index or local exclusions.
         return sorted(root.rglob(".claude-plugin/plugin.json"))
-    files = subprocess.check_output([
-        "git", "-C", root, "ls-files", "-z", "--cached", "--others",
-        "--exclude-standard", "--", ":(glob)**/.claude-plugin/plugin.json",
-    ])
+    files = git_in(root, "ls-files", "-z", "--cached", "--others", "--exclude-standard", "--",
+                   ":(glob)**/.claude-plugin/plugin.json")
     return sorted(root / name for name in files.decode().split("\0") if name)
 
 
@@ -530,7 +527,7 @@ def validate(root=ROOT, source=None, base_ref=None):
                          ("failure ledger", failure_ledger(root))):
         try:
             errors.extend(check)
-        except (OSError, ValueError, KeyError, TypeError, AttributeError, subprocess.CalledProcessError) as exc:
+        except (OSError, ValueError, KeyError, TypeError, AttributeError, subprocess.SubprocessError) as exc:
             errors.append(f"Invalid {label}: {exc}")
     return errors
 

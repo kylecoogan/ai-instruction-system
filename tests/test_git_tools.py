@@ -3,6 +3,7 @@
 import hashlib
 import os
 from pathlib import Path
+import shlex
 import subprocess
 import sys
 import tempfile
@@ -248,6 +249,35 @@ class GitTools(unittest.TestCase):
         self.publish()
         self.assert_python_required("ref_check.py", 10, "origin", "main", "--expect", "0" * 40)
 
+    def test_both_checks_follow_inherited_variables_to_the_callers_checkout(self):
+        self.publish()
+        other = self.root / "other"
+        self.git("clone", "-q", str(self.remote), str(other))
+        self.git("commit", "--allow-empty", "-qm", "elsewhere", cwd=other)
+        head = self.git("rev-parse", "HEAD", cwd=other)
+        self.env["GIT_DIR"] = str(other / ".git")
+        self.assertIn(f"head={head}", self.cli("ref_check.py", "origin", "main", "--base"))
+        self.assertIn(f"head={head}", self.cli("review_scope.py", "--base", "HEAD"))
+
+    def test_checks_in_a_commit_hook_read_the_index_being_committed(self):
+        self.publish()
+        # git commit <file> commits from a temporary index, which lacks this other staged file.
+        (self.repo / "added").write_bytes(b"new\n")
+        self.git("add", "added")
+        (self.repo / "file").write_bytes(b"edited\n")
+        log, hook = self.root / "hook.log", self.repo / ".git/hooks/pre-commit"
+        hook.parent.mkdir(exist_ok=True)
+        python = shlex.join([Path(sys.executable).as_posix(), "-B"])
+        scope, ref = (shlex.quote((SCRIPTS / name).as_posix()) for name in ("review_scope.py", "ref_check.py"))
+        hook.write_text(f'#!/bin/sh\nexec > {shlex.quote(log.as_posix())} 2>&1\necho "index=$GIT_INDEX_FILE"\n'
+                        f'{python} {scope} --base HEAD\n{python} {ref} origin main --base\n', newline="\n")
+        hook.chmod(0o755)
+        self.git("commit", "-qm", "one file", "file")
+        output = log.read_text()
+        self.assertRegex(output, r"index=.*next-index")
+        self.assertIn("tracked=1 new=1", output)
+        self.assertIn("behind=0 ahead=0", output)
+
     def test_expect_labels_the_callers_local_edits(self):
         self.publish()
         (self.repo / "local only").touch()
@@ -480,13 +510,13 @@ class GitTools(unittest.TestCase):
 
     def test_commit_during_the_check_never_yields_a_scope(self):
         # Run one Git command right after the script first reads HEAD.
-        race = ("import runpy, sys; sys.path[:0] = sys.argv[1].split('|'); import _git_read, throwaway_git; "
-                "read, steps = _git_read.commit, [c.split('|') for c in sys.argv[2].split(';')]\n"
+        race = ("import runpy, sys; sys.path[:0] = sys.argv[1].split('|'); import _git, throwaway_git; "
+                "read, steps = _git.commit, [c.split('|') for c in sys.argv[2].split(';')]\n"
                 "def commit(ref):\n"
                 "    result = read(ref)\n"
                 "    while ref == 'HEAD' and steps: throwaway_git.git('.', *steps.pop(0))\n"
                 "    return result\n"
-                "_git_read.commit = commit; sys.argv = sys.argv[3:]; "
+                "_git.commit = commit; sys.argv = sys.argv[3:]; "
                 "runpy.run_path(sys.argv[0], run_name='__main__')")
         for steps, reason in (("commit|--allow-empty|-qm|empty", "HEAD moved"),
                               ("add|added;commit|-qm|add", "missing HEAD blob"),

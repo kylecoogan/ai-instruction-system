@@ -8,7 +8,10 @@ import re
 import subprocess
 import sys
 
-from _git_read import commit, git, has_filters, worktree_root
+if __package__:
+    from ._git import commit, git, has_filters, worktree_root
+else:
+    from _git import commit, git, has_filters, worktree_root
 
 
 NESTED = "unsupported nested repository or special file. Review it separately."
