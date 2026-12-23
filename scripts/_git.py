@@ -40,19 +40,29 @@ def git(*args, cwd=None, data=b"", remote=False):
 
 
 class GitFailed(subprocess.CalledProcessError):
-    """A failed git_in() call, whose text gives the command, Git's own reason and, in a partial clone, the way out."""
+    """A failed git_in() call, whose text gives the command, Git's own reason and, for a read in a partial clone, a way out."""
 
-    def __init__(self, error, remote):
+    def __init__(self, error, may_lack_objects):
         super().__init__(error.returncode, error.cmd, error.output, error.stderr)
-        self.remote = remote
+        self.may_lack_objects = may_lack_objects
 
     def __str__(self):
         reason = " ".join(self.stderr.decode(errors="replace").split())
         message = super().__str__() + (f" Git says: {reason}" if reason else "")
-        if "promisor" in reason and not self.remote:
-            message += (". This partial clone does not hold everything the command reads, and this check never contacts a "
-                        f"remote. To download it, run {shlex.join(self.cmd)} yourself, then check again.")
+        if self.may_lack_objects:
+            message += (". This is a partial clone, so it may lack what the command reads, and this check never contacts a "
+                        f"remote. If so, run {shlex.join(self.cmd)} yourself to download it, then check again.")
         return message
+
+
+def is_partial_clone(folder, env):
+    """Whether the settings say so: Git's words for a missing object differ between versions, and some name another cause."""
+    try:
+        return bool(subprocess.run(
+            ["git", "-C", str(folder), "config", "--get-regexp", r"^(extensions\.partialclone|remote\..*\.promisor)$"],
+            check=True, capture_output=True, timeout=60, env=env).stdout)
+    except (OSError, subprocess.SubprocessError):
+        return False
 
 
 def git_in(folder, *args, data=b"", remote=False, sign_in=True):
@@ -67,7 +77,7 @@ def git_in(folder, *args, data=b"", remote=False, sign_in=True):
         return subprocess.run(["git", "-C", str(folder), *args], check=True, capture_output=True, input=data,
                               timeout=60, env=env).stdout
     except subprocess.CalledProcessError as error:
-        raise GitFailed(error, remote) from None
+        raise GitFailed(error, may_lack_objects=not remote and is_partial_clone(folder, env)) from None
 
 
 def worktree_root():

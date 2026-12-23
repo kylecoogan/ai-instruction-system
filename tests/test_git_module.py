@@ -3,6 +3,7 @@ import importlib
 import json
 import os
 from pathlib import Path
+import re
 import shlex
 import subprocess
 import sys
@@ -14,7 +15,7 @@ from evals.throwaway_git import environment, git
 from evals.throwaway_library import copy_library
 from scripts import _git
 from scripts.source_reviews import REGISTER, validate_source_reviews
-from scripts.validate import ROOT, git_blobs, validate
+from scripts.validate import REVISION, ROOT, git_blobs, validate
 
 
 class NamedFolder(unittest.TestCase):
@@ -96,16 +97,23 @@ class NamedFolder(unittest.TestCase):
         self.assertFalse((self.other / ".git/FETCH_HEAD").exists())
 
     def test_failures_give_the_command_and_gits_own_reason(self):
-        errors = {}
-        errors["history"], = validate_source_reviews(ROOT, "no-such-ref")
-        errors["provenance"], = validate(ROOT, source=self.other, check="provenance")
-        for name, start, reason in (
-                ("history", "Cannot read source review history at no-such-ref: Command '['git', '-C', ", "Needed a single revision"),
-                ("provenance", "Invalid provenance: Command '['git', '-C', ", "not a tree object")):
-            with self.subTest(name):
-                self.assertTrue(errors[name].startswith(start), errors[name])
-                self.assertRegex(errors[name], rf"returned non-zero exit status 128\. Git says: fatal: {reason}[^\n]*$")
-                self.assertNotIn("partial clone", errors[name])
+        project = self.repository("project")
+        (project / "provenance").mkdir()
+        (project / REGISTER).write_text('{"reviews": []}', encoding="utf-8")
+        self.commit(project)
+        for start, errors, command in (
+                ("Cannot read source review history at absent: ", validate_source_reviews(project, "absent"),
+                 ("rev-parse", "--verify", "--end-of-options", "absent^{commit}")),
+                ("Invalid provenance: ", validate(ROOT, source=project, check="provenance"),
+                 ("ls-tree", "-rz", REVISION, "--"))):
+            with self.subTest(start):
+                with self.assertRaises(subprocess.CalledProcessError) as raised:
+                    git(project, *command)
+                reason = raised.exception.stderr.strip()  # Its wording depends on the Git version.
+                self.assertTrue(reason)
+                program, *arguments = raised.exception.cmd
+                self.assertEqual(errors, [f"{start}Command '{[program, '-C', str(project), *arguments]}' returned non-zero exit "
+                                          f"status {raised.exception.returncode}. Git says: {reason}"])
 
     def test_a_register_missing_from_a_partial_clone_is_explained_and_not_fetched(self):
         project = self.repository("project")
@@ -115,17 +123,35 @@ class NamedFolder(unittest.TestCase):
         (project / REGISTER).write_text('{"reviews": []}', encoding="utf-8")
         self.commit(project, "later")
         git(project, "config", "uploadpack.allowFilter", "true")
-        clone = self.root / "clone"
-        git(self.root, "clone", "-q", "--filter=blob:none", project.as_uri(), clone)
-        show = ("show", f"{git(clone, 'rev-parse', 'base')}:{REGISTER}")
-        for attempt in ("first", "second"):  # A silent download would change the second answer.
-            with self.subTest(attempt):
-                error, = validate_source_reviews(clone, "base")
-                self.assertTrue(error.startswith("Cannot read source review history at base: Command '['git', '-C', "), error)
-                self.assertIn("This partial clone does not hold everything the command reads, and this check never contacts a "
-                              f"remote. To download it, run git -C {shlex.quote(str(clone))} {shlex.join(show)} yourself", error)
-        git(clone, *show)
-        self.assertIn("Source review history changed since base", validate_source_reviews(clone, "base")[0])
+        for lacks, steps in (("blob:none", ["show"]), ("tree:0", ["ls-tree", "show"])):
+            with self.subTest(lacks):
+                clone = self.root / lacks.partition(":")[0]
+                git(self.root, "clone", "-q", f"--filter={lacks}", project.as_uri(), clone)
+                for step in steps:
+                    error, = validate_source_reviews(clone, "base")
+                    self.assertEqual(validate_source_reviews(clone, "base"), [error], "the check downloaded something")
+                    self.assertTrue(error.startswith("Cannot read source review history at base: Command '['git', '-C', "), error)
+                    advice = re.search("This is a partial clone, so it may lack what the command reads, and this check never "
+                                       "contacts a remote. If so, run (git .+) yourself to download it, then check again.$", error)
+                    self.assertTrue(advice, error)
+                    command = shlex.split(advice[1])[1:]
+                    self.assertEqual(command[:3], ["-C", str(clone), step])
+                    git(self.root, *command)
+                self.assertIn("Source review history changed since base", validate_source_reviews(clone, "base")[0])
+
+    def test_a_failed_look_at_the_clone_settings_keeps_the_first_error(self):
+        started = []
+
+        def failing(command, **options):
+            started.append(command)
+            if len(started) == 1:
+                raise subprocess.CalledProcessError(128, command, stderr=b"fatal: the reason\n")
+            self.assertEqual(options["env"]["GIT_ALLOW_PROTOCOL"], "none")
+            raise subprocess.TimeoutExpired(command, options["timeout"])
+        with patch.object(_git.subprocess, "run", failing), self.assertRaises(_git.GitFailed) as raised:
+            _git.git_in(self.other, "status")
+        self.assertEqual(len(started), 2)
+        self.assertTrue(str(raised.exception).endswith("exit status 128. Git says: fatal: the reason"))
 
     def test_reads_see_the_real_objects_and_what_git_starts_cannot_prompt(self):
         project = self.repository("project")
