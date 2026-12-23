@@ -75,7 +75,14 @@ From the instruction repository root, run:
 
 ```sh
 python scripts/validate.py
+python -m ruff check
 python -m unittest discover -s tests -v
+```
+
+Ruff finds syntax errors, undefined names and unused code. It is only needed for this check. [pyproject.toml](../pyproject.toml) sets its version and rules, for CI too. Install it in a virtual environment, because some systems refuse installs into their own Python. This needs pip 25.1 or newer:
+
+```sh
+python -m pip install --group dev
 ```
 
 For a source review, provide a local Git checkout containing the [reviewed revision](../provenance/upstream.json). This additional check is for maintainers:

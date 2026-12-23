@@ -1,0 +1,13 @@
+# Development tools only: the scripts run on the Python standard library. CI and local runs both read this file.
+[dependency-groups]
+dev = ["ruff==0.17.8"]
+
+[tool.ruff]
+# Refuses to run under another version, so that local results match CI. Change it together with the line above.
+required-version = "==0.17.8"
+# Ruff's default list also skips folders such as build and dist, where a skill may keep Python files.
+exclude = [".git", ".venv"]
+
+[tool.ruff.lint]
+# Syntax errors, undefined names and unused code; no style rules.
+select = ["E9", "F"]
