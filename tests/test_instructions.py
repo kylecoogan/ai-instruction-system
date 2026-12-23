@@ -3,6 +3,7 @@ import shutil
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 from evals.prepare_review import prepare
 from evals.throwaway_git import git
@@ -59,6 +60,29 @@ class InstructionTests(unittest.TestCase):
         file.write_text(text, encoding="utf-8")
         self.errors_include("Invalid skill name", "skill metadata")
 
+    def test_skill_file_needs_metadata_and_a_procedure(self):
+        file = self.root / "skills/tdd/SKILL.md"
+        for text in ("# No metadata\n", "---\nname: tdd\ndescription: No procedure.\n---\n\n"):
+            with self.subTest(text=text):
+                file.write_text(text, encoding="utf-8")
+                self.errors_include(f"Missing skill metadata or procedure: {file.resolve()}", "skill metadata")
+
+    def test_skill_metadata_needs_one_name_and_one_description(self):
+        for key in ("name", "description"):
+            with self.subTest(key=key):
+                self.replace_in("skills/tdd/SKILL.md", f"\n{key}: ", f"\n{key}: extra\n{key}: ")
+                self.errors_include(f"Expected one {key}: ", "skill metadata")
+
+    def test_unquoted_description_cannot_contain_a_yaml_separator(self):
+        self.replace_in("skills/tdd/SKILL.md", "\ndescription: ", "\ndescription: Tests: ")
+        self.errors_include("Invalid skill description: ", "skill metadata")
+
+    def test_skill_folder_needs_a_skill_file(self):
+        (self.root / "skills/extra").mkdir()
+        self.assertEqual(validate(self.root, check="skill folders"), [])  # An empty folder is no skill.
+        (self.root / "skills/extra/notes.md").touch()
+        self.assertEqual(validate(self.root, check="skill folders"), ["Expected a capability with SKILL.md: extra"])
+
     def test_flat_skills_only(self):
         group = self.root / "skills/extra/nested"
         group.mkdir(parents=True)
@@ -91,6 +115,36 @@ class InstructionTests(unittest.TestCase):
         self.write_json("provenance/upstream.json", omit_resource)
         self.errors_include("source inventory", "provenance")
 
+    def test_changed_archive_revision(self):
+        self.write_json("provenance/upstream.json", lambda ledger: ledger.update(revision="0" * 40))
+        self.errors_include("Review the archive revision", "provenance")
+
+    def test_duplicate_source_record(self):
+        self.write_json("provenance/upstream.json", lambda ledger: ledger["files"].append(ledger["files"][0]))
+        self.errors_include("Invalid or duplicate source record: ", "provenance")
+
+    def test_source_record_needs_a_destination_or_a_reason(self):
+        def drop_disposition(ledger):
+            ledger["files"][0].pop("destination", None)
+            ledger["files"][0].pop("reason", None)
+
+        self.write_json("provenance/upstream.json", drop_disposition)
+        self.errors_include("Expected a destination or retirement reason: ", "provenance")
+
+    def test_empty_retirement_reason(self):
+        self.write_json("provenance/upstream.json",
+                        lambda ledger: next(r for r in ledger["files"] if "reason" in r).update(reason=" "))
+        self.errors_include("Empty retirement reason: ", "provenance")
+
+    def test_source_checkout_must_hold_the_recorded_blobs(self):
+        records = json.loads((self.root / "provenance/upstream.json").read_text(encoding="utf-8"))["files"]
+        blobs = {row["source"]: row["blob"] for row in records}
+        # This repository does not contain the pinned outside commit, so the reader is replaced.
+        with patch("scripts.validate.git_blobs", lambda source, revision: blobs):
+            self.assertEqual(validate(self.root, self.root, check="provenance"), [])
+            blobs["LICENSE"] = "0" * 40
+            self.assertEqual(validate(self.root, self.root, check="provenance"), ["Source blob mismatch: LICENSE"])
+
     def test_outside_skill_companions_are_part_of_the_frozen_inventory(self):
         def change_companions(ledger):
             ledger["files"] = [row for row in ledger["files"] if row["source"] != "docs/engineering/ask-matt.md"]
@@ -118,6 +172,12 @@ class InstructionTests(unittest.TestCase):
         self.write_json(".agents/plugins/marketplace.json",
                         lambda m: m["plugins"][0]["source"].update(path="../other"))
         self.errors_include("Marketplace entry", "native packaging")
+
+    def test_invalid_plugin_name(self):
+        for harness in ("codex", "claude"):
+            with self.subTest(harness=harness):
+                self.write_json(f".{harness}-plugin/plugin.json", lambda p: p.update(name="Bad Name"))
+                self.errors_include(f"Invalid {harness} plugin name", "native packaging")
 
     def test_claude_manifest_cannot_pin_a_version(self):
         self.write_json(".claude-plugin/plugin.json", lambda p: p.update(version="1.0.0"))
@@ -197,6 +257,12 @@ class InstructionTests(unittest.TestCase):
     def test_malformed_diagram(self):
         (self.root / "docs/architecture.svg").write_text("<svg>", encoding="utf-8")
         self.errors_include("Invalid SVG", "architecture diagram")
+
+    def test_retired_materializer_command(self):
+        file = self.root / "skills/tdd/SKILL.md"
+        file.write_text(file.read_text(encoding="utf-8") + "\nRun `python3 scripts/materialize_upstream.py`.\n", encoding="utf-8")
+        self.assertEqual(validate(self.root, check="retired command"),
+                         [f"Retired runtime materialization command: {Path('skills/tdd/SKILL.md')}"])
 
     def test_undefined_triage_role(self):
         file = self.root / "skills/to-tickets/SKILL.md"
@@ -396,6 +462,25 @@ class InstructionTests(unittest.TestCase):
     def test_unresolvable_evaluation(self):
         self.write_json("evals/cases.json", lambda cases: cases[0]["skills"].append("imaginary"))
         self.errors_include("Unknown evaluation skill", "evaluations")
+
+    def test_duplicate_evaluation_id(self):
+        self.write_json("evals/cases.json", lambda cases: cases.append(cases[0]))
+        self.errors_include("Invalid or duplicate evaluation id: ", "evaluations")
+
+    def test_evaluation_needs_a_prompt_and_a_rubric(self):
+        self.write_json("evals/cases.json", lambda cases: cases[0].update(prompt=" "))
+        self.errors_include("Missing evaluation prompt or rubric: ", "evaluations")
+
+    def test_missing_evaluation_fixture(self):
+        self.write_json("evals/cases.json", lambda cases: cases[0].update(id="planted", fixtures=["no-such-file.md"]))
+        self.errors_include("Missing evaluation fixture in planted: no-such-file.md", "evaluations")
+
+    def test_core_skill_needs_a_representative_scenario(self):
+        def drop_retro(cases):
+            cases[:] = [case for case in cases if "retro" not in case["skills"]]
+
+        self.write_json("evals/cases.json", drop_retro)
+        self.errors_include("Missing representative scenario for retro", "evaluations")
 
     def test_source_audit_reports_missing_checkout(self):
         self.assertTrue(any("Invalid provenance" in e for e in
