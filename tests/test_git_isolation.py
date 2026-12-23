@@ -45,11 +45,17 @@ class Sacrifice:
         self.git(root, "init", "-q", "--bare", "-b", "main", self.remote)
         self.git(self.main, "remote", "add", "origin", self.remote)
         self.git(self.main, "push", "-q", "origin", "main")
-        # An escape must show. Pushing to the path leaves origin/main behind the remote, so a stray fetch moves it. The
-        # remote is not ahead of this repository's own commits, so it accepts a stray push.
+        # An escape must show. origin/main is behind the remote, so a stray fetch moves it. The remote is not ahead of this
+        # repository's own commits, so it accepts a stray push. Some Git versions move origin/main during a push: put it back.
         self.git(self.main, "add", "-A")
         self.git(self.main, "commit", "-qm", "Working files")
-        self.git(self.main, "push", "-q", self.remote, "main")
+        self.git(self.main, "push", "-q", "origin", "main")
+        self.git(self.main, "update-ref", "refs/remotes/origin/main", "main~1")
+        fetched, there, here = (self.git(folder, "rev-parse", ref) for folder, ref in (
+            (self.main, "origin/main"), (self.remote, "main"), (self.main, "main")))
+        if fetched == there or there != here:
+            raise AssertionError(f"Stray Git commands would not show: origin/main {fetched} must be behind the remote's main "
+                                 f"{there}, which must be this repository's main {here}.")
         self.git(self.main, "worktree", "add", "-q", "-b", "task", self.linked)
         (self.linked / "staged.txt").write_text("staged\n", encoding="utf-8")
         self.git(self.linked, "add", "staged.txt")
@@ -212,8 +218,9 @@ def direct_git_calls(source):
 
     This catches mistakes, not evasion. A name stands for the text assigned to it anywhere in the same file. Not seen: a
     program or command from another file, an attribute, a function's result or a changed variable; Git behind another
-    program, such as sudo or xargs; Git started by a library. A list of plain words that the file only loops over or
-    searches, such as ["git", "svn"], is no command; one that is used in any other way counts, even when it is harmless.
+    program, such as sudo or xargs; Git started by a library. A list of plain words, such as ["git", "svn"], is no command
+    when the file loops over it or compares with it, and does nothing else with its name. So a program that such a loop
+    takes from the list and runs is not seen either. Any other list that starts with Git counts, even when it is harmless.
     """
     nodes = list(ast.walk(ast.parse(source)))
     written, assigned, searched = {}, {}, set()
@@ -230,7 +237,8 @@ def direct_git_calls(source):
             searched.update(node.comparators)
     used = {node.id for node in nodes
             if isinstance(node, ast.Name) and isinstance(node.ctx, ast.Load) and node not in searched}
-    searched.update(value for name, values in assigned.items() if name not in used for value in values)
+    names = {node.id for node in searched if isinstance(node, ast.Name)} - used
+    searched.update(value for name in names for value in assigned.get(name, ()))
 
     def texts(node):
         return written.get(node.id, []) if isinstance(node, ast.Name) else filter(None, [text(node)])
@@ -279,7 +287,8 @@ class GitGuard(unittest.TestCase):
                'tool = "GIT"; subprocess.run([tool, "init"])', 'command = "GIT init"; subprocess.run(command, shell=True)',
                'command = f"GIT -C {folder} init"; os.system(command)',
                'command = ["GIT", "init"]; subprocess.run(command)', 'start(["GIT", "init"])',
-               'command = ["GIT"]; command.append("init")', 'subprocess.run(options, executable="GIT")',
+               'command = ["GIT"]; command.append("init")', 'COMMAND = ["GIT", "push"]',
+               'class Example: command = ["GIT", "push"]', 'subprocess.run(options, executable="GIT")',
                'subprocess.run("/usr/bin/GIT")', 'os.execvp("GIT", options)', 'os.execlp("GIT", "x", "init")',
                'os.spawnlp(os.P_WAIT, "GIT", "x", "init")', 'os.spawnv(os.P_WAIT, "/usr/bin/GIT", options)',
                'os.posix_spawn("/usr/bin/GIT", options, {})', 'pty.spawn("GIT")',
@@ -288,7 +297,7 @@ class GitGuard(unittest.TestCase):
                'os.system("echo $(GIT status)")', 'os.system("/usr/bin/GIT status")')
     LEGITIMATE = ('git(folder, "init")', 'subprocess.run([sys.executable, script], env=environment())',
                   'shutil.which("GIT")', 'text = "Run GIT init first"', 'hook("GIT push")',
-                  'tools = ["GIT", "svn"]', 'tools = ("GIT", "svn"); found = [which(tool) for tool in tools]',
+                  'tools = ("GIT", "svn"); found = [which(tool) for tool in tools]',
                   'for tool in ["GIT", "svn"]: which(tool)', 'known = name in ("GIT", "svn")',
                   'os.system("echo GIT status")', 'os.system("time ls legit")', 'tool = "GIT"; shutil.which(tool)')
 
