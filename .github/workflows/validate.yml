@@ -42,5 +42,5 @@ jobs:
           "$RUNNER_TEMP/lint/bin/python" -m pip install --quiet pip==25.1.1
           "$RUNNER_TEMP/lint/bin/python" -m pip install --quiet --group dev
           "$RUNNER_TEMP/lint/bin/python" -m ruff check
-      - name: Exercise validator regression tests
-        run: python3 -m unittest discover -s tests -v
+      - name: Run every test, and require that they reach every error message of the checking scripts
+        run: python3 -m tests.error_reach
