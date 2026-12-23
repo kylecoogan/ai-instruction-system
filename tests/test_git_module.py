@@ -3,7 +3,7 @@ import importlib
 import json
 import os
 from pathlib import Path
-import shutil
+import shlex
 import subprocess
 import sys
 import tempfile
@@ -11,11 +11,10 @@ import unittest
 from unittest.mock import patch
 
 from evals.throwaway_git import environment, git
+from evals.throwaway_library import copy_library
 from scripts import _git
 from scripts.source_reviews import REGISTER, validate_source_reviews
 from scripts.validate import ROOT, git_blobs, validate
-
-USERS = ("ref_check", "review_scope", "skill_check", "source_reviews", "sync_profiles", "validate")
 
 
 class NamedFolder(unittest.TestCase):
@@ -36,14 +35,14 @@ class NamedFolder(unittest.TestCase):
         git(folder, "init", "-q", "-b", "main")
         return folder
 
-    def commit(self, folder):
+    def commit(self, folder, tag="base"):
         git(folder, "add", "-A")
         git(folder, "commit", "-qm", "Example")
-        git(folder, "tag", "base")
+        git(folder, "tag", tag)
 
     def test_history_check_of_the_validator_command_reads_the_validated_library(self):
         library = self.root / "library"
-        shutil.copytree(ROOT, library, ignore=shutil.ignore_patterns(".git", "__pycache__", "upstream", ".env*"))
+        copy_library(library)
         self.commit(self.repository("library"))
         command = [sys.executable, "-B", str(library / "scripts/validate.py"), "--base-ref", "base"]
 
@@ -96,6 +95,50 @@ class NamedFolder(unittest.TestCase):
         self.assertEqual(git(project, "rev-parse", "origin/main"), git(self.other, "rev-parse", "main"))
         self.assertFalse((self.other / ".git/FETCH_HEAD").exists())
 
+    def test_failures_give_the_command_and_gits_own_reason(self):
+        errors = {}
+        errors["history"], = validate_source_reviews(ROOT, "no-such-ref")
+        errors["provenance"], = validate(ROOT, source=self.other, check="provenance")
+        for name, start, reason in (
+                ("history", "Cannot read source review history at no-such-ref: Command '['git', '-C', ", "Needed a single revision"),
+                ("provenance", "Invalid provenance: Command '['git', '-C', ", "not a tree object")):
+            with self.subTest(name):
+                self.assertTrue(errors[name].startswith(start), errors[name])
+                self.assertRegex(errors[name], rf"returned non-zero exit status 128\. Git says: fatal: {reason}[^\n]*$")
+                self.assertNotIn("partial clone", errors[name])
+
+    def test_a_register_missing_from_a_partial_clone_is_explained_and_not_fetched(self):
+        project = self.repository("project")
+        (project / "provenance").mkdir()
+        (project / REGISTER).write_text('{"reviews": [{"id": "removed-later"}]}', encoding="utf-8")
+        self.commit(project)
+        (project / REGISTER).write_text('{"reviews": []}', encoding="utf-8")
+        self.commit(project, "later")
+        git(project, "config", "uploadpack.allowFilter", "true")
+        clone = self.root / "clone"
+        git(self.root, "clone", "-q", "--filter=blob:none", project.as_uri(), clone)
+        show = ("show", f"{git(clone, 'rev-parse', 'base')}:{REGISTER}")
+        for attempt in ("first", "second"):  # A silent download would change the second answer.
+            with self.subTest(attempt):
+                error, = validate_source_reviews(clone, "base")
+                self.assertTrue(error.startswith("Cannot read source review history at base: Command '['git', '-C', "), error)
+                self.assertIn("This partial clone does not hold everything the command reads, and this check never contacts a "
+                              f"remote. To download it, run git -C {shlex.quote(str(clone))} {shlex.join(show)} yourself", error)
+        git(clone, *show)
+        self.assertIn("Source review history changed since base", validate_source_reviews(clone, "base")[0])
+
+    def test_reads_see_the_real_objects_and_what_git_starts_cannot_prompt(self):
+        project = self.repository("project")
+        git(project, "commit", "-q", "--allow-empty", "-m", "Real")
+        replacement = git(project, "commit-tree", "-m", "Replacement", "HEAD^{tree}")
+        git(project, "replace", "HEAD", replacement)
+        self.assertEqual(git(project, "log", "--format=%s"), "Replacement")
+        with patch.dict(os.environ, environment(GIT_TERMINAL_PROMPT="1", GCM_INTERACTIVE="always"), clear=True):
+            self.assertEqual(_git.git("log", "--format=%s", cwd=project), b"Real\n")
+            prompts = ("-c", "alias.prompts=!echo $GIT_TERMINAL_PROMPT $GCM_INTERACTIVE", "prompts")
+            self.assertEqual(_git.git(*prompts, cwd=project), b"0 never\n")
+            self.assertEqual(_git.git_in(project, *prompts), b"0 never\n")
+
     def test_every_variable_that_selects_a_repository_is_cleared_and_other_settings_stay(self):
         printed = set(git(self.other, "rev-parse", "--local-env-vars").split())
         settings = {"GIT_CONFIG_COUNT", "GIT_CONFIG_PARAMETERS"}
@@ -117,16 +160,15 @@ class NamedFolder(unittest.TestCase):
 
 class BothWaysToLoad(unittest.TestCase):
     def test_scripts_that_use_git_work_as_a_package_and_when_started_directly(self):
-        for name in USERS:
+        users = [path.stem for path in sorted((ROOT / "scripts").glob("*.py"))
+                 if "_git import" in path.read_text(encoding="utf-8")]
+        self.assertIn("validate", users)
+        for name in users:
             with self.subTest(name):
                 self.assertTrue(importlib.import_module(f"scripts.{name}"))
                 started = subprocess.run([sys.executable, "-B", str(ROOT / f"scripts/{name}.py"), "--help"],
                                          cwd=tempfile.gettempdir(), capture_output=True, text=True)
                 self.assertEqual(started.returncode, 0, started.stderr)
-
-    def test_the_list_above_is_complete(self):
-        users = {path.stem for path in (ROOT / "scripts").glob("*.py") if "_git import" in path.read_text(encoding="utf-8")}
-        self.assertEqual(users, set(USERS))
 
 
 if __name__ == "__main__":

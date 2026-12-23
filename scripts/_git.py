@@ -1,10 +1,12 @@
 """Every Git call of the scripts: git() for the caller's own checkout, git_in() for a folder the script names.
 
-Reading is the default: a command that fetches or asks a remote must say remote=True. Neither ever asks for a password.
+Reading is the default: a command that fetches or asks a remote must say remote=True. Git and its credential manager never
+ask for a password. An inherited askpass program still can, unless git_in() is told sign_in=False.
 """
 
 import os
 from pathlib import Path
+import shlex
 import subprocess
 
 
@@ -37,16 +39,35 @@ def git(*args, cwd=None, data=b"", remote=False):
     ).stdout
 
 
+class GitFailed(subprocess.CalledProcessError):
+    """A failed git_in() call, whose text gives the command, Git's own reason and, in a partial clone, the way out."""
+
+    def __init__(self, error, remote):
+        super().__init__(error.returncode, error.cmd, error.output, error.stderr)
+        self.remote = remote
+
+    def __str__(self):
+        reason = " ".join(self.stderr.decode(errors="replace").split())
+        message = super().__str__() + (f" Git says: {reason}" if reason else "")
+        if "promisor" in reason and not self.remote:
+            message += (". This partial clone does not hold everything the command reads, and this check never contacts a "
+                        f"remote. To download it, run {shlex.join(self.cmd)} yourself, then check again.")
+        return message
+
+
 def git_in(folder, *args, data=b"", remote=False, sign_in=True):
     """Run Git in the repository at folder, whatever repository the inherited variables select.
 
-    With sign_in=False, no askpass program is started: use it for public repositories.
+    With sign_in=False, no askpass program is started: use it for public repositories. A failure raises GitFailed.
     """
     env = {**without_repository(), **({} if remote else NO_REMOTE)}
     if not sign_in:
         env.update(GIT_ASKPASS="", SSH_ASKPASS="")
-    return subprocess.run(["git", "-C", str(folder), *args], check=True, capture_output=True, input=data,
-                          timeout=60, env=env).stdout
+    try:
+        return subprocess.run(["git", "-C", str(folder), *args], check=True, capture_output=True, input=data,
+                              timeout=60, env=env).stdout
+    except subprocess.CalledProcessError as error:
+        raise GitFailed(error, remote) from None
 
 
 def worktree_root():
