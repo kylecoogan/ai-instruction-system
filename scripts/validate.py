@@ -167,14 +167,24 @@ def links(library):
         yield from document_links(library.root, doc, library.bodies)
 
 
-def skill(path):
-    text = read(path)
-    match = re.match(r"\A---\n(.+?)\n---\n(.+)\Z", text, re.S)
-    if not match or not match[2].strip():
+def skill_header(path):
+    """The metadata between the --- lines, or None when it or the procedure after it is missing."""
+    match = re.match(r"\A---\n(.+?)\n---\n(.+)\Z", read(path), re.S)
+    return match[1] if match and match[2].strip() else None
+
+
+def invocation_settings(path, header):
+    if header is None:
         yield f"Missing skill metadata or procedure: {path}"
+    else:
+        yield from invocation_errors(path, header)
+
+
+def skill(path):
+    header = skill_header(path)
+    yield from invocation_settings(path, header)
+    if header is None:
         return
-    header = match[1]
-    yield from invocation_errors(path, header)
     for key in ("name", "description"):
         values = re.findall(rf"^{key}:[ \t]+([^\n]*)$", header, re.M)
         if len(values) != 1:

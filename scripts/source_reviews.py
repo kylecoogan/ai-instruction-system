@@ -3,6 +3,7 @@ import hashlib
 import json
 import re
 import subprocess
+import sys
 from datetime import date
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -168,3 +169,14 @@ def validate_source_reviews(root, base_ref=None):
         return errors
     except (OSError, ValueError) as exc:
         return [f"Invalid source review register: {exc}"]
+
+
+def main():
+    errors = validate_source_reviews(Path(__file__).resolve().parents[1])
+    if errors:
+        sys.exit("\n".join(errors))
+    print("Source reviews verified.")
+
+
+if __name__ == "__main__":
+    main()
