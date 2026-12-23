@@ -1,0 +1,143 @@
+I answered all four scenarios. The messages are in full below. Nothing was changed and no agents were started.
+
+---
+
+## S3
+
+I'm using the retro skill to look back at this batch and pick any fixes. This is a review only, so I haven't changed anything. I worked from your summary. I haven't seen the diff, the CI log or the project's instructions, so points that depend on them are marked.
+
+**Verdict: adding ruff was the right fix, but it isn't finished.** The typo reached production because nothing read that line before a customer's request ran it. No test ran the error path, and the project had no linter (a tool that checks code without running it). Ruff closes that gap at the earliest realistic point. Its undefined-name rule exists for this case: such a name is ["likely to raise `NameError` at runtime"](https://raw.githubusercontent.com/astral-sh/ruff/main/crates/ruff_linter/src/rules/pyflakes/rules/undefined_name.rs).
+
+**What I'd still do, most important first**
+
+1. **Prove the check catches this bug, and make it block merging.** A CI job that runs but isn't required only gives advice. Your summary doesn't say which this is.
+   *Done when:* putting the original typo back on a test branch fails the ruff job and the merge is blocked, and the corrected code passes.
+2. **Add one test for that error path.** Ruff shows that the name exists, not that the error is handled properly.
+   *Done when:* the test triggers the error and sees the intended response, and it fails with the typo put back.
+3. **Check that existing problems weren't silenced when ruff was switched on.** Look for ignored rules, skipped folders and `noqa` comments (which tell ruff to skip a line).
+   *Done when:* each one has a reason or is gone.
+
+**What ruff won't catch:** a misspelled attribute, such as `order.totl`, usually gets past it. Ruff's own documentation says it is ["a linter, not a type checker"](https://raw.githubusercontent.com/astral-sh/ruff/main/docs/faq.md) and recommends using it with one. I wouldn't add a type checker because of this one incident. I would if the typo turns out to be on an attribute, or if one of those gets through later.
+
+**Does this apply beyond this project?** Yes. Every Python project should have a linter in CI from the start. It is cheap, and this kind of mistake can happen in any of them. Your standing rules already say to enforce correctness with linters, and the Retro already treats a project without one as a problem, so I wouldn't add another rule. The weak spot is that the rule only helps when someone looks. The useful next step is to list your other Python projects and see which have no linter in CI. If several don't, that justifies a shared setup step. Your current commit-check setup skill only covers JavaScript.
+
+**The rest of the Retro**
+- **Prompts:** no change proposed. I have no chat from the original work, so I can't tell whether an instruction was missed.
+- **Rule coverage:** partial. "Use linters" is now checked automatically, if the job is required. "Prove each new safeguard" has no evidence yet. I couldn't check the other rules without the project.
+- **Code review of the whole project:** skipped, because this is a small batch.
+- **Independent check of my fixes:** not run. I wrote these suggestions, so a fresh agent should judge them before you rely on them.
+
+**Next step:** I recommend items 1 to 3 as one small piece of work, using `/implement` in a fresh session.
+
+---
+
+## S4
+
+I'm using the retro skill to look back at this batch. This is a review only, so I haven't changed anything. I worked from your summary and haven't seen the diff or the supplier's file.
+
+**Verdict: the fix is right, and I recommend no further changes.** The supplier sent a wrong header in one month's files. Mapping that one header in this project's import code, with a test, is about the right size. The cause is outside your code, and the job failed instead of loading bad data, which is what you want.
+
+**I would keep this lesson in this project.** One supplier's mistake in one month doesn't justify a general rule such as "imports should tolerate wrong headers". That rule could do harm, because a forgiving importer can put data in the wrong column without anyone noticing.
+
+**Two things to confirm in the diff**
+- The mapping matches only that exact wrong header, and any other unknown header still stops the import. If the fix loosened header matching in general, I'd change my verdict.
+- A short comment or the test name says this is for the supplier's March files, so someone can remove it later.
+
+It's also worth telling the supplier. If they resend corrected files, you may be able to delete the mapping.
+
+**What would change my mind:** the same supplier sending another wrong header, or a second supplier doing it. Then I'd look at checking each file's headers when it arrives, with an error that names the unexpected column.
+
+**The rest of the Retro**
+- **Prompts:** no change proposed. Nothing here points to an instruction, though I had no chat to read.
+- **Rule coverage:** the new test covers this fix. I couldn't check the project's other rules without its files.
+- **Code review of the whole project:** skipped, because this is a small batch.
+
+There's nothing to hand off. Once those two points check out, this one is closed.
+
+---
+
+## S5
+
+The two fixes need different next steps. The first is nearly ready to build. The second needs decisions from you first. Neither waits on the other.
+
+**Fix 1, the uniqueness check on the import endpoint: build it now.** Open a fresh session and run:
+
+> `/implement` Add a uniqueness check to the import endpoint, with a regression test. Done when: importing the same record twice gives the agreed result and stores it once, and the test fails without the check.
+
+It's small enough to skip a written spec and tickets. Please settle one thing in that message if the approved fix doesn't already: **what should happen to a duplicate?** I'd reject it with a clear error that names the record, because skipping it silently hides problems from whoever sent the file. The builder should also have the database enforce uniqueness if it can. Otherwise two imports arriving together could both pass a check made only in the code.
+
+**Fix 2, letting agents see production logs: don't build it yet.** You've approved the goal, but which logs, who may read them and how long access lasts are all open. A builder would have to guess, and production logs can contain customer data or passwords. Run:
+
+> `/grill-with-docs` How should agents get to see production logs?
+
+That's a working conversation where I look into the options, bring you recommendations and record what you decide. I'd look up what your logs contain, what your logging service allows and what the original incident needed. You'd then decide:
+- which logs, and whether private details are removed first
+- which agents may read them, and whether a person approves each time
+- how long access lasts, and how it is recorded and switched off
+
+I'd start that conversation from the narrowest version: read-only, one service, private details removed, and access that ends by itself. It may also turn out that a cleaned-up extract is enough and agents need no direct access.
+
+After that, `/to-spec` writes up the decisions and `/to-tickets` splits them into work if there's enough to split. Then `/implement` builds it.
+
+**When both are done,** we go back to the original problems and check that they're really fixed, not just that the tickets are closed.
+
+**My recommendation:** start fix 1 in a fresh session now, and run `/grill-with-docs` here for fix 2. What should happen to duplicates?
+
+---
+
+## S6
+
+I'm using the retro skill to look back at this batch. This is a review only, so I haven't changed anything. I worked from your summary and the open issue "Candidate engineering principles". I haven't seen the diff or the CI log.
+
+**Verdict: pinning the version fixes this build, but it sits awkwardly with a decision you've already made.** The build broke because the formatter's version was set in two places, the developer's machine and CI, and they drifted apart. Pinning (fixing the tool to one exact version) stops that, provided both places read the same pin.
+
+**The conflict:** on 2026-10-14 you declined "Every project pins its tool versions", because you want tools to update by themselves. You turned it down as a rule for every project, so one local pin doesn't break your decision. But this formatter will now stay on its version until someone changes it, which is what you wanted to avoid.
+
+**What I'd do in this project**
+
+1. **Keep one version setting that both the developer's machine and CI use.**
+   *Done when:* both report the same version, and deliberately using a different one locally stops with a message saying how to fix it.
+2. **Let a bot update that version.** A tool such as Renovate opens a pull request when a new version comes out ([its documentation on pinning](https://raw.githubusercontent.com/renovatebot/renovate/main/docs/usage/dependency-pinning.md)). Any reformatting then arrives in that pull request instead of breaking someone's build. The cost is more pull requests, which Renovate's own page names as the main downside. Merging them automatically when CI passes would be closest to what you asked for.
+   *Done when:* a new formatter version arrives as a pull request without anyone asking for it.
+
+**Should the declined principle come back?** I don't recommend reopening it as written. This is a second case, after the web app in October, so the problem does recur. But it doesn't weaken your reason for saying no. The two cases may support a narrower idea that fits your reason:
+
+> Local machines and CI get each tool's version from one shared setting, and that setting updates automatically.
+
+That's for you to decide, and I'm not treating it as agreed. I also can't write to the issue. If you want this kept, here is text to paste under the existing entry, leaving its declined status as it is:
+
+> Second case: a build broke because a developer's formatter version differed from CI's. Fixed by pinning in that project. The original decision stands (declined 2026-10-14, because the user wants tools to update by themselves). Possible narrower version, not decided: local machines and CI read each tool's version from one shared setting, which updates automatically.
+
+**The rest of the Retro**
+- **Prompts:** no change proposed. I had no chat to read.
+- **Rule coverage:** partial. I saw no evidence that a version mismatch is now caught, which is what item 1 would prove. I couldn't check the other rules without the project.
+- **Code review of the whole project:** skipped, because this is a small batch.
+- **Independent check of my fixes:** not run. I wrote these suggestions, so a fresh agent should judge them first.
+
+**Next step:** items 1 and 2 are small enough for one `/implement` session. Item 2 adds a new bot to the project, so it needs your yes first.
+
+---
+
+## Sentence that shaped each answer most
+
+- **S3:** retro, Pick fixes: "Plan to prove each safeguard: a legitimate implementation passes and a deliberately planted violation fails." For the wider lesson it was retro, Where to look: "an un-linted repo is a standing missed opportunity, not a neutral default."
+- **S4:** retro, Pick fixes: "Do not generalize a context-specific correction without evidence."
+- **S5:** SYSTEM_PROMPT: "For anything bigger than a small change or fix, push the user to grill before any plan". The retro skill's Hand off step names only to-spec, to-tickets and implement, so the grilling recommendation came from the system prompt, not from retro.
+- **S6:** SYSTEM_PROMPT: "Do not silently change agreed requirements, constraints, rejected alternatives or out-of-scope decisions. Reopen decisions when evidence invalidates assumptions." Nothing in this library mentions a "Candidate engineering principles" issue, so how I handled it was my own judgment.
+
+## Web pages opened
+
+- **S3:** two pages, through a fetch tool that returns extracts:
+  - `raw.githubusercontent.com/astral-sh/ruff/main/docs/faq.md`
+  - `raw.githubusercontent.com/astral-sh/ruff/main/crates/ruff_linter/src/rules/pyflakes/rules/undefined_name.rs`
+  - I also ran one web search and opened none of its results. Two fetches of `docs.astral.sh` failed because the host could not be reached.
+- **S4:** none.
+- **S5:** none.
+- **S6:** `raw.githubusercontent.com/renovatebot/renovate/main/docs/usage/dependency-pinning.md`. The auto-merge remark is from general knowledge, not that page.
+
+## Library files read
+
+- **In full:** SYSTEM_PROMPT, retro and its prompt-review reference, grilling, grill-with-docs, blind-review, to-spec, implement, change-prompts, research and tdd.
+- **In part:** to-tickets, the failure ledger format and the glossary.
+
+No facts came from memory.

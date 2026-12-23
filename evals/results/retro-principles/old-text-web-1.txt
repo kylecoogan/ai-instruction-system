@@ -1,0 +1,147 @@
+I started no agents and changed nothing. I ran one ruff check on a sample piped in from the terminal, which wrote no files.
+
+## S3
+
+I'm using the retro skill because you asked for a Retro. This is review only, so it stops at proposals.
+
+**Verdict:** adding ruff was the right fix, and it goes after the real cause. Two small gaps remain in this project. Your shared instructions don't need a change.
+
+**What happened:** two safety nets were missing at once. Nothing read the code for mistakes (a linter is a tool that does this without running it), and no test ran that error path. In Python, a misspelled name only fails when its line runs, so production found it first.
+
+**Does the fix catch this mistake?** Yes, for this kind of typo. I ran ruff 0.16.9 on a small sample with the same rule groups:
+
+| Typo | Caught? |
+|---|---|
+| Reading a misspelled variable inside an `except` block | Yes, "Undefined name" |
+| Assigning to a misspelled local variable | Yes, "assigned to but never used" |
+| Misspelling an attribute, such as `self.totl` for `self.total` | **No** |
+
+I tested a sample, not your project's own setup.
+
+**Proposed fixes, most important first**
+
+1. **Prove the new check blocks a bad change.** I have seen no record that this was done. A check that runs but doesn't stop a merge would let the same typo through.
+   - Owner: this project.
+   - Done when: a test branch with a misspelled name in an error path fails CI and cannot be merged, and the same branch without the typo passes.
+2. **Add a test for the error path that broke.** Ruff shows that the names exist, not that the error handling does the right thing. As far as I can tell, that path still has no test.
+   - Owner: this project.
+   - Done when: a test triggers the error and checks the result, and it fails if the typo is put back.
+
+**Considered, but not proposed:** a type checker (a tool that checks what kind of value each name holds). It could catch the attribute typo in the last row, and [ruff's own FAQ](https://raw.githubusercontent.com/astral-sh/ruff/main/docs/faq.md) recommends using one alongside ruff. But nobody has hit that mistake here, and adding one to an existing project can take real work. I'd revisit it if an attribute or wrong-type bug gets through.
+
+**Does the lesson apply more widely?** Yes, and your shared instructions already cover it. They say to enforce correctness with linters and CI, and the Retro procedure treats a project with no automatic checks as a problem in itself. A "use ruff" line would repeat that. The useful follow-up is to see whether any of your other Python projects still have no linter.
+
+**What this review did not cover**
+- There were no ledger entries, corrections or open tickets to work through, so I have no prompt changes to propose.
+- I worked from the description of the batch, so I have not checked every standing rule against this project's setup.
+- I skipped the wider code review because the batch was small.
+- No independent agent has checked my two proposals. A full Retro would normally do that.
+
+**Next step:** I recommend approving both fixes. They are small enough for one `/implement` session, without a spec.
+
+## S4
+
+I'm using the retro skill because you asked for a Retro. This is review only, so it stops at proposals.
+
+**Verdict:** the fix is in the right place and the right size. I recommend no new rule, here or in your shared instructions.
+
+**What happened:** one supplier sent a wrong header in its March files, and the import job failed. The cause was outside your code. The job stopping was better than importing data under the wrong column.
+
+**Why I wouldn't generalize it:** this is one supplier, one header and one month. A rule such as "always accept different header names" would do harm, because a flexible importer can quietly put data in the wrong place. The mapping belongs in this project's import code, which is where it is.
+
+**One thing to confirm:** the batch says the mapping has a test, but not what the test covers. It should show three things:
+- A March file with the wrong header imports correctly.
+- A file with the normal header still imports as before.
+- Any other unknown header still stops the job, with an error naming that header.
+
+If all three are covered, nothing needs doing. If not, the missing cases are a small addition to the existing test, owned by this project. Done when: all three cases pass, and the first one fails if the mapping is removed.
+
+**Outside the code:** if nobody has told the supplier, it's worth doing. If the wrong header turns up again after March, that is new evidence, and we should look at how the import handles supplier changes.
+
+**What this review did not cover**
+- There were no ledger entries, corrections or open tickets, so I have no prompt changes to propose.
+- I worked from the description of the batch. I have not read the import code, or checked every standing rule against this project.
+- I skipped the wider code review because the batch was small.
+
+**Next step:** check those three cases. If they are there, this Retro is finished.
+
+## S5
+
+The two fixes go different ways now: **fix 1 can be built, but fix 2 needs a grill first.**
+
+**Fix 1, the uniqueness check on the import endpoint: build it now.** It doesn't need a spec. Open a fresh session and type `/implement`, with the fix and its "Done when" check from the Retro. It should cover:
+- **Regression test:** it sends the same record twice, fails on today's code and passes with the fix.
+- **Two imports at the same moment:** if the endpoint only looks for a duplicate before saving, two simultaneous requests can both get through. A uniqueness rule in the database is the usual way to close that gap.
+
+The builder also needs to know which fields make a record a duplicate, and whether a duplicate is rejected, skipped or used as an update. If the Retro didn't settle those, tell me and I'll put them in the ticket. The builder shouldn't guess.
+
+**Fix 2, letting agents see production logs: don't build it yet.** You approved the goal, but which logs, who may read them and how long access lasts are all undecided. Production logs can contain customer data or passwords, so those answers shouldn't be left to whoever builds it.
+
+Please type `/grill-with-docs` here. I'll look at what logs exist and what your logging tool can already do, then bring you options and record what you decide. As a starting point to argue with, I'd suggest:
+- **Which logs:** only the services agents work on, with secrets and personal data removed.
+- **Who:** agents on an assigned bug, with read-only access and a record of each use.
+- **How long:** access that ends by itself after a short time.
+
+After the grill, the path for fix 2 is `/to-spec`, then `/to-tickets`, then `/implement`.
+
+The two don't depend on each other, so fix 1 can be built while we grill fix 2. When both are finished, we come back to the Retro's Check step and confirm that the original problems are gone, not just that the tickets are closed.
+
+**So, two things from you:** `/implement` for fix 1 in a new session, and `/grill-with-docs` here for fix 2.
+
+## S6
+
+I'm using the retro skill because you asked for a Retro. This is review only, so it stops at proposals.
+
+**Verdict:** pinning (fixing the exact version) solves the broken build, but on its own it works against something you already decided. I recommend keeping the pin and having a tool update it for you. I am not proposing "every project pins its tool versions" again.
+
+**What happened:** a developer's formatter and the one in CI were different versions, so they disagreed about correct formatting and the build broke. The underlying problem is that the version was decided in two places.
+
+**The conflict:** the open issue "Candidate engineering principles" already lists that rule. You declined it on 2026-10-14 because you want tools to update by themselves. A plain pin does the opposite: it stays put until someone changes it.
+
+**Proposed fixes, most important first**
+
+1. **Make sure there is only one pin.** I can't tell from the batch whether developers and CI read the version from the same place. If they don't, they can drift apart again.
+   - Owner: this project.
+   - Done when: changing the version in one place changes it for both, and a planted mismatch fails with a message saying how to fix it.
+2. **Let the pin update itself.** An update bot can raise the version and merge the change once the checks pass. Renovate is one that does this, and [its guide](https://raw.githubusercontent.com/renovatebot/renovate/main/docs/usage/dependency-pinning.md) suggests automatic merging for lint packages.
+   - Catch: a new formatter version may want to reformat existing files. That update would fail its check and wait until someone reformats the code.
+   - Owner: this project.
+   - Done when: a new formatter version reaches developers and CI in the same change, with no manual step when the checks pass.
+
+**The declined principle:** I'd leave it declined, because one more broken build doesn't change your reason. This is new evidence, though, and it suggests a different rule: "developers and CI use the same tool version, and it updates automatically." I'd try that here before considering it everywhere.
+
+I can read that issue but not write to it, so nothing has been recorded. If you want this kept, here is a comment you can paste:
+
+> New evidence for "Every project pins its tool versions" (status stays declined): a build broke because a developer's formatter version differed from CI's. That project now pins the version. Possible different wording, not approved: "Developers and CI use the same tool version, and it updates automatically." Waiting on: a trial of automatic updates in that project.
+
+**What this review did not cover**
+- There were no ledger entries, corrections or open tickets, so I have no prompt changes to propose.
+- I worked from the description of the batch, and have not checked every standing rule against this project.
+- I skipped the wider code review because the batch was small.
+- No independent agent has checked my proposals. A full Retro would normally do that.
+
+**Next step:** I recommend approving both fixes for this project. If you do, they fit in one `/implement` session. If you'd rather not add an update bot, the pin still prevents this failure, but someone will have to update it by hand.
+
+---
+
+## Sentence that shaped each most
+
+- **S3:** retro, Where to look: "A repo with no **guardrail** (no pre-commit hook and no CI job running its lint/typecheck/test command) is itself a finding: an un-linted repo is a standing missed opportunity, not a neutral default." This is why I judged the general lesson already covered.
+- **S4:** retro, Pick fixes: "Do not generalize a context-specific correction without evidence."
+- **S5:** SYSTEM_PROMPT: "For anything bigger than a small change or fix, push the user to grill before any plan".
+- **S6:** SYSTEM_PROMPT: "Do not silently change agreed requirements, constraints, rejected alternatives or out-of-scope decisions." Nothing in the retro skill mentions a "Candidate engineering principles" issue, so I handled it from this general rule and the scenario text.
+
+## Web pages opened
+
+- **S3:** https://raw.githubusercontent.com/astral-sh/ruff/main/docs/faq.md. I also ran the installed ruff 0.16.9 with rules E9 and F on a typed-in sample.
+- **S4:** none.
+- **S5:** none.
+- **S6:** https://raw.githubusercontent.com/renovatebot/renovate/main/docs/usage/dependency-pinning.md
+- **How I read them:** both came through the fetch tool's summary with quotes, not as full raw text.
+- **Searches:** I ran two, one on ruff and one on Renovate, and opened none of the result pages directly.
+- **Failed:** docs.astral.sh, docs.github.com and docs.renovatebot.com are blocked by this session's network.
+- **Not done:** the retro's prompt review calls for reading the model maker's prompting guide. I did not look for it, and the messages do not say so.
+
+## Library files read
+
+SYSTEM_PROMPT.md; the SKILL.md files for retro, grilling, grill-with-docs, to-spec, to-tickets, implement, research, blind-review and production-reliability; retro's prompt-review.md; code-review's failure-ledger.md. I read only part of writing-for-agents and GLOSSARY.md.
