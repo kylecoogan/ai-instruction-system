@@ -1,12 +1,13 @@
 """A public script run without arguments prints a result or fails, so that silence is never read as success."""
 import json
 import os
-import shutil
 import subprocess
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+
+from evals.throwaway_library import copy_library
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -34,9 +35,6 @@ class PublicScripts(unittest.TestCase):
         self.addCleanup(directory.cleanup)
         self.root = Path(directory.name).resolve() / "library"
 
-    def copy_library(self):
-        shutil.copytree(ROOT, self.root, ignore=shutil.ignore_patterns(".git", "__pycache__", "upstream", ".env*"))
-
     def assert_passes(self, name, line):
         done = run(self.root / "scripts" / name)
         self.assertEqual((done.returncode, done.stdout, done.stderr), (0, line + "\n", ""))
@@ -61,13 +59,13 @@ class PublicScripts(unittest.TestCase):
         self.assertIn("Make it print its result or exit with an error", errors[0])
 
     def test_source_reviews_script_checks_the_register(self):
-        self.copy_library()
+        copy_library(self.root)
         self.assert_passes("source_reviews.py", "Source reviews verified.")
         (self.root / "provenance/source-reviews.json").write_text(json.dumps({"reviews": {}}), encoding="utf-8")
         self.assert_fails("source_reviews.py", "Invalid source review register: expected a reviews list")
 
     def test_skill_integrity_script_checks_resources_and_invocation_settings(self):
-        self.copy_library()
+        copy_library(self.root)
         passing = "Skill integrity and invocation settings verified."
         self.assert_passes("skill_integrity.py", passing)
         skill = self.root / "skills/tdd/SKILL.md"
@@ -88,7 +86,7 @@ class PublicScripts(unittest.TestCase):
         self.assert_fails("skill_integrity.py", inconsistent)
 
     def test_skill_integrity_script_fails_when_it_cannot_read_the_settings(self):
-        self.copy_library()
+        copy_library(self.root)
         skill = self.root / "skills/tdd/SKILL.md"
         skill.write_text(skill.read_text(encoding="utf-8").replace("---\n", "", 1), encoding="utf-8")
         self.assert_fails("skill_integrity.py", f"Missing skill metadata or procedure: {skill}")

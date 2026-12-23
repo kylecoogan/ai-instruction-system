@@ -79,11 +79,16 @@ python -m ruff check
 python -m unittest discover -s tests -v
 ```
 
-Ruff finds syntax errors, undefined names and unused code. It is only needed for this check. [pyproject.toml](../pyproject.toml) sets its version and rules, for CI too. Install it in a virtual environment, because some systems refuse installs into their own Python. This needs pip 25.1 or newer:
+Ruff finds syntax errors, undefined names and unused code. It is only needed for this check. [pyproject.toml](../pyproject.toml) sets its version and rules, for CI too. Install it once in a virtual environment, because some systems refuse installs into their own Python. Reading `--group` needs pip 25.1 or newer, so upgrade pip first:
 
 ```sh
+python -m venv .venv
+. .venv/bin/activate
+python -m pip install --upgrade pip
 python -m pip install --group dev
 ```
+
+In Windows PowerShell, activate it with `.venv\Scripts\Activate.ps1` instead. Activate it again in each new terminal before you run the checks. Git and ruff ignore `.venv`.
 
 For a source review, provide a local Git checkout containing the [reviewed revision](../provenance/upstream.json). This additional check is for maintainers:
 
