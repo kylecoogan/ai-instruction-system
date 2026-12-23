@@ -7,7 +7,8 @@ from unittest.mock import patch
 
 from evals.prepare_review import prepare
 from evals.throwaway_git import git
-from scripts.validate import ROOT, SYSTEM_PROMPT_WORD_LIMIT, validate
+from evals.throwaway_library import copy_library
+from scripts.validate import SYSTEM_PROMPT_WORD_LIMIT, validate
 
 
 class InstructionTests(unittest.TestCase):
@@ -15,7 +16,7 @@ class InstructionTests(unittest.TestCase):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         self.root = Path(temp.name) / "repo"
-        shutil.copytree(ROOT, self.root, ignore=shutil.ignore_patterns(".git", "__pycache__"))
+        copy_library(self.root)
 
     def errors_include(self, text, check=None):
         """Look in the errors of one named check, or of the full run where the fault also affects other checks."""
@@ -49,6 +50,10 @@ class InstructionTests(unittest.TestCase):
                     case for case in cases if case["id"] == ident
                 ).update(follow_ups=invalid))
                 self.errors_include(f"Invalid evaluation follow-ups: {ident}", "evaluations")
+
+    def test_missing_required_file(self):
+        (self.root / "docs/setup.md").unlink()
+        self.assertEqual(validate(self.root, check="required files"), ["Missing docs/setup.md"])
 
     def test_missing_core_skill(self):
         (self.root / "skills/blind-review/SKILL.md").unlink()
@@ -178,6 +183,17 @@ class InstructionTests(unittest.TestCase):
             with self.subTest(harness=harness):
                 self.write_json(f".{harness}-plugin/plugin.json", lambda p: p.update(name="Bad Name"))
                 self.errors_include(f"Invalid {harness} plugin name", "native packaging")
+
+    def test_plugins_cannot_declare_runtime_components(self):
+        for harness in ("codex", "claude"):
+            file = self.root / f".{harness}-plugin/plugin.json"
+            original = file.read_text(encoding="utf-8")
+            for component in ("hooks", "mcpServers", "lspServers", "agents", "commands"):
+                with self.subTest(harness=harness, component=component):
+                    file.write_text(json.dumps(json.loads(original) | {component: {}}), encoding="utf-8")
+                    self.assertEqual(validate(self.root, check="native packaging"),
+                                     [f"{harness} skill package declares extra runtime components"])
+            file.write_text(original, encoding="utf-8")
 
     def test_claude_manifest_cannot_pin_a_version(self):
         self.write_json(".claude-plugin/plugin.json", lambda p: p.update(version="1.0.0"))

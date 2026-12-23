@@ -6,6 +6,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from evals.throwaway_library import copy_library
 from scripts.validate import CHECKS, ROOT, validate
 
 
@@ -14,7 +15,7 @@ class NamedChecks(unittest.TestCase):
         directory = tempfile.TemporaryDirectory()
         self.addCleanup(directory.cleanup)
         self.root = Path(directory.name).resolve() / "library"
-        shutil.copytree(ROOT, self.root, ignore=shutil.ignore_patterns(".git", "__pycache__", "upstream", ".env*"))
+        copy_library(self.root)
 
     def edit(self, file, change):
         path = self.root / file
@@ -55,17 +56,15 @@ class NamedChecks(unittest.TestCase):
                 self.assertIn(valid, str(raised.exception))
 
 
-def library_scripts(folder):
-    """{module: syntax tree} for the validator and every public script it imports, directly or not."""
-    trees, waiting = {}, ["validate"]
-    while waiting:
-        module = waiting.pop()
-        if module in trees:
-            continue
-        trees[module] = ast.parse((folder / f"{module}.py").read_text(encoding="utf-8"))
-        waiting += [node.module for node in ast.walk(trees[module]) if isinstance(node, ast.ImportFrom) and node.module
-                    and not node.module.startswith("_") and (folder / f"{node.module}.py").is_file()]
-    return trees
+# Scripts that no check uses, each with the reason why its messages are not errors of this library.
+NOT_CHECKS = {
+    "creative_catalog": "prints the method catalogs of two skills for an agent to read",
+    "pacific_time": "prints the current time",
+    "ref_check": "compares a branch of the project under review with its remote",
+    "review_scope": "identifies the changes under review in any project",
+    "skill_check": "compares an installed copy of the skills with GitHub",
+    "sync_profiles": "writes the standing policy into the user's profiles",
+}
 
 
 def writes_errors(function):
@@ -90,8 +89,9 @@ def writes_errors(function):
 
 
 def unregistered(folder, registered):
-    """Functions that write errors, although no registered check is or calls them."""
-    trees = library_scripts(folder)
+    """Scripts that no registered check uses, and functions that write errors, although no registered check is or calls them."""
+    trees = {path.relative_to(folder).with_suffix("").as_posix().replace("/", "."): ast.parse(path.read_text(encoding="utf-8"))
+             for path in sorted(folder.rglob("*.py"))}
     functions, methods, imports = {}, {}, {}
     for module, tree in trees.items():
         for node in tree.body:
@@ -103,8 +103,10 @@ def unregistered(folder, registered):
                         functions[module, f"{node.name}.{item.name}"] = item
                         methods.setdefault(item.name, []).append((module, f"{node.name}.{item.name}"))
         for node in ast.walk(tree):
-            if isinstance(node, ast.ImportFrom):
+            if isinstance(node, ast.ImportFrom) and node.module:
                 imports |= {(module, name.asname or name.name): (node.module, name.name) for name in node.names}
+            elif isinstance(node, (ast.Import, ast.ImportFrom)):
+                imports |= {(module, name.asname or name.name): (name.name, None) for name in node.names}
 
     def calls(key):
         module, nodes = key[0], list(ast.walk(functions[key]))
@@ -112,29 +114,40 @@ def unregistered(folder, registered):
         local = {node.arg for node in nodes if isinstance(node, ast.arg)}
         local |= {node.id for node in names if isinstance(node.ctx, ast.Store)}
         for name in {node.id for node in names} - local:
-            yield imports.get((module, name), (module, name))
+            target = imports.get((module, name), (module, name))
+            yield target
+            # Python itself calls these methods of a class.
+            yield from (key for key in functions if key[0] == target[0] and key[1].startswith(f"{target[1]}.__"))
         for node in nodes:
             if isinstance(node, ast.Attribute):
                 yield from methods.get(node.attr, ())
+                source = imports.get((module, getattr(node.value, "id", None)), (None, ""))
+                if source[1] is None:  # The name stands for a whole module.
+                    yield source[0], node.attr
 
-    reached, waiting = set(), [("validate", name) for name in registered]
+    reached, waiting = set(), list(registered)
     while waiting:
         key = waiting.pop()
         if key in functions and key not in reached:
             reached.add(key)
             waiting += calls(key)
+    used = {module for module, _ in reached}
+    for module in sorted(trees.keys() - used - NOT_CHECKS.keys()):
+        yield (f"scripts/{module.replace('.', '/')}.py is used by no registered check, so the validator would skip any check in "
+               "it. If it checks this library, call it from a check in CHECKS in scripts/validate.py. If it does something "
+               "else, add it with the reason to NOT_CHECKS in tests/test_named_checks.py.")
     for module, name in sorted(functions.keys() - reached):
-        if writes_errors(functions[module, name]):
-            yield (f"scripts/{module}.py: {name}() writes errors, but no registered check is or calls it, so the validator "
+        if module in used and writes_errors(functions[module, name]):
+            yield (f"scripts/{module.replace('.', '/')}.py: {name}() writes errors, but no registered check is or calls it, so the validator "
                    "can skip them, or report them under no check name. Move the errors into a function that takes a "
                    "Library and add that function to CHECKS in scripts/validate.py, or call it from a check there.")
 
 
 class Registration(unittest.TestCase):
-    REGISTERED = [check.__name__ for check in CHECKS.values()]
+    REGISTERED = [(check.__module__.removeprefix("scripts."), check.__name__) for check in CHECKS.values()]
 
-    def planted(self, module, code, old=""):
-        """The findings after adding code to a script, or putting it in the place of old."""
+    def planted(self, module, code, old="", files={}):
+        """The findings after adding code to a script, or putting it in the place of old, and adding new scripts."""
         with tempfile.TemporaryDirectory() as directory:
             folder = Path(directory) / "scripts"
             shutil.copytree(ROOT / "scripts", folder)
@@ -142,6 +155,9 @@ class Registration(unittest.TestCase):
             source = path.read_text(encoding="utf-8")
             self.assertIn(old, source)
             path.write_text(source.replace(old, code, 1) if old else f"{source}\n\n{code}\n", encoding="utf-8")
+            for name, text in files.items():
+                (folder / name).parent.mkdir(exist_ok=True)
+                (folder / f"{name}.py").write_text(text, encoding="utf-8")
             return list(unregistered(folder, self.REGISTERED))
 
     def test_every_check_is_registered(self):
@@ -161,6 +177,31 @@ class Registration(unittest.TestCase):
                 self.assertEqual(len(errors), 1, errors)
                 self.assertRegex(errors[0], rf"^scripts/{module}\.py: (Extra\.)?planted\(\) writes errors")
                 self.assertIn("add that function to CHECKS", errors[0])
+
+    def test_a_new_script_that_no_check_uses_is_named_whatever_it_holds(self):
+        check = 'def planted(library):\n    yield "Planted"\n'
+        for name in ("new_check", "_new_check", "more/new_check"):
+            for code in (check, 'print("Checked.")\n'):
+                for how in ("", "\n\nimport new_check\n"):
+                    with self.subTest(name=name, code=code, how=how):
+                        errors = self.planted("validate", how, files={name: code})
+                        self.assertEqual([error.split()[0] for error in errors], [f"scripts/{name}.py"])
+                        self.assertIn("call it from a check in CHECKS", errors[0])
+                        self.assertIn("add it with the reason to NOT_CHECKS", errors[0])
+
+    def test_a_check_called_through_a_plain_import_is_registered_and_the_one_beside_it_is_not(self):
+        start = "def links(library):\n"
+        for how in ("import _new_check", "import _new_check as other", "from . import _new_check"):
+            with self.subTest(how):
+                called = f"    yield from {how.split()[-1]}.planted(library)\n"
+                files = {"_new_check": 'def planted(library):\n    yield "Planted"\n\n\n'
+                                       'def beside(library):\n    yield "Planted"\n'}
+                errors = self.planted("validate", f"{how}\n\n\n{start}{called}", old=start, files=files)
+                self.assertEqual([error.split(" writes")[0] for error in errors], ["scripts/_new_check.py: beside()"])
+
+    def test_every_exception_names_a_script(self):
+        self.assertEqual([name for name in NOT_CHECKS if not (ROOT / f"scripts/{name}.py").is_file()], [],
+                         "Remove these entries from NOT_CHECKS: the scripts are gone.")
 
     def test_an_error_written_by_the_runner_itself_is_found(self):
         start = "    errors = []\n"
