@@ -69,10 +69,13 @@ def library_scripts(folder):
 
 
 def writes_errors(function):
-    """Whether a function yields, or holds text that reads like a message. Printed text and docstrings do not count.
+    """Whether a function yields, or holds text with a space, as a message has. Printed text and docstrings do not count.
 
-    The runner, validate(), may raise its own message, because an exception is not a reported error.
+    A main() shows results and is no check. The runner, validate(), may raise a message: an exception is not a reported error.
+    A message kept in a constant outside the function is not seen.
     """
+    if function.name == "main":
+        return False
     waiting = function.body[ast.get_docstring(function) is not None:]
     while waiting:
         node = waiting.pop()
@@ -168,7 +171,9 @@ class Registration(unittest.TestCase):
         start = "def links(library):\n"
         self.assertEqual(self.planted("validate", 'def helper():\n    yield "Planted"\n\n\n' + start
                                       + "    yield from helper()\n", old=start), [])
-        self.assertEqual(self.planted("source_reviews", 'def main():\n    print("All is well.")\n    return 0'), [])
+        self.assertEqual(self.planted("skill_integrity", 'def main():\n    from validate import validate\n'
+                                      '    errors = validate(check="skill integrity")\n    show(errors)\n\n\n'
+                                      'def show(errors):\n    print(errors or "All is well.")'), [])
 
 
 if __name__ == "__main__":
