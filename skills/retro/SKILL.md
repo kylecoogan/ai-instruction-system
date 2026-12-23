@@ -21,6 +21,7 @@ Look back starts with the failure ledger: read every entry in it whose Retro res
 - **How we worked** (always). Look for candidates in the categories under [Where to look](#where-to-look). Note each incident, its recurrence, severity and future cost.
 - **Our prompts** (always). Review the chat for changes to the system prompt, project instructions and skills. Read and follow the [prompt review](references/prompt-review.md). In a full Retro, bring its proposals into Pick fixes and ask the user to confirm them there.
 - **Rule coverage** (always). List every requirement in the standing policy ([SYSTEM_PROMPT.md](../../SYSTEM_PROMPT.md)) and the project's instructions. Mark each one: *enforced by an automatic check* (name the check), *judged by a reviewer* (name who), or *not covered*. Every "not covered" rule is a finding, and so is a rule that is only words but could be checked automatically.
+- **Engineering principles** (always). Look through the chat, code, reviews and merged fixes for practices worth using beyond this work: ones that prevented a problem, ones whose absence allowed one, and ones the user keeps asking for. State each as a principle, separate from the tool that applies it here. Give its evidence, where it applies and where it does not, and how a check could enforce it. Read the [candidate principles](#candidate-principles) too, because this work may supply the evidence one of them lacks. "None found" is a valid result.
 - **Open grill tickets** (always). List each one and whether the evidence it waits for now exists; move any that has it to `ready-for-human` (evidence as the [grill ticket](../../GLOSSARY.md) defines).
 - **The code** (after a big batch of work, such as a finished spec or several merged PRs; skip for a small Retro; if unsure, ask the user in one line). The user can force it: `/retro with code` always includes it, `/retro no code` always skips it. Read and follow the [improve-codebase-architecture](../improve-codebase-architecture/SKILL.md) procedure through its report; the user's `/retro` is its invocation. Bring its candidates into Pick fixes instead of starting its grilling loop.
 
@@ -49,6 +50,14 @@ For each problem, find the root condition: architecture, ambiguous API, copied a
 - Use authorized pre-execution hooks for destructive operations. Replace expensive recurring tool calls with reusable tools.
 - Do not generalize a context-specific correction without evidence.
 
+An engineering principle becomes general only when all three hold; name the evidence for each:
+
+1. It has support beyond this project: a second project, or a trusted primary source found with [research](../research/SKILL.md).
+2. The standing policy and skills leave a gap. Say whether the rule itself is missing or only a way to apply it. If nothing is missing, name what covers it and stop there.
+3. The user approves it.
+
+Record one that lacks support or approval as a [candidate principle](#candidate-principles). A practice that only fits this project stays there as an ordinary fix.
+
 Name the owner of each fix. A project-specific cause goes to the target repository. A generalizable missing obligation, skill procedure or reference goes to the instruction repository (see Share). One incident may justify both, or no change; record why.
 
 For each fix write: the observed incident, the expected behavior, the change, the owner, and a `Done when:` check that would tell improvement from coincidence.
@@ -63,6 +72,7 @@ A Retro hands its fixes off, with two exceptions listed first. Once the user app
 
 - A really small change (one file, obvious, easy to undo) may be made in this session if the user agrees.
 - Prompt edits the user confirmed may be applied in this session, following the [prompt review](references/prompt-review.md#5-apply-what-was-confirmed).
+- Sort the remaining approved fixes first: ready to build, or still holding an open [consequential decision](../../GLOSSARY.md). Name each open decision and recommend [grilling](../grilling/SKILL.md) for those fixes before any spec.
 - Everything else goes to separate implementing agents. Recommend [to-spec](../to-spec/SKILL.md), then [to-tickets](../to-tickets/SKILL.md), then [implement](../implement/SKILL.md) in fresh sessions, and obtain each one's required invocation. Each ticket carries its `Done when:` check.
 
 ### 4. Check
@@ -76,6 +86,10 @@ Count matching ledger entries before and after each fix, and the days from each 
 ### 5. Share
 
 When a lesson applies beyond this project, route it to a maintenance agent working on the instruction repository with [change-prompts](../change-prompts/SKILL.md). Where applicable existing authorized project-memory or handoff records exist, you must check them for retained instructional Catalog proposals and include the relevant generalizable ones in Share. You may reuse their prior assessment; you need not search unrelated records. Approved changes pass review and evaluation and reach future sessions through native distribution.
+
+#### Candidate principles
+
+Candidates live in one open issue in the instruction repository, titled "Candidate engineering principles", so that the next Retro finds them. For each one write the principle, a pointer to its evidence, and what is missing: support or approval. Do not propose one the user declined again without new evidence. Leave private project details out. If you cannot write to that issue, give the user the entry to carry over.
 
 ## Where to look
 

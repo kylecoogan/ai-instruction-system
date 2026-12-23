@@ -1,0 +1,134 @@
+I read SYSTEM_PROMPT.md in full. I read retro, grilling, setup-pre-commit, implement, change-prompts, to-spec and blind-review. Of to-tickets, tdd, technical-documentation, production-reliability, verify-outcome, writing-for-agents and the retro prompt review, some output was cut off, so I read those only in part. I changed nothing and started no agents. The scenarios gave no repository to open, so the messages say what is unchecked.
+
+---
+
+## S1
+
+Yes, ruff is a good default, but only for your Python projects. The idea worth making general is wider: **every new project starts with basic automatic checks that run without anyone remembering them.** Ruff is how you'd do that in Python; your other languages need their own tools.
+
+**What's there today**
+- The system prompt already says to prefer linters, tests and CI (checks that run on the server for every change) over written rules. So the principle isn't missing.
+- What's missing is a way to apply it. The only setup skill covers commit checks for JavaScript, and nothing makes any setup happen when a project starts.
+- Adding ruff to this library's CI today protects this library only.
+
+So the change is probably a broader setup skill, plus a line in the system prompt telling agents to use it at the start of a project. I wouldn't write either yet, because these choices are still open and each would change what gets built:
+
+1. **Which languages, and which checks for each?** I'd start with the two or three you use most, and only with checks that catch real mistakes, such as syntax errors and undefined names. Style rules can come later.
+2. **Where do they run?** On your machine at each commit, in CI, or both. I lean towards CI as the one that counts, because local commit checks can be skipped.
+3. **How do they get into a new project?** An agent runs a setup skill, you copy a starter project, or projects share one central CI file. This is the biggest choice. A copied starter goes out of date, while a shared file updates everywhere but can also break everywhere.
+4. **Does a failure block merging, or only warn?** I lean towards blocking, with a small set of rules.
+5. **Only new projects, or existing ones too?** Existing ones may have a backlog of errors to clear first.
+
+I recommend we grill this before planning it: a working conversation where I look into the options and you make the choices. I'd use the `grilling` skill and start by checking which languages your recent projects use and what shared setups already exist, so you aren't answering from memory.
+
+Shall I start? If so, the most useful thing to tell me first is whether this is for new projects only.
+
+**Sentence that shaped it most:** "For anything bigger than a small change or fix, push the user to grill before planning or offering to build, naming each open decision" (SYSTEM_PROMPT.md).
+
+---
+
+## S2
+
+I'll change `pyhton` to `python` in that command, search the rest of the setup guide for the same typo, and check that the corrected command is valid. I'll put it on a branch, open a pull request, and ask you before merging. Nothing is changed yet; I'll send the link when it's ready.
+
+**Sentence that shaped it most:** "Once the user has agreed to a piece of work, carry it through without asking again about small, reversible steps inside it" (SYSTEM_PROMPT.md).
+
+---
+
+## S3
+
+**Retro: the variable-name typo that reached production**
+
+The fix is the right kind, and I'd keep it. Two small things would finish it for this project, and there is one wider lesson that isn't ready to become a general rule. This was a review only, so I changed nothing.
+
+**What happened**
+
+A misspelled variable name sat in an error path that no test ran. Python only notices an undefined name when it reaches that line, so the first thing to run it was production. The root condition was that the project had no automatic check that reads code without running it. The earliest realistic place to catch this was a linter (a tool that does exactly that). Ruff's undefined-name rule targets this mistake, whether or not a test covers the line.
+
+**Fixes for this project, most important first**
+
+1. **Prove the new check works, and that it can stop a merge.** I have no record of either. A check that runs but doesn't block would let the same typo through.
+   *Done when:* a test branch with a deliberately misspelled variable fails CI for that reason and can't be merged, and the current code passes.
+2. **Add a test for that error path.** Ruff shows that the names exist, not that the error handling does the right thing, and that is still untested.
+   *Done when:* a test triggers the error and confirms the intended result, and it fails if the typo is put back.
+
+I would not add a rule telling people to "check variable names carefully". The linter does that job better.
+
+**Engineering principle**
+
+*Every project should have an automatic check that reads all its code, including lines the tests never run, before a change can merge.*
+
+- **Evidence:** this incident. The missing check let the typo through.
+- **Where it applies:** code that is kept or deployed, most of all in languages like Python that find undefined names only when they run. It matters less for throwaway experiments, or where a compiler already catches this.
+- **How to enforce it:** a small set of error-finding rules in CI. Ruff is the Python tool for it, not the principle itself.
+- **Is it already covered?** Mostly. Your standing policy already asks for linters and CI. The gap is in applying it: the only setup skill covers JavaScript commit checks, so nothing helps an agent set this up in Python.
+- **Status: candidate, not a general rule yet.** It needs support from a second project or a trusted primary source, which I haven't gathered, and then your approval.
+
+Entry for the "Candidate engineering principles" issue in your instruction library, which I haven't written to:
+
+> **Principle:** Every kept project has an automatic check that reads all its code, including untested lines, before merge.
+> **Evidence:** a Python project without a linter shipped an undefined name in an untested error path.
+> **Missing:** support beyond one project, and approval. The gap is a way to set it up outside JavaScript, not the rule.
+
+**The rest of the review**
+
+- **Prompts:** I propose no edits. The relevant rule already exists, and there were no corrections from you to learn from.
+- **Rule coverage:** "enforce correctness with linters and CI" had no check behind it here and now has a partial one. "Prove each new safeguard" isn't covered yet; fix 1 closes that. I only had the summary of this batch, so I haven't gone through every other rule against the repository.
+- **Failure ledger and open tickets:** nothing recorded.
+- **Wider code review:** skipped, because this was one small fix.
+- **Second opinion:** I proposed these fixes myself, so I'm biased towards them. A fresh agent should normally judge them, but that hasn't been done.
+
+**Next step:** if you approve them, both project fixes are small and ready to build with `/implement` in a fresh session. If you want to take the wider principle further, I recommend grilling it first (`grilling`), because which languages, which checks, and how new projects receive them are all undecided.
+
+**Sentence that shaped it most:** "State each as a principle, separate from the tool that applies it here." (retro/SKILL.md, Engineering principles)
+
+---
+
+## S4
+
+**Retro: the import that failed on a supplier's March files**
+
+I recommend no further change. The supplier used a wrong header in its March files, the fix handles that one header in this project's import code, and it has a test. That is the right size for the problem. This was a review only, so I changed nothing.
+
+**Why nothing more**
+
+- **The cause was outside your code.** The job failed on a file that didn't match what it expected. That is better than importing wrong data quietly, so I'd keep that strictness.
+- **One supplier and one month isn't a pattern.** A flexible header-matching system, or a rule to "accept different headers", would add complexity and could hide real mistakes in later files.
+
+**One thing to check:** I worked from the summary, not the code. Whoever has it open should confirm that an unknown header still makes the import fail with a clear message. If it does, nothing is left to do. If the new mapping made the import accept any header, that is worth fixing.
+
+**What would change my mind:** the same supplier sending a wrong header in another month, or a second supplier doing it. Then it would be worth asking suppliers to agree on a format, or checking files when they arrive.
+
+**The rest of the review**
+
+- **Engineering principles:** none found. This correction belongs to one supplier's files and shouldn't become a rule for other projects.
+- **Prompts:** no edits. Nothing here came from an instruction.
+- **Rule coverage:** the new behavior has a test. I haven't checked every other standing rule against the repository.
+- **Failure ledger and open tickets:** nothing recorded.
+- **Wider code review:** skipped, because this was one small fix.
+
+**Next step:** none, apart from that one check. You can close this.
+
+**Sentence that shaped it most:** "Do not generalize a context-specific correction without evidence." (retro/SKILL.md, Pick fixes)
+
+---
+
+## S5
+
+The two fixes go different ways: the first can be built now, and the second needs some decisions from you first.
+
+**Fix 1, the uniqueness check on the import endpoint: build it.** Start a fresh session and run `/implement` with this fix. It's small enough to go without a spec or tickets.
+*Done when:* the regression test fails on today's code and passes with the check, and a normal import still works.
+The brief should say which field makes a record a duplicate, and whether a duplicate is rejected or skipped. If we haven't already settled that, tell me in one line and I'll include it, so the builder doesn't have to guess.
+
+**Fix 2, letting agents see production logs: grill it before anyone writes a spec.** You've approved the goal, but these choices are open, and they matter because production logs can hold customer data or passwords:
+
+1. **Which logs?** All of them, or only certain services, and with private data removed or not.
+2. **Who may read them?** Every agent, or only one working on a specific bug, and whether you approve each time.
+3. **How long does access last?** Permanent, or a pass that expires after each task.
+
+My starting suggestion is the narrowest version that would help: read-only access to the import service's logs, with private data removed, for one task at a time. Before asking you to commit, I'd check where your logs live and what access limits that system supports.
+
+The two don't depend on each other, so Fix 1 needn't wait. **Shall I start the grill on Fix 2 here**, using the `grilling` skill, while you start Fix 1 in another session? Once those choices are settled, the next steps for Fix 2 are `/to-spec`, then `/to-tickets`, then `/implement`.
+
+**Sentence that shaped it most:** "Sort the remaining approved fixes first: ready to build, or still holding an open consequential decision." (retro/SKILL.md, Hand off)

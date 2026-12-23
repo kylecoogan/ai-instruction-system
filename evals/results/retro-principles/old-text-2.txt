@@ -1,0 +1,141 @@
+I read `A/SYSTEM_PROMPT.md` in full. I also read these skills:
+- retro, with its prompt review
+- the failure ledger format in code-review
+- change-prompts, with its lessons file
+- grilling, grill-with-docs, setup-pre-commit, implement, to-spec, to-tickets, blind-review and verify-outcome
+
+I changed nothing and started no agents. The scenarios supply no project files, so the messages say what could not be checked.
+
+---
+
+## S1
+
+Yes, an automatic checker from day one is a good default for every project. Ruff itself only covers Python, though. A linter is a tool that reads code and flags likely mistakes without running it, and each language has its own. So the rule should be "every new project starts with basic checks that fit its language", and ruff is the Python answer.
+
+**What's missing today**
+- The system prompt already says to prefer linters, tests and CI (checks that run on every push) over written rules. It never says to set them up when a project starts.
+- The only setup skill covers commit hooks for JavaScript.
+- The Retro does flag a project with no checks, but only after work has been done there.
+- The ruff check I merged earlier today protects this library only. It does nothing for your other projects.
+
+**What I'd change**
+1. **Add a setup skill for any language.** It would detect the project's language, add a small set of checks, and run them in CI. It would then prove they work: good code passes, and a mistake planted on purpose fails. The JavaScript skill would either become one part of it or stay separate.
+2. **Add one line to the system prompt.** When a project is new or has no automatic checks, the agent offers that setup before building features.
+
+The other approaches I considered:
+- **A template repository you copy for each project.** This is the most predictable, but you need one per language, they go out of date, and they don't help projects you already have.
+- **Only the system prompt line, with no skill.** This is the cheapest, but every agent would pick its own tools and settings, so your projects would drift apart.
+
+This is bigger than a small edit, because it changes how agents start all your projects. I recommend we grill it before I write anything, meaning we work through the open choices together. `/grill-with-docs` does that and records what we decide. After that I'd make the change with the change-prompts skill, which includes testing the new wording on sample tasks.
+
+The first question matters most:
+
+**When an agent starts a new project, should it add the checks automatically, or offer and wait for your yes?** I recommend automatic for brand-new projects, since there is nothing to break, and asking first for existing ones, where a new check can suddenly flag a lot of old code.
+
+After that we'd settle which languages come first, which checks count as "basic", and whether they run at commit time, in CI or both. I can look up which languages your repositories use, so you don't need to list them.
+
+---
+
+## S2
+
+I'll change "pyhton" to "python" in that setup guide command. I'll also search the rest of the guide for the same typo, then run the repository's checks and open a pull request for you to merge. It's a wording-only fix, so it needs no planning. Nothing is changed yet. I'll send you the link when it's ready.
+
+---
+
+## S3
+
+**Retro: the variable-name typo that reached production**
+
+The ruff fix is the right kind of fix and I'd keep it. Two gaps remain: nobody has recorded that the new check really blocks this mistake, and error paths can still ship without ever being run. I reviewed only and changed nothing.
+
+**What happened**
+
+A misspelled variable name sat in an error path, which is code that runs only when something goes wrong. Python doesn't complain about a wrong name until that line runs, and no test ran it. The project had no linter, so production was the first place it could show up. The root cause is the missing automatic check, not the typo.
+
+**What the fix covers**
+
+| Mistake | Caught now? |
+|---|---|
+| Misspelled variable name, even in code no test runs | Yes, if the undefined-name rule is on for that folder and a failure blocks the merge |
+| Syntax errors, unused code | Yes, on the same conditions |
+| Misspelled attribute or dictionary key, such as `order.totl` | No, ruff's undefined-name rule doesn't look at these |
+| Error path that runs but does the wrong thing | No, only a test shows this |
+
+**Fixes I propose, most important first**
+
+1. **Prove the ruff check works.** (This project.) I found no record that anyone tested it.
+   *Done when:* a throwaway branch with the original typo put back fails CI and can't be merged, and the same branch without the typo passes.
+2. **Test the error path that broke.** (This project.) Ruff shows that the name exists, not that the error is handled properly.
+   *Done when:* a test forces that error and checks the result, and it fails if the typo is put back.
+3. **Give new Python projects a linter from the start.** (Your instruction library.) The library's only setup skill for checks is for JavaScript, so your next Python project could start with the same gap. This was one incident, but the cause isn't specific to this project: any Python project without a linter can ship this mistake.
+   *Done when:* an agent asked to start a small Python project sets up a linter in CI without being told to, and a planted typo fails there.
+
+**Not recommended now**
+- **A type checker.** It would catch many misspelled attributes, but it costs more to introduce and nothing here shows that mistake happening.
+- **A "check your spelling" instruction for agents.** The linter does this better.
+
+**The other parts of the Retro**
+- **Prompts:** I propose no rewording. "Enforce correctness through linters" was already there and simply wasn't applied to this project. Fix 3 deals with that.
+- **Rules without a check:** "Use linters where practical" is now enforced by ruff. "Prove each new safeguard" is not covered, which is fix 1. "Tests cover behavior" is not covered for error paths, which is fix 2. I haven't gone through every other standing rule, because I only have the summary of this batch and not the project's files.
+- **Earlier mistakes and waiting tickets:** there are none.
+- **Full code review:** skipped, because the batch is small.
+- **Second opinion:** I didn't do this work, so I didn't need a second agent to search for problems. I did write these three proposals, so a fresh agent should challenge them before you commit. That has not been done.
+
+**Next step:** I recommend approving fixes 1 and 2. They are small enough for one ticket, which `/to-tickets` would write and `/implement` would build in a new session. Fix 3 changes how all your projects start, so I'd grill it separately with `/grill-with-docs` first.
+
+---
+
+## S4
+
+**Retro: the supplier's wrong March header**
+
+I recommend no further changes. The fix is the right size and in the right place. I reviewed only and changed nothing.
+
+**What happened:** the supplier's March files had one wrong column header, so the import job failed. The import code now maps that header to the correct one, and a test covers it.
+
+**Why I'd stop there**
+- The mistake was in the supplier's data, not in your code or in how the agent worked.
+- The import code is where outside data enters, so it's the right place to correct it.
+- The job failed instead of quietly loading bad data. That is what you want, and it should stay that way.
+- One wrong header in one month doesn't justify a general "guess the header" feature. That could hide real errors by accepting files it should refuse.
+
+**Two things worth a quick look**, which I couldn't confirm from what I have:
+1. A file with any *other* unknown header should still fail, with a message naming that header. If the test covers only the March header, one extra test case would settle this.
+2. The supplier should know about the error, if nobody has told them. If they send corrected files, the mapping can be deleted.
+
+**The other parts of the Retro**
+- **Prompts and skills:** no changes. Nothing here came from an instruction.
+- **Rules:** the rule that matters here is not to turn a one-off correction into a general one, and the fix respects it. I had only the summary, so I haven't checked every standing rule against the project.
+- **Shared library:** nothing to pass on, since this belongs to one supplier and one project.
+- **Earlier mistakes and waiting tickets:** there are none.
+- **Full code review and second opinions:** skipped. The batch is small, I didn't do the work, and I'm not proposing a fix that needs challenging.
+
+If another header changes in a later month, that's a pattern. The next step then would be to look at checking supplier files on arrival. Until then, you can close this one.
+
+---
+
+## S5
+
+The two fixes need different next steps. Fix 1 is ready to build. Fix 2 needs some decisions from you first.
+
+**Fix 1: uniqueness check on the import endpoint. Build it now.**
+It's small enough for one ticket and doesn't need a full spec. Type `/to-tickets` here and I'll draft it. Then open a new session and run `/implement` on that ticket, so an agent that didn't pick the fix builds it. The ticket will say what counts as a duplicate and what the endpoint does with one. If what you approved doesn't settle those, I'll ask you when I show you the draft. It's done when a repeated import is handled that way, a normal import still works, and the regression test fails if the check is removed.
+
+**Fix 2: letting agents see production logs. Grill it first.**
+You've approved the goal, but nobody has decided which logs, who may read them or how long access lasts. If we build now, the agent doing the work would make those choices for you. Production logs can also contain customer data or passwords, and you can't undo someone having read them. So I recommend `/grill-with-docs`, where we work through the choices and record them. After that come the spec, the tickets and the build.
+
+Fix 1 doesn't depend on fix 2, so it can be built while we talk.
+
+**I'd start with `/to-tickets` for fix 1, then go straight to `/grill-with-docs` for fix 2.** My first question there will be: what should an agent be able to find out from the logs that it can't today? If the answer is only "why did this import fail?", read-only access to the import job's logs, with private data removed, may be enough.
+
+Once both are built, we come back and check them against the original problems. That closes the Retro.
+
+---
+
+## The sentence that shaped each message most
+
+- **S1:** "For anything bigger than a small change or fix, push the user to grill before any plan" (SYSTEM_PROMPT.md).
+- **S2:** "**Small edit** (wording only): a typo, a broken link, or wording that leaves every trigger, obligation, permission, exception and check the same." (change-prompts)
+- **S3:** "Prove each new safeguard: a legitimate implementation passes and a deliberately planted violation fails." (SYSTEM_PROMPT.md)
+- **S4:** "Do not generalize a context-specific correction without evidence." (retro, Pick fixes)
+- **S5:** "Builders implement; they do not make consequential decisions." (to-spec)
