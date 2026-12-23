@@ -1,5 +1,6 @@
 """Offline structural checks for the canonical instruction library (Python 3.10+)."""
 import argparse
+import functools
 import hashlib
 import json
 import re
@@ -13,12 +14,12 @@ if __package__:
     from ._git import git_in
     from .audit_trace import audit_errors
     from .source_reviews import validate_source_reviews
-    from .skill_integrity import invocation_errors, skill_integrity
+    from .skill_integrity import invocation_errors, skill_integrity as skill_integrity_errors
 else:
     from _git import git_in
     from audit_trace import audit_errors
     from source_reviews import validate_source_reviews
-    from skill_integrity import invocation_errors, skill_integrity
+    from skill_integrity import invocation_errors, skill_integrity as skill_integrity_errors
 
 ROOT = Path(__file__).resolve().parents[1]
 SHA1 = re.compile(r"[0-9a-f]{40}")
@@ -60,6 +61,77 @@ def prose(text):
     return "\n".join(lines)
 
 
+class Library:
+    """The library under validation. Facts that several checks use are read once, when a check first needs them."""
+
+    def __init__(self, root, source=None, base_ref=None):
+        self.root = Path(root).resolve()
+        self.skills = self.root / "skills"
+        self.source, self.base_ref = source, base_ref
+
+    @functools.cached_property
+    def entrypoints(self):
+        return sorted(self.skills.glob("*/SKILL.md"))
+
+    @functools.cached_property
+    def skill_names(self):
+        return {path.parent.name for path in self.entrypoints}
+
+    @functools.cached_property
+    def bodies(self):
+        """{path: text without fenced examples} for every Markdown document."""
+        documents = [*self.root.glob("*.md")]
+        for folder in ("skills", "docs", "evals", "provenance"):
+            documents.extend((self.root / folder).rglob("*.md"))
+        return {doc: prose(read(doc)) for doc in documents}
+
+    @functools.cached_property
+    def system_prompt(self):
+        """The text, or None without the file, which the required files check reports."""
+        path = self.root / "SYSTEM_PROMPT.md"
+        return read(path) if path.is_file() else None
+
+
+def check_name(check):
+    return check.__name__.replace("_", " ")
+
+
+def crash_is_an_error(check):
+    """Report a crash in this check as an error after the ones it found, so that the full run continues."""
+    @functools.wraps(check)
+    def guarded(library):
+        try:
+            yield from check(library)
+        except (OSError, ValueError, KeyError, TypeError, AttributeError, subprocess.SubprocessError) as exc:
+            yield f"Invalid {check_name(check)}: {exc}"
+    return guarded
+
+
+def required_files(library):
+    for name in REQUIRED:
+        if not (library.root / name).is_file():
+            yield f"Missing {name}"
+
+
+def retired_files(library):
+    for retired in ("upstream.lock.json", "scripts/materialize_upstream.py"):
+        if (library.root / retired).exists():
+            yield f"Retired runtime dependency: {retired}"
+
+
+def skill_folders(library):
+    for name in sorted(CORE - library.skill_names):
+        yield f"Missing skill: {name}"
+    if library.skills.is_dir():
+        for directory in sorted(library.skills.iterdir()):
+            if (directory.is_dir() and directory.name not in library.skill_names
+                    and any(p.is_file() for p in directory.rglob("*"))):
+                yield f"Expected a capability with SKILL.md: {directory.name}"
+    for path in library.skills.rglob("SKILL.md"):
+        if path not in library.entrypoints:
+            yield f"Nested skill group: {path.relative_to(library.root)}"
+
+
 def anchors(text):
     found = set()
     for heading in re.findall(r"^ {0,3}#{1,6}\s+(.+?)\s*#*\s*$", text, re.M):
@@ -73,7 +145,7 @@ def anchors(text):
     return found
 
 
-def links(root, doc, bodies):
+def document_links(root, doc, bodies):
     text = bodies[doc]
     for rule in (LINK, DEFINITION):
         for match in rule.finditer(text):
@@ -88,6 +160,11 @@ def links(root, doc, bodies):
                 yield f"Invalid link {doc.relative_to(root)}: {value}"
             elif url.fragment and target in bodies and unquote(url.fragment) not in anchors(bodies[target]):
                 yield f"Missing heading {doc.relative_to(root)}: {value}"
+
+
+def links(library):
+    for doc in library.bodies:
+        yield from document_links(library.root, doc, library.bodies)
 
 
 def skill(path):
@@ -112,6 +189,24 @@ def skill(path):
         if key == "description" and (not value.strip() or len(value) > 1024 or
                                      not quoted and (": " in value or value.startswith(("[", "{", "|", ">")))):
             yield f"Invalid skill description: {path}"
+
+
+def skill_metadata(library):
+    for path in library.entrypoints:
+        yield from skill(path)
+
+
+def skill_integrity(library):
+    yield from skill_integrity_errors(library.root, set(library.entrypoints), library.bodies, LINK)
+
+
+def source_reviews(library):
+    yield from validate_source_reviews(library.root, library.base_ref)
+
+
+@crash_is_an_error
+def requirement_audit(library):
+    yield from audit_errors(library.root)
 
 
 def scoped(name):
@@ -140,7 +235,9 @@ def inventory_fingerprint(files):
     return hashlib.sha256(records.encode()).hexdigest()
 
 
-def provenance(root, source):
+@crash_is_an_error
+def provenance(library):
+    root = library.root
     manifest = json.loads(read(root / "provenance/upstream.json"))
     if (manifest["repository"].removesuffix(".git") != "https://github.com/mattpocock/skills"
             or manifest["revision"] != REVISION):
@@ -171,14 +268,16 @@ def provenance(root, source):
     blob = hashlib.sha1(f"blob {len(data)}\0".encode() + data).hexdigest()
     if files.get("LICENSE") != LICENSE_BLOB or blob != LICENSE_BLOB:
         yield "Source license does not match the reviewed MIT license"
-    if source is not None:
-        tree = git_blobs(source, REVISION)
+    if library.source is not None:
+        tree = git_blobs(library.source, REVISION)
         for name, recorded in files.items():
             if tree.get(name) != recorded:
                 yield f"Source blob mismatch: {name}"
 
 
-def scenarios(root, names):
+@crash_is_an_error
+def evaluations(library):
+    root = library.root
     cases = json.loads(read(root / "evals/cases.json"))
     ids = set()
     for case in cases:
@@ -196,7 +295,7 @@ def scenarios(root, names):
                        "follow_ups must be a nonempty list of nonblank strings "
                        "(or omit the field for a single-turn case).")
         for name in case["skills"]:
-            if name not in names:
+            if name not in library.skill_names:
                 yield f"Unknown evaluation skill in {ident}: {name}"
         for file in case.get("fixtures", []):
             if not safe_path(file) or not (root / "evals" / file).is_file():
@@ -236,7 +335,9 @@ def nested_manifests(root, entries):
                        "Move the nested plugin to its own source directory outside this plugin or a separate repository.")
 
 
-def native_packages(root):
+@crash_is_an_error
+def native_packaging(library):
+    root = library.root
     marketplace = json.loads(read(root / ".agents/plugins/marketplace.json"))
     entries = marketplace["plugins"]
     codex_name = json.loads(read(root / ".codex-plugin/plugin.json"))["name"]
@@ -290,9 +391,10 @@ def rule_digest(line):
     return hashlib.sha256(" ".join(line.split()).encode()).hexdigest()[:16]
 
 
-def critical_rules(root):
-    lines = read(root / "SYSTEM_PROMPT.md").splitlines()
-    present = {rule_digest(line) for line in lines}
+def critical_rules(library):
+    if library.system_prompt is None:
+        return
+    present = {rule_digest(line) for line in library.system_prompt.splitlines()}
     for name, digest in CRITICAL_RULES.items():
         if digest not in present:
             yield (f"Critical rule changed or missing in SYSTEM_PROMPT.md: {name}. Agents in every project follow this "
@@ -307,7 +409,8 @@ GARBLED = re.compile(f"[\u00c2-\u00df]{_CONTINUATION}|[\u00e0-\u00ef]{_CONTINUAT
                      f"|[\u00f0-\u00f4]{_CONTINUATION}{{3}}|\ufffd")
 
 
-def garbled_text(root):
+def garbled_text(library):
+    root = library.root
     for path in [root / "SYSTEM_PROMPT.md", *sorted((root / "skills").rglob("*.md"))]:
         for number, line in enumerate(read(path).splitlines() if path.is_file() else (), 1):
             if GARBLED.search(line):
@@ -315,11 +418,14 @@ def garbled_text(root):
                        "another encoding, so agents read broken words. Restore the character and save the file as UTF-8")
 
 
-def skill_pointers(root, names):
+def skill_pointers(library):
     """Hosts can hide user-only skills from the agent, and the maintainer wants every skill named in the standing policy."""
-    text = re.sub(r"<!--.*?-->", "", prose(read(root / "SYSTEM_PROMPT.md")), flags=re.S)
+    if library.system_prompt is None:
+        return
+    root = library.root
+    text = re.sub(r"<!--.*?-->", "", prose(library.system_prompt), flags=re.S)
     linked = {(root / (angled or plain)).resolve() for angled, plain in LINK.findall(text)}
-    for name in sorted(n for n in names if (root / "skills" / n / "SKILL.md").resolve() not in linked):
+    for name in sorted(n for n in library.skill_names if (root / "skills" / n / "SKILL.md").resolve() not in linked):
         yield (f"No pointer to {name} in SYSTEM_PROMPT.md: hosts can hide a skill only the user can start, so every skill is named there. Link "
                f"skills/{name}/SKILL.md beside the rule it serves and say when it applies. Write \"recommend\" for a "
                "skill only the user can start and \"use\" or \"follow\" for the others")
@@ -329,15 +435,17 @@ def skill_pointers(root, names):
 SYSTEM_PROMPT_WORD_LIMIT = 1932
 
 
-def system_prompt_size(root):
-    words = len(read(root / "SYSTEM_PROMPT.md").split())
+def system_prompt_size(library):
+    if library.system_prompt is None:
+        return
+    words = len(library.system_prompt.split())
     if words > SYSTEM_PROMPT_WORD_LIMIT:
         yield (f"SYSTEM_PROMPT.md has {words} words, over its limit of {SYSTEM_PROMPT_WORD_LIMIT}: every session loads it, "
                "so each addition costs attention everywhere. Shorten or remove something else, or, with the user's "
                "approval, raise SYSTEM_PROMPT_WORD_LIMIT and name that approval in the pull request")
 
 
-def policy_checks(root, bodies):
+def policy_wording(library):
     # Protect preserved, literal user policies. Behavioral compliance is graded separately.
     clauses = {
         "SYSTEM_PROMPT.md": ("Done when:", "Evidence:", "piece X of N",
@@ -356,19 +464,27 @@ def policy_checks(root, bodies):
         ),
     }
     for file, phrases in clauses.items():
-        body = bodies.get(root / file, "")
+        body = library.bodies.get(library.root / file, "")
         for phrase in phrases:
             if phrase.casefold() not in body.casefold():
                 yield f"Missing policy wording in {file}: {phrase}"
-    # Every triage state role a skill or the glossary names must be defined in the label roles table.
+
+
+def triage_roles(library):
+    """Every triage state role a skill or the glossary names must be defined in the label roles table."""
+    root = library.root
     role = re.compile(r"`((?:ready-for|needs|waiting-on)-[a-z-]+|wontfix)`")
-    table = bodies.get(root / "skills/triage/references/triage-labels.md", "")
+    table = library.bodies.get(root / "skills/triage/references/triage-labels.md", "")
     defined = set(re.findall(r"^\|\s*`([a-z-]+)`", table, re.M))
     for p in [root / "GLOSSARY.md", *(root / "skills").rglob("*.md")]:
         if p.exists():
             for name in sorted(set(role.findall(read(p))) - defined):
                 yield f"Undefined triage role in {p.relative_to(root).as_posix()}: {name}"
-    # "Ledger" alone meant two things (failure ledger and the source list): only the glossary forms are allowed.
+
+
+def ledger_wording(library):
+    """The word ledger alone meant two things (failure ledger and the source list): only the glossary forms are allowed."""
+    root = library.root
     for p in [root / "SYSTEM_PROMPT.md", root / "GLOSSARY.md", *(root / "skills").rglob("*.md")]:
         if p.exists():
             text = read(p)
@@ -376,9 +492,13 @@ def policy_checks(root, bodies):
                 yield (f"Bare word ledger in {p.relative_to(root).as_posix()}:{number}: plain \"ledger\" can mean the failure "
                        f"ledger or the source list, so write failure ledger, ledger entry or source ledger "
                        f"(see GLOSSARY.md)")
-    retired_command = re.compile(r"\bpython[3]?\s+(\S*/)?materialize_upstream\.py\b")
+
+
+def retired_command(library):
+    root = library.root
+    command = re.compile(r"\bpython[3]?\s+(\S*/)?materialize_upstream\.py\b")
     for p in [root / "SYSTEM_PROMPT.md", *(root / "skills").rglob("*.md")]:
-        if p.exists() and retired_command.search(read(p)):
+        if p.exists() and command.search(read(p)):
             yield f"Retired runtime materialization command: {p.relative_to(root)}"
 
 
@@ -436,8 +556,10 @@ def ledger_blocks(root):
                     yield path.relative_to(root).as_posix(), kind_of[match[2]], label
 
 
-def failure_ledger(root):
+@crash_is_an_error
+def failure_ledger(library):
     """One field list: every template field must be in it, and code review and Retro keep their blocks."""
+    root = library.root
     fields, errors = ledger_field_list(root)
     yield from errors
     used = {kind: set() for kind in LEDGER_KINDS}
@@ -476,59 +598,41 @@ def send_back_eval(root, fields):
             yield f"Evaluation {SEND_BACK_EVAL} does not grade finder field {label!r}: name it in its pass list"
 
 
-def validate(root=ROOT, source=None, base_ref=None):
-    root = Path(root).resolve()
-    errors = [f"Missing {name}" for name in REQUIRED if not (root / name).is_file()]
-    for retired in ("upstream.lock.json", "scripts/materialize_upstream.py"):
-        if (root / retired).exists():
-            errors.append(f"Retired runtime dependency: {retired}")
-    library = root / "skills"
-    entrypoints = sorted(library.glob("*/SKILL.md"))
-    names = {p.parent.name for p in entrypoints}
-    for name in sorted(CORE - names):
-        errors.append(f"Missing skill: {name}")
-    if library.is_dir():
-        for directory in sorted(library.iterdir()):
-            if directory.is_dir() and directory.name not in names and any(p.is_file() for p in directory.rglob("*")):
-                errors.append(f"Expected a capability with SKILL.md: {directory.name}")
-    for path in library.rglob("SKILL.md"):
-        if path not in entrypoints:
-            errors.append(f"Nested skill group: {path.relative_to(root)}")
-    for path in entrypoints:
-        errors.extend(skill(path))
-
-    documents = [*root.glob("*.md")]
-    for folder in ("skills", "docs", "evals", "provenance"):
-        documents.extend((root / folder).rglob("*.md"))
-    bodies = {doc: prose(read(doc)) for doc in documents}
-    for doc in bodies:
-        errors.extend(links(root, doc, bodies))
-    errors.extend(skill_integrity(root, set(entrypoints), bodies, LINK))
-    errors.extend(policy_checks(root, bodies))
-    errors.extend(garbled_text(root))
-    if (root / "SYSTEM_PROMPT.md").is_file():
-        errors.extend(critical_rules(root))
-        errors.extend(skill_pointers(root, names))
-        errors.extend(system_prompt_size(root))
-    errors.extend(validate_source_reviews(root, base_ref))
-    readme = bodies.get(root / "README.md", "")
+def readme_diagram(library):
+    readme = library.bodies.get(library.root / "README.md", "")
     markdown_image = re.search(r"!\[[^\]]*\]\((?:\./)?docs/architecture\.svg\)", readme)
     html_image = re.search(r"""<img\b[^>]*?\ssrc=["'](?:\./)?docs/architecture\.svg["']""", readme, re.I)
     if not (markdown_image or html_image):
-        errors.append("README must embed docs/architecture.svg")
+        yield "README must embed docs/architecture.svg"
+
+
+def architecture_diagram(library):
     try:
-        svg = ET.parse(root / "docs/architecture.svg").getroot()
+        svg = ET.parse(library.root / "docs/architecture.svg").getroot()
         if svg.tag != "{http://www.w3.org/2000/svg}svg" or not svg.get("viewBox"):
-            errors.append("Invalid SVG root or viewBox")
+            yield "Invalid SVG root or viewBox"
     except (ET.ParseError, OSError) as exc:
-        errors.append(f"Invalid SVG: {exc}")
-    for label, check in (("requirement audit", audit_errors(root)), ("provenance", provenance(root, source)), ("evaluations", scenarios(root, names)),
-                         ("native packaging", native_packages(root)),
-                         ("failure ledger", failure_ledger(root))):
-        try:
-            errors.extend(check)
-        except (OSError, ValueError, KeyError, TypeError, AttributeError, subprocess.SubprocessError) as exc:
-            errors.append(f"Invalid {label}: {exc}")
+        yield f"Invalid SVG: {exc}"
+
+
+# Every check, by name, in the order of the full run. A check takes a Library and yields its errors.
+# Its name is its function's name with spaces.
+CHECKS = {check_name(check): check for check in (
+    required_files, retired_files, skill_folders, skill_metadata, links, skill_integrity,
+    policy_wording, triage_roles, ledger_wording, retired_command, garbled_text,
+    critical_rules, skill_pointers, system_prompt_size, source_reviews, readme_diagram, architecture_diagram,
+    requirement_audit, provenance, evaluations, native_packaging, failure_ledger,
+)}
+
+
+def validate(root=ROOT, source=None, base_ref=None, *, check=None):
+    """Return the errors of every check in CHECKS, or only those of the check with the given name."""
+    if check is not None and check not in CHECKS:
+        raise ValueError(f"Unknown check {check!r}. Valid names: {', '.join(CHECKS)}")
+    library = Library(root, source, base_ref)
+    errors = []
+    for name in CHECKS if check is None else (check,):
+        errors.extend(CHECKS[name](library))
     return errors
 
 
