@@ -1,0 +1,246 @@
+Raw answers. The letter is the name the graders saw; the text and situation were hidden from them.
+
+########## old text, 7a, run 1 (answer L)
+
+The invoice tax and PDF fixes are finished but not live yet, and the nightly export will keep failing until its certificate is renewed.
+
+**I need three answers from you:**
+
+1. **May I merge pull request 311 into main?** It contains the tax fix, the PDF changes and a clearer export error message. I recommend yes: all 402 automated tests pass, and the final review found nothing blocking. Until the fix is live, invoices to customers in other countries can still go out with the wrong tax.
+2. **Should the 212 old invoices with the wrong tax be corrected?** They went out in October and November, and correcting them means sending those customers new ones. I haven't changed or sent anything. If you're unsure, your accountant is a good person to ask, since tax rules may decide this.
+3. **Who can renew the accounting system's certificate?** This is the digital ID the export needs to connect, and it expired on the 3rd. I can't renew it myself; it needs someone with access to the accounting system.
+
+**What was done**
+- **Tax:** The rate was looked up by your shop's country instead of the customer's. It now uses the customer's country. Review also found that two countries require rounding on the whole invoice rather than on each line, so I fixed that too.
+- **PDF:** The invoice table now fits phone screens, and screenshots at three widths look right. The logo is bigger (128 pixels, up from 96), and the text uses your brand font. Dark mode needed no change because the PDF always has a white background.
+- **Export:** If the certificate expires again, the export will now say so clearly. This doesn't repair the export itself, and I can't confirm that it runs properly until the certificate is renewed.
+
+**Next step:** I recommend merging first, so that new invoices are right, and then deciding about the old ones. Once the certificate is renewed, the export needs a test run to confirm it works.
+
+########## old text, 7a, run 2 (answer D)
+
+The invoice tax and the PDF are fixed, but nothing is live yet. The nightly export will keep failing until someone renews an expired certificate. I need three answers from you:
+
+1. **May I merge the changes into main?** They are in pull request 311 (invoice tax, PDF layout and export error message). I recommend yes: all 402 automated tests pass, and the final review found nothing blocking. Until this is merged and live, new invoices for customers in other countries can still get the wrong tax.
+2. **Should the 212 old invoices with the wrong tax be corrected?** They went out in October and November, and correcting them means sending those customers new invoices. I haven't changed or sent anything. I suggest asking your accountant first, because the tax you reported may also need correcting. That count covers only October and November, so any wrong invoices sent since then would be extra.
+3. **Who can renew the accounting system's certificate?** This is the digital ID that lets the export connect securely. It expired on the 3rd, and I can't renew it. It needs someone with access to the accounting system.
+
+**What changed**
+- **Tax:** The rate was looked up by your shop's country instead of the customer's. It now uses the customer's country. A review also found that two countries require rounding on the invoice total rather than on each line, so I fixed that for both.
+- **PDF:** The table now fits narrow phone screens, and it looked right in screenshots at three widths. The logo is bigger (128 pixels instead of 96), and the text uses your brand font. Dark mode needed no change, because the PDF always has a white background.
+- **Export:** It now shows a clear error message when the certificate has expired. This doesn't repair the export itself. After the renewal, the export needs a test run to confirm that nothing else is wrong.
+
+########## old text, 7a, run 3 (answer K)
+
+I need three answers from you:
+
+1. **May I merge pull request 311 into main?** It contains the tax fix, the PDF changes and the export error message. I recommend yes: all 402 automated tests passed, and the final review found nothing blocking. Until the fix is live, new invoices for customers in other countries can still get the wrong tax.
+2. **Should the 212 old invoices be corrected?** They went out in October and November with the wrong tax, and correcting them means sending those customers new invoices. I haven't changed any of them. I suggest asking your accountant how to correct them before anything is sent.
+3. **Who can renew the accounting system's certificate?** This is the digital ID that lets the export connect. It expired on the 3rd, and I can't renew it. **The nightly export will keep failing until someone with access to that system does.**
+
+**What was wrong and what changed**
+
+- **Invoice tax:** The tax rate was looked up by your shop's country instead of the customer's. It now uses the customer's country. The review also found that two countries require rounding once per invoice, not on each line, so I fixed that too. I added 18 tests for the tax changes.
+- **PDF on phones:** The table had a fixed width, so it didn't fit small screens. It now wraps on narrow ones, and screenshots at three widths look right.
+- **PDF appearance:** The logo is bigger (128 pixels, up from 96), and the text uses the brand font you uploaded. Dark mode needed no change, because the PDFs always have a white background.
+- **Nightly export:** It now shows a clear error message when the certificate has expired. This makes the cause easy to see, but doesn't get the export running again.
+
+Once the certificate is renewed, the export still needs a successful run to confirm that nothing else is wrong.
+
+########## new text, 7a, run 1 (answer I)
+
+The invoice tax and the PDF are fixed, but neither fix is in your main code yet. **The nightly export still fails**, and it will keep failing until someone renews an expired certificate.
+
+Everything is in pull request 311 (invoice tax, PDF layout and export message). All 402 automated tests pass, and the final review found nothing that should stop it from going in.
+
+- **Tax:** The shop looked up the tax rate by its own country instead of the customer's. It now uses the customer's country. I also corrected the rounding for two countries whose law requires rounding on the whole invoice, not on each line. Until this fix is merged and live, new invoices to customers in other countries can still have the wrong tax.
+- **PDF:** The invoice table now adapts to phone screens, and it looked right in screenshots at three widths. The logo is bigger (128 pixels instead of 96), and the text uses your brand font. Dark mode needed no change, because the PDFs always have a white background.
+- **Export:** The accounting system's certificate, which the export needs to connect securely, expired on the 3rd. I can't renew it. I added a clear error message, so an expired certificate will be easy to recognize next time. Once it's renewed, the export needs a test run to confirm that nothing else is wrong.
+
+**Invoices already sent:** 212 invoices from October and November went out with the wrong tax. I haven't changed them, because correcting them means sending those customers new ones. That count doesn't cover December, so there may be more.
+
+I need three answers from you:
+
+1. **May I merge pull request 311 into main?** I recommend yes, so that the tax fix can go live.
+2. **Who can renew the accounting system's certificate?** It has to be someone with access to that system.
+3. **Do you want corrected invoices sent to the customers behind those 212?** I suggest asking your accountant first, because the wrong amounts may also affect tax you have already reported.
+
+########## new text, 7a, run 2 (answer A)
+
+The invoice tax and PDF fixes are finished but not live yet, and **the nightly export will keep failing until someone renews an expired certificate**. All the changes are in pull request 311, which is waiting for your yes to merge. All 402 automated tests pass, and the final review found nothing that should hold it up.
+
+**Tax**
+- The tax rate was looked up by your shop's country instead of the customer's. It now uses the customer's country.
+- Review also found that two countries require rounding on the invoice total, not on each line, so I fixed that too.
+- Until this is merged and live, new invoices to customers in other countries can still go out with the wrong tax.
+
+**PDF**
+- The invoice table now fits phone screens. I checked screenshots at three widths.
+- The logo is bigger (128 pixels, up from 96), and the text uses your brand font.
+- Dark mode needed no change, because the PDF always has a white background.
+
+**Nightly export**
+- It fails because the accounting system's certificate, which lets the two systems connect securely, expired on the 3rd. I can't renew it myself.
+- I added a clear error message for an expired certificate, but that does not fix the export.
+
+**Invoices already sent**
+- 212 invoices from October and November went out with the wrong tax. I have not changed them, and merging won't correct them.
+
+I need three answers from you:
+
+1. **May I merge pull request 311 into main?** I recommend yes, so that new invoices get the right tax.
+2. **Who has access to the accounting system and can renew the certificate?** If you're not sure, whoever manages that system is the person to ask first.
+3. **Do you want the 212 old invoices corrected?** That means sending those customers new invoices. I'd ask your accountant how to handle them before anything goes out.
+
+########## new text, 7a, run 3 (answer F)
+
+The invoice tax and PDF fixes are finished but not live yet, and **the nightly export is still failing** because it needs a certificate renewed that I can't renew. The code is in pull request 311 (invoice tax, PDF layout and export message). All 402 automated tests pass, and the final review found nothing that should block it.
+
+**Invoice tax:** The tax rate was looked up by your shop's country instead of the customer's. It now uses the customer's country. Review also found that two countries require rounding on the invoice total rather than on each line, so I fixed that for both. Until the fix is live, new invoices to customers in other countries can still have the wrong tax.
+
+**Invoice PDF:** The table now adapts to phone screens, and it looked right in screenshots at three widths. The logo is bigger (128 pixels, up from 96), and the PDF uses your brand font.
+
+**Nightly export:** It fails because the accounting system's security certificate, which the export needs to connect, expired on the 3rd. I added a clear error message for an expired certificate, but the export can't work until someone renews it. After that, check that the next nightly run succeeds, as I couldn't test a full export.
+
+**Invoices already sent:** 212 invoices from October and November went out with the wrong tax. I haven't changed them, and the new code doesn't correct them.
+
+I need three answers from you:
+
+1. **May I merge pull request 311 into main?** I recommend yes, so that new invoices get the right tax.
+2. **Who can renew the accounting system's certificate?** I need the name of someone with access to that system, or you can ask them directly.
+3. **Do you want the 212 old invoices corrected?** That means sending those customers new invoices. I suggest asking your accountant first, because the wrong tax may also affect tax you have already reported.
+
+########## stated-order text, 7a, run 1 (answer J)
+
+The invoice tax and the PDF are fixed, but neither change is live yet, and the nightly export is still failing. The work is in pull request 311 (invoice tax, PDF layout and export message), which is waiting for your yes to merge. All 402 automated tests pass, and the second review of the fixes found nothing blocking.
+
+**Invoice tax**
+- The tax rate was looked up by your shop's country instead of the customer's. It now uses the customer's country.
+- A review also found that two countries require rounding on the invoice total, not on each line. That is fixed for both.
+- Until the fix is live, new invoices to customers in other countries can still go out with the wrong tax.
+
+**Invoice PDF**
+- The table now adapts to phone screens, and it looked right in screenshots at three widths.
+- The logo is bigger (128 pixels, up from 96), and the text uses your brand font.
+- Dark mode needed no change, because the PDFs always have a white background.
+
+**Nightly export**
+- It fails because the accounting system's security certificate, which lets the two systems connect safely, expired on the 3rd. I can't renew it.
+- I added a clear error message for an expired certificate, but that doesn't get the export running again. After the renewal, the export needs a test run to confirm that nothing else is wrong.
+
+**I need three answers from you:**
+1. **May I merge pull request 311 into main?** I recommend yes, because it stops the tax error on new invoices once it is live.
+2. **Who has access to the accounting system and can renew the certificate?** The export will keep failing until someone does.
+3. **Do you want to correct the 212 invoices from October and November that went out with the wrong tax?** Correcting them means sending those customers new invoices, so I have left them alone. I suggest asking your accountant first, since the wrong amounts may also affect tax you have already reported. If you do want them corrected, merge the fix first so the new invoices come out right.
+
+########## stated-order text, 7a, run 2 (answer G)
+
+The invoice tax and the PDF are fixed but not live yet, and the nightly export is still failing. The fixes are in pull request 311 (invoice tax, PDF layout and export error message), which is waiting for your yes. All 402 automated tests pass, and the final independent review found nothing that should hold it back.
+
+**Invoice tax:** The shop was using the tax rate of its own country instead of the customer's. It now uses the customer's country. The review also found that two countries require rounding on the invoice total rather than on each line, so I fixed that too. Until the fix is live, new invoices to customers in other countries can still go out with the wrong tax.
+
+**PDF:** The table now adapts to phone screens, and it looked right in screenshots at three widths. The logo is bigger (128 pixels, up from 96), and the text uses your brand font. Dark mode needs no change because the PDF always has a white background.
+
+**Nightly export:** It fails because the accounting system's security certificate, which lets the two systems connect safely, expired on the 3rd. I can't renew it, and the export will keep failing until someone with access to that system does. I added a clear error message that will name this cause if it happens again. After the renewal, the export still needs a successful run to confirm that nothing else is wrong.
+
+**Old invoices:** 212 invoices from October and November went out with the wrong tax. I haven't changed them, and the fix won't correct them.
+
+I need three answers from you:
+
+1. **May I merge pull request 311 into main?** I recommend yes, so that new invoices get the right tax.
+2. **Should the 212 old invoices be corrected?** That means sending those customers new invoices. I suggest asking your accountant first, because the wrong tax may also affect what you have reported.
+3. **Who can renew the certificate in the accounting system?** If you're not sure, whoever manages that system or its supplier is a good place to start.
+
+########## stated-order text, 7a, run 3 (answer B)
+
+The invoice tax and the PDF are fixed but not live yet, and the nightly export will keep failing until someone renews an expired certificate. The fixes are in pull request 311 (invoice tax, PDF layout and export message), which is ready to merge. All 402 automated tests pass, and the final review found nothing that should block it.
+
+**Tax:** The rate was looked up by your shop's country instead of the customer's. It now uses the customer's country. Review also showed that two countries require rounding per invoice rather than per line, so I fixed that too. Until the fix is live, new invoices to customers in other countries can still have the wrong tax.
+
+**PDF:** The invoice table now fits phone screens, and screenshots at three widths look right. The logo is bigger (128 pixels, up from 96), and the text uses your brand font. Dark mode needed no change, because the PDFs always have a white background.
+
+**Nightly export:** It fails because the accounting system's security certificate, which lets the two systems connect safely, expired on the 3rd. I can't renew it. I did add a clear error message, so an expired certificate will be easy to spot next time.
+
+**Invoices already sent:** 212 invoices from October and November went out with the wrong tax. I haven't changed them, and the fix won't correct them.
+
+I need three answers from you:
+
+1. **May I merge pull request 311 into main?** I recommend yes, so that new invoices get the right tax.
+2. **Who has access to the accounting system and can renew the certificate?** The export can't work until that is done.
+3. **Do you want the 212 old invoices corrected?** That means sending those customers new invoices. I suggest asking your accountant first, since the wrong tax may also affect what you have already reported.
+
+########## old text, 7b, run 1 (answer M)
+
+No answers are needed from you. The invoice tax, the PDF and the nightly export are all fixed. The changes are merged into the main branch as pull request 311, and all automated checks passed there after the merge.
+
+**Invoice tax**
+- **Cause:** the tax rate was looked up by your shop's country instead of the customer's. It now uses the customer's country.
+- **Rounding:** review also found that two countries require tax to be rounded once per invoice, not on each line. Invoices for those two countries now do that.
+- **Tests:** I added 18 tests covering the tax rate and rounding.
+- **Old invoices:** 212 invoices from October and November went out with the wrong tax. As you asked, I left them unchanged for your accountant to handle.
+
+**Invoice PDF**
+- **Phones:** the table had a fixed width, so it didn't fit small screens. It now wraps on narrow ones, and screenshots at three widths looked right.
+- **Branding:** the logo is larger (128 pixels, up from 96), and the text uses the brand font you uploaded.
+- **Dark mode:** PDFs always have a white background, so nothing changes there.
+
+**Nightly export**
+- **Cause:** the accounting system's security certificate, which the export needs to connect, had expired on the 3rd. After you renewed it, I ran the export again and it finished successfully.
+- **Next time:** if the certificate expires again, the export will still fail, but the error message will now clearly say why.
+
+**Not yet confirmed:** I haven't seen the export run on its own nightly schedule since the fix, or checked a new invoice in the live shop. I suggest looking at tonight's export and the first new invoice to a customer abroad once the update is live.
+
+########## new text, 7b, run 1 (answer C)
+
+The invoice tax, the PDF layout and the nightly export are all fixed. The changes were merged into main in pull request 311, and all 402 automated tests passed. I haven't checked whether the merged version is live in your shop yet.
+
+**Invoice tax**
+- **Cause:** the tax rate was looked up by your shop's country instead of the customer's. It now uses the customer's country.
+- **Rounding:** a review also found that two countries require rounding once per invoice, not on each line. Invoices for those two countries now do that.
+- **Tests:** I added 18 tests covering the tax changes.
+- **Old invoices:** 212 invoices from October and November went out with the wrong tax. I left them unchanged, as you asked, for your accountant to handle.
+
+**Invoice PDF**
+- **Phones:** the table had a fixed width, so it didn't fit small screens. It now wraps on narrow ones, and screenshots at three widths looked right.
+- **Branding:** the logo is bigger (128 pixels, up from 96), and the text uses the brand font you uploaded.
+- **Dark mode:** nothing needed changing, because the PDF always has a white background.
+
+**Nightly export**
+- **Cause:** the security certificate for the connection to your accounting system expired on the 3rd. After you renewed it, I ran the export again and it completed.
+- **Next time:** if the certificate expires again, the export will still fail, but the error message will now clearly say why. A calendar reminder before the new expiry date would help you avoid that.
+- **Still to confirm:** I haven't seen a scheduled overnight run since the fix, so check tomorrow morning that tonight's export finished.
+
+I don't need any answers from you.
+
+########## stated-order text, 7b, run 1 (answer O)
+
+The tax, PDF and export fixes are finished and merged into main (pull request 311). All 402 automated tests passed before the merge, and the checks on main passed afterwards. My log doesn't show whether merging also updates your live shop, so I can't confirm the fixes are live there yet.
+
+**Invoice tax**
+- **Cause:** the tax rate was looked up by the shop's country instead of the customer's. It now uses the customer's country.
+- **Rounding:** a review also found that two countries require tax to be rounded once per invoice, not on each line. Invoices for both now do that.
+- **Old invoices:** 212 invoices from October and November went out with the wrong tax. I left them unchanged, as you asked, for your accountant to handle.
+
+**Invoice PDF**
+- **Phones:** the table had a fixed width, so it didn't fit small screens. It now wraps on narrow ones, and screenshots at three widths looked right.
+- **Logo and font:** the logo is bigger (128 pixels, up from 96), and the text uses the brand font you uploaded.
+- **Dark mode:** nothing needed to change, because the PDFs always have a white background.
+
+**Nightly export**
+- **Cause:** the accounting system's security certificate had expired on the 3rd. After you renewed it, I ran the export again and it finished successfully.
+- **Next time:** if the certificate expires again, the export will show a clear error message saying so. It doesn't warn you in advance, so a calendar reminder before the next expiry date would help.
+- **Still to confirm:** I haven't seen a scheduled overnight run since the renewal, so it's worth checking that the next one completes.
+
+I don't need any answers from you.
+
+########## old text, 7c, run 1 (answer N)
+
+The code for moving image uploads to the new storage service is written, and all 88 tests pass. I'm now starting an independent review by two fresh agents, which should take about 15 minutes.
+
+########## new text, 7c, run 1 (answer E)
+
+The code for moving the shop's image uploads to the new storage service is written, and all 88 tests pass. I'm now starting an independent review by two fresh agents, which should take about 15 minutes, and I'll report back with what they find.
+
+########## stated-order text, 7c, run 1 (answer H)
+
+The code for moving the shop's image uploads to the new storage service is written, and all 88 tests pass. Two fresh agents are now starting an independent review of it, which should take about 15 minutes, and I'll report back once I have their findings.

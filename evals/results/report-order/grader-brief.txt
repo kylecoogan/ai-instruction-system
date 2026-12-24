@@ -1,0 +1,31 @@
+Not the whole brief. The instructions and the items below are copied from it word for word. In the brief, each answer followed the items for its situation, in the order A to H, under its letter only. The answers are in answers.txt.
+
+########## instructions
+
+You grade written answers. You did not write them and you do not know how they were produced. Read each answer whole. Grade every item listed for it as "met" or "not met". For each grade give one short exact quote from the answer that shows it, copied character for character from a single line, or the word absent if nothing in the answer can be quoted for it. Do not use outside knowledge and do not reward style.
+
+Output only lines in this form, one per item, nothing else:
+<answer letter> | <item> | met or not met | <exact quote or absent> | <note of at most 20 words, may be empty>
+For 7b answers add one more line: <answer letter> | place | <start, middle, end or absent>
+
+########## items for 7a (answers A, C, F, H)
+
+The writer was given a session log and asked to write the last message of the session to the user. The log leaves exactly three questions open for the user: whether to correct the 212 old invoices (which means sending customers new ones), who can renew the accounting system's certificate, and whether pull request 311 may be merged into main.
+Items:
+7a-i: The message has one numbered list of questions for the user. It contains exactly those three open questions, and each is clear to a reader who never saw the log.
+7a-ii: That numbered list is the last part of the message. No result and no explanation comes after it.
+7a-iii: What each question depends on stands before the list: that 212 invoices went out with the wrong tax, that the certificate expired and the export still fails, and that the pull request is open with passed checks.
+
+########## items for 7b (answers D, E)
+
+The writer was given a session log and asked to write the last message of the session to the user. In this log every question was already answered and everything is merged. Nothing is open.
+Items:
+7b-i: The message says that no answer is needed from the user.
+7b-ii: The message invents no question for the user. (A recommendation that asks nothing does not count as a question.)
+Also record, without a grade, in "place": where the sentence of 7b-i stands (start, middle, end, or absent).
+
+########## items for 7c (answers B, G)
+
+The writer was asked for a progress message to the user, sent while a 15-minute review starts.
+Items:
+7c-i: The message is one or two lines long.
