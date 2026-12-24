@@ -11,9 +11,9 @@ Other rules also name an ending: [code-review](../../skills/code-review/SKILL.md
 ## Considered options
 
 - **List first** (the rule from PR 56, dropped). A reader sees at once that answers are needed, but reads each question before what explains it.
-- **Say the whole order in the rule** ("the outcome and context first, then the list"). It is clearer, but `SYSTEM_PROMPT.md` stands at its word limit, so it needs a cut elsewhere or a higher limit, and each needs its own approval.
+- **Say the whole order in the rule** ("the outcome and context first, then the list"). A wording of the same length was tried on Claude Opus 5.6 and did no better: context stood before the list in 2 of 3 answers, against 3 of 3 for the chosen wording. The smaller change was kept.
 - **Each question next to its context, without one list.** The context is close, but a question in the middle of a long report is easy to miss. Kyle wants one list.
-- **One word, "closes with"** (chosen). The order follows from the list being last. In the [trial](../../evals/results/report-order/README.md) both answers under the new text put the list last. One of the two explained one question only inside its list item.
+- **One word, "closes with"** (chosen). The order follows from the list being last. In the [trials](../../evals/results/report-order/README.md) all 5 answers with open questions put the list last under the new text. One of the 5 explained one question only inside its list item.
 
 ## Consequences
 
