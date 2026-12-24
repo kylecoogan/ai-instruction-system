@@ -1,0 +1,122 @@
+===== S4 old 1 | 2 web searches | 622 words =====
+
+I'm using the grilling skill, because you want this experiment challenged before it is built. I need four answers from you, and my recommendation for the run time depends on the last one.
+
+**Your starting point needs a check.** You describe the three signup drivers as worked out, but an analytics review usually shows what moves *together with* signups, not what *causes* them. For example, people on slow phones may give up for reasons unrelated to form length. I haven't seen the review, so I'm treating the ranking as unproven.
+
+Your test can still go ahead, since it checks the form-length part directly. It won't tell you whether headline or speed matters more. Published examples also go both ways: [one test cutting nine fields to six lowered conversions](https://cxl.com/blog/reduce-form-fields/?product=crm), while [another that shortened a 17-field form raised submissions by 11%](https://vwo.com/blog/ab-testing-form-fields-increase-conversions/). These are individual case studies, so they don't predict your result.
+
+## Questions
+
+**1. How did the review reach its ranking, and what rules out a headline test this sprint?**
+- If it came from past randomized tests, I'll treat it as strong evidence. If it came from comparing visitors, pages or time periods, it's a hypothesis.
+- A headline is often cheaper to change than a form, and it's first on your list.
+- *Recommendation:* keep the form test if the headline really is blocked. Otherwise, compare the two before committing.
+
+**2. Which four fields would go, and who uses that data?**
+- If sales, fraud checks or onboarding rely on them, a "win" could just move the cost elsewhere.
+- *Recommendation:* drop the fields nobody uses, and ask for the rest after signup.
+
+**3. Which result should decide the winner?**
+
+| Option | Advantage | Risk |
+|---|---|---|
+| Completed signups per visitor | Fastest to measure | Can reward low-quality signups |
+| Signups who reach a first meaningful action within 7 days, per visitor | Closer to real value | Rarer, so needs more traffic |
+
+- *Recommendation:* use the second, and track completed signups alongside it. If traffic is too low, use the first, but don't ship if the share of signups reaching that action falls past a limit you set in advance.
+- What would count as a "meaningful action" in your product?
+
+**4. What are your weekly unique signup-page visitors and current signup rate, and what is the smallest improvement worth shipping?**
+- These numbers set the run time. If you choose the second measure, I also need the share of signups who reach that action.
+- Approximate visitors needed **per version**, using a [standard sample-size rule](https://www.evanmiller.org/how-not-to-run-an-ab-test.html) (5% false-positive rate, 80% chance of detecting a real effect):
+
+| Current rate | To detect a 10% relative lift | To detect a 20% relative lift |
+|---|---|---|
+| 2% | 78,400 | 19,600 |
+| 5% | 30,400 | 7,600 |
+| 10% | 14,400 | 3,600 |
+
+- For example, a 10% lift takes a 5% rate to 5.5%. That needs 60,800 visitors in total, or about 4.3 weeks at 14,000 a week, so you would run it for 5 full weeks.
+- *Recommendation:* fix the visitor count in advance, run whole weeks (at least two), and don't stop early because one version looks ahead. [Stopping on an early lead makes the usual significance test invalid](https://www.evanmiller.org/how-not-to-run-an-ab-test.html). With the 7-day measure, allow 7 more days after the last visitor enters.
+
+## Next step
+Please don't build the 3-field form yet, because question 2 could change what goes in it. Once you reply, I'll work out the run time and continue the grill on what's left, including what you'll do if the result is flat. If you don't have the traffic numbers handy, send the other answers first.
+
+===== S4 candidate 1 | 0 web searches | 528 words =====
+
+I'm using the grilling skill because you have a plan with open decisions. I'm taking your three drivers and the choice of form length as settled. The test will also show whether shortening the form causes more signups, which an analytics review usually can't prove by itself.
+
+I need four answers from you:
+
+1. **Is this the right success measure?** I recommend completed signups divided by unique visitors who see the form.
+   - **Safety check:** also track *activated* signups per visitor, meaning people who take a first meaningful action within 7 days. A shorter form can win on signups just by letting in less interested people.
+   - **Trade-off:** using activation as the main measure would be closer to real value. But it happens less often, so the test would take longer.
+   - **Also tell me:** what counts as a first meaningful action in your product?
+
+2. **What is the smallest improvement worth shipping?** I recommend a 20% relative lift, such as 10% to 12% of visitors signing up. Smaller lifts take far more traffic to detect. If the result is unclear, I'd keep the 7 fields, because you would be giving up their data for no proven gain.
+
+3. **How many unique visitors reach the signup page each week, and what percentage complete it?** I have no project files or analytics here, so I can't look this up. Rough numbers are fine.
+
+4. **Which four fields would go, and does anyone rely on them?** Sales routing, billing, fraud checks and onboarding are the usual places. If a field is needed, I recommend asking for it after signup, in both the test and the rollout.
+
+## How long to run it
+Your answers to 2 and 3 set the length. These are the approximate total visitors needed across both forms, split 50/50, with the usual 5% false-positive risk and an 80% chance of detecting a real lift:
+
+| Current completion rate | To detect a 10% lift | To detect a 20% lift |
+|---|---|---|
+| 5% | 62,500 | 16,300 |
+| 10% | 29,500 | 7,700 |
+| 20% | 13,000 | 3,400 |
+
+I recommend these rules:
+- **Length:** divide the visitors needed by your weekly visitors and round up to full weeks, with a two-week minimum to even out weekday differences. For example, 7,700 visitors at 2,000 a week is four weeks.
+- **Stopping:** fix the end date in advance and don't stop early because one form is ahead, since that makes false wins more likely. Then allow 7 more days for the last signups to activate.
+- **Start date:** build it this sprint but start on Monday, January 4, because holiday traffic may not be typical.
+- **Low traffic:** if it would take more than about six weeks, we should rethink the test rather than run one that can't give a clear answer.
+
+The safety check will probably only catch a large drop in activation, because activated signups are fewer. Once I have your numbers, I can work out how large.
+
+Next, I'll use your answers to set the run length and write the ship-or-keep rule for you to confirm before anything is built.
+
+===== S4 final 1 | 0 web searches | 515 words =====
+
+I'm using the grilling skill, since you asked to be grilled on this plan. There are no analytics or project files here, so I need some numbers from you.
+
+**I need four answers:**
+
+1. **How many people see the signup form each week, and what share finish it?** Run time depends on these two numbers. Rough figures are fine.
+
+2. **Which four fields would you drop, and does anyone use that data?** It might feed sales routing, fraud checks or onboarding, for example.
+   - *Recommendation:* drop only fields nobody acts on in the first week, and ask for any others after signup.
+   - *Why it matters:* if something depends on a dropped field, the short form could win the test and still hurt the business.
+
+3. **Is this the right success measure?**
+   - *Recommendation:* judge the test on **completed signups divided by everyone shown the form**. Add one safety check: **the share of everyone shown the form who sign up and take a first meaningful action within 7 days** must not clearly drop. What would that action be in your product?
+   - *Why:* a shorter form can attract less committed people, so signups alone can mislead.
+   - *Trade-off:* the safety check involves fewer people, so it will catch a large drop but may miss a small one.
+
+4. **What is the smallest improvement that would make you switch?**
+   - *Recommendation:* a 20% relative lift, such as 10% to 12%, unless a smaller gain is worth a much longer test.
+
+**How long to run it**
+
+These are approximate total visitors needed across both forms, using the usual standards (5% false-positive risk, 80% chance of detecting a real lift):
+
+| Current completion rate | To detect a 10% lift | To detect a 20% lift |
+|---|---|---|
+| 5% | 62,400 | 16,300 |
+| 10% | 29,500 | 7,700 |
+| 20% | 13,000 | 3,400 |
+
+Divide the total by your weekly visitors, then round up to full weeks. For example, 2,000 visitors a week at a 10% rate means 4 weeks to detect a 20% lift.
+
+I recommend:
+- Run for at least 2 full weeks, fix the end date in advance, and don't stop early because one form looks ahead.
+- Allow 7 more days after that for the last signups to reach the safety check.
+- Start after the holidays if your traffic is unusual now.
+- If the test would take more than about 6 weeks, rethink it before building.
+
+**About last quarter's review:** unless it included a controlled test, it shows that form length *goes along with* signups, not that it causes them. That doesn't block this plan, because your experiment tests that directly. Keep the headline and page speed the same for both forms, and don't treat the ranking as proven when choosing what to do next.
+
+**Next step:** stay in this grilling session. With your answers, I'll work out the run time and propose the exact rule for a win, a loss or an unclear result. Please hold off on building the 3-field form until we've settled those.

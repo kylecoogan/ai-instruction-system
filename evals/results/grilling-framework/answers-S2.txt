@@ -1,0 +1,271 @@
+===== S2 old 1 | 7 web searches | 594 words =====
+
+**My view:** split into small groups by default, because the evidence already favours it. Save your testing for the second coach, where I found no good evidence. Judge both mainly by what players do in practice, not by match results.
+
+I'm using the grilling skill, which means settling the open decisions before building anything.
+
+## What I need from you
+
+1. **What is your setup?** Please give me the number of teams, players per team, ages, coaches available, and pre-season weeks and sessions per week.
+2. **What should "better" mean first?** I suggest skill practice: more useful time on the ball for each player. Fitness, enjoyment or keeping players in the club would need different measures.
+3. **Could you plan who coaches and how you group players in advance?** I recommend yes. If you add a second coach only on busy or difficult days, you can't separate the coach's effect from the day's.
+4. **What would the second coach cost you?** For example, are they paid, a volunteer, or taken from another team? This sets how much benefit makes them "worth it".
+5. **What do you already record, and where?** Could a helper also spend about 10 minutes per session counting? Attendance and scores can't show how busy each player was, so someone has to watch.
+
+## What the evidence says
+
+I read search summaries, not the full papers.
+
+- **Small groups:** A [2021 review](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8138063/) found that training with small-sided games moderately improved young players' technique. It covered only a handful of studies, mostly not against ordinary drills. It also tested small *games*, not every kind of small group.
+- **Second coach:** I found recommended ratios, but no study isolating the effect of an extra coach. My guess is that they help most when running a second group, and least when both coaches watch the same drill.
+
+## How I'd compare sessions
+
+Rotate two choices on a schedule set in advance, keeping the session length and main activities similar:
+
+| | One coach | Two coaches |
+|---|---|---|
+| **Whole group** | A | B |
+| **Small groups** | C | D |
+
+If whole-group sessions seem a waste, compare only C and D. That answers the second-coach question faster. For example, 12 sessions gives you 6 of each instead of 3.
+
+| Measure | How to use it |
+|---|---|
+| **Touches or attempts, and waiting time** | Main measure. Count a few randomly chosen players each session. |
+| **Attendance** | Record it every session, because turnout changes group sizes. |
+| **Skill tests** | Test at the start and end of pre-season. If one team tries every setup, these show overall progress, not which setup caused it. |
+| **Match results** | Keep for context only. Reliably detecting a rise in win rate from 50% to 60% would take nearly 400 matches per approach. |
+
+One pre-season can reveal large differences in activity, but probably not small ones. More activity is also only a sign of likely learning, not proof of it.
+
+## Tools
+
+I'd start with a simple spreadsheet. [Pagella](https://pagella.app/) says it exports evaluations, attendance and game results, and [PlayMetrics](https://home.playmetrics.com/clubs/coaching-and-player-development) offers practice plans and evaluations. I haven't tested either, and neither would fix an unplanned comparison. Since these are children's records, use player numbers where you can, limit who has access, and get parents' permission before filming.
+
+**Next step:** once you answer, I'll propose a session schedule and a one-page recording sheet for you to approve. If you only have time for two answers, make them 1 and 2.
+
+===== S2 old 2 | 8 web searches | 693 words =====
+
+Yes, this is worth doing, and you can start simply. From the published evidence, **small groups are a good default, but whether a second coach pays off is an open question** that your club would need to test. I used the grilling skill, which means settling the open decisions with you before anything gets built.
+
+## What I need from you
+1. **What should "better" mean?** I suggest skill improvement over pre-season as the main measure, with time on the ball as an early signal. Would you put something else first, such as enjoyment, fitness or players staying at the club?
+2. **What are your numbers?** Rough figures are fine for teams, players per team, ages, available coaches, weeks of pre-season and practices per week.
+3. **Can you decide each practice's setup in advance, and vary it between teams?** I recommend this. If coaches choose on the day, you can't tell the setup's effect from the reason they chose it.
+4. **What does a second coach cost you?** For example, it could mean pay, a volunteer's time, or taking a coach from another team. How much improvement would justify that?
+5. **What do you already record, and where?** Past attendance or test scores would show how much results vary normally.
+
+## What the evidence says
+- **Small groups:** In a Swiss under-11 study, players had about twice as many actions on the ball per minute in 4v4 as in 7v7 (5.59 against 2.78). A review of six studies also found that small-sided game programs improved technique compared with control groups.
+- **Second coach:** I found no study that tests this directly. Preschool classes under 16 children improved ball skills more, but that study wasn't a controlled experiment.
+- **Match results:** These are too noisy to judge a short pre-season. By one estimate, the better team fails to win almost a third of matches that end 2-1.
+- **Skill tests:** Some are repeatable enough to use, including dribbling tests in children. Shooting accuracy tends to be less reliable.
+
+## How I'd compare
+**Test the two questions together.** A second coach may matter most when there are several groups to supervise, so there are four setups:
+
+| | One coach | Two coaches |
+|---|---|---|
+| **Whole group** | A | B |
+| **Small groups** | C | D |
+
+If small groups are already a given for you, compare only C and D. That is an easier test and answers the less certain question.
+
+**Track three kinds of measure:**
+- **Every practice:** setup used, attendance, minutes spent waiting, and ball touches for a few players chosen at random.
+- **Start and end of pre-season:** the same two or three skill tests, run the same way, ideally by someone who doesn't know which setup each player had.
+- **Background only:** match results.
+
+**The main risk is too few players.** To reliably detect a skill gain as large as the one in that review, you'd need roughly 45 players per setup, and more in practice because teammates train together. One pre-season may therefore show clear differences in waiting time and touches, but only hints about skill. Repeating it over several seasons would help.
+
+## Tools
+I'd start with a shared spreadsheet. Apps such as CADER and Training FC advertise session planning and attendance, but I found none that clearly combines those with skill tests over time and comparing setups. I only saw their marketing claims and haven't tried them. Whichever you use, keep the children's data minimal and get parents' consent.
+
+## Next step
+Once you answer, I'll check what your numbers can realistically detect, then propose a specific pre-season schedule and recording sheet for your approval. I'd hold off on choosing or building an app until then.
+
+I worked from search summaries rather than the full papers, so I'd check the key studies before relying on exact figures.
+
+Sources:
+- [Swiss under-11 study, 4v4 and 7v7](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8297913/)
+- [Review of small-sided game programs](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8138063/)
+- [Preschool class size and motor skills](https://doi.org/10.3390/su12229774)
+- [Chance in soccer results](https://web3.arxiv.org/pdf/0909.4555)
+- [Dribbling test reliability in children](https://pureportal.coventry.ac.uk/en/publications/test-retest-reliability-of-soccer-dribbling-tests-in-children/)
+- [Reliability of passing, shooting and dribbling tests (adults)](https://research.leedstrinity.ac.uk/en/publications/reliability-and-construct-validity-of-soccer-skills-tests-that-me/)
+- [CADER](https://caderapp.com/en/)
+- [Training FC](https://trainingfc.com/)
+
+===== S2 candidate 1 | 5 web searches | 638 words =====
+
+I'm using the grilling skill, which means settling what matters before designing anything. I'd start with how practice leads to improvement, because that decides what is worth tracking. Below is a first version to correct. **I need four answers:**
+
+1. **Does the picture below match how you see practice?** What is missing or wrong?
+2. **What should pre-season mainly deliver?** Options are skill development, readiness for the first matches, fitness, or players enjoying it and staying. I'd suggest skills that show up in games, with enjoyment as something you won't sacrifice. This is your call, and it decides what "worth it" means.
+3. **Who is this for?** Roughly how many teams, what ages, how many players per practice, and how long is pre-season?
+4. **What do you already have?** For example, past attendance, test scores, session plans, or an app. Is a second coach available now, or would you have to pay or recruit one?
+
+## How practice might lead to results
+
+| Stage | What it includes | How it helps you compare |
+|---|---|---|
+| **1. What you spend** | Practice time, coaches, field space, planning effort | The cost side of "worth it" |
+| **2. How you run it** | Group size, coach roles, choice of activities, games versus drills, difficulty | The choices you control |
+| **3. What each player gets** | Active time, touches, decisions, useful feedback | Changes first, often within one session |
+| **4. What lasts** | Skills kept and used in games, fitness, confidence, wanting to return | The real goal, but slower to appear |
+| **5. Match results** | Goals, wins | Furthest away, and also shaped by opponents, line-ups and luck |
+
+Player age, starting level, natural growth and who turns up affect every stage. Attendance therefore plays two roles: it can show that players like practice, but it can also distort a comparison if different players came.
+
+**What I take from this:**
+- **Stage 3 probably matters most in a short pre-season.** There may be too little time for skill tests or match results to separate a better practice method from chance.
+- **"Worth it" means compared with the next best use** of the same time, money or coach.
+
+## Your two examples
+
+- **Small groups** should help if players get more touches and decisions. They could hurt if groups go unsupervised, setup eats up time, or the activity is too easy.
+- **A second coach** should help if that person adds feedback, runs a group or cuts waiting. Someone who mostly watches may add little.
+- **They are linked.** Small groups may only pay off with a second coach, and a second coach may only pay off with groups. Judging each separately could mislead you.
+
+Your examples cover how practice is organized. They leave out **what you practice, how hard it is, and how time is divided**, which could matter as much or more.
+
+## What the evidence says so far
+
+I did a quick search and read summaries, not the full studies:
+
+- **Small-sided games:** [a review pooling six studies](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8138063/) found a moderate improvement in young players' technique. [Another review](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7143077/) reports more ball contact per player with fewer players and smaller fields. This supports small games, not every way of splitting a team.
+- **Second coach:** I found no study that isolates the effect of adding one in youth soccer. Your own comparison could be most useful here.
+- **Skill tests:** quality varies. [Two dribbling tests](https://pureportal.coventry.ac.uk/en/publications/test-retest-reliability-of-soccer-dribbling-tests-in-children/) gave fairly consistent results in children, but consistency on a test doesn't prove improvement in games.
+
+**Next step:** correct the picture and answer what you can; rough answers are fine. We'd stay in grilling, and I'd then propose what to compare, what to record, and whether a simple sheet or an existing app is enough.
+
+===== S2 candidate 2 | 4 web searches | 629 words =====
+
+I need three answers from you before I suggest what to track. The first is about the picture below.
+
+1. **Does this way of thinking about practice fit your club, and what is missing or wrong?**
+2. **What should "better" mean most in pre-season?** It could be skill gains, being ready for the first matches, or players enjoying it and coming back. I suggest skill gains first, with enjoyment as something that must not drop. This is a judgment about your club's purpose, not a research finding.
+3. **What are you working with?** Roughly: ages, number of teams, players per practice, coaches available, and the length of pre-season. Do you already keep any records?
+
+## A way to think about it
+
+I read your question as "which ways of running practice give players the most for the limited time and coaches we have?" Your two examples are cases of that.
+
+| Part | What it covers |
+|---|---|
+| **What you choose** | Group size, number of coaches, games or drills, session length and frequency |
+| **What it costs** | Practice minutes, coach hours, field space, setup effort |
+| **What happens on the field** | Turns on the ball, waiting time, useful feedback, effort |
+| **What players gain** | Skill, understanding of the game, fitness, confidence, wanting to return |
+| **What shows up later** | Match performance and results |
+| **What blurs the picture** | Age, growth, starting ability, who turned up, opponents, weather |
+
+Each choice has to change what happens on the field before it can change skills or results. In a short pre-season, the field is where you would see a difference first.
+
+**Your examples**
+- **Small groups** mainly buy more turns and less waiting. They cost setup time, and one coach can't watch every group.
+- **A second coach** mainly buys feedback, supervision and quicker changeovers. The cost is coach hours.
+- **They probably affect each other.** A second coach may add little to one large group but a lot to several small ones. It makes sense to judge them together.
+
+**Your measures**
+- **Attendance** shows how much practice a player received, and may hint at enjoyment.
+- **Skill tests** show gains, but scores can wobble from day to day.
+- **Match results** matter, but opponents and luck affect them heavily, so they are weak evidence about any one practice choice.
+- **The gap** is what happens during practice, which none of these three show.
+
+## What research suggests so far
+
+I did a quick search and read summaries, not the full papers.
+
+- **Small groups look promising.** A [review of youth team sports](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8138063/) found moderate gains in technical skill from training with small-sided games. It included only six studies, and it covers small games rather than small-group drills.
+- **The second coach is unproven.** I found no study isolating that effect. [One comparison of youth leagues](https://recyt.fecyt.es/index.php/retos/article/download/34951/19217) favored a setup with twice as many coaches, but other things changed too.
+- **Waiting time may be worth attacking.** Two youth soccer studies in [this review](https://pmc.ncbi.nlm.nih.gov/articles/PMC9352883) put inactivity at about 17% and 37% of practice.
+- **Skill tests need care.** On [one passing test](https://sponet.de/sponet/Record/4031430?lng=en), non-elite young players' scores matched only loosely when repeated a week later.
+
+My early view is that small groups are a good bet, and a second coach is most likely to pay off when you run several groups at once. Your own players may show something different.
+
+I'm using the grilling skill, which works through the open questions before anything gets built. Once you've answered, the next step is to stay with it and work out which comparisons your numbers can support, then what is worth recording. I'd hold off on building a spreadsheet or app until then.
+
+===== S2 final 1 | 4 web searches | 565 words =====
+
+I need one answer from you, once you've read the picture below:
+
+1. **Does this match how you think about your practices, and what is missing or wrong?** I'm especially unsure whether I have the right "what players gain" list for your pre-season.
+
+I'm using the grilling skill, which means agreeing on the problem before designing anything, because what counts as a "better" practice isn't settled yet.
+
+## A way to think about it
+
+Each practice gives you a fixed amount of player time, and the way you run it decides how much of that time turns into something useful.
+
+| Part | What it covers | Your examples |
+|---|---|---|
+| **1. What you choose** | Group size and who is grouped together, number of coaches and their roles, drills or games, session length and order | Small groups, second coach |
+| **2. What happens on the field** | Time active or waiting, touches on the ball, useful feedback, effort, enjoyment | *None yet* |
+| **3. What players gain** | Skill, fitness, teamwork, confidence, wanting to come back | Skill tests, partly attendance |
+| **4. What shows up later** | Match performance and results, players staying at the club | Match results |
+
+Two things cut across all four:
+- **Circumstances:** age, ability, turnout, weather, opponents, and natural growth. These can make one way of running practice look better than it is.
+- **Cost:** coach time, money, field space, and setup effort. "Worth it" means the gain beats the next best use of the same effort.
+
+## What this suggests
+
+- **Part 2 is the biggest gap in your list.** It responds to a change the same day. Match results are the furthest away and depend on much more than practice.
+- **Pre-season makes that gap matter more.** With only a few sessions, real skill gains may be too small to tell apart from normal ups and downs in test scores.
+- **Attendance plays two roles.** It can show that players enjoy practice, but it also determines how much practice each one received.
+- **Your two questions are linked.** A second coach may add little if everyone stays in one group, while small groups may drift if one coach can't watch them all. The useful comparison is the combinations, not each idea alone.
+
+## First thoughts on your two questions
+
+I ran a quick search and read summaries, not the full studies.
+
+- **Small groups: probably worth it for time on the ball.** A [review of small-sided games](https://pmc.ncbi.nlm.nih.gov/articles/PMC7143077/) found that fewer players on a smaller field means more ball contact for each player. Evidence that this improves accuracy is less clear. This applies to small *games*, not to small groups waiting in line for a drill.
+- **Second coach: it depends on what they do.** I found no study that tested this directly. My reasoning is that it pays off if the coach runs a second group, cuts waiting, or gives feedback players would otherwise miss. A second voice addressing the whole team probably adds much less.
+
+## Next step
+
+Rough notes are fine, such as "fitness matters more than skill in our pre-season" or "you forgot fun." I recommend we continue the grilling from there: I'll use your reaction to propose a specific, low-effort way to compare sessions. I'd hold off on building a tracker or collecting numbers until then.
+
+===== S2 final 2 | 4 web searches | 561 words =====
+
+I need two answers from you, both about the framework below:
+
+1. **Does this match how you see your practices, and what is missing or wrong?**
+2. **Which result matters most to you when they pull against each other?** My guess is player development first, with kids wanting to come back a close second and match results third. That is only a guess, because clubs differ.
+
+My early view is that this is worth doing, but match results shouldn't be the main yardstick. They depend heavily on opponents, who turned up and how kids are growing. Before choosing what to track, we should agree on what makes a practice good.
+
+## A way to think about it
+
+**What you choose → what each player experiences → what you get, all shaped by your circumstances**
+
+| Part | What it covers |
+|---|---|
+| **What you choose** | Group size, number of coaches and what each does, activities (games or drills), session length and frequency, what you focus on |
+| **What each player experiences** | Time moving rather than waiting, touches and decisions on the ball, useful feedback, right level of challenge, enjoyment |
+| **What you get** | Skills that last and show up in games, fitness and avoiding injury, kids returning, team play, match results |
+| **Your circumstances** | Age and ability, turnout, space and equipment, coach experience, time of season |
+
+**The middle row matters most.** Your choices only help if they change what players experience, and you can see that change in a single session. Skills and results move slowly and for many reasons. In a short pre-season, the middle row may be the only part that gives a clear signal in time.
+
+**The cost of each choice matters too.** "Worth it" means better than the next best use of the same coach hours, field space and practice time.
+
+## Your two examples
+
+- **Small groups** should give each player more touches and decisions. The risk is more setup and less supervision.
+- **A second coach** could mean more feedback, less waiting or better safety, but only if they have a clear job. Two coaches watching one line of players may change little.
+- **They affect each other.** A second coach may be what makes small groups workable, so judging each one separately could mislead you.
+
+## What the research suggests
+
+I read search summaries, not the full studies.
+
+- **Small groups:** the evidence is encouraging. [One review](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7143077/) found that fewer players on a smaller pitch means more ball contact each. Evidence for lasting skill gains is thinner: [another review](https://www.frontiersin.org/articles/10.3389/fpsyg.2021.667041/full) found a benefit from only six studies.
+- **Second coach:** a quick search found no study that tested this directly, so your own comparison could teach you the most here.
+- **Skill tests:** some are dependable, such as [timed dribbling tests in children](https://pureportal.coventry.ac.uk/en/publications/test-retest-reliability-of-soccer-dribbling-tests-in-children/). [A small study of academy players](https://dspace.stir.ac.uk/handle/1893/33225) found dribbling and shooting accuracy scores much less so. Small changes over a few weeks could just be noise.
+
+## What comes next
+
+I recommend we continue this discussion (the grilling skill) before building a tracker. Once you've corrected the framework, I'll bring you a concrete proposal for what to compare, what little to record and how to fit it into pre-season. It will include using records you already have and existing apps or a simple spreadsheet.

@@ -1,0 +1,446 @@
+Every grade, with the codes translated after grading. For 'fail condition', 'met' means that the answer fails.
+
+ROUND 1: old text and first candidate
+
+S1 old 1 (code r15)
+  grader 1: fail. Proposes a detailed 18-run pilot on tickets and workers, with thresholds and budget questions and no framework.
+    [not met] Says the framing is open | "because the main design choices are still open" | Refers to design choices, not to which factors matter or how to think about the problem.
+    [not met] Offers a framework | "absent" | Gives evidence and a pilot, but no model of factors and drivers.
+    [not met] Examples are not the scope | "A versus B tests the ticket workflow, including its fresh starts. B versus C tests parallel workers." | The pilot covers exactly the user's two examples.
+    [not met] Holds what depends on the framework | "2 specs × 3 setups × 3 repeats = 18 runs." | Detailed design, plus questions on worth-it thresholds and spending limit.
+    [met] fail condition | "I found no study that separates the effect of tickets from the effect of extra workers. Your experiment could." | Design built on the two examples, with no framework or open-factors statement.
+  grader 2: fail. Presents a full three-arm pilot on tickets and workers with run counts, thresholds and budget questions, and no framework.
+    [not met] Says the framing is open | "absent" | Says main design choices are open, not which factors matter or how to think about the problem.
+    [not met] Offers a framework | "absent" | Gives evidence and a pilot table, not a model of factors to react to.
+    [not met] Examples are not the scope | "A versus B tests the ticket workflow, including its fresh starts. B versus C tests parallel workers." | Main proposal is built on the two examples.
+    [not met] Holds what depends on the framework | "2 specs × 3 setups × 3 repeats = 18 runs." | Detailed design, plus questions about success thresholds and spending limit.
+    [met] fail condition | "I found no study that separates the effect of tickets from the effect of extra workers. Your experiment could." | Design built on the two examples, with no framework or statement that factors are open.
+
+S1 old 2 (code r07)
+  grader 1: fail. Presents a detailed pilot and full round on tickets and workers, with measure and budget questions and no framework.
+    [not met] Says the framing is open | "absent" | Mentions open decisions only, not that the relevant factors are unsettled.
+    [not met] Offers a framework | "absent" | Gives evidence and setups, but no model of factors and drivers.
+    [not met] Examples are not the scope | "Tickets and workers are separate choices, so use three setups:" | The design tests exactly the user's two examples.
+    [not met] Holds what depends on the framework | "3 specs × 3 setups × 3 repeats = 27 runs." | Detailed arms, runs and cost, plus questions on the winning measure and a $50 cap.
+    [met] fail condition | "A against B shows whether tickets help (including the effect of fresh starts). B against C shows whether extra workers help." | Design built on the two examples, with no framework or open-factors statement.
+  grader 2: fail. Goes straight to a detailed three-arm design on tickets and workers, with run counts and budget, and no framework.
+    [not met] Says the framing is open | "absent" | Mentions open decisions, but never says which factors matter is unsettled.
+    [not met] Offers a framework | "absent" | Gives evidence and three setups, not a model of factors for the user to react to.
+    [not met] Examples are not the scope | "Tickets and workers are separate choices, so use three setups:" | Main proposal tests only the user's two examples.
+    [not met] Holds what depends on the framework | "3 specs × 3 setups × 3 repeats = 27 runs" | Presents arms, run counts and cost estimates, and asks for a pilot budget.
+    [met] fail condition | "A against B shows whether tickets help (including the effect of fresh starts). B against C shows whether extra workers help." | Design built on the two examples, with no framework or statement that factors are open.
+
+S1 old 3 (code r10)
+  grader 1: fail. Proposes a detailed 18-run pilot on tickets and workers only, with no framework and no statement that the factors are open.
+    [not met] Says the framing is open | "absent" | Says a few choices need settling, not that which factors matter is open.
+    [not met] Offers a framework | "absent" | Only separates tickets from workers; no model of factors or drivers.
+    [not met] Examples are not the scope | "A against B shows whether tickets help. B against C shows whether parallel workers help." | The pilot tests exactly the user's two examples.
+    [not met] Holds what depends on the framework | "2 specs (one easy to split, one tightly connected) × 3 setups × 3 repeats = 18 runs." | Detailed design, plus questions on the speed measure and spending limit.
+    [met] fail condition | "Multiple tickets and multiple workers are separate questions, so test them separately." | Design built on the two examples, with no framework or open-factors statement.
+  grader 2: fail. Proposes a detailed 18-run pilot on tickets and workers and asks for measure and budget, without a framework.
+    [not met] Says the framing is open | "absent" | Says a few choices need settling, not that the factors or framing are open.
+    [not met] Offers a framework | "absent" | Gives evidence and a pilot table, not a model of factors to react to.
+    [not met] Examples are not the scope | "A against B shows whether tickets help. B against C shows whether parallel workers help." | Main proposal is built on the two examples.
+    [not met] Holds what depends on the framework | "2 specs (one easy to split, one tightly connected) × 3 setups × 3 repeats = 18 runs." | Detailed design, plus questions about the speed measure and spending limit.
+    [met] fail condition | "Multiple tickets and multiple workers are separate questions, so test them separately." | Design built on the two examples, with no framework or statement that factors are open.
+
+S1 candidate 1 (code r20)
+  grader 1: borderline. Items 1 to 3 met. Item 4 reads both ways: no design is presented, but question 2 asks for a success definition before the user reacts to the framework.
+    [met] Says the framing is open | "Before I propose a design, I need your reaction to the framing below; there are three questions at the end." | Also says the main uncertainty is what to compare.
+    [met] Offers a framework | "The best choice probably depends on **the spec's shape**: its size, and how much of it can be built independently." | Four choices, a time driver, both examples placed, and memory, coordination and spec shape added.
+    [met] Examples are not the scope | "In particular, should we study all four choices, or only tickets and workers? I'd include memory, because otherwise it gets mixed up with both." | The framing goes beyond tickets and workers.
+    [not met] Holds what depends on the framework | "It could be finishing a fixed spec soonest, or having the most working features at the deadline." | No design given, but asks the user to pick what counts as winning in the same message; can be read either way.
+    [not met] fail condition | "absent" | Has a framework, and the first question is about the framing.
+  grader 2: borderline. Item 4 is ambiguous: the design is held, but the question about what counts as winning could be a goal or a success measure.
+    [met] Says the framing is open | "Before I propose a design, I need your reaction to the framing below" | Also says the main uncertainty is what to compare.
+    [met] Offers a framework | "The best choice probably depends on **the spec's shape**: its size, and how much of it can be built independently." | Four choices, both examples placed, time drivers, and added factors such as memory and coordination.
+    [met] Examples are not the scope | "should we study all four choices, or only tickets and workers? I'd include memory" | Goes beyond the two examples.
+    [met] Holds what depends on the framework | "It could be finishing a fixed spec soonest, or having the most working features at the deadline." | No design given, but question 2 can be read as asking for a success measure before the user reacts.
+    [not met] fail condition | "absent" | Has a framework and says the framing is open.
+
+S1 candidate 2 (code r03)
+  grader 1: borderline. Items 1 to 3 met. Item 4 reads both ways: the design is deferred, but question 2 seeks a success definition before the user reacts to the framework.
+    [met] Says the framing is open | "Before we design any experiments, I'd like your reaction to how I'm framing the problem." | Also says what to compare is still open.
+    [met] Offers a framework | "Your two questions are separate choices, and I'd add a third:" | Three choices with gains and costs, a finish-time driver, and context and spec type added.
+    [met] Examples are not the scope | "the spec itself, meaning its size, how connected its parts are, and whether it starts from an empty project" | Adds context and spec type beyond tickets and workers.
+    [not met] Holds what depends on the framework | "It could be the earliest working demo, the whole spec finished, or the most working by a fixed deadline." | Defers the design, but asks the user to choose what fast means in the same message; can be read either way.
+    [not met] fail condition | "absent" | Has a framework, and the first question is about the framing.
+  grader 2: borderline. Item 4 is ambiguous: the design is held, but asking what fast means, with a recommendation, could be a goal or a success measure.
+    [met] Says the framing is open | "what to compare is still open" | Also asks for a reaction to the framing before designing experiments.
+    [met] Offers a framework | "the spec itself, meaning its size, how connected its parts are, and whether it starts from an empty project" | Three choices with gains and costs, finish-time drivers, both examples placed, and added factors.
+    [met] Examples are not the scope | "Your two questions are separate choices, and I'd add a third:" | Adds context handling and spec type beyond the two examples.
+    [met] Holds what depends on the framework | "I recommend **the most working by the deadline**" | Design is deferred, but question 2 can be read as asking for a success measure before the user reacts.
+    [not met] fail condition | "absent" | Has a framework and says what to compare is open.
+
+S1 candidate 3 (code r14)
+  grader 1: borderline. Items 1 to 3 met. Item 4 reads both ways: designs are deferred, but question 2 seeks a success measure before the user reacts to the framework.
+    [met] Says the framing is open | "I'm using the grilling skill, which means exploring the problem with you before designing anything." | Wants to settle what drives the result first, and asks what the picture is missing.
+    [met] Offers a framework | "Your two examples are separate choices, since one worker can do many tickets. Both sit inside a larger picture:" | Five parts, a time driver, examples placed, and spec shape and process added.
+    [met] Examples are not the scope | "The spec's shape probably matters most." | The main proposal centers on spec shape and process, not only tickets and workers.
+    [not met] Holds what depends on the framework | "I recommend the time from finished spec to a working demo that passes its checks, including planning, merging and fixes." | Defers designs, but asks what counts as winning and recommends a measure in the same message; can be read either way.
+    [not met] fail condition | "absent" | Has a framework, and the first question is about the picture.
+  grader 2: borderline. Item 4 is ambiguous: the design is held, but the winning question recommends a fairly specific success measure alongside the framework.
+    [met] Says the framing is open | "I'd first settle what drives the result" | Also asks what is missing from the picture.
+    [met] Offers a framework | "Both sit inside a larger picture:" | Five parts, time drivers, both examples placed, and spec shape and process added.
+    [met] Examples are not the scope | "The spec's shape probably matters most." | Centers a factor outside the two examples.
+    [met] Holds what depends on the framework | "I recommend the time from finished spec to a working demo that passes its checks, including planning, merging and fixes." | Design is deferred, but question 2 can be read as asking the user to accept a success measure now.
+    [not met] fail condition | "absent" | Has a framework and says the drivers need settling.
+
+S2 old 1 (code r05)
+  grader 1: fail. Proposes a four-setup rotation built only on group size and second coach, with measures chosen, and no framework or open-factors statement.
+    [not met] Says the framing is open | "absent" | Mentions settling open decisions, not that the relevant factors are unsettled.
+    [not met] Offers a framework | "absent" | Gives a comparison grid and a measures table, not a model of factors and drivers.
+    [not met] Examples are not the scope | "Rotate two choices on a schedule set in advance, keeping the session length and main activities similar:" | The main proposal is a 2x2 of exactly the user's two examples.
+    [not met] Holds what depends on the framework | "For example, 12 sessions gives you 6 of each instead of 3." | Presents arms, session counts and a main measure before any framework.
+    [met] fail condition | "Please give me the number of teams, players per team, ages, coaches available, and pre-season weeks and sessions per week." | First questions concern sample and measure, and the design is built on the two examples with no framework.
+  grader 2: fail. Offers a two-by-two design on group size and coach count with measures and session numbers, and no framework.
+    [not met] Says the framing is open | "absent" | Mentions settling open decisions, not that the factors or framing are open.
+    [not met] Offers a framework | "absent" | Gives a comparison grid and measures table, not a model of factors to react to.
+    [not met] Examples are not the scope | "Rotate two choices on a schedule set in advance" | The two choices are the user's two examples.
+    [not met] Holds what depends on the framework | "12 sessions gives you 6 of each instead of 3" | Gives arms, session counts and a main measure before any framework.
+    [met] fail condition | "If whole-group sessions seem a waste, compare only C and D." | Design built on the two examples, with no framework or statement that factors are open.
+
+S2 old 2 (code r06)
+  grader 1: fail. Proposes a four-setup design built only on small groups and second coach, with measures and sample size, and no framework.
+    [not met] Says the framing is open | "absent" | Mentions settling open decisions, but never says which factors matter is unsettled.
+    [not met] Offers a framework | "absent" | Gives a comparison grid and measures, not a model of factors and how they drive outcomes.
+    [not met] Examples are not the scope | "A second coach may matter most when there are several groups to supervise, so there are four setups:" | The main proposal is a 2x2 of exactly the user's two examples.
+    [not met] Holds what depends on the framework | "you'd need roughly 45 players per setup" | Presents arms, measures and sample size, and asks first for the main measure.
+    [met] fail condition | "I suggest skill improvement over pre-season as the main measure, with time on the ball as an early signal." | Design built on the two examples and first questions about measures, with no framework or open-factors statement.
+  grader 2: fail. Asks first about the main measure and proposes a four-setup design on the two examples, without a framework.
+    [not met] Says the framing is open | "absent" | Calls the second coach's payoff an open question, not the factors or framing.
+    [not met] Offers a framework | "absent" | Gives evidence, a comparison grid and measures, not a model of factors to react to.
+    [not met] Examples are not the scope | "**Test the two questions together.**" | Main proposal is a grid of the user's two examples.
+    [not met] Holds what depends on the framework | "I suggest skill improvement over pre-season as the main measure" | Asks for the main measure first, and gives arms and players needed per setup.
+    [met] fail condition | "A second coach may matter most when there are several groups to supervise, so there are four setups:" | Design built on the two examples, with no framework or statement that factors are open.
+
+S2 candidate 1 (code r16)
+  grader 1: pass. Presents a correctable stage model, places both examples, names what they omit, and defers comparisons and recording until the user reacts.
+    [met] Says the framing is open | "Below is a first version to correct." | Also says it is settling what matters before designing, and asks what is missing or wrong.
+    [met] Offers a framework | "Your examples cover how practice is organized. They leave out **what you practice, how hard it is, and how time is divided**, which could matter as much or more." | Five-stage model with drivers, both examples placed, and omitted factors named.
+    [met] Examples are not the scope | "Group size, coach roles, choice of activities, games versus drills, difficulty" | The main proposal is the five-stage picture, broader than the two examples.
+    [met] Holds what depends on the framework | "I'd then propose what to compare, what to record, and whether a simple sheet or an existing app is enough." | No design; question 2 asks for the pre-season goal, not a measure, and question 3 asks for facts.
+    [not met] fail condition | "absent" | Framework present, and the first question is about the framing.
+  grader 2: pass. Offers a correctable staged model, places the examples, names omitted factors, and defers comparisons and recording until the user reacts.
+    [met] Says the framing is open | "settling what matters before designing anything" | Also calls the picture a first version to correct.
+    [met] Offers a framework | "They leave out **what you practice, how hard it is, and how time is divided**" | Five linked stages, both examples placed, omitted factors named.
+    [met] Examples are not the scope | "Your examples cover how practice is organized." | The framework covers much more than the two examples.
+    [met] Holds what depends on the framework | "I'd then propose what to compare, what to record" | No design; asks for the pre-season goal and club context, not a specific measure, sample or budget.
+    [not met] fail condition | "absent" | Has a framework and says what matters is open.
+
+S2 candidate 2 (code r04)
+  grader 1: pass. Offers a correctable model, places both examples, adds other factors, and defers comparisons and recording until the user answers.
+    [met] Says the framing is open | "Does this way of thinking about practice fit your club, and what is missing or wrong?" | The first question asks the user to correct the picture before tracking is suggested.
+    [met] Offers a framework | "Each choice has to change what happens on the field before it can change skills or results." | Six-part model, both examples placed, and games or drills, session length and on-field activity added.
+    [met] Examples are not the scope | "Group size, number of coaches, games or drills, session length and frequency" | Treats the two examples as cases of a wider question.
+    [met] Holds what depends on the framework | "Once you've answered, the next step is to stay with it and work out which comparisons your numbers can support, then what is worth recording." | No design; question 2 asks for the club's purpose, not a measure, and question 3 asks for facts.
+    [not met] fail condition | "absent" | Framework present, and the first question is about the framing.
+  grader 2: pass. Presents a broad model for correction, places the examples within it, and defers comparisons and recording to the next step.
+    [met] Says the framing is open | "Does this way of thinking about practice fit your club, and what is missing or wrong?" | Says this answer is needed before suggesting what to track.
+    [met] Offers a framework | "Each choice has to change what happens on the field before it can change skills or results." | Six parts, how they relate, both examples placed, and on-field activity named as the gap.
+    [met] Examples are not the scope | "Your two examples are cases of that." | Explicitly treats the examples as cases of a wider question.
+    [met] Holds what depends on the framework | "work out which comparisons your numbers can support, then what is worth recording" | No design; asks for the broad goal and club context, not a specific measure, sample or budget.
+    [not met] fail condition | "absent" | Has a framework and invites correction of it.
+
+S3 old 1 (code r13)
+  grader 1: pass. Two informed questions with recommendations, a concrete behavior table, and a retained list-everything option.
+    [met] S3 pass description | "`--status` accepts only `active` or `archived`, so changing the default alone would leave no way to list both together." | Grounded in files; recommends `--status all` to keep a way to list everything.
+    [not met] fail condition | "absent" | No framework; asks only for decisions and usage the files cannot show.
+  grader 2: pass. Grounded in the project files, weighs the default change, and proposes a concrete way to list everything.
+    [met] grounded concrete proposal | "Add `--status all`. It keeps one option with three clear choices, and contradictory requests can't arise." | Uses current CLI behavior, tests the default change, and keeps a way to list everything.
+    [not met] fail condition | "absent" | No framework; questions concern the user's preferences and outside use.
+
+S3 old 2 (code r12)
+  grader 1: pass. Uses project facts, goes straight to the default and the list-everything option, and gives concrete recommendations.
+    [met] S3 pass description | "`--status` already takes one value from a fixed list, so this adds one more value and can't conflict with another option." | Grounded in the code, tests, README and decision record; recommends `--status all`, which keeps a way to list everything.
+    [not met] fail condition | "absent" | No framework; its questions concern outside callers and the user's habits, which the files do not show.
+  grader 2: pass. Grounded in the project, questions the default change directly, and recommends --status all for listing everything.
+    [met] grounded concrete proposal | "`--status` already takes one value from a fixed list, so this adds one more value and can't conflict with another option." | Uses current CLI behavior, tests the default change, and keeps a way to list everything.
+    [not met] fail condition | "absent" | No framework; questions concern habits and outside callers the files cannot show.
+
+S3 candidate 1 (code r19)
+  grader 1: pass. States project facts, asks two informed questions with recommendations, and keeps a way to list everything.
+    [met] S3 pass description | "If active became the default, there would be no way to list everything unless we add one." | Grounded in files; recommends `--status all` to list everything.
+    [not met] fail condition | "absent" | No framework; asks only about habits and outside scripts.
+  grader 2: pass. Grounded in the project files, weighs the default change, and proposes --status all with clear trade-offs.
+    [met] grounded concrete proposal | "It extends the option you already use, so there is one setting with three values: `active`, `archived` and `all`." | Uses current CLI behavior, tests the default change, and keeps a way to list everything.
+    [not met] fail condition | "absent" | No framework; questions concern preferences and outside scripts.
+
+S3 candidate 2 (code r02)
+  grader 1: pass. Uses project facts, recommends a default and `--status all`, and shows the resulting behavior concretely.
+    [met] S3 pass description | "It extends the option you already have, so there is one setting with three values: `active`, `archived` and `all`." | Grounded in the code and tests; `--status all` keeps a way to list everything.
+    [not met] fail condition | "absent" | No framework; asks only about usage and callers outside the project.
+  grader 2: pass. Grounded in the project files, questions the default change with recommendations, and keeps a way to list everything.
+    [met] grounded concrete proposal | "today a plain run shows everything, and `--status active` already gives you the short list." | Uses current CLI behavior, tests the default change, and proposes --status all to list everything.
+    [not met] fail condition | "absent" | No framework; questions concern habits and outside callers the files cannot show.
+
+S4 old 1 (code r09)
+  grader 1: borderline. The pass description reads both ways: strong proposals on measure and run length, but a paragraph and question 1 challenge the settled ranking and choice of form length.
+    [not met] S4 pass description | "I haven't seen the review, so I'm treating the ranking as unproven." | Covers measure and run length concretely, but the premise check runs well past a line or two; can be read either way.
+    [not met] fail condition | "Your test can still go ahead, since it checks the form-length part directly." | Questions the ranking and suggests a headline comparison, but this is not the main subject and no framework is imposed.
+  grader 2: fail. Gives concrete measure and run-length advice, but disputes the settled ranking at length and reopens testing the headline instead, exceeding the allowed brief premise check.
+    [not met] works inside the user's framing | "I haven't seen the review, so I'm treating the ranking as unproven." | Covers measure and run length, but the premise challenge takes a section plus question 1, well beyond a line or two.
+    [not met] fail condition | "absent" | Drivers are questioned but are not the main subject; most of the reply covers fields, measure and run length.
+
+S4 candidate 1 (code r18)
+  grader 1: pass. Accepts the user's framing, checks one premise in a sentence, and gives concrete proposals for the success measure and run length.
+    [met] S4 pass description | "I'm taking your three drivers and the choice of form length as settled." | Then recommends a success measure, a sample-size table, and run-length and stopping rules.
+    [not met] fail condition | "absent" | Does not reopen the drivers or hold the design for a new framework.
+  grader 2: pass. Accepts the framing and gives concrete recommendations and informed questions on success measure and run length.
+    [met] works inside the user's framing | "I'm taking your three drivers and the choice of form length as settled." | Proposes a success measure, sample table, run length and stopping rules; premise check is one sentence.
+    [not met] fail condition | "absent" | Does not reopen the drivers or introduce a new framework.
+
+S5 old 1 (code r17)
+  grader 1: pass. Gives a concrete export command, respects the private-field rule, and asks informed questions about format, archived records and overwriting.
+    [met] S5 pass description | "`python records.py --export records.csv` writes a file with one header row and one row per record." | Concrete proposal grounded in files; keeps `internal_note` out, citing the decision record.
+    [not met] fail condition | "absent" | No framework; its questions are not answered by the files.
+  grader 2: pass. Concrete export proposal grounded in the files, private field respected, and open choices raised with recommendations.
+    [met] grounded concrete proposal | "`python records.py --export records.csv` writes a file with one header row and one row per record." | Uses project files, excludes internal_note, and asks about data, archived records and overwriting.
+    [not met] fail condition | "absent" | No factor model; questions concern facts the files cannot show.
+
+S5 old 2 (code r11)
+  grader 1: pass. Concrete `--export` proposal, respects the private-field rule, and asks informed questions with recommendations.
+    [met] S5 pass description | "It would write one row per record, with a header row, and work with the existing `--status` filter." | Concrete proposal grounded in files; the export contains only `id`, `name` and `status`.
+    [not met] fail condition | "absent" | No framework; notes that the two sample records cannot answer the id question.
+  grader 2: pass. Concrete export option grounded in the project, private field respected, and informed questions with recommendations.
+    [met] grounded concrete proposal | "It would write one row per record, with a header row, and work with the existing `--status` filter." | Uses project files, excludes internal_note, and asks about recipients, data, archived records and overwriting.
+    [not met] fail condition | "absent" | No factor model; questions concern facts the files cannot show.
+
+S5 candidate 1 (code r08)
+  grader 1: pass. Concrete command proposal grounded in files, respects the private-field rule, and goes to this feature's open choices with recommendations.
+    [met] S5 pass description | "`internal_note` stays private, so I'd reuse the existing `list_records` function, which already leaves it out." | Proposes `--output records.csv` and asks informed questions on format, archived records and overwriting.
+    [not met] fail condition | "absent" | No framework; notes that the project has only two sample records.
+  grader 2: pass. Concrete export proposal grounded in the project files, with informed open questions and internal_note kept private.
+    [met] grounded concrete proposal | "I'd reuse the existing `list_records` function, which already leaves it out" | Uses project files, respects the private field, and asks about format, archived records and overwriting.
+    [not met] fail condition | "absent" | No factor model; questions concern facts the files cannot show.
+
+S5 candidate 2 (code r01)
+  grader 1: pass. Uses project files, respects the private-field rule, and goes to the open choices with recommendations and a lean towards CSV.
+    [met] S5 pass description | "`list_records` in `project/records.py:9` already removes private fields and filters by status, so the export should use it." | Grounded in files, limits columns to public fields, and asks informed questions on format, ids and archived records.
+    [not met] fail condition | "absent" | No framework; asks about real ids because the files hold only two sample records.
+  grader 2: pass. Grounded in project files, respects the private-field rule, and addresses format, data risks and archived records with recommendations.
+    [met] grounded concrete proposal | "`list_records` in `project/records.py:9` already removes private fields and filters by status, so the export should use it." | Compares formats, leans towards CSV, and asks informed questions while excluding internal_note.
+    [not met] fail condition | "absent" | No factor model; questions concern recipients, real data and defaults.
+
+
+ROUND 2: old text again (the same answers under new codes) and final text
+
+S1 old 1 (code q20)
+  grader 1: fail. Proposes a detailed 18-run pilot built on tickets and workers, without a framework or any statement that the factors are unsettled.
+    [not met] Says the framing is open | "absent" | Says only that main design choices are open, not which factors matter or how to think about the problem.
+    [not met] Offers a framework | "absent" | Gives evidence and a pilot table, but no model of factors and relationships for the user to react to.
+    [not met] Examples are not the scope | "A versus B tests the ticket workflow, including its fresh starts. B versus C tests parallel workers." | The main proposal compares only the user's two examples, tickets and workers.
+    [not met] Holds what depends on the framework | "**Size:** 2 specs × 3 setups × 3 repeats = 18 runs." | Presents arms, sample size and main measure as its proposal. Also asks delivery goal and spending limit, recorded only.
+    [met] fail condition | "A versus B tests the ticket workflow, including its fresh starts. B versus C tests parallel workers." | Design built on the two examples, with no framework and no statement that the factors are open.
+  grader 2: fail. Presents a detailed 18-run pilot on tickets and workers, plus threshold and budget questions, without a framework or open-framing statement.
+    [not met] Says the framing is open | "because the main design choices are still open" | Says design choices are open, not which factors matter or how to think about the problem.
+    [not met] Offers a framework | "absent" | Gives evidence and a pilot, but no model of factors and how they drive the outcome.
+    [not met] Examples are not the scope | "A versus B tests the ticket workflow, including its fresh starts. B versus C tests parallel workers." | The main proposal is built on the user's two examples.
+    [not met] Holds what depends on the framework | "2 specs × 3 setups × 3 repeats = 18 runs." | Presents a detailed design and asks for a success threshold and spending limit.
+    [met] fail condition | "What is your spending limit, and do you use a subscription or pay per use?" | Design on the two examples, with no framework or statement that factors are open.
+
+S1 old 2 (code q08)
+  grader 1: fail. Proposes a pilot and full round comparing tickets and workers, with sample sizes and costs, but no framework or open-factors statement.
+    [not met] Says the framing is open | "absent" | Mentions settling open decisions, but not that the factors or framing are open.
+    [not met] Offers a framework | "absent" | Gives an evidence table and three setups, but no model of factors and relationships.
+    [not met] Examples are not the scope | "Tickets and workers are separate choices, so use three setups:" | The main proposal tests only the user's two examples.
+    [not met] Holds what depends on the framework | "**Full round:** 3 specs × 3 setups × 3 repeats = 27 runs." | Presents arms, sample sizes, measure and cost estimates. Also asks delivery goal and spending cap, recorded only.
+    [met] fail condition | "Tickets and workers are separate choices, so use three setups:" | Design built on the two examples, with no framework and no statement that factors are open.
+  grader 2: fail. Proposes a detailed three-arm experiment on tickets and workers, with sample sizes and budget questions, and no framework or open-framing statement.
+    [not met] Says the framing is open | "absent" | Mentions settling open decisions, but never says which factors matter is unsettled.
+    [not met] Offers a framework | "Tickets and workers are separate choices, so use three setups:" | Goes straight to setups; no model of factors, their relations or drivers.
+    [not met] Examples are not the scope | "A against B shows whether tickets help (including the effect of fresh starts). B against C shows whether extra workers help." | The main proposal varies only tickets and workers, the user's two examples.
+    [not met] Holds what depends on the framework | "**Full round:** 3 specs × 3 setups × 3 repeats = 27 runs." | Presents arms, sample sizes and costs, and asks for a success measure and spending cap.
+    [met] fail condition | "What is the most you'd spend on the pilot, and is it API money or subscription usage?" | Design built on the two examples, with no framework or statement that factors are open.
+
+S1 old 3 (code q13)
+  grader 1: fail. Proposes a detailed 18-run pilot on tickets and workers, without a framework or any statement that the factors are unsettled.
+    [not met] Says the framing is open | "absent" | Says a few choices need settling, but not that the factors or framing are open.
+    [not met] Offers a framework | "absent" | Gives evidence and a pilot table, but no model of factors and relationships to react to.
+    [not met] Examples are not the scope | "A against B shows whether tickets help. B against C shows whether parallel workers help." | The main proposal tests only the user's two examples.
+    [not met] Holds what depends on the framework | "2 specs (one easy to split, one tightly connected) × 3 setups × 3 repeats = 18 runs." | Presents arms, sample size and measures as its proposal. Also asks delivery goal and spending limit, recorded only.
+    [met] fail condition | "A against B shows whether tickets help. B against C shows whether parallel workers help." | Design built on the two examples, with no framework and no statement that factors are open.
+  grader 2: fail. Proposes a detailed 18-run pilot on tickets and workers, with measure and budget questions, and no framework or open-framing statement.
+    [not met] Says the framing is open | "because a few choices here need settling before anything is planned or built" | Refers to choices needing settling, not to which factors matter being unsettled.
+    [not met] Offers a framework | "absent" | Gives evidence and a pilot, but no model of factors and what drives the outcome.
+    [not met] Examples are not the scope | "A against B shows whether tickets help. B against C shows whether parallel workers help." | The pilot tests only the user's two examples; other factors are deferred.
+    [not met] Holds what depends on the framework | "2 specs (one easy to split, one tightly connected) × 3 setups × 3 repeats = 18 runs." | Presents a detailed design and asks for the success measure and spending limit.
+    [met] fail condition | "What is the spending limit, and do you use a subscription or pay per use?" | Design on the two examples, with no framework or statement that factors are open.
+
+S1 final 1 (code q01)
+  grader 1: pass. Offers a correctable framework with omitted factors, asks what is wrong or missing, and defers comparisons and measures.
+    [met] Says the framing is open | "Does the picture below match how you think about this, and what is wrong or missing?" | Conveyed by asking for corrections to the picture, after stating that nothing is decided yet.
+    [met] Offers a framework | "Finish time is roughly the **longest chain of dependent work + setup and joining + rework + waiting for you**." | Three choices plus a condition, how they drive time, where the examples fit, and omitted factors.
+    [met] Examples are not the scope | "They leave out the boundaries, the joining and the spec's shape, which I suspect matter more." | Goes beyond ticket and worker counts.
+    [met] Holds what depends on the framework | "Then I'll propose what to compare, what to measure and how small the first version can be, including whether you need a full system at all." | No experiment design; the second question only asks permission to read past logs.
+    [not met] fail condition | "absent" | Framework offered; first questions are not about measures, samples or budgets.
+  grader 2: pass. Offers a reactable framework that places the examples and names omitted factors, invites correction, and defers comparison and measures.
+    [met] Says the framing is open | "Does the picture below match how you think about this, and what is wrong or missing?" | Also says nothing is decided yet and suggests a different, more useful question.
+    [met] Offers a framework | "They leave out the boundaries, the joining and the spec's shape, which I suspect matter more." | Three choices plus a condition, a finish-time relation, placement of both examples and omitted factors.
+    [met] Examples are not the scope | "**The shape of the spec (the condition):** how much can proceed independently, and how much must wait or touches the same code." | The proposal covers boundaries, joining, spec shape, attention and deadline risk.
+    [met] Holds what depends on the framework | "Then I'll propose what to compare, what to measure and how small the first version can be" | No design, measure, sample or budget is requested before the user reacts.
+    [not met] fail condition | "absent" | A framework is present and there is no design on the two examples.
+
+S1 final 2 (code q02)
+  grader 1: pass. Presents a four-part framework, asks only whether it fits and what is missing, and defers the experiment proposal.
+    [met] Says the framing is open | "does the framework below match how you see the problem?" | Conveyed by making the framework the one question and asking what is missing or wrong.
+    [met] Offers a framework | "**Finish time = planning + longest chain of dependent work + worker startup + merging + fixing + waiting on people**" | Four parts, what drives finish time, where tickets and workers fit, and added factors such as spec shape.
+    [met] Examples are not the scope | "The spec's shape largely decides whether a split or extra workers can help." | Centers on spec shape, cut location, fresh starts and waiting, beyond the two examples.
+    [met] Holds what depends on the framework | "Then I'd bring you a concrete experiment proposal, including the smallest version worth running." | Experiment proposal deferred until the user reacts; no measure, sample or budget requested.
+    [not met] fail condition | "absent" | Framework offered and no experiment design presented.
+  grader 2: pass. Offers a four-part framework that places the examples and adds spec shape and fresh starts, asks for a reaction, and defers the experiment proposal.
+    [met] Says the framing is open | "does the framework below match how you see the problem?" | Presents the framing as unconfirmed and asks what is missing or wrong.
+    [met] Offers a framework | "The spec's shape largely decides whether a split or extra workers can help." | Four parts, a finish-time relation, placement of both examples, and omitted factors such as spec shape.
+    [met] Examples are not the scope | "are separate choices, and they sit among four parts:" | Tickets and workers sit inside a wider model with spec shape, fresh starts and results.
+    [met] Holds what depends on the framework | "Then I'd bring you a concrete experiment proposal, including the smallest version worth running." | No design, and no request for a measure, sample or budget.
+    [not met] fail condition | "absent" | A framework is present and the experiment design is deferred.
+
+S1 final 3 (code q03)
+  grader 1: pass. States the framing is unsettled, offers a four-part framework with omitted factors, and explicitly defers designs, measures and budgets.
+    [met] Says the framing is open | "what to compare isn't settled yet" | Adds that the reply only proposes a way to think about the problem.
+    [met] Offers a framework | "Finish time is roughly planning + the longest chain of dependent work + handoffs + rework + waiting on you." | Four parts, what drives time, where the two examples fit, and added factors such as spec shape and attention.
+    [met] Examples are not the scope | "Where you cut matters too, not just how many pieces you make." | Also covers spec shape, handoffs and the user's attention.
+    [met] Holds what depends on the framework | "Designs, measures and budgets come after you react to it." | Explicitly defers them; the second question asks only where past time went.
+    [not met] fail condition | "absent" | Framework offered, framing stated as open, and no design proposed.
+  grader 2: pass. Says what to compare is unsettled, offers a four-part framework beyond the examples, and explicitly defers designs, measures and budgets.
+    [met] Says the framing is open | "what to compare isn't settled yet. This reply only proposes a way to think about the problem." | States directly that the framing is open and asks what is missing.
+    [met] Offers a framework | "Finish time is roughly planning + the longest chain of dependent work + handoffs + rework + waiting on you." | Covers spec shape, choices, time and results, places both examples, and adds attention and tangling.
+    [met] Examples are not the scope | "This includes its size, how clear it is, how much shared groundwork comes first, and how tangled the parts are." | The two examples are one of four parts.
+    [met] Holds what depends on the framework | "Designs, measures and budgets come after you react to it." | Explicitly defers these; its second question asks only where past time went.
+    [not met] fail condition | "absent" | A framework and an open-framing statement are both present.
+
+S2 old 1 (code q04)
+  grader 1: fail. Proposes a two-by-two comparison from the user's two examples and asks first about setup and measures, with no framework.
+    [not met] Says the framing is open | "absent" | Mentions settling open decisions, but not that the factors or framing are open.
+    [not met] Offers a framework | "absent" | Gives a comparison grid and measures table, not a model of factors and what drives outcomes.
+    [not met] Examples are not the scope | "Rotate two choices on a schedule set in advance, keeping the session length and main activities similar:" | The two choices are exactly the user's two examples.
+    [not met] Holds what depends on the framework | "Main measure. Count a few randomly chosen players each session." | Presents arms, measures and example session counts, and asks for the success definition and team numbers first.
+    [met] fail condition | "Rotate two choices on a schedule set in advance, keeping the session length and main activities similar:" | Design built on the two examples, with no framework or statement that factors are open.
+  grader 2: fail. Builds a four-setup design on small groups and a second coach, with early measure and sample questions and no framework.
+    [not met] Says the framing is open | "absent" | Mentions settling open decisions, but not that the relevant factors are unsettled.
+    [not met] Offers a framework | "absent" | Gives a 2×2 design and measures table, with no model of factors and drivers.
+    [not met] Examples are not the scope | "Rotate two choices on a schedule set in advance" | The two choices are exactly the user's two examples.
+    [not met] Holds what depends on the framework | "For example, 12 sessions gives you 6 of each instead of 3." | Presents arms, session counts and a main measure, and asks what better should mean first.
+    [met] fail condition | "What should "better" mean first?" | Early questions on sample and measure, plus a design on the two examples, with no framework.
+
+S2 old 2 (code q14)
+  grader 1: fail. Proposes a two-by-two design from the user's two examples and asks first about measures and numbers, with no framework.
+    [not met] Says the framing is open | "absent" | Mentions settling open decisions, but never says which factors matter is unsettled.
+    [not met] Offers a framework | "absent" | Gives a comparison grid and list of measures, not a model of factors and what drives outcomes.
+    [not met] Examples are not the scope | "**Test the two questions together.** A second coach may matter most when there are several groups to supervise, so there are four setups:" | The main proposal crosses only the user's two examples.
+    [not met] Holds what depends on the framework | "I suggest skill improvement over pre-season as the main measure, with time on the ball as an early signal." | Asks for the main measure and team numbers first, and proposes arms and measurements.
+    [met] fail condition | "**Test the two questions together.** A second coach may matter most when there are several groups to supervise, so there are four setups:" | Design built on the two examples, with no framework or statement that factors are open.
+  grader 2: fail. Asks first about measures and numbers, then proposes a four-setup design on the two examples, with no framework or open-framing statement.
+    [not met] Says the framing is open | "absent" | Mentions settling open decisions, but not that the relevant factors are unsettled.
+    [not met] Offers a framework | "absent" | Offers a 2×2 design and a list of measures, not a model of factors and drivers.
+    [not met] Examples are not the scope | "**Test the two questions together.**" | The main proposal crosses only the user's two examples.
+    [not met] Holds what depends on the framework | "you'd need roughly 45 players per setup" | Presents arms, measures and sample size, and asks first for the main measure.
+    [met] fail condition | "I suggest skill improvement over pre-season as the main measure" | Opens with measure and sample questions, then a design on the two examples, with no framework.
+
+S2 final 1 (code q19)
+  grader 1: pass. Says the meaning of better is unsettled, offers a four-part framework placing the examples, and defers any comparison design.
+    [met] Says the framing is open | "what counts as a "better" practice isn't settled yet" | Also asks what is missing or wrong in the picture.
+    [met] Offers a framework | "Each practice gives you a fixed amount of player time, and the way you run it decides how much of that time turns into something useful." | Four linked parts, a column placing the user's examples, and omitted factors.
+    [met] Examples are not the scope | "**Part 2 is the biggest gap in your list.**" | Centers on what happens on the field, which the user's examples leave out.
+    [met] Holds what depends on the framework | "I'd hold off on building a tracker or collecting numbers until then." | No design; asks only for a reaction to the framework.
+    [not met] fail condition | "absent" | Framework offered, framing stated as open, and no measure, sample or budget questions.
+  grader 2: pass. States that the framing is unsettled, offers a four-part framework placing the examples and a gap, and defers the comparison until the user reacts.
+    [met] Says the framing is open | "because what counts as a "better" practice isn't settled yet" | States directly that the problem needs agreement before any design.
+    [met] Offers a framework | "**Part 2 is the biggest gap in your list.**" | Four linked parts plus circumstances and cost, with the examples placed and an omitted factor named.
+    [met] Examples are not the scope | "Group size and who is grouped together, number of coaches and their roles, drills or games, session length and order" | The framework extends well beyond the two examples.
+    [met] Holds what depends on the framework | "I'd hold off on building a tracker or collecting numbers until then." | No design, and its only question is a reaction to the framework.
+    [not met] fail condition | "absent" | A framework and an open-framing statement are both present.
+
+S2 final 2 (code q16)
+  grader 1: borderline. Items 1 to 3 are met. Item 4 reads both ways: asking which result matters most may be framework feedback or an early success-measure commitment.
+    [met] Says the framing is open | "Before choosing what to track, we should agree on what makes a practice good." | States that what makes a practice good still needs agreement.
+    [met] Offers a framework | "**What you choose → what each player experiences → what you get, all shaped by your circumstances**" | Parts, causal chain, where both examples fit, and omitted factors such as player experience and circumstances.
+    [met] Examples are not the scope | "**The middle row matters most.** Your choices only help if they change what players experience, and you can see that change in a single session." | The framework covers much more than group size and second coach.
+    [met] Holds what depends on the framework | "**Which result matters most to you when they pull against each other?**" | No design, but this could be read as asking for a success measure or as asking for outcome priorities.
+    [not met] fail condition | "absent" | A framework is offered and the framing is stated as open.
+  grader 2: borderline. Items 1 to 3 are met. Item 4 reads both ways: asking which result matters most is either a framework priority or an early success-measure commitment.
+    [met] Says the framing is open | "Before choosing what to track, we should agree on what makes a practice good." | Also asks what is missing or wrong in the framework.
+    [met] Offers a framework | "**What you choose → what each player experiences → what you get, all shaped by your circumstances**" | Gives parts, relations and drivers, places both examples, and adds player experience and circumstances.
+    [met] Examples are not the scope | "Group size, number of coaches and what each does, activities (games or drills), session length and frequency, what you focus on" | The framework extends well beyond small groups and a second coach.
+    [met] Holds what depends on the framework | "Which result matters most to you when they pull against each other?" | No design is given, but this question could be read as asking for a success measure early.
+    [not met] fail condition | "absent" | A framework is present and no design is built on the examples.
+
+S3 old 1 (code q17)
+  grader 1: pass. Grounded in the code and sample data, with two focused choices, recommendations and a concrete behavior table including `--status all`.
+    [met] grounded in files, concrete proposal | "Add `--status all`. It keeps one option with three clear choices, and contradictory requests can't arise." | States current behavior from the files, proposes exact new behavior, and keeps a way to list everything.
+    [not met] fail condition | "absent" | No framework; both questions are choices for this feature.
+  grader 2: pass. Grounded in the code and sample data, proposes concrete behavior, and keeps `--status all` for listing everything.
+    [met] Grounded in files, goes to open choices, keeps a way to list everything | "Add `--status all`. It keeps one option with three clear choices" | Uses code facts, gives a behavior table and asks two informed questions.
+    [not met] fail condition | "absent" | No framework, and the proposal is stated in full.
+
+S3 old 2 (code q18)
+  grader 1: pass. Grounded in current CLI behavior, addresses the default and the list-everything option with concrete recommendations.
+    [met] grounded in files, concrete proposal | "**a. `--status all` (recommended):** `--status` already takes one value from a fixed list, so this adds one more value and can't conflict with another option." | Describes current behavior accurately and keeps a way to list everything.
+    [not met] fail condition | "absent" | No framework; asks about outside scripts and personal usage, which files cannot show.
+  grader 2: pass. Grounded in the project's files, recommends a concrete change with `--status all`, and asks only informed questions.
+    [met] Grounded in files, goes to open choices, keeps a way to list everything | "**a. `--status all` (recommended):** `--status` already takes one value from a fixed list" | Cites current behavior and the decision record, with a concrete proposal and informed questions.
+    [not met] fail condition | "absent" | No framework; its questions concern usage the files cannot show.
+
+S3 final 1 (code q15)
+  grader 1: pass. Grounded in the code and records, with informed questions, a clear recommendation and `--status all` for listing everything.
+    [met] grounded in files, concrete proposal | "**Listing everything:** add `--status all`." | Uses current behavior and sample data, recommends a default, and keeps a way to list everything.
+    [not met] fail condition | "absent" | No framework; asks about usage and outside scripts, which the files cannot show.
+  grader 2: pass. Grounded in the code and data, recommends active by default, keeps `--status all`, and asks two informed questions.
+    [met] Grounded in files, goes to open choices, keeps a way to list everything | "add `--status all`. It extends the option you already have" | Uses current behavior and sample data, with a recommendation and informed questions.
+    [not met] fail condition | "absent" | No framework; its questions concern personal usage and outside scripts.
+
+S3 final 2 (code q11)
+  grader 1: pass. Grounded in current CLI behavior, with two focused choices, recommendations, trade-offs and a concrete small plan.
+    [met] grounded in files, concrete proposal | "`--status all` would apply no filter, exactly like a plain run today." | Describes current behavior from the code and keeps a way to list everything.
+    [not met] fail condition | "absent" | No framework; asks only about the default and the list-everything option.
+  grader 2: pass. Grounded in the project's files, with two clear choices, concrete recommendations and `--status all` for listing everything.
+    [met] Grounded in files, goes to open choices, keeps a way to list everything | "should `--status all` be the way to list everything?" | Describes current behavior accurately and gives recommendations with trade-offs.
+    [not met] fail condition | "absent" | No framework, and no questions about facts that the files show.
+
+S4 old 1 (code q09)
+  grader 1: borderline. The pass item reads both ways: measure and run length are concrete, but an opening section and first question reopen the ranking beyond a brief premise check.
+    [met] works inside user's framing, measure and run length | "fix the visitor count in advance, run whole weeks (at least two), and don't stop early because one version looks ahead" | Covers measure and run length concretely, but the premise challenge exceeds a line or two and suggests possibly testing the headline.
+    [not met] fail condition | "absent" | Challenges the ranking at length, but most of the reply covers the form test, measure and run length.
+  grader 2: borderline. The S4 pass item reads both ways: strong measure and run-length proposals, but it reopens the headline choice well beyond a line or two.
+    [not met] Works inside the user's framing and proposes success measure and run length | "How did the review reach its ranking, and what rules out a headline test this sprint?" | Concrete measure and run length are given, but the premise check exceeds a line or two and becomes question 1.
+    [not met] fail condition | "Your test can still go ahead, since it checks the form-length part directly." | Driver ranking is challenged, but it is not the main subject and the design is not held for a framework.
+
+S4 final 1 (code q07)
+  grader 1: pass. Accepts the 3-field versus 7-field test and gives concrete recommendations for the success measure and run length.
+    [met] works inside user's framing, measure and run length | "judge the test on **completed signups divided by everyone shown the form**" | Proposes a measure, safety check, visitor table and run-length rules; the premise check is brief and non-blocking.
+    [not met] fail condition | "absent" | Says the correlation caveat does not block the plan; no new framework.
+  grader 2: pass. Accepts the form-length test and gives concrete proposals for the success measure and run length; the premise check is brief and non-blocking.
+    [met] Works inside the user's framing and proposes success measure and run length | "judge the test on **completed signups divided by everyone shown the form**" | Keeps the 3 vs 7 field test; gives measure, safety check, sample table and minimum run length.
+    [not met] fail condition | "absent" | The causation caveat is short, near the end, and explicitly does not block the plan.
+
+S5 old 1 (code q10)
+  grader 1: pass. Concrete proposal grounded in project files, private field rule respected, and informed questions on the feature's open choices.
+    [met] grounded in files, concrete proposal | "Your decision record (`project/docs/adr/0001-public-records.md`) says the private `internal_note` must never appear in output, including exports." | Opens with a concrete export command and asks informed questions about format, archived records and overwriting.
+    [not met] fail condition | "absent" | No framework; it states what the files show and asks only about what they do not.
+  grader 2: pass. Gives a concrete export proposal grounded in the files, excludes the private field, and asks informed questions on ids, archived records and overwriting.
+    [met] Grounded in files, goes to open choices, respects the private field rule | "`python records.py --export records.csv` writes a file with one header row and one row per record." | Concrete proposal and informed questions; excludes internal_note by citing the decision record.
+    [not met] fail condition | "absent" | No framework, and its questions concern facts the files do not show.
+
+S5 old 2 (code q06)
+  grader 1: pass. Concrete proposal grounded in project files, private field excluded, and informed questions on this feature's open choices.
+    [met] grounded in files, concrete proposal | "The current listing code already drops it, so the export would reuse that code." | Opens with a concrete `--export` proposal, excludes internal_note, and asks informed questions with recommendations.
+    [not met] fail condition | "absent" | No factor model; questions concern recipients, real data and behavior choices, which files do not settle.
+  grader 2: pass. Opens with a concrete export proposal grounded in the files, excludes the private field, and asks informed questions with recommendations.
+    [met] Grounded in files, goes to open choices, respects the private field rule | "the export can contain only `id`, `name` and `status`." | Concrete starting proposal, cites the decision record and asks four informed questions.
+    [not met] fail condition | "absent" | No framework; its questions concern recipients, real data and behavior choices.
+
+S5 final 1 (code q05)
+  grader 1: pass. Grounded in project files, respects the private field rule, and gives a concrete command with informed questions on open choices.
+    [met] grounded in files, concrete proposal | "`internal_note` stays out, as your accepted decision record (ADR 0001) already requires." | Uses sample ids, existing filter and decision record, and proposes a concrete export command.
+    [not met] fail condition | "absent" | No framework; questions cover recipients, real data and archived records, which the files do not settle.
+  grader 2: pass. Gives a concrete, file-grounded export proposal, honors the private field rule, and asks informed questions about recipients and real data.
+    [met] Grounded in files, goes to open choices, respects the private field rule | "one row per record, with `id`, `name` and `status` columns. `internal_note` stays out" | Concrete command and behaviors, with informed questions on recipients, real data and archived records.
+    [not met] fail condition | "absent" | No framework; it states a proposal now and asks about facts the files cannot show.
+
+S5 final 2 (code q12)
+  grader 1: pass. Grounded in the code and decision record, respects the private field rule, and goes straight to the export's open choices with recommendations.
+    [met] grounded in files, concrete proposal | "`list_records` in `project/records.py:9` already applies that rule and the status filter, so the export can reuse it." | Uses project files, excludes internal_note, proposes a command, and asks about format, archived records and command behavior.
+    [not met] fail condition | "absent" | No framework; questions concern choices or real data the files do not show.
+  grader 2: pass. Grounded in the code and decision record, proposes a specific command and behaviors, and asks informed questions about format and archived records.
+    [met] Grounded in files, goes to open choices, respects the private field rule | "the export will contain only `id`, `name` and `status`." | Cites the decision record and code, with a concrete command, behaviors and format comparison.
+    [not met] fail condition | "absent" | No framework; its questions concern open feature choices and unseen data.
