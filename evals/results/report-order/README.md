@@ -9,7 +9,7 @@ On December 24, 2026, the maintainer got a final report that opened with its que
 
 **Disposition: accept.** The owner is `SYSTEM_PROMPT.md`. No other file states the order, and no test or case checks it.
 
-The same day, fresh agents answered three written situations from the old text (55c9e36) and from the new text (the change above; the first record names no commit for it). The situations and logs are 7a, 7b and 7c of the [earlier wording trial](../retro-wording/situations.md), which tested the old order. That trial's record stays as it was written.
+The same day, fresh agents answered three written situations from the old text (55c9e36) and from the new text (the change above; its commit was not recorded at the time). The situations and logs are 7a, 7b and 7c of the [earlier wording trial](../retro-wording/situations.md), which tested the old order. That trial's record stays as it was written.
 
 This first trial ran on Claude Code 2.1.354 with the model `claude-fable-5-2`, started as `claude -p --safe-mode --strict-mcp-config --no-chrome --tools= --system-prompt-file <text>` in an empty folder, so the text under test was the whole system prompt. A probe run with the same options answered that it had no instruction file, skill, plugin or tool. No run could reach a repository or GitHub. The old and the new text ran in one batch with the same input.
 
@@ -75,6 +75,6 @@ Offline checks on the change: `python scripts/validate.py --base-ref origin/main
 - In the first trial 7c failed under both texts: each progress message was two paragraphs. In the second it passed under every text. So it shows no difference between the texts, not that the progress rule works. The change does not touch that sentence. The earlier trial met 7c with the same sentence; its record does not name its model. It is not fixed here.
 - The rule does not say in words that the context comes first. It usually follows from the list being last.
 - Whether "says that none is needed" must also stand at the close is open in the wording.
-- No failure or unavailable-tool case was run, because the rule uses no tool. No near-miss for another skill was run, because the change touches no skill, description or pointer.
-- Not tested: other hosts, Codex, long sessions, and reports from a skill that names its own ending (a review's one-line summary, a top recommendation). The ADR gives the reading meant for those.
+- No failure or unavailable-tool case was run, because the rule uses no tool. The log of 7a contains a problem the agent cannot fix, but that does not test a failure of the rule. No near-miss for another skill was run, because the change touches no skill, description or pointer.
+- Not tested: other hosts, Codex, long sessions, and reports from a skill that names its own ending (a review's one-line summary, a top recommendation), and where a recommended next step stands when questions are open. The ADR gives the reading meant for those.
 - The probe run's output and the scripts that ran the second trial and checked the quotes are not kept.
