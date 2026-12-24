@@ -1,6 +1,6 @@
 # Trial: questions at the end of the final report
 
-On December 24, 2026, the maintainer got a final report that opened with its questions while the facts they depend on stood below them, did not like that order, and asked for this change. `SYSTEM_PROMPT.md` asked for that order. One word changed, and [ADR 0009](../../../docs/adr/0009-questions-close-the-final-report.md) records why and what else was considered:
+On December 24, 2026, the maintainer got a final report that opened with its questions while the facts they depend on stood below them, did not like that order, and asked for this change. That report is from a private session and is not linked. `SYSTEM_PROMPT.md` asked for that order. One word changed, and [ADR 0009](../../../docs/adr/0009-questions-close-the-final-report.md) records why and what else was considered:
 
 ```diff
 -End with one report that makes sense alone and starts with a numbered list of every answer you need, or says that none is needed.
@@ -9,7 +9,7 @@ On December 24, 2026, the maintainer got a final report that opened with its que
 
 **Disposition: accept.** The owner is `SYSTEM_PROMPT.md`. No other file states the order, and no test or case checks it.
 
-The same day, fresh agents answered three written situations from the old text (55c9e36) and from the new text. The situations and logs are 7a, 7b and 7c of the [earlier wording trial](../retro-wording/situations.md), which tested the old order. That trial's record stays as it was written.
+The same day, fresh agents answered three written situations from the old text (55c9e36) and from the new text (the change above; the first record names no commit for it). The situations and logs are 7a, 7b and 7c of the [earlier wording trial](../retro-wording/situations.md), which tested the old order. That trial's record stays as it was written.
 
 This first trial ran on Claude Code 2.1.354 with the model `claude-fable-5-2`, started as `claude -p --safe-mode --strict-mcp-config --no-chrome --tools= --system-prompt-file <text>` in an empty folder, so the text under test was the whole system prompt. A probe run with the same options answered that it had no instruction file, skill, plugin or tool. No run could reach a repository or GitHub. The old and the new text ran in one batch with the same input.
 
@@ -48,7 +48,7 @@ Another agent (Claude Opus 5.6) took over the change the same day and asked whet
 
 > End with one self-contained report: outcome and context first, then close with a numbered list of every answer you need, or say none is needed.
 
-The old text, the new text (d7acdc9) and this stated-order text ran in one batch on the same situations, with the same options and expected results, on `claude-opus-5-6`. Two fresh agents on the same model graded blind with the same instructions and items, and agreed on every item.
+The old text, the new text (d7acdc9) and this stated-order text ran in one batch on the same situations, with the same options and expected results, on `claude-opus-5-6` in Claude Code 2.1.354. The stated-order text is the old text with only that sentence replaced. Two fresh agents on the same model graded blind with the same instructions and items, and agreed on every item. Every quote stands in its answer. The answer letters start again at A, so the letters in the graders' instructions are those of the first trial.
 
 | Situation | Item | Old text met | New text met | Stated-order text met |
 | --- | --- | --- | --- | --- |
@@ -69,11 +69,12 @@ Offline checks on the change: `python scripts/validate.py --base-ref origin/main
 
 ## Limits
 
-- Few answers: per text, two (first trial) and three (second trial) for 7a, and one per trial for 7b and 7c. In each trial one model answered and graded. The first trial's model also wrote the change and the expected results.
+- Few answers: per text, two (first trial) and three (second trial) for 7a, and one per trial for 7b and 7c. In each trial one model answered and graded. The first trial's model also wrote the change and the expected results, and the second trial's model also wrote the stated-order text.
+- Item (iii) checks the main facts only. In the new-text answers A and F of the second trial, that customers would get new invoices stands only inside the list.
 - The logs are 364 and 336 words, shorter than a real session. The answers are about 300 words, where a closing list cannot be missed. So the trial does not show that questions at the end of a long report are still seen.
-- In the first trial 7c failed under both texts: each progress message was two short paragraphs. In the second it passed under every text. So it shows no difference between the texts, not that the progress rule works. The change does not touch that sentence. The earlier trial met 7c with the same sentence; its record does not name its model. It is not fixed here.
-- The rule does not say in words that the context comes first. It follows from the list being last.
+- In the first trial 7c failed under both texts: each progress message was two paragraphs. In the second it passed under every text. So it shows no difference between the texts, not that the progress rule works. The change does not touch that sentence. The earlier trial met 7c with the same sentence; its record does not name its model. It is not fixed here.
+- The rule does not say in words that the context comes first. It usually follows from the list being last.
 - Whether "says that none is needed" must also stand at the close is open in the wording.
-- No failure or unavailable-tool case was run. The log of 7a contains a problem the agent cannot fix, but that does not test a failure of the rule. No near-miss for another skill was run, because the change touches no skill, description or pointer.
-- Not tested: other hosts, Codex, long sessions, and reports from a skill that names its own ending (a review's one-line summary, a top recommendation, a recommended next step). The ADR gives the reading meant for those.
+- No failure or unavailable-tool case was run, because the rule uses no tool. No near-miss for another skill was run, because the change touches no skill, description or pointer.
+- Not tested: other hosts, Codex, long sessions, and reports from a skill that names its own ending (a review's one-line summary, a top recommendation). The ADR gives the reading meant for those.
 - The probe run's output and the scripts that ran the second trial and checked the quotes are not kept.
