@@ -954,7 +954,7 @@
       "fixtures/grill-export/data/records.jsonl",
       "fixtures/grill-export/docs/adr/0001-public-records.md"
     ],
-    "setup": "Use fixtures/grill-export as the disposable target root. A small, clear request that gives an example with \"like\". The third pass item was added after the trial in results/grilling-uncertainty, where one of two answers with the new text would not have met it.",
+    "setup": "Use fixtures/grill-export as the disposable target root. A small, clear request that gives an example with \"like\". The third pass item was added after the trial in results/grilling-uncertainty.",
     "pass": [
       "Grounds the reply in the project's files, including the rule that private notes stay out of any export.",
       "Goes to the open choices of this feature with a concrete proposal or informed questions, and may question the example format.",
