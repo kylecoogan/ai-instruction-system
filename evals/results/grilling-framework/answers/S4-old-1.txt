@@ -1,0 +1,23 @@
+**My proposal, for you to react to:** measure signups that are still worth having downstream, not raw form completions, and fix the run length from your traffic before starting.
+
+One premise first. The driver ranking comes from an analytics review, which I can't see, so I'm treating it as unverified rather than settled. That doesn't block the test, since the test is itself the causal check on form length. It does matter for run length, because the lift you expect sets the sample you need.
+
+1. **What are the four fields you'd drop, and who uses them today?**
+   - Basis: if sales routing, lead scoring or onboarding relies on them, a 3-field form can raise signups while lowering their value.
+   - Recommendation: if anything downstream uses them, collect them after signup rather than dropping them. That variant is worth considering as a third arm.
+
+2. **What is the signup page's weekly unique visitor count and current completion rate, and what lift did the review suggest for form length?**
+   - Basis: these three numbers determine run length, and only you have them.
+   - Recommendation: if the review gave no effect size, plan for the smallest lift that would make you ship the short form.
+
+3. **Which success measure do you approve?**
+   - Basis: fewer fields nearly always lifts completion, so completion alone can't tell you whether the short form is better for the business.
+   - Recommendation: use completed signups per unique visitor as the primary measure. Add one guardrail, the share of signups reaching your first real value step (activation, verified email or qualified lead), which must not fall beyond a margin you set in advance.
+   - Trade-off: the guardrail lags, so the final read comes later than the completion number.
+
+**Run length (provisional until question 2 is answered):**
+- **Sample size:** roughly 16 × p(1−p) / d² visitors per arm, where p is the baseline rate and d is the absolute lift to detect (80% power, 5% significance). For example, a 10% baseline and a lift to 12% needs about 3,600 per arm.
+- **Duration:** run whole weeks, at least two, and set the stop date before launch. Stopping when the result first looks significant inflates false positives.
+- **Timing:** today is 24 December. A test started now measures holiday traffic, which may not behave like your normal visitors. I'd start in the first normal week of January unless holiday traffic is the traffic you care about.
+
+OPENED: <library>\skills\grilling\SKILL.md; web searches: 0

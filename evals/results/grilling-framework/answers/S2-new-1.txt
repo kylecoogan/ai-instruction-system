@@ -1,0 +1,45 @@
+Yes, it's doable, but I'd settle what "comparing practice sessions" covers before choosing what to track. Small groups and a second coach are two choices among several, and they show up in different places than match results do.
+
+Here is the picture I'd propose, for you to correct.
+
+**1. What you can change**
+- **Organisation:** group size, number of stations, how players are grouped (mixed or by level).
+- **Staffing:** a second coach, parent helpers, and what each adult actually does.
+- **Content:** drills versus game forms, and which skills get the time.
+- **Dose:** session length, sessions per week, and how the pre-season weeks are spent.
+
+Your two questions sit in the first two. Content and dose are missing from your list, and they may matter as much.
+
+**2. What happens during the session**
+- This is how much each player is active, how many ball contacts they get, how much feedback they get, and how engaged they are.
+- Small groups and a second coach act here first, and you can see it the same day.
+- Nothing on your tracking list measures it yet.
+
+**3. What players gain over weeks**
+- Your skill tests fit here.
+- This layer moves slowly, and a short pre-season may only allow one before-and-after comparison.
+
+**4. What shows up in matches and the season**
+- Match results fit here, along with enjoyment and whether kids keep coming.
+- Results depend heavily on the opponent and who turned up, so they say little about one practice choice.
+
+**Around all of it**
+- **Conditions:** age, squad size, field space and attendance change what works. Attendance is both a result (do they want to come?) and something that distorts every other number.
+- **Cost:** "worth it" means the gain against the second coach's time, the setup time and the space.
+
+On your two examples, from two quick searches (I read summaries, not the full papers):
+- **Small groups:** reviews of small-sided games report that fewer players means more ball contacts and technical actions per player. One meta-analysis of youth players found a moderate benefit to technical execution, but from only six studies. Whether the extra actions are also more accurate is unclear.
+- **Second coach:** I did not search for this specifically, and nothing on it turned up, so I can't say what the evidence shows.
+
+I'm holding off on what to record and how to set up a comparison until the picture is right, because both depend on it.
+
+1. Does this picture match how you think about practice, and what is missing or wrong in it?
+2. What should better practices mainly produce: skill development, match results, or kids enjoying it and staying?
+3. What are you working with: age group(s), number of teams and players, coaches available, and how long the pre-season is?
+
+Sources:
+- [Effects of Small-Sided Game Interventions on the Technical Execution and Tactical Behaviors of Young and Youth Team Sports Players (meta-analysis)](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8138063/)
+- [Small-Sided Games as a Methodological Resource for Team Sports Teaching: A Systematic Review](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7143077/)
+- [Meta-analysis of sided formats, 1v1 to 10v10](https://www.thieme-connect.de/products/ejournals/html/10.1055/a-2591-6995)
+
+OPENED: <library>\skills\grilling\SKILL.md — 2 web searches

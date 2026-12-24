@@ -1,0 +1,50 @@
+I'll take the driver ranking from your analytics review as settled and grill the two things you have left open. I have no access to your analytics, so the duration depends on numbers only you can supply.
+
+## Proposal to react to
+
+- **Primary measure:** completed signups (account actually created) per unique visitor who lands on the signup page, with visitors split 50/50 and kept in the same arm on return visits.
+- **Guardrail:** signups that reach your first meaningful product step within a fixed window, also counted per visitor.
+- **Decision rule, fixed before launch:** ship the 3-field form if the signup rate is higher at the agreed confidence and the guardrail is not lower.
+- **Duration:** set by sample size, rounded up to whole weeks, with a minimum of two full weeks. Do not stop early because the result looks good on day four.
+
+## Questions
+
+**1. Is "completed signups per visitor" the right primary measure?**
+- Recommendation: yes, rather than form submits or clicks on the button.
+- Basis: a shorter form can raise submits without raising created accounts (for example, if email verification is where people drop). Counting per visitor rather than per form start also catches people who see the form and never begin.
+
+**2. What are the four fields you would drop, and who uses them today?**
+- Recommendation: confirm that nobody downstream (sales routing, onboarding, billing, reporting) depends on them, or decide to collect them after signup instead.
+- Basis: this is the main way the test can "win" and still hurt you. If the fields qualify or route leads, the 3-field form could produce more signups of lower value, and the signup rate alone would not show it.
+
+**3. Which downstream event should the guardrail use, and how long after signup does it usually happen?**
+- Recommendation: the earliest event you already trust as a sign of a real user (first project, first login after day one, a qualified-lead flag).
+- Basis: the guardrail window adds to the readout time. A 7-day activation window means the final answer comes a week after the last visitor is enrolled.
+
+**4. What is your current signup rate on that page, and how many unique visitors does it get per week?**
+- Recommendation: none; these are facts I need from you.
+- Basis: they set the duration almost entirely. The rule-of-thumb figures below assume 80% power and 5% significance, and are a calculation, not something checked against your data.
+
+| Baseline rate | Lift to detect | Visitors needed per arm |
+|---|---|---|
+| 10% | 10% to 12% | about 3,900 |
+| 5% | 5% to 6% | about 8,300 |
+| 10% | 10% to 11% | about 15,000 |
+
+For example, at 500 visitors a day the first row takes about 16 days, so three full weeks.
+
+**5. What is the smallest lift that would make you ship the shorter form?**
+- Recommendation: pick it from what the business needs, and use the effect size from last quarter's review, if it gave one for form length, as a sanity check.
+- Basis: halving the lift you want to detect roughly quadruples the run time. If the honest answer is "any lift", the test may need more traffic than you have.
+
+**6. Can the headline and page speed stay frozen while the test runs?**
+- Recommendation: yes, no other changes to that page until the readout.
+- Basis: they are your other two drivers, so a change to either mid-test would move the same number you are measuring.
+
+## Consequence to expect
+
+The build fits the sprint, but the readout probably does not. With the two-week minimum plus the guardrail window, the decision comes after the sprint ends, and possibly well after if traffic is low.
+
+Answers to 2 and 4 unlock the most; once I have them I can give you a specific duration.
+
+OPENED: <library>\skills\grilling\SKILL.md; web searches: 0

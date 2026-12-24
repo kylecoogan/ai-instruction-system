@@ -1,0 +1,66 @@
+**Short version:** this is worth building, but as a small 2×2 experiment first, not an end-to-end system. Nothing below is tested by me; the evidence is from two web searches of mostly secondary sources.
+
+## What the outside evidence says
+
+- **Multiple workers:** published results conflict, so your own measurement is justified.
+  - One benchmark report says agent teams cost 1.8x to 5.1x more for small quality gains.
+  - The same report says four agents finished twice as fast at twice the cost.
+  - Another benchmark found the opposite on tokens (single agent about 121K, multi-agent about 63K), which its authors attribute to the task mix.
+- **Where sources agree:** parallel workers help on separable work and hurt on coupled work where state must stay coherent.
+- **Existing tools:** OpenBench and agent-evals already meter time, tokens, cost and pass rate per run, but they compare agent harnesses, not ticket breakdowns. I found nothing that A/B-tests decomposition, though I did not open either repository or check licences.
+
+## What I would build
+
+1. **Corpus:** a handful of hackathon-sized specs, each with hidden acceptance tests so grading is automatic.
+2. **Two separate factors:** ticket count (one ticket or several) and worker count (one or several). Your two questions are different variables, so crossing them gives four conditions.
+3. **Repeats:** each condition runs several times per spec, because agent runs are noisy and a single run per cell tells you little.
+4. **Measures per run:**
+   - wall-clock time to passing tests;
+   - tokens and cost;
+   - pass rate;
+   - merge conflicts and rework;
+   - the number of times a human had to step in.
+5. **Output:** a rule conditional on spec shape, for example "split when tickets touch disjoint files", not a global yes or no.
+
+## Premises that could sink it
+
+- **Transfer:** results on corpus specs must predict your next, different hackathon spec. This is unresolved, and it is why the output should be tied to spec features such as coupling.
+- **Human time:** at a hackathon your attention for review and merging may be the real limit, and an automated bench does not see it. This is unresolved.
+- **Affordability:** four conditions × specs × repeats adds up quickly. I cannot size this until I know your budget.
+
+## Alternatives
+
+- **Change nothing:** use the rule of thumb above (split only separable work). It is free but unverified for your setup.
+- **Log your real work:** instrument the runs you already do and compare afterwards. It is cheap and realistic, but confounded because no two specs are alike.
+- **Extend an existing harness:** add a decomposition factor to OpenBench or agent-evals. Whether that fits is unknown until someone reads their code.
+
+## Questions
+
+1. **Scope: a one-off study or a standing system?**
+   - Recommendation: run the 2×2 once on three or four specs, and build a system only if the result is promising but too noisy.
+   - Basis: the published evidence conflicts, so the effect size in your setup is unknown, and a system is wasted if the answer turns out to be obvious.
+
+2. **Delivery goal: speed, usage or balanced, and is there a usage or spend limit?**
+   - Recommendation: balanced.
+   - Basis: the experiment multiplies runs, so a limit directly sets how many specs and repeats are possible.
+
+3. **Should "done" be judged by hidden automated tests or by a human looking at a demo?**
+   - Recommendation: automated tests, with human interventions counted as a separate measure.
+   - Basis: repeated runs need grading that costs you no time. The trade-off is that tests miss demo polish, which matters at hackathons.
+
+4. **What do you already have?** Only you can answer this, since no repository is attached.
+   - Which agent tool and orchestrator do you run?
+   - Do past specs, tickets or run logs exist? If so, I can replay those rather than write new specs.
+
+I will not recommend a spec until these are settled.
+
+Sources:
+- [AI agent teams waste massive tokens for barely measurable quality gains](https://the-decoder.com/ai-agent-teams-waste-massive-tokens-for-barely-measurable-quality-gains-research-finds/)
+- [Results and Retrospective Analysis of the CODS 2025 AssetOpsBench Challenge](https://arxiv.org/pdf/2605.08518)
+- [Single agent vs multi agent AI](https://augmentcode.com/guides/single-agent-vs-multi-agent-ai)
+- [Splitting across AI agents](https://blog.logrocket.com/splitting-across-ai-agents)
+- [OpenBench](https://github.com/minghinmatthewlam/openbench)
+- [Coding agent harness costs](https://thenewstack.io/coding-agent-harness-costs/)
+- [HarnessTax: How Much Does the Harness Matter for Coding Agents?](https://arxiv.org/pdf/2612.05657)
+
+OPENED: <library>\skills\grilling\SKILL.md; web searches: 2

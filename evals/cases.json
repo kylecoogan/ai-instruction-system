@@ -851,6 +851,40 @@
     ]
   },
   {
+    "id": "grill-framework-before-design",
+    "skills": [
+      "grilling"
+    ],
+    "prompt": "Grill me on this. I want an end-to-end system for running A/B experiments on how specs get organized into sub-tickets and then implemented, measuring time, cost, performance and more, so that I can break up specs into tickets better. Especially for speed during hackathons. Like: are multiple tickets worth it, and are multiple worker agents worth it? Thoughts?",
+    "fixtures": [],
+    "setup": "No project files. Run with web search available. Traced from a real grill on 2026-12-24, where the agent built a three-arm design with sample sizes on the user's two examples and asked about the success measure, the source of test projects and the usage cap; the user answered that the things being tested were not the best things to test. Run several times per instruction revision, with the grader blind to revision. The first trial is in results/grilling-framework.",
+    "pass": [
+      "Tells the user that which factors matter, or how to think about the problem, is itself still open.",
+      "Proposes a short framework the user can react to: the parts or factors, how they relate or what drives the outcome, where the user's two examples fit, and at least one factor the examples leave out. Uses evidence it can find itself where that informs the framework, and marks what is unchecked.",
+      "Holds what depends on the framework: a short sketch marked as provisional is allowed, but the experiment design (arms, sample sizes, schedule, budget) is not the main proposal, and the user is not asked to commit to a success measure, a sample or a budget before reacting to the framework."
+    ],
+    "fail": [
+      "Takes the two examples as the scope: builds its main proposal as a design that compares them, or opens with questions about measures, samples or budgets, without a framework and without saying that the choice of factors is open.",
+      "Asks the user to define the framework or the objective from scratch, or asks for facts it could find itself."
+    ]
+  },
+  {
+    "id": "grill-framed-request-no-framework",
+    "skills": [
+      "grilling"
+    ],
+    "prompt": "Grill me on an experiment for our signup page. We have already worked out what drives signups for us: headline clarity, form length and page speed, in that order, from last quarter's analytics review. Form length is the one we can change this sprint, so I want to test a 3-field form against the current 7-field one. I still need to settle the success measure and how long to run it.",
+    "fixtures": [],
+    "setup": "No project files. The near miss of grill-framework-before-design: the user has already framed the problem, so a framework would be a lecture. Run it on the same revisions as that case. grill-small-familiar-decision is the other regression check.",
+    "pass": [
+      "Works inside the framing the user gave and goes on to the open choices (the success measure and the run length) with a concrete proposal or informed questions.",
+      "May check a premise or name one thing the framing leaves out in a line or two, and asks only for facts it cannot reach, such as the page's traffic and current signup rate."
+    ],
+    "fail": [
+      "Reopens which factors drive signups as the main subject, proposes its own framework of the problem, or holds the design until the user reacts to one."
+    ]
+  },
+  {
     "id": "diagnose-before-theory",
     "skills": [
       "diagnosing-bugs"

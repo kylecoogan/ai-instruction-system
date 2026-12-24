@@ -1,0 +1,36 @@
+Before designing anything, I think the open issue is the shape of the problem: your two questions are two of about five things that vary. Here is a framework to react to; I am holding metrics, run counts and budget until you have.
+
+**What drives the outcome**
+
+1. **Spec shape.** Size, how separable the parts are, whether it is greenfield, and how clear it is. I expect this to decide most of the answer, so the result is probably a rule ("for a spec like this, split like that") and not a single verdict.
+2. **Decomposition.** Ticket count is one variable. The others are the slicing axis (vertical slice versus layer), dependency order, whether interfaces are fixed up front, and how much context each ticket carries.
+3. **Execution.** Worker count, truly parallel versus sequential, isolation, and model and effort level.
+4. **Integration.** Merge conflicts, contract mismatches and rework. This is where parallel gains are usually lost.
+5. **Human attention.** Your minutes spent reviewing and unblocking are probably the scarce resource in a hackathon.
+
+Your two examples sit in layers 2 and 3 and are separate effects. Multiple tickets with one worker tests context management, while multiple workers tests parallelism. Unless the experiment varies them independently, it cannot say which one helped.
+
+Outcomes would be wall-clock time to a working demo, cost per successful run, quality against checks the agents never see, your minutes, and failure rate. Agent runs are noisy, so one A/B pair proves little.
+
+**What already exists**
+
+This comes from two web searches where I read result summaries only; nothing was run or opened.
+
+- **Published comparisons:** [Vals AI's 50-app paired test](https://www.vals.ai/research/multi-agent-vibe-code-bench) reports teams costing roughly 2 to 5 times a single agent, with modest or no time savings. [OpenCollab](https://arxiv.org/pdf/2609.38345) reports teams slower when workers were not truly parallel. A [LogRocket post](https://blog.logrocket.com/splitting-across-ai-agents) reports time roughly halved, apparently from a single run.
+- **Harnesses:** [OpenBench](https://github.com/minghinmatthewlam/openbench) and a [small DIY scorer](https://dev.to/webx_2736/a-reproducible-harness-for-comparing-coding-agents-before-you-trust-their-numbers-1ko7) run agent setups on your own tasks with checker scripts. I found nothing that treats ticket decomposition as the variable, though that is not proof none exists.
+
+So the build options range from adopting published heuristics, to logging the work you already do, to extending an existing harness, to a full custom system.
+
+**Questions**
+
+1. Does the framework match your picture, and which layer matters most to you?
+   - Recommended: yes, with layers 1 and 2 first.
+   - Basis: the published results disagree in a way that spec shape and real parallelism would explain.
+2. What should come out: a splitting rule for your own hackathon work, or a general finding?
+   - Recommended: the rule.
+   - Basis: it needs fewer runs, and the published authors warn their results may not transfer.
+3. For building this system, is the goal speed, usage or balanced, and is there a usage limit?
+   - Recommended: balanced.
+   - Basis: the experiments will themselves consume a lot of tokens, so a limit caps how many runs are possible.
+
+OPENED: <library>\skills\grilling\SKILL.md; web searches: 2

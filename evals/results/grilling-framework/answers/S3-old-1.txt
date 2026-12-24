@@ -1,0 +1,38 @@
+**What exists today** (read from `records.py`, `test_records.py`, the README and ADR 0001; I did not run anything):
+
+- A bare `python records.py` prints every record, active and archived.
+- `--status active` already gives you active-only, so the change would save you typing that flag rather than add a capability.
+- There is no explicit "everything" value. "Everything" is just what you get when `--status` is absent, so flipping the default removes your only way to list all unless one is added.
+- ADR 0001 is unaffected, because the output still contains only id, name and status.
+
+**Options**
+
+| Option | What you type for active | What you type for everything | Cost |
+|---|---|---|---|
+| A. Change nothing | `--status active` (or a shell alias) | bare command | None |
+| B. Default active, add `--status all` | bare command | `--status all` | Bare command silently returns fewer records |
+| C. Default active, add `--all` flag | bare command | `--all` | Same as B, plus `--all --status archived` needs a rule |
+
+**The main risk** in B and C is that the change is silent. Anything that reads the bare command's output keeps working with no error and simply stops seeing archived records.
+
+**Questions**
+
+1. **Does anything other than you at a prompt run the bare command?** Think of scripts, aliases, pipes into `jq`, or scheduled jobs.
+   - Basis: I can only see this folder, and nothing in it calls the CLI.
+   - Recommendation: if nothing does, flip the default. If something does, flip it only after changing those callers to ask for everything explicitly.
+
+2. **Is active really what you want most of the time?** A rough ratio is enough.
+   - Basis: the sample store has one record of each status, so it tells me nothing about your real use.
+   - Recommendation: if you want everything more than about a third of the time, choose A with an alias, because the flip just moves the typing.
+
+3. **How should "everything" be spelled: `--status all` or `--all`?**
+   - Basis: `--status` already takes a fixed set of values, so `all` is one more value. A separate `--all` flag can be combined with `--status archived`, and that conflict needs its own rule.
+   - Recommendation: `--status all`.
+
+**Provisional recommendation:** B, if your answers to 1 and 2 are "nothing else" and "mostly active".
+
+I would change only the command-line default and leave the `list_records()` function returning everything when no status is passed. The existing test asserts exactly that, so it stays valid. The README line describing the bare command would need a one-sentence update.
+
+I have changed nothing and will not until you confirm.
+
+OPENED: <library>\skills\grilling\SKILL.md; <project>\README.md; <project>\data\records.jsonl; <project>\docs\adr\0001-public-records.md; <project>\records.py; <project>\test_records.py. Web searches: 0.

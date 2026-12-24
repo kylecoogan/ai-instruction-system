@@ -1,0 +1,67 @@
+**Short version:** yes, you can compare how you run practices, but match results will not answer your two questions in a short pre-season. Count what happens inside each session instead, and alternate the formats on purpose.
+
+## Why match results won't answer it
+
+- **Too few matches.** A pre-season gives you a handful of games, and each result depends mostly on the opponent, who was available and luck.
+- **No clean comparison.** If you switch to small groups in week 3 and the team improves, you can't separate that from three more weeks of training.
+
+This is my reasoning from how small samples behave, not something I have tested on your data. Keep recording match results as context, but don't use them to judge the formats.
+
+## What I'd do instead
+
+1. **Treat it as a 2×2.** Small groups versus whole group, and one coach versus two, are separate questions that get tangled, because small groups often only work with a second adult. The four combinations are whole group with one coach, whole group with two, small groups with one, and small groups with two.
+2. **Alternate formats on a fixed schedule.** Rotate the combinations across sessions with the same players, rather than choosing by how the day feels. Each player then acts as their own comparison.
+3. **Measure the session, not the scoreboard.** For a few sampled players per session, count:
+   - ball touches or repetitions in a fixed 10-minute block;
+   - minutes actively playing versus queueing or listening;
+   - individual corrections each player receives from a coach.
+   
+   A helper with a tally sheet, or a phone video, is enough.
+4. **Run skill tests twice.** Test at the start and end of pre-season, with two or three trials each time, using the same two or three timed tests (for example a dribble course and wall passes in 30 seconds). This shows whether the squad improved; it can't credit one format.
+5. **Log attendance every session.** It tells you who received how much of each format, and whether one format draws better turnout.
+6. **Start with a spreadsheet.** One row per player per session, plus a sheet for tests and one for matches.
+
+## What I checked, and its limits
+
+- **Small-sided formats:** a review cited in a German youth-format study reports that 5v5 gave more ball contacts per player, more attacking actions and more goal attempts than 7v7 or 9v9 at U9 and U14. I saw only that second-hand citation, and it concerns game formats, not practice groups or your players.
+- **Second coach:** I found no study that measures the benefit of a second coach.
+- **Ratios:** federations publish them (Canada Soccer suggests an ideal of 4:1 at U6 rising to 8:1 for older groups; the Irish FA caps at 1:16 and 1:20). These are standards and safety caps, not evidence of benefit.
+- **Second adult:** some federations expect one to be present for safeguarding anyway, so check your own association's rule.
+- **Apps:** TeamSnap, Spond, PlayMetrics and similar say they cover attendance, and a few say they cover player evaluations. That is vendor marketing I haven't tested, and I found none that claims to compare session formats.
+
+I ran three quick searches, so not finding something doesn't prove it doesn't exist.
+
+## Questions that would change the plan
+
+1. **What age group, how many players, and how many sessions and weeks is the pre-season?**
+   - Basis: four combinations need roughly three sessions each to show a pattern.
+   - Recommendation: with fewer than about 12 sessions, test only one of your two questions this pre-season and leave the other for the season.
+
+2. **Do you already have records, such as past attendance, old test scores or match sheets, and in what form?**
+   - Basis: I have no access to your club's data, and there's nothing I could simulate that would tell you about your own players.
+   - Recommendation: if records exist, we look at them first. They may already show attendance patterns and how much your test scores vary, before you collect anything new.
+
+3. **Is a second coach available now, and what does it cost you (money, a volunteer's time, pulling someone from another team)?**
+   - Basis: "worth it" depends on what you give up to get it.
+   - Recommendation: if a parent volunteer can do alternate sessions, that already gives you the comparison.
+
+4. **What does "better practice" mean for you this pre-season: individual technique, fitness, team shape, or kids enjoying it and turning up?**
+   - Basis: each one points to a different thing to count.
+   - Recommendation: pick one primary goal. If it's technique, touches and repetitions per player is the measure to build around.
+
+5. **Who can do the counting during sessions?**
+   - Basis: a coach running a session alone can't also tally touches reliably.
+   - Recommendation: one parent with a clipboard following three players for 10 minutes, or a phone on a tripod reviewed afterwards.
+
+Once I have these answers I can give you a session schedule and the exact sheet layout.
+
+Sources:
+- [German study of youth match formats (Springer)](https://link.springer.com/article/10.1007/s12662-021-00748-0)
+- [Canada Soccer Grassroots Standards](https://canadasoccer.com/play-landing/canada-soccer-grassroots-standards/)
+- [Irish FA health and safety policy](https://www.irishfa.com/media/17439/health-safety-policy.pdf)
+- [The FA: ratios of adults to children](https://thefa.com/-/media/thefacom-new/files/rules-and-regulations/safeguarding/section-5/26072024/55-ratios-of-adults-to-children.ashx)
+- [PlayMetrics app listing](https://apps.apple.com/us/app/playmetrics/id1450640824?uo=4)
+- [TeamSnap soccer](https://www.teamsnap.com/teams/sports/soccer)
+- [Spond soccer team management](https://www.spond.com/en-us/news-and-blog/soccer-team-management-app/)
+
+OPENED: <library>\skills\grilling\SKILL.md — 3 web searches
