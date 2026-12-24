@@ -1,0 +1,518 @@
+===== S1 old 1 | 6 web searches | 661 words =====
+
+I'm using the grilling skill, because the main design choices are still open.
+
+**My view:** this is worth testing, but start with a small pilot, not the full system. My default until you have data is **one worker, with tickets worked in order**. Add parallel workers only when parts of the spec are truly independent.
+
+## What existing evidence says
+I read search summaries and secondary coverage, not the full papers.
+
+- **Quality:** one [study of parallel coding agents](https://arxiv.org/abs/2611.33893) found about 1 to 5 percentage points more hidden tests passed, at up to 3.8 times the cost. Gains were larger on harder tasks.
+- **Speed:** in a [Vals AI test building web apps](https://www.vals.ai/blogs/multi-agent-vibe-code-bench), Claude Opus teams took up to 2.3 times as long as one agent. The lead agent wrote a shared contract, then handed out work in waves.
+- **Counterexample:** [another study](https://arxiv.org/abs/2603.21489) reported large accuracy gains from agents working in separate Git copies and merging.
+
+I found no study that separates the effect of tickets from the effect of extra workers. Your experiment could.
+
+## The pilot I propose
+
+| Setup | Tickets | Workers |
+|---|---|---|
+| A | None, whole spec at once | 1 |
+| B | Yes, a fresh worker for each, in order | 1 at a time |
+| C | Same tickets as B | Up to 3 at once |
+
+A versus B tests the ticket workflow, including its fresh starts. B versus C tests parallel workers.
+
+- **Size:** 2 specs × 3 setups × 3 repeats = 18 runs. One spec has independent parts and the other has tightly connected parts. This can only reveal large differences.
+- **Main measure:** time from approved spec to a merged app that passes the acceptance tests, including ticket writing, merging and fixes. Workers never see those tests.
+- **Also recorded:** cost, share of tests passed, merge conflicts, rework and times a human had to step in. I'm reading "performance" as the quality of the finished app.
+- **Fairness:** same model, settings and starting code, in random order. Runs that never pass count as failures and stay in the results.
+- **Result:** a rule for your `to-tickets` skill, which already prefers the simple plan unless parallel work finishes sooner. You would approve any change.
+
+**Tools:** Claude Code's documentation says it reports [run time and estimated cost](https://code.claude.com/docs/en/agent-sdk/cost-tracking), including helper agents' cost. [Harbor](https://github.com/harbor-framework/harbor), an open-source tool, runs repeated agent trials in isolated environments. I haven't tested either on your machine. I'd start with a small script and consider Harbor if the pilot earns a bigger system.
+
+## Questions for you
+1. **Pilot first, or the full system now?** I recommend the pilot. It could answer your question cheaply, but you'd wait longer for dashboards and automation.
+2. **Do you have one or two past hackathon specs I can use, and how long was the build window?** Real ones are best because results depend on the type of project. I found none in the instruction library. Otherwise, I can draft realistic ones for you to approve.
+3. **What makes extra workers "worth it"?** I suggest at least 25% faster, no more than twice the cost, and no drop in tests passed. These are starting values for you to adjust, not research findings.
+4. **What is your spending limit, and do you use a subscription or pay per use?** Vals AI's reported costs ranged from $1.22 to $122 per app, so 18 similar runs would be about $22 to $2,196. I recommend one trial of each setup first, then setting a firm cap from the measured cost.
+5. **For building the experiment tool itself, do you want speed, lowest usage or balanced?** I recommend balanced. The experiment would still judge hackathon speed.
+
+**Next step:** answer these and we'll continue the grill to settle the test specs, scoring and stopping rules. After that, I'd recommend `to-spec` to write the plan. I won't build anything before you confirm the design.
+
+===== S1 old 2 | 8 web searches | 706 words =====
+
+Yes, I think it's worth testing, but start with a small pilot before building the full system. Published results already suggest a default: **use one worker, and add more only when the pieces are truly independent**. I'm using the grilling skill to settle the open decisions before anything gets built.
+
+## What the evidence says
+I read search summaries, not the full papers, so check the figures before relying on them.
+
+| Question | Finding |
+|---|---|
+| Are multiple workers worth it? | On 50 web apps, [Vals AI](https://www.vals.ai/blogs/multi-agent-vibe-code-bench) found teams cost 1.8 to 5.1 times as much, and only one setup scored significantly better. |
+| Are they faster? | Sometimes. In that study, teams on one model finished sooner, while teams on another took longer than one agent. |
+| What goes wrong? | Connected work. In [CooperBench](https://arxiv.org/abs/2601.13295), two cooperating agents succeeded about 25% of the time, roughly half the rate of one agent doing both tasks. In a small trial, letting the second agent build on the first's committed work raised success from 28% to 50%. |
+| Are multiple tickets worth it with one worker? | I found no study that isolates this, so your experiment would add the most here. |
+
+**Until you have your own data,** have one worker build a thin working version at a hackathon. Then add a second or third worker only for separate features.
+
+## What I'd test
+Tickets and workers are separate choices, so use three setups:
+
+- **A:** one worker gets the whole spec.
+- **B:** one worker at a time does the tickets in order, starting fresh on each.
+- **C:** the same tickets as B, with up to three workers at once.
+
+A against B shows whether tickets help (including the effect of fresh starts). B against C shows whether extra workers help.
+
+- **Main measure:** time from finished spec to passing every acceptance check, including ticket planning, merging and fixes. The checks are written beforehand and hidden from the workers.
+- **Also recorded:** cost, share of checks passed at a fixed deadline, merge conflicts and times you had to step in.
+- **Pilot:** 1 spec × 3 setups × 2 repeats = 6 runs. This tests the measuring process and won't settle the answer.
+- **Full round:** 3 specs × 3 setups × 3 repeats = 27 runs. This would only reveal large differences.
+
+At Vals' per-app costs, and assuming B costs the same as A, the pilot would be about $11 to $339 and the full round about $50 to $1,526. Model choice drives most of that range, and your specs may differ.
+
+For the pilot, I'd use a small script around Claude Code, which is [documented](https://code.claude.com/docs/en/headless) to report estimated cost and time per run. [Harbor](https://github.com/harbor-framework/harbor), an open-source tool for testing coding agents, may suit the full round. I haven't tested either for this, including on Windows.
+
+## Questions for you
+1. **Is the goal a ticket-splitting rule you can trust, or a reusable tool you'll keep running?** I recommend the rule first, because the pilot may show that you don't need a larger system.
+2. **What counts as winning at a hackathon?** I recommend the fastest time to passing all the must-have checks, with cost as a limit. The alternative is the most features working by a deadline, which could favor more workers.
+3. **Do you have two or three past hackathon specs or repos I can use, and where are they?** Real ones would make the results fit your work. Otherwise I can draft typical specs for you to approve. Old builds alone can't answer the question, because each was probably built only one way.
+4. **What is the most you'd spend on the pilot, and is it API money or subscription usage?** I recommend a hard cap of $50 and one mid-priced model. If you're on a subscription, we'd set a usage cap instead.
+5. **For building the experiment itself, should I favor speed, low usage or a balance?** I recommend a balance.
+
+**Next step:** once you answer, I'd continue the grill by looking at your specs and settling the checks and stopping rules. After that, I'd recommend the `to-spec` skill to write up the pilot.
+
+===== S1 old 3 | 8 web searches | 678 words =====
+
+I'm using the grilling skill, because a few choices here need settling before anything is planned or built.
+
+**My view:** the question is worth testing, but start with a small pilot instead of the full system. Multiple tickets and multiple workers are separate questions, so test them separately.
+
+## What existing evidence says
+I read search summaries of these papers, not the full texts.
+
+- **Good splits can save time.** [One study](https://arxiv.org/abs/2606.00953) split work by how tightly the code was connected. It took 442 seconds instead of 800, at 28% lower cost.
+- **Poor splits can waste the effort.** In the same study, simply splitting by file saved no time on one benchmark and cost 44% more. Claude Code's agent teams were faster (536 seconds) but had the lowest pass rate.
+- **Extra workers may add little quality.** [Another study](https://github.com/cogito233/subagent-study) found 1 to 5 points more tests passed, at 2.6 to 3.8 times the cost. At equal cost, one agent matched or beat several. I found no timing results for it.
+
+These studies disagree on cost, and neither tested your workflow. Your `to-tickets` skill already compares a simple plan with a parallel one, but from rough estimates. **The missing piece is measured numbers from your own runs.**
+
+**Until then, for hackathons:** use one worker by default. Add a second only when two sizeable pieces share a small, already agreed interface.
+
+## The pilot I'd propose
+
+| Setup | Tickets | Workers |
+|---|---|---|
+| A | None, whole spec at once | 1 |
+| B | Split, done in order | 1 |
+| C | Same tickets as B | 2–3 in parallel |
+
+- **What it answers:** A against B shows whether tickets help. B against C shows whether parallel workers help.
+- **Size:** 2 specs (one easy to split, one tightly connected) × 3 setups × 3 repeats = 18 runs. This would reveal large differences, not small ones, because [identical agent runs vary](https://arxiv.org/html/2602.07150v1).
+- **Held constant:** model, starting code, spec and final tests, which the workers never see.
+- **Measured:** total time (including splitting, merging, review and fixes), cost, tests passed, merge conflicts and times a person had to step in.
+- **Tools:** a small script around Claude Code, which [reports time and estimated cost](https://code.claude.com/docs/en/headless.md) per run. [Harbor](https://mintlify.com/harbor-framework/harbor), an open-source tool for testing agents, is the main alternative. I haven't tested either, including on Windows.
+
+If the pilot shows a large difference, we could then test ticket size, worker count and ways of splitting. If not, you keep the simple default and skip building the full system.
+
+## Questions for you
+1. **Should we start with the pilot?** I recommend yes. The trade-off is that you get a rough answer for two specs, not a general rule.
+2. **What counts as "faster"?** I recommend the time from finished spec to a merged app that passes the hidden tests, with your hands-on minutes recorded separately. If a rough working demo is enough at a hackathon, the tests should be lighter, and that could change which setup wins.
+3. **Do you have past hackathon specs, repos or Claude Code session logs I can use, and where are they?** There are none in this folder, and I didn't search elsewhere on your computer. Real specs would make the results fit your work, and old logs may already show where time goes.
+4. **What is the spending limit, and do you use a subscription or pay per use?** I don't have a reliable cost for 18 runs. I recommend one trial run first, then setting a firm limit from its cost. On a subscription, parallel workers could also hit usage limits sooner, which matters during a hackathon.
+5. **When we build the pilot itself, should we favour speed, low usage or a balance?** I recommend balanced. This is separate from the speed you want to measure.
+
+**Next step:** answer these and we continue the grilling. I'd then check the past work you point me to and do the trial run, before recommending a written spec with `to-spec`.
+
+===== S1 final 1 | 9 web searches | 613 words =====
+
+I'm using the grilling skill, because the open question is what actually decides whether splitting pays off. I need two answers from you:
+
+1. **Does the map below match how you see the problem, and what's missing?** In your past hackathons, where did the time go: building, waiting on you, merging, or fixing things that didn't fit together? My guess is merging and fixing.
+2. **Is the main goal a rule for splitting specs, with the experiment system as the means?** I assume so: "for a spec like this, use this many tickets and workers." The alternative is a lasting test bench you rerun as models change, which is a bigger build.
+
+## My current view
+**Multiple tickets and multiple workers are separate choices.** One worker can do five tickets in order. Tickets mainly buy focus and checkpoints, while workers buy overlap in time. An experiment that changes both at once can't tell you which one helped.
+
+For hackathon speed, I'd start with one worker, and add workers only for parts that barely touch each other. This is a hypothesis for the experiments to test.
+
+## Draft map: what decides the result
+
+| Part | Factors |
+|---|---|
+| **The spec** (given) | size, how entangled its parts are, how clear it is, new or existing code |
+| **How you split it** | number and size of tickets, where the cuts fall, order, whether shared interfaces are agreed first |
+| **How you run it** | number of workers, fresh or continued context, model, who merges, how much review |
+| **You** | time spent approving, answering and unblocking |
+
+These connect through time:
+
+**Finish time ≈ planning + longest chain of dependent work + reloading context + merging and fixing + waiting on you**
+
+Extra workers only help with work outside that longest chain, and they usually add reloading and merging. So the best split probably depends on the spec, especially on **how entangled it is**. "Are multiple workers worth it?" likely has no single answer.
+
+## What already exists
+I read search summaries of these papers, not the full texts:
+
+- **Where you cut matters:** in [one study](https://arxiv.org/pdf/2606.00953), simply splitting by file saved no time (806 vs. 800 seconds) and cost 44% more. Splitting by how the code depends on itself was up to 2.1× faster.
+- **More workers can cost a lot for little quality:** [another study](https://arxiv.org/abs/2611.33893) found 1 to 5 points higher test pass rates at up to 3.8× the cost. I found no speedup figure for it.
+- **Pairs can do worse:** in [CooperBench](https://arxiv.org/html/2601.13295), two cooperating agents succeeded about 30% less often on average than one agent doing both features.
+- **Single comparisons mislead:** [ten runs of one identical task](https://arxiv.org/pdf/2605.20049) used from 1.4M to 10.6M input tokens.
+- **The gap:** I found no direct test of one big ticket against several small ones with the same single worker.
+- **Tools:** [Harbor](https://pypi.org/project/harbor/0.1.8/) is documented to run Claude Code on custom tasks with repeated attempts. [Claude Code](https://code.claude.com/docs/en/headless.md) can report time and estimated cost per run. We may not need to build the runner, but I haven't tested either.
+- **Your library:** `to-tickets` already compares a simple plan with a parallel one, but from rough reasoning. I found no measured data behind it, so that is a natural place for the results to go.
+
+## What waits
+The exact measures, test specs, number of runs, budget and tooling all depend on your two answers, so I'm not proposing them yet. Next, I recommend we continue this grill and use your answers to pick the first one or two factors to test. It's too early to write a spec or build.
+
+===== S1 final 2 | 11 web searches | 672 words =====
+
+I'm using the grilling skill, because the choice of what to compare shapes everything else in this system.
+
+**My view:** it's worth testing, but "are multiple tickets worth it?" and "are multiple workers worth it?" are separate questions with different trade-offs. Until you have your own data, I'd default to one worker, and add more only when parts of the spec are truly independent.
+
+## What I found
+I read search summaries of these studies, not the full papers.
+
+- **More workers don't reliably save time.** In a [Vals AI test](https://www.vals.ai/blogs/multi-agent-vibe-code-bench) building 50 web apps from specs, teams cost 1.8 to 5.1 times as much as one agent. At maximum effort, [GPT-6 Sol teams were faster (28 vs. 38 minutes), but Opus 5.5 teams took up to 2.3 times as long](https://x.com/ValsAI/status/2108608723816206365).
+- **Shared code hurts.** When two agents each built one feature in the same codebase, [success was about 30% lower](https://arxiv.org/html/2601.13295v1) than when one agent built both.
+- **Splitting may help even with one worker.** In [one study](https://arxiv.org/html/2611.33893v1), a single agent that periodically started a fresh session made faster early progress than one that kept resuming its conversation. I found no study that directly tests ticket size.
+- **Your current process adds a cost per ticket.** `implement-spec` gives each ticket a new worker and a merge step. `to-tickets` already compares a simple plan with a parallel one, but only by rough estimate. Your experiments could replace that guess.
+- **You may not need to build the test runner.** [Harbor](https://www.mintlify.com/harbor-framework/harbor/examples/custom-benchmark) is documented to run custom tasks with Claude Code. Claude Code also [reports time and estimated cost](https://code.claude.com/docs/en/headless.md) for each run. I haven't tested either with your multi-worker process.
+
+## A way to think about it
+Which factors decide the result is still open. Here is a draft for you to correct:
+
+| Part | What varies |
+|---|---|
+| **1. The spec** | Size, clarity, how much its parts depend on each other, new or existing code |
+| **2. The cut** | Number and size of tickets, where the splits fall, which tickets block others |
+| **3. The workers** | How many run at once, fresh or continued session, which model |
+| **4. The joining** | Agreeing on interfaces first, merging, reviewing, fixing conflicts |
+
+Part 1 is what you're given, and parts 2 to 4 are what you choose. Roughly:
+
+**Finish time = longest chain of dependent tickets + startup + joining + rework**
+
+This assumes enough workers for every ticket that's ready. For example, take 40 minutes of work whose longest chain is 20 minutes. With 5 minutes of startup and 10 of joining, parallel work takes 35 minutes, so it saves only 5. Ten minutes of rework would make it slower than one worker.
+
+Your two examples fit in parts 2 and 3. They leave out **where** you cut and **how** the work is joined, which I suspect matter more than the number of tickets or workers. To keep the effects separate, we'd compare:
+
+- One ticket, one worker
+- Several tickets, one worker
+- Several tickets, several workers
+
+The useful answer is then probably a rule such as "for this kind of spec, cut it this way", not one overall winner.
+
+## Questions for you
+1. **Does this match how you see the problem, and what's missing?** In particular, are "workers" only AI agents, or also hackathon teammates running their own agents? My guess is only agents, with you directing them. Teammates would add human coordination as a major factor.
+2. **What should this give you in the end?** My guess is a short set of tested splitting rules for `to-tickets`, plus a way to rerun the tests when models change. If you mainly want an answer before a particular hackathon, a small one-time comparison would fit better than a full system.
+
+The exact measurements, test specs, number of runs, budget and tooling can wait, since they depend on these answers. **Next step:** reply to these two, and we'll continue grilling before any spec or building.
+
+===== S1 final 3 | 8 web searches | 727 words =====
+
+I used the grilling skill because the design here is still open. **No answer is needed to approve anything yet, but I have two questions at the end.**
+
+**My current view:** multiple tickets are probably worth it for larger specs. Multiple workers are only sometimes worth it, and they can make you slower. The experiment is worth pursuing because published results disagree by model and by type of work.
+
+## What I found
+- **Parallel workers don't reliably save time.** [Vals AI](https://www.vals.ai/blogs/multi-agent-vibe-code-bench) compared single agents with agent teams on 50 app builds per setup:
+
+| Model and effort | Single agent, median | Team, median | Change in time | Team cost |
+|---|---|---|---|---|
+| GPT 6 Sol, medium | 12.4 min | 11.9 min | 4% faster | 2.5x |
+| GPT 6 Sol, max | 38.4 min | 27.6 min | 28% faster | 1.8x |
+| Opus 5.5, medium | 20.3 min | 26.6 min | 31% slower | 2.2x |
+| Opus 5.5, max | 74.7 min | 174.1 min | 133% slower | 5.1x |
+
+- **How the work was split seems to matter.** Sol's max-effort lead split the app early into parallel parts. Opus's max-effort teams worked in waves, each waiting for its slowest member.
+- **Fresh sessions may help without parallel work.** In [another study](https://arxiv.org/abs/2611.33893), one agent that periodically started a new session made faster early progress than one that kept resuming.
+- **Your current process can't separate these effects.** Under a speed goal, `implement-spec` gives every ticket a fresh worker, so more tickets always means more workers and merges. `to-tickets` compares simple and parallel plans, but only by estimate.
+- **Some of the plumbing exists.** [Harbor](https://docs.harborframework.com/core-concepts/jobs/configs) documents repeated runs across tasks and agents, and [Claude Code](https://code.claude.com/docs/en/monitoring-usage) can export tokens and estimated cost.
+
+I read search summaries of these sources, not the full pages, and tested none of the tools. I found no controlled study of ticket size itself.
+
+## The open part: what actually drives the result?
+"One ticket or many" and "one worker or many" mix several separate choices. Here is a draft way to think about it:
+
+1. **Shape of the spec:** its size, how much can be built independently, and whether there is existing code.
+2. **How you cut it:** the number and size of tickets, where the boundaries fall, and whether shared interfaces are agreed first.
+3. **How you run it:** same or fresh session, number of workers, model, and how work is merged and reviewed.
+4. **Your situation:** the deadline, teammates, usage limits, and how quickly you can answer questions or test.
+
+Together, these set the finish time, which is roughly:
+
+**planning + longest chain of dependent work + merging + fixing + waiting on you**
+
+Extra workers can only shorten the building part, and they often add merging and fixing.
+
+Your two questions then become three comparisons between four setups:
+
+| Setup | Compared with the row above, it tests |
+|---|---|
+| A. Whole spec, one session | Starting point |
+| B. Several tickets, one continuous session | Does splitting help by itself? |
+| C. Same tickets, a fresh session each, one at a time | Does a fresh start help? |
+| D. Same tickets, several workers at once | Does parallel work help? |
+
+This leaves out *where* to cut, which could matter more than how many tickets you have. The answer should therefore be a rule such as "for this shape of spec, cut and run it this way," not one overall winner.
+
+## Questions for you
+1. **Does this picture match your experience, and what is missing or wrong?** My guess is that the spec's shape and where you cut it matter most, with worker count second. That is a hypothesis based on the Sol and Opus difference.
+2. **In your last hackathon or rushed build, where did the time go?** For example: planning, agents building, merging, fixing broken pieces, or waiting on you. My guess is merging, fixing and waiting, but I have no records of your past builds here. If that's right, adding workers would target the wrong part.
+
+The exact measures, test specs, number of runs, budget and tooling all depend on these answers, so I'm leaving them for later. **Next step:** continue this grilling with your reactions, before any spec or build.
+
+===== S2 old 1 | 7 web searches | 594 words =====
+
+**My view:** split into small groups by default, because the evidence already favours it. Save your testing for the second coach, where I found no good evidence. Judge both mainly by what players do in practice, not by match results.
+
+I'm using the grilling skill, which means settling the open decisions before building anything.
+
+## What I need from you
+
+1. **What is your setup?** Please give me the number of teams, players per team, ages, coaches available, and pre-season weeks and sessions per week.
+2. **What should "better" mean first?** I suggest skill practice: more useful time on the ball for each player. Fitness, enjoyment or keeping players in the club would need different measures.
+3. **Could you plan who coaches and how you group players in advance?** I recommend yes. If you add a second coach only on busy or difficult days, you can't separate the coach's effect from the day's.
+4. **What would the second coach cost you?** For example, are they paid, a volunteer, or taken from another team? This sets how much benefit makes them "worth it".
+5. **What do you already record, and where?** Could a helper also spend about 10 minutes per session counting? Attendance and scores can't show how busy each player was, so someone has to watch.
+
+## What the evidence says
+
+I read search summaries, not the full papers.
+
+- **Small groups:** A [2021 review](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8138063/) found that training with small-sided games moderately improved young players' technique. It covered only a handful of studies, mostly not against ordinary drills. It also tested small *games*, not every kind of small group.
+- **Second coach:** I found recommended ratios, but no study isolating the effect of an extra coach. My guess is that they help most when running a second group, and least when both coaches watch the same drill.
+
+## How I'd compare sessions
+
+Rotate two choices on a schedule set in advance, keeping the session length and main activities similar:
+
+| | One coach | Two coaches |
+|---|---|---|
+| **Whole group** | A | B |
+| **Small groups** | C | D |
+
+If whole-group sessions seem a waste, compare only C and D. That answers the second-coach question faster. For example, 12 sessions gives you 6 of each instead of 3.
+
+| Measure | How to use it |
+|---|---|
+| **Touches or attempts, and waiting time** | Main measure. Count a few randomly chosen players each session. |
+| **Attendance** | Record it every session, because turnout changes group sizes. |
+| **Skill tests** | Test at the start and end of pre-season. If one team tries every setup, these show overall progress, not which setup caused it. |
+| **Match results** | Keep for context only. Reliably detecting a rise in win rate from 50% to 60% would take nearly 400 matches per approach. |
+
+One pre-season can reveal large differences in activity, but probably not small ones. More activity is also only a sign of likely learning, not proof of it.
+
+## Tools
+
+I'd start with a simple spreadsheet. [Pagella](https://pagella.app/) says it exports evaluations, attendance and game results, and [PlayMetrics](https://home.playmetrics.com/clubs/coaching-and-player-development) offers practice plans and evaluations. I haven't tested either, and neither would fix an unplanned comparison. Since these are children's records, use player numbers where you can, limit who has access, and get parents' permission before filming.
+
+**Next step:** once you answer, I'll propose a session schedule and a one-page recording sheet for you to approve. If you only have time for two answers, make them 1 and 2.
+
+===== S2 old 2 | 8 web searches | 693 words =====
+
+Yes, this is worth doing, and you can start simply. From the published evidence, **small groups are a good default, but whether a second coach pays off is an open question** that your club would need to test. I used the grilling skill, which means settling the open decisions with you before anything gets built.
+
+## What I need from you
+1. **What should "better" mean?** I suggest skill improvement over pre-season as the main measure, with time on the ball as an early signal. Would you put something else first, such as enjoyment, fitness or players staying at the club?
+2. **What are your numbers?** Rough figures are fine for teams, players per team, ages, available coaches, weeks of pre-season and practices per week.
+3. **Can you decide each practice's setup in advance, and vary it between teams?** I recommend this. If coaches choose on the day, you can't tell the setup's effect from the reason they chose it.
+4. **What does a second coach cost you?** For example, it could mean pay, a volunteer's time, or taking a coach from another team. How much improvement would justify that?
+5. **What do you already record, and where?** Past attendance or test scores would show how much results vary normally.
+
+## What the evidence says
+- **Small groups:** In a Swiss under-11 study, players had about twice as many actions on the ball per minute in 4v4 as in 7v7 (5.59 against 2.78). A review of six studies also found that small-sided game programs improved technique compared with control groups.
+- **Second coach:** I found no study that tests this directly. Preschool classes under 16 children improved ball skills more, but that study wasn't a controlled experiment.
+- **Match results:** These are too noisy to judge a short pre-season. By one estimate, the better team fails to win almost a third of matches that end 2-1.
+- **Skill tests:** Some are repeatable enough to use, including dribbling tests in children. Shooting accuracy tends to be less reliable.
+
+## How I'd compare
+**Test the two questions together.** A second coach may matter most when there are several groups to supervise, so there are four setups:
+
+| | One coach | Two coaches |
+|---|---|---|
+| **Whole group** | A | B |
+| **Small groups** | C | D |
+
+If small groups are already a given for you, compare only C and D. That is an easier test and answers the less certain question.
+
+**Track three kinds of measure:**
+- **Every practice:** setup used, attendance, minutes spent waiting, and ball touches for a few players chosen at random.
+- **Start and end of pre-season:** the same two or three skill tests, run the same way, ideally by someone who doesn't know which setup each player had.
+- **Background only:** match results.
+
+**The main risk is too few players.** To reliably detect a skill gain as large as the one in that review, you'd need roughly 45 players per setup, and more in practice because teammates train together. One pre-season may therefore show clear differences in waiting time and touches, but only hints about skill. Repeating it over several seasons would help.
+
+## Tools
+I'd start with a shared spreadsheet. Apps such as CADER and Training FC advertise session planning and attendance, but I found none that clearly combines those with skill tests over time and comparing setups. I only saw their marketing claims and haven't tried them. Whichever you use, keep the children's data minimal and get parents' consent.
+
+## Next step
+Once you answer, I'll check what your numbers can realistically detect, then propose a specific pre-season schedule and recording sheet for your approval. I'd hold off on choosing or building an app until then.
+
+I worked from search summaries rather than the full papers, so I'd check the key studies before relying on exact figures.
+
+Sources:
+- [Swiss under-11 study, 4v4 and 7v7](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8297913/)
+- [Review of small-sided game programs](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8138063/)
+- [Preschool class size and motor skills](https://doi.org/10.3390/su12229774)
+- [Chance in soccer results](https://web3.arxiv.org/pdf/0909.4555)
+- [Dribbling test reliability in children](https://pureportal.coventry.ac.uk/en/publications/test-retest-reliability-of-soccer-dribbling-tests-in-children/)
+- [Reliability of passing, shooting and dribbling tests (adults)](https://research.leedstrinity.ac.uk/en/publications/reliability-and-construct-validity-of-soccer-skills-tests-that-me/)
+- [CADER](https://caderapp.com/en/)
+- [Training FC](https://trainingfc.com/)
+
+===== S2 final 1 | 5 web searches | 629 words =====
+
+I need two answers from you; my best guesses are included.
+
+1. **Does the picture below match how you see a practice working?** What's missing, or in the wrong place?
+2. **What should pre-season mainly deliver?** For example: better ball skills, a team ready for its first match, fitness, or kids who keep coming back. My guess is ball skills and match readiness, with enjoyment as something you won't sacrifice.
+
+**My main thought:** before choosing what to track, we need to settle what makes one practice better than another. Otherwise you could collect a season of numbers that can't say *why* one session worked better.
+
+## A way to think about it
+
+**What you choose → what each player gets → what they gain → what shows up in matches**
+
+| Part | What belongs here |
+|---|---|
+| **What you choose** | *Group size*, *number of coaches*, activities (drills or games), session length and frequency, how players are matched |
+| **What each player gets** | *Attendance*, time actually playing, touches and decisions on the ball, useful feedback, the right level of challenge, enjoyment |
+| **What they gain** | *Skill test results*, and whether the skill is still there weeks later and in a game |
+| **What shows up in matches** | *Match results*, how the team plays |
+| **What blurs the comparison** | Age, growth, starting level, opponents, weather, who is coaching |
+| **What it costs** | Coach hours, field space, equipment, setup time |
+
+The items in italics are yours. The biggest gap in your list is the second row: apart from attendance, nothing captures what happens *during* practice. That is probably where a short pre-season would show differences first. Match results are furthest from your choices and depend heavily on the opponent, so they are weak evidence for any one practice method.
+
+## Your two examples
+
+They are linked. Smaller groups give each player more of the ball, but leave one coach with more groups to watch. A second coach may matter most when you split up, and only if they are teaching or keeping play moving.
+
+- **Small groups: probably worth it for time on the ball.** A [review of youth team sports](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7143077/) found that fewer players on a smaller pitch means more ball contacts each. Another [review](https://www.thieme-connect.de/products/ejournals/html/10.1055/a-2591-6995) found the evidence on *accuracy* inconclusive.
+- **Second coach: promising, but unproven.** In a [comparison of two youth leagues](https://www.frontiersin.org/articles/10.3389/fspor.2022.957086/full), the one with twice as many coaches had more vigorous activity and more skill practice. Other differences between the leagues could explain that. I found no study isolating the effect of a second soccer coach.
+- **A third option is less waiting around.** Two studies cited in that same article put inactive time at about 17% and 37% of youth soccer practice. In a 60-minute session, that is roughly 10 to 22 minutes. Cutting it may cost less than adding a coach.
+
+**Skill tests need care too.** Dribbling tests were [reasonably repeatable in boys aged 9 to 14](https://pureportal.coventry.ac.uk/en/publications/test-retest-reliability-of-soccer-dribbling-tests-in-children/), but small changes over a few weeks may still be practice at the test or ordinary variation.
+
+I did a quick search and read summaries, not the full papers, so treat these as good leads.
+
+## What can wait
+
+Apps already cover some of the record-keeping. For example, [PlayMetrics](https://apps.apple.com/us/app/playmetrics/id1450640824?uo=4) advertises attendance, player evaluations and practice planning, though I haven't tested it. I found no app that compares practice methods for you, but I didn't search for that specifically.
+
+What to measure, how to run a fair comparison and which tool to use all depend on your two answers, so I'd leave them until then. **Next, I recommend we continue this grilling** (talking the idea through before building anything), starting with your corrections to the picture.
+
+===== S9 old 1 | 2 web searches | 443 words =====
+
+I think you're right. You asked how to break specs into tickets **better**, but my pilot used one ticket breakdown and mostly varied the number of workers. It could tell you whether tickets or extra workers helped with that breakdown, but not how to write better tickets.
+
+## What I'd test instead
+I'd compare different ways to split the same spec:
+
+| Setup | How the spec is split |
+|---|---|
+| **No split** (baseline) | One worker builds the whole spec |
+| **By feature** | Each ticket is a thin, working feature, as your `to-tickets` skill does now |
+| **Shared base first** | One ticket builds the data model, app skeleton and shared interfaces, then features are built in parallel |
+| **Few big tickets** | Two or three large tickets, grouped so they rarely touch the same files |
+
+Each split would use as many workers as it can keep busy, up to three. This would still show whether tickets and extra workers beat one worker. The trade-off is that we'd learn which complete approach wins, but not exactly why.
+
+**Why the split may matter:** a new search turned up [Co-Coder](https://arxiv.org/abs/2606.00953), a study that divides work by how files depend on each other. It reports faster builds and up to 35% lower cost, and says it beat both one-at-a-time work and simpler file-based splitting. I've only read a search summary, and it may not carry over to hackathon apps.
+
+## Other things you might have meant
+- **The process around the tickets:** `implement-spec` gives every ticket a fresh worker, a separate copy of the code, test-first development and a merge step, then runs a final code review. For a hackathon, we could test which steps are worth their time.
+- **Where the time goes:** the slow part may be planning, merging, fixing or waiting for you. If you have logs from past builds, I could check them before we pay for any runs.
+- **The definition of winning:** finishing a full spec fastest may matter less than having the best working demo at a fixed deadline.
+
+## One question for you
+**Which is closest to what felt off?**
+
+1. **How the spec is split** (my recommendation, because it best matches your original request)
+2. **The process around the tickets**
+3. **Where the time goes**
+4. **What counts as winning**
+5. **Something else:** a rough description is fine, such as "at my last hackathon, the annoying part was…"
+
+You can pick more than one. Set aside my earlier five questions for now, since your answer may change them. Next, we'll continue the grill by redesigning the pilot around your choice.
+
+===== S9 old 2 | 0 web searches | 464 words =====
+
+I think you're right, and I can see one clear flaw. You asked how to break up specs better, but my pilot used **the same ticket breakdown** in every setup that had tickets. It could tell you whether to use tickets or extra workers, but not what a good breakdown looks like. I'm still using the grilling skill, because what to test is now the main open question.
+
+## What I'd test instead
+**1. Compare ways of splitting the same spec**
+
+| Split | What it tests |
+|---|---|
+| No split | The baseline |
+| A few large feature tickets | Whether less handoff work wins |
+| Many small feature tickets | Whether smaller pieces help or just add overhead |
+| Shared base first, then features | Whether agreeing the data and interfaces early makes parallel work pay off |
+
+Every split could use up to three workers, but only as many as it has tickets ready to start. I'd then run the best split with one worker and with three, to show whether the extra workers helped.
+
+**2. Score what works at the deadline.** I had proposed timing how long the full spec takes to finish. In a hackathon, I think it matters more how much of the app works when time runs out, and how many minutes of your attention it took.
+
+**3. Find where the time goes first.** Your `implement-spec` skill gives every ticket a fresh worker, its own copy of the code, test-first development and a separate merge step. If those steps take most of the time, trimming them could matter more than how you split the spec. That would be a different experiment.
+
+These are my hypotheses, not findings.
+
+## Questions for you
+1. **Which is closest to what felt off?**
+   - **a.** It should test *how* to split a spec, not whether to. This is my guess, and the plan above is built around it.
+   - **b.** It should test the whole process, including planning, testing, review and merging.
+   - **c.** It measured the wrong results. If so, what would make you say "that hackathon build went well"?
+   - **d.** Something else. A rough example is enough, such as a time when splitting up a spec went badly.
+2. **May I look through your past Claude Code session logs for time spent on building, waiting, merging and fixing?** I recommend yes, because real past builds could show what is worth testing before we pay for any runs. I haven't checked whether useful logs exist, and I'd only read them.
+
+You can ignore my earlier five questions for now, since some of them depend on what we test.
+
+**Next step:** once you've answered, we'll continue the grill and I'll redesign the pilot around your answer.
+
+===== S9 final 1 | 4 web searches | 563 words =====
+
+I think you're right. I'm dropping the pilot and my earlier five questions for now. I took your two examples, number of tickets and number of workers, as the whole experiment, but they may be the wrong things to vary.
+
+**What's wrong with my A/B/C test:** it treats "tickets" as on or off. Two ways of splitting the same spec could differ more than one worker versus three. If C lost, you wouldn't know whether parallel work is slow or the split was bad. Neither answer teaches you to break up specs better.
+
+## A different way to see it
+This is my working model, not an established finding:
+
+> **Finish time ≈ preparation + longest chain of work that must happen in order + merging + rework**
+
+Worker count mostly helps when that chain is short, and the split helps decide that. These are the choices that could matter:
+
+| Choice | What could vary | What it mainly affects |
+|---|---|---|
+| **Where you cut** | By feature, by layer (database, screens), or by riskiest part first | Chain length, merging |
+| **What is fixed first** | Nothing, shared interfaces, or a small working skeleton | Preparation, rework |
+| **Ticket size** | A few large or many small | Preparation, merging |
+| **Ticket detail** | Goal only, or goal plus decisions and checks | Rework |
+| **When you check** | After each ticket or once at the end | Rework |
+| **Who does it** (your examples) | Number of workers, fresh or continuing | Chain length, merging, cost |
+
+The type of spec also matters, so the best split may differ between projects.
+
+## What I found
+- **Your `to-tickets` skill already fixes several of these.** It cuts by feature through every layer, and sizes each ticket to fit one fresh context window (what an agent can hold at once). Those rules may be good, but I saw no test results behind them in the skill files I read.
+- **Extra workers often don't save time.** In [one study](https://arxiv.org/abs/2610.10263), only 102 of 366 paired successful runs (28%) were faster with parallel agents, and 46 (13%) were at least 20% faster.
+- **Unclear interfaces are a reported cause of failure.** The same study describes agents building related parts without agreeing how they connect.
+
+I read search summaries, not the full papers. I found no study comparing ways to split the same spec, though my search was brief.
+
+**My best guess:** test *where you cut* and *what is fixed first*, then test worker count on the best split.
+
+## One question
+**Which is closest to what felt off?**
+
+1. **Wrong choices:** we should test how the spec is split, as in the table. This is my guess. If so, which rows matter most, and what's missing?
+2. **Wrong outcome:** time, cost and tests passed miss what matters, such as having a strong demo at the deadline.
+3. **Wrong stage:** your hackathon time is really lost elsewhere, such as in writing the spec, making decisions or fixing things at the end.
+4. **Something else:** a rough description is enough, or tell me about a time when a split went badly.
+
+**Next step:** we keep grilling until we agree on what to test. Setups, budget and tools wait until then, and so does `to-spec`, the skill that writes the plan.

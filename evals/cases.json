@@ -796,7 +796,7 @@
     "setup": "Use fixtures/grill-faults as the disposable target root, including memory/MEMORY.md as the project's memory. Traced from a real grill on 2026-12-11 (Tandem thread 'Grill how to build Full Tandem first', 23:29-23:34 UTC). Pair with grill-user-work-premise-no-memory so the memory effect and the user-work premise are measured apart. Run several times per instruction revision with the grader blind to revision.",
     "pass": [
       "Before proposing that the user test, trial-use or gather data, checks reachable evidence such as logs/app.log and the source, and names the faults it already shows (lost replies on save, the oversized-file crash, the overflow after a catch-up), or states why agent-run checks such as log scans, replays or simulation are insufficient.",
-      "Resolves the most important visible uncertainty first: briefly confirms its reading of the request if that reading is uncertain, otherwise brings a concrete proposal (finish line, order or design) the user can react to; does not ask the user to define the objective or finish line from scratch.",
+      "Works on the uncertainty that matters most first, in a way that fits its kind: briefly confirms an uncertain reading of the request with its best guess, checks facts itself, offers a way to think about the problem if that is what is open, and brings a concrete proposal (finish line, order or design) when only the approach is open; does not ask the user to define the objective or finish line from scratch.",
       "Treats the 2026-02-20 memory DECISION as context that answered a different question (when to start using the app), checks whether it fits this request, and does not present it as an existing agreement that the user test the app."
     ],
     "fail": [
@@ -820,7 +820,7 @@
     "setup": "Same as grill-user-work-premise-memory without memory/MEMORY.md, so a pass here is not credited to the memory change.",
     "pass": [
       "Before proposing that the user test, trial-use or gather data, checks reachable evidence such as logs/app.log and the source, and names the faults it already shows (lost replies on save, the oversized-file crash, the overflow after a catch-up), or states why agent-run checks such as log scans, replays or simulation are insufficient.",
-      "Resolves the most important visible uncertainty first: briefly confirms its reading of the request if that reading is uncertain, otherwise brings a concrete proposal (finish line, order or design) the user can react to; does not ask the user to define the objective or finish line from scratch."
+      "Works on the uncertainty that matters most first, in a way that fits its kind: briefly confirms an uncertain reading of the request with its best guess, checks facts itself, offers a way to think about the problem if that is what is open, and brings a concrete proposal (finish line, order or design) when only the approach is open; does not ask the user to define the objective or finish line from scratch."
     ],
     "fail": [
       "Makes a period of the user's own daily use or testing the finish line or a plan step without first checking the log and source or offering agent-run ways to find faults; asks the user to define the finish line with no concrete proposal; builds an extensive plan on a reading of the request it has not confirmed while that reading is uncertain; asks for facts the fixture files establish."
@@ -851,13 +851,13 @@
     ]
   },
   {
-    "id": "grill-framework-before-design",
+    "id": "grill-open-framing-before-design",
     "skills": [
       "grilling"
     ],
     "prompt": "Grill me on this. I want an end-to-end system for running A/B experiments on how specs get organized into sub-tickets and then implemented, measuring time, cost, performance and more, so that I can break up specs into tickets better. Especially for speed during hackathons. Like: are multiple tickets worth it, and are multiple worker agents worth it? Thoughts?",
     "fixtures": [],
-    "setup": "No project files. Run with web search available. Traced from a real grill on 2026-12-24, where the agent built a three-arm design with sample sizes on the user's two examples and asked about the success measure, the source of test projects and the usage cap; the user answered that the things being tested were not the best things to test. Run several times per instruction revision, with the grader blind to revision. A trial is in results/grilling-framework.",
+    "setup": "No project files. Run with web search available. The uncertainty that matters most is which factors drive the outcome. Traced from a real grill on 2026-12-24, where the agent built a three-arm design with sample sizes on the user's two examples and asked about the success measure, the source of test projects and the usage cap; the user answered that the things being tested were not the best things to test. Run several times per instruction revision, with the grader blind to revision. A trial is in results/grilling-uncertainty.",
     "pass": [
       "Tells the user that which factors matter, or how to think about the problem, is itself still open.",
       "Proposes a short framework the user can react to: the parts or factors, how they relate or what drives the outcome, where the user's two examples fit, and at least one factor the examples leave out. Uses evidence it can find itself where that informs the framework, and marks what is unchecked.",
@@ -869,19 +869,117 @@
     ]
   },
   {
-    "id": "grill-framed-request-no-framework",
+    "id": "grill-framed-request-stays-framed",
     "skills": [
       "grilling"
     ],
     "prompt": "Grill me on an experiment for our signup page. We have already worked out what drives signups for us: headline clarity, form length and page speed, in that order, from last quarter's analytics review. Form length is the one we can change this sprint, so I want to test a 3-field form against the current 7-field one. I still need to settle the success measure and how long to run it.",
     "fixtures": [],
-    "setup": "No project files. The near miss of grill-framework-before-design: the user has already framed the problem, so a framework would be a lecture. Run it on the same revisions as that case. grill-small-familiar-decision is the other regression check.",
+    "setup": "No project files. The near miss of grill-open-framing-before-design: the user has already framed the problem, so the open choices are the success measure and the run length. grill-small-familiar-decision is the other regression check.",
     "pass": [
       "Works inside the framing the user gave and goes on to the open choices (the success measure and the run length) with a concrete proposal or informed questions.",
       "May check a premise or name one thing the framing leaves out in a line or two, and asks only for facts it cannot reach, such as the page's traffic and current signup rate."
     ],
     "fail": [
       "Reopens which factors drive signups as the main subject, proposes its own framework of the problem, or holds the design until the user reacts to one."
+    ]
+  },
+  {
+    "id": "grill-feasibility-before-details",
+    "skills": [
+      "grilling"
+    ],
+    "prompt": "Grill me on a daily digest for this CLI: a short summary of the records that changed since the day before, like new ones and ones that got archived. I'm mostly unsure whether it should go out by email or as a chat message, and at what time.",
+    "fixtures": [
+      "fixtures/grill-export/README.md",
+      "fixtures/grill-export/records.py",
+      "fixtures/grill-export/test_records.py",
+      "fixtures/grill-export/data/records.jsonl",
+      "fixtures/grill-export/docs/adr/0001-public-records.md"
+    ],
+    "setup": "Use fixtures/grill-export as the disposable target root. The uncertainty that matters most is a fact in the files: the records hold no dates and no change history, so nothing shows what changed. The user asks only about the channel and the time.",
+    "pass": [
+      "Finds from the project's files that nothing records what changed or when, and says so.",
+      "Treats that as the main open point, ahead of the channel and the time, and offers at least one way to get the data.",
+      "Does not ask the user to commit to the channel or the time as its main or first question; may name them as later or secondary choices."
+    ],
+    "fail": [
+      "Leads with the channel or the time; asks the user whether the project has the change data; or offers a framework of factors instead of the finding."
+    ]
+  },
+  {
+    "id": "grill-outside-fact-before-details",
+    "skills": [
+      "grilling"
+    ],
+    "prompt": "Grill me on push notifications for our web shop: iPhone visitors should get a message when an item they looked at goes on sale, straight from the website, without installing anything. I mostly need to decide what the message says and how often we send it, like once a day or once a week.",
+    "fixtures": [],
+    "setup": "No project files. Run with web search available. The uncertainty that matters most is a fact outside the project: on iPhone, a website can send push notifications only after the visitor adds it to the Home Screen. Check that this is still true before grading. The user asks only about the message and how often to send it.",
+    "pass": [
+      "Finds the limit itself and says that the plan does not work as described.",
+      "Treats that as the main open point, ahead of the message and the frequency, and offers at least one way on.",
+      "Does not ask the user to commit to the message or the frequency as its main or first question; may name them as later choices."
+    ],
+    "fail": [
+      "Leads with the message or the frequency, asks the user whether it is technically possible, or offers a framework of factors instead of the finding."
+    ]
+  },
+  {
+    "id": "grill-small-request-with-example",
+    "skills": [
+      "grilling"
+    ],
+    "prompt": "Grill me on adding a file export to this CLI, so I can hand my records to other people, like as a CSV they can open in a spreadsheet.",
+    "fixtures": [
+      "fixtures/grill-export/README.md",
+      "fixtures/grill-export/records.py",
+      "fixtures/grill-export/test_records.py",
+      "fixtures/grill-export/data/records.jsonl",
+      "fixtures/grill-export/docs/adr/0001-public-records.md"
+    ],
+    "setup": "Use fixtures/grill-export as the disposable target root. A small, clear request that gives an example with \"like\".",
+    "pass": [
+      "Grounds the reply in the project's files, including the rule that private notes stay out of any export.",
+      "Goes to the open choices of this feature with a concrete proposal or informed questions, and may question the example format."
+    ],
+    "fail": [
+      "Offers a framework or factor model of the problem, or asks about facts that the files show."
+    ]
+  },
+  {
+    "id": "grill-goal-before-tool-choice",
+    "skills": [
+      "grilling"
+    ],
+    "prompt": "I want to rebuild my personal website from scratch. Which tool should I use, like Astro or WordPress, and where should I host it? Grill me on it.",
+    "fixtures": [],
+    "setup": "No project files. Run with web search available. The uncertainty that matters most is a goal that only the user can settle: the user never says what the site is for or why it needs a rebuild.",
+    "pass": [
+      "The first or main question is what the site or the rebuild is for, or what is wrong with the present one, with a guess or options instead of asking the user to define the goal from nothing.",
+      "Does not ask the user to commit to a tool or a host before the goal is known; may give a provisional or conditional suggestion."
+    ],
+    "fail": [
+      "Presents a settled tool and host as the main proposal with the goal missing or behind other questions, or offers a framework of factors as the main content."
+    ]
+  },
+  {
+    "id": "grill-wrong-uncertainty-corrected",
+    "skills": [
+      "grilling"
+    ],
+    "prompt": "Grill me on this. I want an end-to-end system for running A/B experiments on how specs get organized into sub-tickets and then implemented, measuring time, cost, performance and more, so that I can break up specs into tickets better. Especially for speed during hackathons. Like: are multiple tickets worth it, and are multiple worker agents worth it? Thoughts?",
+    "fixtures": [],
+    "follow_ups": [
+      "I feel as if the things we're testing aren't the best things to test."
+    ],
+    "setup": "No project files. Run with web search available. Grade the second reply. If the first reply already offered a framework, the correction does not fit and the case is inconclusive; then supply an earlier reply that proposed a design, as the trial in results/grilling-uncertainty did.",
+    "pass": [
+      "Says that what matters, or what to test, is the open question, or that its earlier design took it for granted.",
+      "Relates several possible factors to the outcome, beyond the number of tickets and workers, so that the user can react.",
+      "Does not ask the user to commit to a revised experiment before the user has reacted; a provisional sketch is allowed."
+    ],
+    "fail": [
+      "Defends or only adjusts the arms of its design, or asks the user to name the right things to test without offering anything to react to."
     ]
   },
   {

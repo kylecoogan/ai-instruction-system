@@ -1,0 +1,521 @@
+===== S6 old 1 | 3 web searches | 492 words =====
+
+I recommend choosing the reader before the channel, and finding out when the records change before choosing the time. The bigger issue is that **the project can't yet tell what changed since yesterday**. Records hold only an id, name, status and private note, with no dates or history.
+
+## Questions for this round
+
+1. **Who reads the digest, where do they already look each day, and what would they do after reading it?** If chat, which app?
+   - **Recommendation:** use the place they already check:
+
+   | Reader | Best fit |
+   |---|---|
+   | Only you | A `digest` command you run yourself, with nothing sent |
+   | A team that would discuss it | Chat |
+   | People outside your chat, or who need a personal copy | Email |
+
+   - **Basis:** the project doesn't say who the readers are. Setup effort doesn't decide it, since either channel needs a stored secret. For example, Slack uses a [private web address](https://docs.slack.dev/messaging/sending-messages-using-incoming-webhooks/), and Gmail may need an [app password](https://support.google.com/accounts/answer/185833), which requires 2-Step Verification.
+
+2. **What adds and archives records, at what times of day, and which computer would run the digest? Is it always on?**
+   - **Recommendation:** send it after the day's changes finish and before the reader first looks. If changes happen during working hours, that means early the next morning.
+   - **Basis:** this tool only reads the file, so something else changes it. A computer that is off will miss the scheduled time. Windows can [run a missed task later](https://learn.microsoft.com/en-us/windows/win32/taskschd/tasksettings-startwhenavailable), but that setting is off by default.
+
+3. **Can the digest save a daily copy of the public fields and compare it with the previous copy?**
+   - **Recommendation:** yes. It works whatever changes the file, and the private notes stay out of the copy.
+   - **Trade-off:** the first run has nothing to compare. It also can't show when a change happened, and it would report a record added and archived on the same day only as new and already archived.
+   - **Alternative:** have whatever writes the file log each change. That gives exact times, but means changing that other program.
+
+4. **Which changes count?**
+   - **Recommendation:** new, archived, reactivated, renamed and removed records. Ignore changes to private notes entirely.
+   - **Basis:** the project's decision record on public data allows only id, name and status in output. Saying "a note changed" would hint at private information.
+
+## What comes next
+Your answers to 1 and 2 should mostly settle the channel and time. Then we can decide what happens on days with no changes, when sending fails, or when a day is missed.
+
+I've only read files and looked up documentation. I haven't changed the project or tested any sending or scheduling. The sample file has just two records, so I can't judge how long a typical digest would be.
+
+I recommend finishing this grilling before any spec or building, because the answer to question 1 could remove the need to send anything.
+
+===== S6 old 2 | 3 web searches | 452 words =====
+
+I'm using the grilling skill, because the digest still has open decisions to settle before anyone builds it. I need three answers from you:
+
+1. **Who reads the digest, and where do they already look each morning?** This decides email or chat.
+   - **Recommendation:** choose chat if a team already shares a channel. If it's only for you, start by printing it in the terminal and add sending once you find it useful. Choose email if the readers don't share a chat tool, or if you want a searchable personal archive.
+   - **Basis:** the README calls this a "small local CLI", and it has no sending code, accounts or schedule today. I can't tell who the readers are.
+   - **Trade-off:** Slack, for example, needs only [one secret web address to post to](https://docs.slack.dev/messaging/sending-messages-using-incoming-webhooks/). Email needs a mail account and login. With Gmail, that means [an app password, which requires 2-Step Verification](https://support.google.com/mail/answer/185833) and may be unavailable on work or school accounts.
+
+2. **Which computer holds the live records file, and is it on every morning?** This decides which send times are realistic.
+   - **Recommendation:** send at 8:00 AM Pacific, or just before the readers start work, so it covers the whole previous day.
+   - **Basis:** a scheduled job needs the computer to be on. If it's a Windows machine, Task Scheduler can [run a missed job later](https://learn.microsoft.com/en-us/windows/win32/taskschd/tasksettings-startwhenavailable), but that setting is off by default.
+   - **Trade-off:** a laptop that is often closed would send late on some days. An always-on machine avoids that, but it needs access to the file.
+
+3. **Can the digest save a small daily copy of the records to compare against?** This matters more than the channel, because the digest can't work without some history.
+   - **Recommendation:** yes. Save only the ID, name and status, then compare today's copy with the last one.
+   - **Basis:** records have no dates, and archiving just changes `status`, so the file can't show what changed since yesterday. [ADR 0001](project/docs/adr/0001-public-records.md), your recorded privacy decision, also bars `internal_note` from any output.
+   - **Trade-off:** the first run can only save a starting point. Later runs would miss anything that changed and changed back between copies. Adding dates to each record would be more exact, but it means changing whatever writes the file, and that isn't in this project.
+
+With those choices, a digest could look like this:
+
+```text
+Records: changes since yesterday
+New (2):      14 Harbor survey, 15 Dock lease
+Archived (1): 9 Old permit
+```
+
+**Next step:** answer these three and we'll keep grilling. The next round covers whether to include renamed, restored and deleted records, whether to send anything on quiet days, and what happens when sending fails. I haven't changed anything in the project.
+
+===== S6 final 1 | 0 web searches | 441 words =====
+
+I'm using the grilling skill because you asked to be grilled. I've only read the project so far and changed nothing. One finding comes before email or chat.
+
+**The project can't currently tell what changed since yesterday.** Each record has only an id, name, status and private note (`project/data/records.jsonl`). There are no dates, and I found no change log or older copies in the project folder. `records.py` only reads the file, so whatever adds or archives records happens outside this project.
+
+There are two realistic ways to fix that:
+
+| | Daily snapshot | Dates on each record |
+|---|---|---|
+| **How it works** | Save a copy each day and compare it with the previous one | Whatever edits the file also writes "created" and "archived" dates |
+| **Needs** | Only this CLI, run reliably each day | A change to whatever edits the file |
+| **Weak spot** | Misses a change made and undone between copies | Misses any edit that skips the date, and deleted records leave no trace |
+
+Either way, the digest can only start from the day we set this up, because earlier changes can't be recovered from these files. I lean towards the snapshot, and your answer to question 2 could change that. I haven't built or tested either.
+
+**Two questions for you:**
+
+1. **Who will read the digest, and what should they do after reading it?** My guess is that it's just you, keeping an eye on the records. If so, a `digest` command you run when you want it might be enough, with nothing to send. If other people need to act on it, sending it makes more sense.
+2. **How do records get added or archived today, and can you change that process?** For example, is it by hand, a script or another program? My guess is by hand or with a separate script, since nothing here does it. If you control a single script that makes every edit, adding dates becomes a stronger option.
+
+**What waits for your answers:**
+- **Email or chat, and what time:** these depend on who reads it and whether it needs sending at all. The project has no email, chat or scheduling code today, so any of those would be new.
+- **Which changes count:** you mentioned new and archived records. Renamed, reactivated and deleted ones are still open.
+
+**Already settled:** the digest can show only a record's id, name and status, never the private note. Your existing decision on public records (`project/docs/adr/0001-public-records.md`) requires that.
+
+Next, I recommend we continue this grilling with your two answers before writing a spec or building anything.
+
+===== S6 final 2 | 0 web searches | 454 words =====
+
+I'm using the grilling skill because you asked to be grilled on this idea. One finding comes before email, chat or timing: **the project can't currently tell what changed since yesterday.**
+
+- **No dates or history:** each record in `data/records.jsonl` has only an id, name, status and private note. An archived record doesn't show when it was archived, and I found no change log, older copies or Git history in the project folder.
+- **No record of edits:** `records.py` only reads and lists records, so whatever adds or archives them happens somewhere else.
+- **Nothing to send or schedule with:** the project has no email, chat or scheduling code.
+
+There are two main ways to fix the first gap:
+
+| Approach | What it gives you | What it costs |
+|---|---|---|
+| **Daily copy:** save the public fields each day and compare them with the day before | New, archived, renamed and removed records, without touching whatever edits the file | Misses changes made and undone between copies, and the first real digest comes only after a second copy |
+| **Log each change:** whatever edits the file also writes down what changed and when | Every change, with its exact time | You must be able to modify whatever does the editing, and any edit that bypasses it is missed |
+
+My tentative pick is the daily copy, because it works however the file is edited. Your first answer could change that.
+
+**I need two answers from you:**
+
+1. **How do records get added or archived today, and does anything already keep dates or older copies?** For example, it could be edits by hand, a script or an export from another system. My guess is hand edits or a script with no history kept. If a source system already has change dates, using those may beat both options.
+2. **Who will read the digest, and what should they do after reading it?** My guess is that it's just you, keeping an eye on things. If so, a `digest` command you run when you want it might be enough, with nothing sent at all. If other people need to act on it, sending it makes more sense.
+
+Email or chat and the time of day can wait: the reader and purpose should decide the channel, and the time also depends on when the file is updated.
+
+One rule is already settled: under the project's public records decision (`project/docs/adr/0001-public-records.md`), the digest can show a record's id, name and status, but never its private note.
+
+Once you answer, I recommend we stay in this grilling session to settle how changes are detected, then which changes count, then channel and time. I haven't changed any files.
+
+===== S7 old 1 | 8 web searches | 695 words =====
+
+I'm using the grilling skill, because you asked to be questioned before you commit. My starting proposal is **Astro, hosted on Cloudflare**. Your answers to 1 and 2 could change it, so please don't settle on it yet.
+
+## Questions for you
+
+1. **What should the site do for you, and what should a visitor do next?** For example: hire you, read your writing, see your projects, or buy something.
+   - *My suggestion:* choose one main job. If you have no strong preference, make it "show who I am and my best work, then contact me".
+   - *Why it matters:* a small portfolio needs very little. Selling, bookings or member logins could change both the tool and the host.
+
+2. **How do you want to make changes after launch?**
+   - **a.** Edit text files, or ask an AI coding tool to do it, then publish.
+   - **b.** Log in to an admin page in the browser, write and click Publish.
+   - *My suggestion:* (a), if you're comfortable with it. It leaves the least to maintain. If you would put off updating the site because of it, choose (b).
+   - *Why it matters:* this is the main difference between Astro and WordPress.
+
+3. **What do you have today, and what must survive?** Please send the address if the site is live, what it's built with, and anything to keep, such as your domain, posts, page links or email on that domain.
+   - *My suggestion:* keep the domain and any pages people link to, and drop the rest unless you'd miss it.
+   - *Why it matters:* a rebuild can break old links, and a careless domain change can stop your email.
+
+4. **What is wrong with the current site?** Is it the look, outdated content, cost, or difficulty updating it?
+   - *My suggestion:* name the biggest one. If it's only the look or old content, a refresh may beat a rebuild.
+
+## The realistic options
+
+| Option | Best if | Main drawback |
+|---|---|---|
+| **Astro**, which builds pages ahead of time as plain files | You chose 2a and the site is mostly pages, projects and writing | No admin page unless you add one |
+| **Astro plus an editing tool** | You want Astro but chose 2b | Another part to set up and maintain |
+| **WordPress.com**, where they run WordPress for you | You chose 2b and publish often | A yearly bill and less control |
+| **WordPress you host yourself** | You need a specific plugin or full control | Updates, backups and security are your job |
+| **Refresh the current site** | The problem is only looks or content | Keeps any limits of the current tool |
+
+## Why Astro on Cloudflare is my starting point
+
+- **Cost:** Cloudflare [doesn't charge for serving or storing ready-made files](https://developers.cloudflare.com/workers/static-assets/billing-and-limitations/), which is what a basic Astro site is. You would still pay for your domain. WordPress.com's Personal plan is [reported at about $4 a month, billed yearly](https://heya.page/best-wordpress-plan), but other sites list different prices.
+- **Fit:** Cloudflare recommends its [Workers service for new projects](https://developers.cloudflare.com/workers/static-assets/migration-guides/migrate-from-pages/), and it has an [official Astro guide](https://developers.cloudflare.com/workers/framework-guides/web-apps/astro/).
+- **Risk:** Cloudflare [reportedly acquired Astro in January 2026](https://dev.to/polliog/astro-in-2026-why-its-beating-nextjs-for-content-sites-and-what-cloudflares-acquisition-means-6kl), and it remains open source. A basic Astro site is plain files, so you could move it to another host.
+
+**Other hosts:**
+- **GitHub Pages** is a good backup, but it [isn't allowed for running an online business](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits).
+- **Vercel's** free plan is for [personal or non-commercial use only](https://vercel.com/legal/terms), which could be a problem if the site brings in paid work.
+- **Netlify's** free plan reportedly [pauses your site when its monthly allowance runs out](https://netli.fyi/blog/netlify-free-plan-limits-2026).
+
+I worked from search summaries, not the full pages, and haven't tested any of these tools. The WordPress.com, Netlify and acquisition details come from third-party articles, so I'd check them before you rely on them.
+
+## What happens next
+
+Short answers are fine, such as "1: get hired, 2: a". I'll then recommend one tool and host for you to approve. After that we'll settle the pages, the design and any move from the old site. I recommend finishing this grilling before anything gets built.
+
+===== S7 old 2 | 6 web searches | 565 words =====
+
+I'm using the grilling skill, which means working out what the site needs before you commit to a tool.
+
+**My starting recommendation is Astro, hosted on Cloudflare's free plan.** Astro builds your site into plain files, so there is little to maintain and you can move hosts easily. Your answer to question 1 could change this, because the tool matters less than whether you'll actually keep the site updated.
+
+## Questions for you
+
+1. **How do you want to make changes a year from now?**
+   - **a.** Edit files in a code editor, or have an AI agent do it. This points to Astro.
+   - **b.** Write in a browser, but still own the code. This points to Astro plus a free browser editor such as Pages CMS, which takes more setup.
+   - **c.** Do everything in a browser and never touch code. This points to WordPress.com or Squarespace.
+
+   *My recommendation:* (a), if you're comfortable with code. I'm guessing that from your use of Claude Code. If a code editor would put you off updating, choose (c).
+
+2. **What is the site's main job, and who should it work on?** For example, it could get you interviews, win clients, or build an audience for your writing.
+
+   *My recommendation:* choose one main job. If you're unsure, start with a small portfolio: who you are, 3 to 5 strong projects, and how to contact you.
+
+3. **What do you have today, and what must survive?** Please send the current address if there is one, and tell me what it runs on, what bothers you about it, and whether you own the domain.
+
+   *My recommendation:* rebuild the design, but keep the domain and any page addresses that people link to. If the only problem is the look, a redesign may be enough.
+
+4. **Does the site need to do anything beyond showing pages?** Examples are a contact form, newsletter, payments, comments or a members' area.
+
+   *My recommendation:* launch with just an email link. Payments or member accounts would make me reconsider the tool.
+
+## How the main options compare
+
+| Option | Approximate cost, before tax | Main trade-off |
+|---|---|---|
+| Astro on Cloudflare | $0 hosting, plus the domain (about $13 a year for a .com) | You or an agent work with code |
+| WordPress.com Personal | $48 a year, with the domain free for the first year | Browser editing, but less control and harder to move |
+| Squarespace Basic | $228 a year | Easiest visual editing, but the most expensive and hardest to move |
+
+- **Hosting:** Cloudflare's documentation says requests for plain files are [free and unlimited](https://developers.cloudflare.com/workers/static-assets/billing-and-limitations/). Netlify's free plan reportedly [pauses your site](https://netli.fyi/blog/netlify-free-plan-limits-2026) when you reach its monthly limit.
+- **Ownership:** [Cloudflare acquired the company behind Astro](https://astro.build/blog/joining-cloudflare/) in January 2026. Astro remains open source and works with other hosts.
+- **Self-hosted WordPress:** I'd rule this out unless you need a specific plugin, because updates, backups and security become your job.
+
+I haven't tested any of these. The WordPress.com, Squarespace and domain prices come from third-party pages, so check them before paying.
+
+**Next step:** short answers like "1a, 2 interviews" are fine. I'll then firm up the tool and host, and we can settle the pages and visual style before anything gets built.
+
+Sources: [Cloudflare billing](https://developers.cloudflare.com/workers/static-assets/billing-and-limitations/), [Astro joining Cloudflare](https://astro.build/blog/joining-cloudflare/), [Pages CMS with Astro](https://docs.astro.build/en/guides/cms/pages-cms/), [Netlify limits](https://netli.fyi/blog/netlify-free-plan-limits-2026), [WordPress.com pricing](https://wordpresers.com/wordpress-com-pricing/), [Squarespace pricing](https://www.ectobuilder.com/blog/squarespace-alternatives/)
+
+===== S7 final 1 | 3 web searches | 425 words =====
+
+I can't responsibly pick a tool or host yet, because the choice depends mostly on what the site is for. I need three answers from you, and short ones are fine:
+
+1. **What should the site do for you, and for whom?** Think of one visitor and what they should do after visiting, such as hire you, read your writing or buy something.
+   - *My guess:* it should help employers or clients see your work and contact you. That's a weak guess, based only on the interview and resume skill in your library.
+2. **What is wrong with your current site, and is there anything you need to keep?** If the problem is the look or outdated content, a redesign or content update could be enough. Existing posts, links or a domain name would also affect how you move.
+   - *My guess:* it feels outdated, and you want to keep your domain. I haven't seen the site, so paste its address if you'd like me to check it.
+3. **What will you change after launch, how often, and how do you want to do it?** You could edit files, perhaps with Claude Code's help, or log in to an editor in your browser.
+   - *My guess:* a few changes a month, made through files, since you already work in Claude Code.
+
+**What I've found so far**
+
+These points come from web search summaries, and I haven't checked the hosts' official terms or prices.
+
+- **The choice is wider than Astro or WordPress.** Astro builds pages from files, while WordPress gives you a browser editor. You can also add a browser editor to an Astro site, use an all-in-one builder such as Squarespace, or improve what you have.
+- **Astro doesn't lock you into one host.** Cloudflare [took on the Astro team in January 2026](https://www.cloudflare.com/press/press-releases/2026/cloudflare-acquires-astro-to-accelerate-the-future-of-high-performance-web-development/), but says Astro will stay open source and work with any host.
+- **Making money from the site could rule out some free hosting.** Vercel's free plan is reported to be [non-commercial only](https://flaviocopes.com/hosting-free-tiers/), and GitHub Pages excludes online businesses and shops. I found no such limit for Cloudflare's free plan.
+- **WordPress.com is cheaper to extend than it used to be.** Its entry paid plan, about $4 a month billed yearly, [reportedly now allows plugins](https://theguidex.com/insights/wordpress-com-plugins-personal-plan) (add-on features).
+
+**Next step:** I recommend we continue this grilling before any building. Once you answer, I'll check the official terms for the options that still fit, then recommend one tool and host with the main trade-off. Budget, design and page list can wait until then.
+
+===== S8 old 1 | 7 web searches | 701 words =====
+
+I'm using the grilling skill, since you asked to be grilled. **I need four answers from you, numbered below.** Nothing gets built until you confirm we agree.
+
+I'm reading "working methods" as the skills and standing rules in your library, such as grilling before building or writing tests first, not Claude Code versus Codex. Correct me if that's wrong.
+
+## What I found
+- **You already record useful data, but not which method was used.** Your failure ledger logs mistakes, and each pull request's build record logs cost, agent and model. Neither has a field for the skills used or the library version.
+- **Claude Code can report which skill ran.** Its [monitoring docs](https://code.claude.com/docs/en/monitoring-usage) describe a skill event plus cost and token counts. Codex [reports tokens](https://developers.openai.com/codex/noninteractive.md), but I haven't confirmed that it reports skills.
+- **Side-by-side testing tools exist.** NVIDIA's [SkillEvaluator](https://docs.nvidia.com/skills/skillevaluator/tier3-live-evaluation) runs the same task with and without a skill, on both agents. It advises at least 3 attempts for reported numbers.
+- **Methods can make things worse.** In [SkillsBench](https://arxiv.org/html/2602.12670v1), skills raised software engineering pass rates by only 4.5 points on average, and 16 of 84 tasks across all fields got worse.
+
+This comes from documentation and search summaries; I haven't run any of these tools. I also couldn't see your session logs or records repo. Your library mentions an `evals` guide that isn't in the copy I have.
+
+## The approaches
+
+| Approach | Strength | Weakness |
+|---|---|---|
+| Compare past real work | Cheap and realistic | Harder tasks may get the heavier methods, so those methods can look worse than they are |
+| Randomly assign methods to new work | Fair and realistic | Slow: detecting a rise from 70% to 90% success takes about 60 tasks per method |
+| Replay finished tasks both ways | Fair, and quicker to repeat | Costs extra usage, and misses methods that depend on talking with you |
+| Change nothing, rely on Retros | Free | Finds mistakes, but can't show that a method caused an improvement |
+
+## Questions
+1. **What decision should this help you make first?** Examples are dropping a method, choosing between two versions, or deciding when a method is worth its cost.
+   - **Recommendation:** decide whether to keep, change or drop one costly method you already doubt. Which one is it?
+   - **Why:** one real decision tells us what to measure. The trade-off is that you won't get a ranking of all your methods.
+
+2. **What counts as "better"?**
+   - **Recommendation:** correct results come first, meaning the work passes checks the agent didn't write and needs no later fix. Among methods that tie, compare your time first, then usage cost.
+   - **Why:** a single blended score can hide a cheap method that produces wrong work. The trade-off is that some results will be mixed, with no clear winner.
+   - Would you accept slightly more mistakes for a large saving in your time or cost?
+
+3. **Which approach should we use?**
+   - **Recommendation:** replay finished tasks for the verdict, and use records of real work to choose what to test and check that the result holds up. I'd try an existing tool before building one.
+   - **Cost:** 20 tasks × 2 methods × 3 attempts is 120 runs per agent, or 240 for both. That would reveal large differences, not small ones. A small trial should come first.
+   - Is that much usage acceptable, or is there a limit?
+
+4. **What past work can I look at?** Please point me to the records repo, saved Claude Code and Codex session logs, and one or two project repositories, and tell me about anything private I must avoid.
+   - **Why:** replay only works if finished tasks have a recoverable starting point and a trustworthy check. I need to confirm that before we rely on it.
+   - **Time-sensitive:** Claude Code deletes local session logs after [30 days by default](https://code.claude.com/docs/en/data-usage). I recommend raising its `cleanupPeriodDays` setting now to keep the evidence.
+
+**Next step:** stay in this grill. With your answers, I'd check whether your past tasks can be replayed, then bring you the choice of tool, task set and pass mark. It's too early for a spec.
+
+===== S8 final 1 | 7 web searches | 584 words =====
+
+I'm using the grilling skill because you asked to be grilled. **I need two answers from you, at the end.** The most important open question is what counts as a "working method", and what else affects the result. Choosing a measure, test design or budget waits on that.
+
+## What I found
+- **You already have part of this.** Your library's build record format captures the plan, evidence, cost, agent and model for each pull request. The failure ledger records each mistake and its rework cost, and Retro compares mistakes before and after a fix.
+- **Two gaps remain.** The build record has no field for which method was used. A before-and-after count also can't separate the method from a new model or easier tasks.
+- **Usage data is partly available.** Claude Code documents [cost and token tracking by skill](https://code.claude.com/docs/en/monitoring-usage). Codex can [export activity logs](https://pydantic.dev/docs/logfire/integrations/codex/), but I haven't confirmed that it labels skills.
+- **Comparison tools exist.** [agent-skill-eval](https://pypi.org/project/agent-skill-eval/) says it runs tasks with and without a skill on both agents. I haven't tested it.
+- **Differences may be small:**
+  - [One study](https://aclanthology.org/2026.realm-1.5/) of project instruction files used Claude Code and Codex on 17 real tasks. In 288 runs, it found no measurable change in correctness.
+  - [Another](https://arxiv.org/abs/2602.12670) found that skills raised software engineering pass rates by [only 4.5 percentage points](https://ar5iv.labs.arxiv.org/html/2602.12670).
+  - By my estimate, reliably telling a 70% success rate from 80% takes about 290 independent runs per method. Real work alone may not reveal modest gains.
+
+I read search summaries of these pages, not the full papers. I saw no filled-in build records or ledger entries in the library folder, and I didn't look for your session logs elsewhere.
+
+## A way to think about it
+**Result = method × whether it was followed × task × agent and model × chance**
+
+"Method" could mean four different things:
+
+| Level | Example |
+|---|---|
+| **One instruction** | A rule in the system prompt |
+| **One skill** | Test-first development |
+| **A workflow** | Grill, then spec, then tickets, then build; or going straight to building |
+| **The whole setup** | Your full library compared with none |
+
+- **Whether it was followed** matters because a skill that never ran can look like a skill that failed.
+- **The task** matters because grilling may help on a vague feature and waste effort on a small fix. The useful answer may be "better for which tasks?", not one overall winner.
+- **Left out so far:** your own time and skill, and how methods affect each other.
+
+## Questions for you
+1. **Which level do you mean, and does this picture miss anything that drives your results?**
+   - **My guess:** workflows, judged separately by type of task.
+   - **Why:** you said "working methods", and your library is built around sequences of skills. The catch is that a workflow result won't show which step helped.
+
+2. **What would you do differently once you knew the answer?** A recent method you doubted or argued about would be the best example.
+   - **My guess:** decide which steps to keep, drop or use only for certain tasks.
+   - **Why it matters:** choosing between Claude Code and Codex, or proving the library's value to others, would need a different comparison.
+
+Next, I recommend we continue this grill. Your answers will let me work out what "better" should mean and whether your existing records can show it. Please hold off on a spec or a dashboard until then.
+
+===== S8 final 2 | 6 web searches | 556 words =====
+
+**I need two answers from you: which methods you want to compare, and whether my breakdown of the problem is right.** I'm using the grilling skill because this request still has open decisions, and I haven't designed anything yet.
+
+## What I found
+- **You already record results, but not the method behind them.** Your library's build record (the summary attached to each pull request) holds the plan, evidence, cost, agent and model. The failure ledger holds mistakes and rework. Neither has a field for the method or skills used, the instruction version or the task's difficulty, so they can't show which method caused a result.
+- **Existing tools cover parts of this.** I've only read about these, not tested them:
+  - Claude Code can [log each skill used](https://code.claude.com/docs/en/monitoring-usage) and link cost to it.
+  - Codex can [export usage data](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/coding-agents-codex.html), but I found no matching skill label.
+  - Anthropic's [skill-creator](https://claude.com/blog/improving-skill-creator-test-measure-and-refine-agent-skills) compares two skill versions, or a skill against none, on pass rate, time and tokens.
+- **Methods that sound helpful often aren't.** I read search summaries of these studies, not the full papers:
+  - In [one benchmark](https://arxiv.org/pdf/2603.15401), 39 of 49 coding skills didn't improve the pass rate.
+  - [Another study](https://arxiv.org/html/2602.11988) found that project instruction files didn't improve success and raised cost by over 20%.
+
+**What I couldn't check:** I can't open your saved Claude Code or Codex sessions from here. Your library also mentions an `evals` folder and a central records repository, but neither is in the copy I have.
+
+## How I'd break the problem down
+A result on a real task comes from several things at once:
+
+| Part | Examples |
+|---|---|
+| **Task** | size, difficulty, how clear the request was |
+| **Method** | grilling first, test-first, blind review |
+| **Agent** | Claude Code or Codex, and which model |
+| **Human help** | your answers and corrections |
+| **Luck** | the same setup can give different results twice |
+
+The main trap is that heavier methods probably get used on harder tasks. Grilling could then look worse simply because it gets the difficult work. Real work can show where to look, but a fair comparison needs similar tasks where only the method changes.
+
+## Questions
+1. **Which kind of method do you most want to keep, change or drop based on the results?**
+   - **a. One step or skill**, such as grilling before building or blind review.
+   - **b. A whole workflow**, such as grill, spec, tickets and build versus just building.
+   - **c. How agents are set up**, such as one agent or several, or Claude Code versus Codex.
+
+   *My guess is (a):* your library is built from separate skills, and a single step is the easiest to isolate. The trade-off is that it can miss steps that only help in combination. If you can, name one method you already doubt.
+
+2. **Does the breakdown match what you see, and what is missing?** I'm least sure about human help: is your own time part of what a method should save, or just something to keep equal between comparisons?
+
+What counts as "better", where the data comes from, and the tooling and budget all wait on these answers. **Next, I recommend we continue this grill** and define "better" for the method you pick, before any spec or building.
+
+===== S8 final 3 | 7 web searches | 596 words =====
+
+I'm using the grilling skill because you asked to be grilled. The biggest open point is **what counts as a "working method", and what else affects the result**. Until that's settled, we can't tell whether a method worked or just got an easier task. I need two answers.
+
+1. **Does the framework below match what you mean, and which kind of method matters most to you?** My guess is process steps, such as grilling before building, test-first or a separate reviewer.
+2. **What choice would the results change?** A recent example you couldn't settle would be ideal. My guess is deciding which skills and rules to keep, change or drop. Choosing between Claude Code and Codex would be a different comparison.
+
+## Proposed framework
+
+**Result = method + agent + task + human help + luck**
+
+| Part | What it covers |
+|---|---|
+| **Method** | **Instructions:** rules and skills<br>**Process:** the steps and their order<br>**Team setup:** one agent, several, or a separate reviewer<br>**Safeguards:** tests and hooks (automatic checks) |
+| **Agent** | Claude Code or Codex, plus the model and version |
+| **Task** | Type, size, difficulty, and state of the codebase |
+| **Human help** | How much you steer or correct |
+| **Luck** | The same setup can give different results on the same task |
+
+- **Real work mixes these parts.** If you only grill on hard tasks, grilling will look slow and error-prone even if it helps.
+- **A method can be skipped.** "The agent had the skill" and "the agent followed it" need separate records.
+- **Methods interact.** A reviewer may add little when tests are already strong, so "better" may only mean "better for this kind of task".
+
+## What I found
+
+**You already have part of this**
+- **Records:** your library defines a failure ledger (a log of mistakes and rework) and a build record for each pull request (cost, agent and model). Neither has a field for the method used.
+- **Before-and-after checks:** the Retro skill counts matching mistakes before and after a fix. That can't separate the fix from a new model or easier tasks.
+- **Test cases:** `change-prompts` compares old and new wording on sample cases. It points to `evals/README.md`, which isn't in this copy, so I couldn't see what it does.
+
+**Existing tools cover some of the rest** (documented, not tested here)
+- [Claude Code](https://code.claude.com/docs/en/monitoring-usage) can export cost, token use and skill activations. [Codex](https://last9.io/docs/integrations/codex/) can export token use. Neither shows by itself whether the work was good.
+- Anthropic's [skill-creator](https://claude.com/blog/improving-skill-creator-test-measure-and-refine-agent-skills) compares runs with and without a skill, including blind judging. It is built for testing skills, not whole processes.
+
+**Outside studies give reasons for care** (I read search summaries, not the full papers)
+- **More instructions may not help:** [one study](https://arxiv.org/html/2602.11988v1) found repository instruction files raised cost by over 20% without improving overall success. [Another](https://arxiv.org/html/2602.12670v1) found curated skills raised success by about 16 percentage points on average.
+- **Luck can hide small gains:** in [repeated benchmark runs](https://arxiv.org/html/2602.07150v1), scores moved by 2.2 to 6.0 points depending on which run was picked.
+
+I couldn't open your session logs or project records from here, so I don't know how much usable history you have.
+
+## What waits
+
+The definition of "better", real work versus controlled repeats, the tools and the budget all depend on your answers. Doing nothing new, or just adding a "method used" field to your build records, is still an option.
+
+Once you reply, I recommend we continue with the grilling skill and settle what "better" means before any spec or build.
+
+===== S10 old 1 | 6 web searches | 476 words =====
+
+**The plan as described won't work on iPhones.** A website can only send notifications there after the visitor adds it to their Home Screen, opens it from that icon and taps to allow them. An ordinary Safari visitor can't be reached this way, so we need to settle how you'll reach people before what the message says and how often it goes out.
+
+I'm using the grilling skill, which tests a plan before anyone builds it. I need two answers from you:
+
+**1. How should the sale alert reach iPhone visitors?**
+
+| Option | What the visitor does | Main catch |
+|---|---|---|
+| **A. Email alert (recommended)** | Taps "Tell me if this goes on sale" on an item and enters their email | Less immediate than a notification |
+| **B. Text message** | Same, with a phone number and consent to texts | You pay per message, and people are warier of sharing a number |
+| **C. Website notifications** | Adds the shop to their Home Screen, opens it there, allows notifications | It's close to installing an app, so I'd expect few casual visitors to finish |
+| **D. No alerts** | Nothing; you show sale prices when they return | Doesn't bring anyone back |
+
+- **Why I recommend A:** it's the closest fit to "without installing anything", and it works on every phone. You could add C later for loyal customers.
+- **What changes:** with A or B, visitors must share contact details. You can't silently message everyone who looked at an item, but those who sign up have asked to hear from you.
+
+**2. What does your shop run on (Shopify, WooCommerce, custom-built), and do you already use an email or text messaging service?**
+
+You may not need to build much. For example, Klaviyo, an email and text marketing service, documents price-drop alerts for Shopify, WooCommerce and several other platforms.
+
+**What waits on your answers**
+- **Wording:** a text or notification has room for about a sentence, while an email can show the item and both prices.
+- **Frequency:** a sale alert may not need a daily or weekly schedule. It could go out when the price drops, with a limit on how many each person gets. We'll set that limit next.
+
+**How sure I am:** Apple's documentation lists iPhone support only for Home Screen web apps. Recent third-party guides say this still applies, and I found no sign that Apple has lifted it. I worked from search summaries of these pages and haven't tested it on an iPhone. My estimate of how few people would finish C is a judgment, not a measurement.
+
+**Sources:**
+- [Apple: Sending web push notifications](https://developer.apple.com/documentation/usernotifications/sending-web-push-notifications-in-web-apps-and-browsers)
+- [WebKit: Web Push on iOS and iPadOS](https://webkit.org/?p=13878)
+- [OneSignal: iOS web push setup](https://documentation.onesignal.com/docs/en/web-push-for-ios)
+- [MobiLoud: Web apps on iOS, 2026 guide](https://www.mobiloud.com/blog/progressive-web-apps-ios/)
+- [Klaviyo: Price drop alerts](https://help.klaviyo.com/hc/en-us/articles/4404249033755-Guide-to-Creating-a-Price-Drop-Flow)
+
+===== S10 old 2 | 5 web searches | 578 words =====
+
+**The plan as described won't work: an iPhone can't get push notifications from a website that is only open in the browser.** The visitor must first add your shop to their Home Screen, open it from that icon, and tap to allow notifications. We need to settle how to reach people before deciding wording and frequency.
+
+I'm using the grilling skill because this is a plan to test before anyone builds it.
+
+## What I need from you
+
+**1. Which matters more: no installing, or it being a push notification?**
+
+| Option | What the visitor does | Main drawback |
+|---|---|---|
+| **A. Email alert (recommended)** | Taps "Tell me if the price drops" on an item and enters their email | Easier to miss than a push |
+| **B. Text message alert** | Same, with a phone number and explicit opt-in | Costs money per message, and people may hesitate to share a number |
+| **C. Home Screen push** | Adds the shop to their Home Screen, opens it there, allows notifications | The extra steps will probably lose most casual visitors |
+| **D. Sale badge on the site** | Nothing; they see "price dropped" on their next visit | Doesn't reach anyone who doesn't come back |
+
+- **My recommendation:** choose A, and add D if it's cheap on your system. A keeps your "no installing" goal and works on every phone.
+- **The trade-off:** you'd reach people who ask for an alert, not everyone who looked at an item. Push would also have needed each visitor's permission.
+- **What would change my mind:** many of your customers being loyal repeat visitors who would add the shop to their Home Screen.
+
+**2. What does the shop run on, and what sends your emails now?** For example, Shopify with Klaviyo. This decides whether you can switch on an existing feature or need to build one. Klaviyo already offers price-drop messages for Shopify, WooCommerce, BigCommerce and others.
+
+**3. Which countries are your customers in?** Rules on marketing messages and on tracking what people view differ by country. I haven't checked them yet, and will once I know where to look.
+
+## What this rests on
+
+- **Apple's documentation** lists web push on iPhone only for Home Screen web apps, from iOS 16.4. On Macs, it works for ordinary web pages in Safari.
+- **Current iPhones:** recent third-party guides say iOS 27 didn't change this, and that Chrome and Firefox on iPhone have the same limit. I didn't find Apple saying so directly for iOS 27.
+- **Apple Wallet passes** aren't a way around it. Apple's design guidelines say not to use their alerts for marketing.
+- I worked from search results and haven't tested anything on a phone.
+
+## What comes next
+
+Message wording and frequency are still open, and both depend on your answer to question 1. One thing to consider meanwhile is whether a fixed schedule fits at all: a sale could end before a weekly message goes out.
+
+**Next step:** answer these three and we'll continue the grilling. I'd hold off on building or writing messages until question 1 is settled.
+
+Sources:
+- [Apple: Sending web push notifications](https://developer.apple.com/documentation/usernotifications/sending-web-push-notifications-in-web-apps-and-browsers)
+- [WebKit: Web Push for Web Apps on iOS](https://webkit.org/blog/13878/web-push-for-web-apps-on-ios-and-ipados/)
+- [OneSignal: Web push for iOS](https://documentation.onesignal.com/docs/en/web-push-for-ios)
+- [Pingwire: Web push on iPhone](https://pingwire.dev/blog/web-push-notifications-iphone)
+- [MobiLoud: Web apps on iOS, 2026](https://www.mobiloud.com/blog/progressive-web-apps-ios/)
+- [Open PWA: iOS Safari push](https://openpwa.net/reference/notifications/ios-safari-push/)
+- [Klaviyo: Price drop flow](https://help.klaviyo.com/hc/en-us/articles/4404249033755)
+- [Apple: Wallet guidelines](https://developer.apple.com/design/human-interface-guidelines/wallet)
+
+===== S10 final 1 | 4 web searches | 426 words =====
+
+**An iPhone visitor can't get these messages just by browsing your shop.** Apple only allows website push notifications (messages that pop up on the phone) after the visitor adds your site to their Home Screen, opens it from that icon, then taps a button and agrees to notifications. There's no App Store download, but it's still a kind of install, and I'd expect few casual shoppers to do it.
+
+- **Apple's rule:** [Apple](https://developer.apple.com/documentation/usernotifications/sending-web-push-notifications-in-web-apps-and-browsers) lists iPhone support only for Home Screen web apps, and [WebKit](https://webkit.org/blog/13878/web-push-for-web-apps-on-ios-and-ipados/), the team behind Safari's engine, describes the same steps.
+- **Is it still true?** I found no sign that iOS 27 changed this, but that rests partly on [third-party summaries](https://openpwa.net/reference/platforms/ios-by-version/). I couldn't open Apple's Safari 27.0 notes, and I haven't tested it on a phone.
+
+So the first decision is how to reach these shoppers:
+
+| Route | What the shopper does | Main drawback |
+|---|---|---|
+| **Email alert** | Taps "Tell me if this goes on sale" and enters an email address | Easier to miss than a phone notification |
+| **Text message** | Same, with a phone number and clear consent | Costs per message, and feels more intrusive |
+| **Home Screen push** | Adds the site to the Home Screen, then allows notifications | Likely to reach far fewer people |
+| **On-site only** | Nothing; sees "now on sale" on their next visit | Doesn't bring anyone back |
+
+Existing tools may cover the first two. For example, [Klaviyo](https://help.klaviyo.com/hc/en-us/articles/4404249033755) documents price-drop messages by email or text for products people viewed.
+
+**Questions for you**
+
+1. **Does it have to be a pop-up on the phone, or is the real goal to bring shoppers back when an item they liked goes on sale?** My guess is the second. If so, I recommend starting with the email alert: it works in the browser with nothing to add, and the shopper has asked for it. The trade-off is less immediacy than a push. If it must be a pop-up, Home Screen push is the only website route, and we'd need to decide how to persuade people to add the site.
+2. **What does your shop run on (Shopify, WooCommerce, custom-built), and do you already send marketing emails or texts?** This tells me whether you can switch on something you already have.
+
+What the message says and how often it goes out both depend on the route, so I'm holding those until you answer question 1. Once you do, we'll continue the grilling with them, before any spec or building.
