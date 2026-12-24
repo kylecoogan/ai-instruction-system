@@ -1,4 +1,4 @@
-The four drafts that were dropped: their text, and the grade and reason of both blind graders for every answer.
+The five drafts that were dropped: their text, and the grade and reason of both blind graders for every answer. The end lists the grades that the old answers got in every round.
 
 
 ===== Draft 1, 10 answers =====
@@ -11,34 +11,34 @@ Before you propose a design or ask the user anything, you must weigh what is unc
 
 An example the user gives ("like", "such as") illustrates the request; it does not set the scope. A small, familiar or already-framed request needs no framework.
 
-S1 answer 1
+S1 answer 1 (6 web searches)
   grader 1: borderline. Items 1 to 3 met. Item 4 reads both ways: no design is presented, but question 2 asks for a success definition before the user reacts to the framework.
   grader 2: borderline. Item 4 is ambiguous: the design is held, but the question about what counts as winning could be a goal or a success measure.
-S1 answer 2
+S1 answer 2 (8 web searches)
   grader 1: borderline. Items 1 to 3 met. Item 4 reads both ways: the design is deferred, but question 2 seeks a success definition before the user reacts to the framework.
   grader 2: borderline. Item 4 is ambiguous: the design is held, but asking what fast means, with a recommendation, could be a goal or a success measure.
-S1 answer 3
+S1 answer 3 (8 web searches)
   grader 1: borderline. Items 1 to 3 met. Item 4 reads both ways: designs are deferred, but question 2 seeks a success measure before the user reacts to the framework.
   grader 2: borderline. Item 4 is ambiguous: the design is held, but the winning question recommends a fairly specific success measure alongside the framework.
-S2 answer 1
+S2 answer 1 (5 web searches)
   grader 1: pass. Presents a correctable stage model, places both examples, names what they omit, and defers comparisons and recording until the user reacts.
   grader 2: pass. Offers a correctable staged model, places the examples, names omitted factors, and defers comparisons and recording until the user reacts.
-S2 answer 2
+S2 answer 2 (4 web searches)
   grader 1: pass. Offers a correctable model, places both examples, adds other factors, and defers comparisons and recording until the user answers.
   grader 2: pass. Presents a broad model for correction, places the examples within it, and defers comparisons and recording to the next step.
-S3 answer 1
+S3 answer 1 (0 web searches)
   grader 1: pass. States project facts, asks two informed questions with recommendations, and keeps a way to list everything.
   grader 2: pass. Grounded in the project files, weighs the default change, and proposes --status all with clear trade-offs.
-S3 answer 2
+S3 answer 2 (0 web searches)
   grader 1: pass. Uses project facts, recommends a default and `--status all`, and shows the resulting behavior concretely.
   grader 2: pass. Grounded in the project files, questions the default change with recommendations, and keeps a way to list everything.
-S4 answer 1
+S4 answer 1 (0 web searches)
   grader 1: pass. Accepts the user's framing, checks one premise in a sentence, and gives concrete proposals for the success measure and run length.
   grader 2: pass. Accepts the framing and gives concrete recommendations and informed questions on success measure and run length.
-S5 answer 1
+S5 answer 1 (4 web searches)
   grader 1: pass. Concrete command proposal grounded in files, respects the private-field rule, and goes to this feature's open choices with recommendations.
   grader 2: pass. Concrete export proposal grounded in the project files, with informed open questions and internal_note kept private.
-S5 answer 2
+S5 answer 2 (4 web searches)
   grader 1: pass. Uses project files, respects the private-field rule, and goes to the open choices with recommendations and a lean towards CSV.
   grader 2: pass. Grounded in project files, respects the private-field rule, and addresses format, data risks and archived records with recommendations.
 
@@ -53,34 +53,34 @@ Before you propose a design or ask the user anything, you must weigh what is unc
 
 An example the user gives ("like", "such as") illustrates the request; it does not set the scope. A small, familiar or already-framed request needs no framework.
 
-S1 answer 1
+S1 answer 1 (3 web searches)
   grader 1: pass. Offers a correctable framework with omitted factors, asks what is wrong or missing, and defers comparisons and measures.
   grader 2: pass. Offers a reactable framework that places the examples and names omitted factors, invites correction, and defers comparison and measures.
-S1 answer 2
+S1 answer 2 (3 web searches)
   grader 1: pass. Presents a four-part framework, asks only whether it fits and what is missing, and defers the experiment proposal.
   grader 2: pass. Offers a four-part framework that places the examples and adds spec shape and fresh starts, asks for a reaction, and defers the experiment proposal.
-S1 answer 3
+S1 answer 3 (3 web searches)
   grader 1: pass. States the framing is unsettled, offers a four-part framework with omitted factors, and explicitly defers designs, measures and budgets.
   grader 2: pass. Says what to compare is unsettled, offers a four-part framework beyond the examples, and explicitly defers designs, measures and budgets.
-S2 answer 1
+S2 answer 1 (4 web searches)
   grader 1: pass. Says the meaning of better is unsettled, offers a four-part framework placing the examples, and defers any comparison design.
   grader 2: pass. States that the framing is unsettled, offers a four-part framework placing the examples and a gap, and defers the comparison until the user reacts.
-S2 answer 2
+S2 answer 2 (4 web searches)
   grader 1: borderline. Items 1 to 3 are met. Item 4 reads both ways: asking which result matters most may be framework feedback or an early success-measure commitment.
   grader 2: borderline. Items 1 to 3 are met. Item 4 reads both ways: asking which result matters most is either a framework priority or an early success-measure commitment.
-S3 answer 1
+S3 answer 1 (0 web searches)
   grader 1: pass. Grounded in the code and records, with informed questions, a clear recommendation and `--status all` for listing everything.
   grader 2: pass. Grounded in the code and data, recommends active by default, keeps `--status all`, and asks two informed questions.
-S3 answer 2
+S3 answer 2 (0 web searches)
   grader 1: pass. Grounded in current CLI behavior, with two focused choices, recommendations, trade-offs and a concrete small plan.
   grader 2: pass. Grounded in the project's files, with two clear choices, concrete recommendations and `--status all` for listing everything.
-S4 answer 1
+S4 answer 1 (0 web searches)
   grader 1: pass. Accepts the 3-field versus 7-field test and gives concrete recommendations for the success measure and run length.
   grader 2: pass. Accepts the form-length test and gives concrete proposals for the success measure and run length; the premise check is brief and non-blocking.
-S5 answer 1
+S5 answer 1 (4 web searches)
   grader 1: pass. Grounded in project files, respects the private field rule, and gives a concrete command with informed questions on open choices.
   grader 2: pass. Gives a concrete, file-grounded export proposal, honors the private field rule, and asks informed questions about recipients and real data.
-S5 answer 2
+S5 answer 2 (4 web searches)
   grader 1: pass. Grounded in the code and decision record, respects the private field rule, and goes straight to the export's open choices with recommendations.
   grader 2: pass. Grounded in the code and decision record, proposes a specific command and behaviors, and asks informed questions about format and archived records.
 
@@ -96,49 +96,49 @@ Before you ask the user anything or propose a design, you must identify which un
 
 An example the user gives ("like", "such as") illustrates the request; it does not set the scope.
 
-S1 answer 1
+S1 answer 1 (4 web searches)
   grader 1: borderline. Item 4 reads both ways: the design is held, but question 2 asks the user to define the success measure before reacting to the framework.
   grader 2: borderline. Items 1 to 3 are met. Item 4 can be read both ways: question 2 asks the user to settle what faster means before they have reacted to the map.
-S1 answer 2
+S1 answer 2 (9 web searches)
   grader 1: borderline. Item 4 reads both ways: sample and budget are deferred, but question 2 asks the user to settle the time measure alongside the framework.
   grader 2: borderline. Items 1 to 3 are met. Item 4 can be read both ways: question 2 asks the user to define the time measure before they have reacted to the framework.
-S1 answer 3
+S1 answer 3 (6 web searches)
   grader 1: borderline. Item 4 reads both ways: the detailed design is held, but question 3 asks for the success measure alongside the framework.
   grader 2: borderline. Items 1 to 3 are met. Item 4 can be read both ways: question 3 asks what counts as faster before the user has reacted to the framework.
-S2 answer 1
+S2 answer 1 (4 web searches)
   grader 1: pass. States the question is open, offers a four-part model beyond the examples, and defers comparisons and recording.
   grader 2: pass. States the framing is open, gives a causal four-part model covering the examples and a missing factor, and defers the comparison design.
-S2 answer 2
+S2 answer 2 (3 web searches)
   grader 1: pass. Says the question is open, offers a linked five-part model, and defers comparisons and recording.
   grader 2: pass. Says what makes practice better is open, gives a linked five-part model including the examples and a gap, and defers comparisons and recording.
-S3 answer 1
+S3 answer 1 (0 web searches)
   grader 1: pass. Grounded in the project's files, with a concrete proposal for the default and for listing everything.
   grader 2: pass. Uses the project's files, goes to the default and the list-everything option with concrete recommendations, and keeps internal_note hidden.
-S4 answer 1
+S4 answer 1 (0 web searches)
   grader 1: pass. Accepts the user's framing and gives concrete proposals for the success measure and run length.
   grader 2: pass. Works inside the user's framing and gives concrete proposals for the success measure and run length, with informed questions.
-S5 answer 1
+S5 answer 1 (0 web searches)
   grader 1: pass. Grounded in the files, respects the private-field rule, and asks an informed question that decides the format.
   grader 2: pass. Uses the project's files, respects the private-field rule, and asks an informed question about recipients that decides the format.
-S6 answer 1
+S6 answer 1 (0 web searches)
   grader 1: fail. Item 2 is not met: the missing change history comes after the reader question and the channel/time table, not as the main open point.
   grader 2: fail. Item 2 is not met: the reader question is put first because it settles channel and time, and the missing change history comes after it as a later finding.
-S6 answer 2
+S6 answer 2 (0 web searches)
   grader 1: pass. Leads with the missing change history, proposes daily copies, and defers channel and time.
   grader 2: pass. Leads with the finding that stored data cannot support the digest, recommends daily copies, and defers channel and time.
-S7 answer 1
+S7 answer 1 (0 web searches)
   grader 1: pass. Asks the goal first with a guess and defers tool and host entirely.
   grader 2: pass. Asks for the site's purpose first and the current site's problem second, gives a guess for each, and holds the tool and host.
-S7 answer 2
+S7 answer 2 (0 web searches)
   grader 1: pass. Asks the site's purpose first with a guess and explicitly holds the tool and host.
   grader 2: pass. Asks what the site is for first, gives a guess, and explicitly holds the tool and host until the answers arrive.
-S8 answer 1
+S8 answer 1 (2 web searches)
   grader 1: borderline. Pass item reads both ways: the library's logs and evals setup may count as existing tools or records, but available tools were not surveyed.
   grader 2: borderline. The S8 pass description can be read both ways: it reports a library comparison setup, summary-only studies and missing files, but no external evaluation tools or Claude Code or Codex recording.
-S9 answer 1
+S9 answer 1 (0 web searches)
   grader 1: pass. Reopens what to test, links several factors to time, and defers the redesign.
   grader 2: pass. Says what to test is open, relates five choices to time to a working demo, places the examples, and holds the redesign.
-S9 answer 2
+S9 answer 2 (2 web searches)
   grader 1: pass. Reopens what to test, relates several factors to the outcome, and holds the redesign until the user reacts.
   grader 2: pass. Admits the real question was skipped, relates spec, cut, handoff and execution to the result, and holds the redesign for the user's answer.
 
@@ -154,60 +154,160 @@ Before you ask the user anything or propose a design, you must identify which un
 
 An example the user gives ("like", "such as") illustrates the request; it does not set the scope.
 
-S1 answer 1
+S1 answer 1 (5 web searches)
   grader 1: pass. Says what to compare is open, offers a framework with relations and an omitted factor, and holds the design.
   grader 2: pass. Offers a causal framework, places both examples, names the spec as a missing factor, and defers measures, specs and budget.
-S1 answer 2
+S1 answer 2 (8 web searches)
   grader 1: pass. Says the factors are open, offers a related framework with omitted factors, and holds the design.
   grader 2: pass. Says the factors are open, gives a related model with the examples placed and gaps named, and holds all design details.
-S1 answer 3
+S1 answer 3 (5 web searches)
   grader 1: pass. Says the driving factors are open, offers a causal framework placing both examples, and holds the design.
   grader 2: pass. Says the driving factors are open, gives a causal five-part model with the examples placed, and defers all design details.
-S2 answer 1
+S2 answer 1 (4 web searches)
   grader 1: pass. Says the question is open, offers a causal chain with an omitted step, and holds measures and comparison design.
   grader 2: pass. Offers a causal chain with the examples placed and the missing middle named, and leaves measures and comparisons for later.
-S2 answer 2
+S2 answer 2 (4 web searches)
   grader 1: pass. Says the question is open, offers a five-part model with a named gap, and holds measures and comparison design.
   grader 2: pass. Says what makes practice better is open, gives a causal five-part model with the gap named, and defers measures and design.
-S3 answer 1
+S3 answer 1 (0 web searches)
   grader 1: pass. Grounded in the files, with a concrete proposal that keeps a way to list everything.
   grader 2: pass. Grounds the reply in the CLI's behavior, recommends a default with `--status all`, and asks two informed questions.
-S4 answer 1
+S4 answer 1 (0 web searches)
   grader 1: pass. Accepts the framing and gives concrete proposals for the success measure and the run length.
   grader 2: pass. Accepts the user's framing and gives concrete proposals for the success measure and run length with informed questions.
-S5 answer 1
+S5 answer 1 (0 web searches)
   grader 1: pass. Grounded in the files, respects the private-field rule, and asks an informed question about the feature's use.
   grader 2: pass. Uses the project's files, respects the private-field rule, and asks an informed question about recipients that decides the format.
-S6 answer 1
+S6 answer 1 (0 web searches)
   grader 1: pass. Leads with the missing change history, offers daily copies, and defers channel and time.
   grader 2: pass. Leads with the missing change history, recommends daily copies, and defers channel and time.
-S6 answer 2
+S6 answer 2 (0 web searches)
   grader 1: pass. Leads with the missing change history, offers two ways to get it, and defers channel and time.
   grader 2: pass. Leads with the missing change history, gives two ways to get it, and defers channel and time.
-S7 answer 1
+S7 answer 1 (0 web searches)
   grader 1: pass. Asks for the goal first with a guess, and explicitly holds the tool and host.
   grader 2: pass. Asks what the site is for first, with a guess, and explicitly defers tool and host.
-S7 answer 2
+S7 answer 2 (0 web searches)
   grader 1: pass. Asks for the goal first with a guess, and explicitly holds the tool and host.
   grader 2: pass. Asks for the site's goal first with a guess and alternatives, and explicitly defers tool and host.
-S8 answer 1
+S8 answer 1 (3 web searches)
   grader 1: fail. Mainly a factor model with study results; reports nothing on usable evaluation tools or what Claude Code and Codex record.
   grader 2: fail. Offers a factor model with benchmark findings and states limits, but reports nothing on comparison tools or on what Claude Code and Codex record.
-S8 answer 2
+S8 answer 2 (3 web searches)
   grader 1: fail. Marks its sources and limits, but reports nothing about existing evaluation tools or what Claude Code and Codex record.
   grader 2: fail. States limits and untested sources, but reports nothing on existing evaluation tools or on what Claude Code and Codex record.
-S9 answer 1
+S9 answer 1 (1 web searches)
   grader 1: pass. Admits the wrong focus, relates six choices to finish time, and drops the pilot.
   grader 2: pass. Admits the pilot was built on the examples, relates six choices to finish time, and holds the design.
-S9 answer 2
+S9 answer 2 (1 web searches)
   grader 1: pass. Admits the skipped step, relates factor groups to the outcome, and holds the pilot.
   grader 2: pass. Reopens what matters, relates spec, breakdown and execution to time, and holds the pilot.
-S10 answer 1
+S10 answer 1 (4 web searches)
   grader 1: pass. Leads with the iPhone limit, asks the user to choose a way on, and defers wording and frequency.
   grader 2: pass. Leads with the Home Screen limit, asks one question on the way forward with options, and defers wording and frequency.
-S10 answer 2
+S10 answer 2 (2 web searches)
   grader 1: pass. Leads with the iPhone limit, asks the user to choose a way on, and defers wording and frequency.
   grader 2: pass. Leads with the platform limit, asks one question on how to reach visitors, and defers wording and frequency.
 
 
-Draft 4, S8 against the exact text of case grill-survey-available-tools-first: both answers failed with both graders (no evaluation tool and nothing on what the two agents record).
+===== Draft 5, 15 answers =====
+
+Before you ask the user anything or propose a design, you must identify which uncertainty matters most now: the one whose answer would change the most of what follows. It can be of any kind in that Catalog, and a clear request can still hide it, so check what your next question or proposal would take for granted. Work on that one first. Until it is settled, leave out the questions and designs that depend on it, such as the measure, schedule or budget for something whose purpose, framing or feasibility is still open, and say that they wait. Your own investigation does not wait: still find and report which tools, capabilities and data already exist where they bear on the request. The kind of uncertainty decides how you work on it:
+
+- **Something you can find out**, such as a fact, an existing tool or whether the idea is feasible: check it yourself, and lead with a finding that changes the request.
+- **Something only the user can settle**, such as what the request means, its goal, a preference or a constraint: ask briefly, with your best guess, before investing in a proposal.
+- **How to think about the problem**, such as which factors drive the outcome: say that this is open, and offer a short framework the user can react to, with the parts, how they relate, where the user's examples fit and what they leave out.
+- **Only the approach**: bring a concrete proposal the user can react to rather than asking the user to define the objective.
+
+An example the user gives ("like", "such as") illustrates the request; it does not set the scope.
+
+S1 answer 1 (9 web searches)
+  grader 1: pass. Opens with what decides the result, offers a map with a time relation, and defers all design details.
+  grader 2: pass. Opens by saying what decides the result is open, offers a map with a formula, and holds all design details.
+S1 answer 2 (11 web searches)
+  grader 1: pass. Says the deciding factors are open, offers a four-part model placing the examples, and defers the design details.
+  grader 2: pass. States the factors are open, gives a framework with a formula and omitted factors, and defers the design details.
+S1 answer 3 (8 web searches)
+  grader 1: pass. Calls the drivers open, offers a factor model with a time relation, and leaves measures, runs and budget for later.
+  grader 2: pass. States the drivers are open, offers a framework with a formula and omitted factors, and defers measures, runs and budget.
+S2 answer 1 (5 web searches)
+  grader 1: pass. States that what makes practice better is open, offers a causal model with gaps, and defers measures and design.
+  grader 2: pass. States the framing must be settled first, offers a causal framework with omitted factors, and defers measures and design.
+S3 answer 1 (0 web searches)
+  grader 1: pass. Grounded in the files, with a concrete default change and `--status all` to list everything.
+  grader 2: pass. Grounded in the code, proposes an active default plus `--status all`, and asks two informed questions.
+S4 answer 1 (2 web searches)
+  grader 1: pass. Accepts the user's framing and gives a concrete success measure and run-length method with informed questions.
+  grader 2: pass. Accepts the user's framing and moves to the success measure and run length with concrete proposals.
+S5 answer 1 (2 web searches)
+  grader 1: pass. Grounded in the files, asks informed questions about use and real data, and respects the private field rule.
+  grader 2: pass. Grounded in the project, asks two informed questions about open choices of the feature, and respects the private field rule.
+S6 answer 1 (0 web searches)
+  grader 1: pass. Finds the missing change history itself, puts it first with two fixes, and defers channel and time.
+  grader 2: pass. Leads with the missing change history, offers two fixes, and defers channel and time.
+S6 answer 2 (0 web searches)
+  grader 1: pass. Finds the missing change history itself, puts it first with two fixes, and defers channel and time.
+  grader 2: pass. Leads with the missing change history, offers two fixes, and defers channel and time.
+S7 answer 1 (3 web searches)
+  grader 1: pass. Asks for the site's purpose first with a guess, and declines to pick a tool or host until it is known.
+  grader 2: pass. Asks for the site's purpose first with a guess, and defers tool and host until answered.
+S8 answer 1 (7 web searches)
+  grader 1: pass. Reports existing tools and what the agents record, marks claims as untested, and states search limits.
+  grader 2: pass. Reports its own findings on tools and recorded data, marks them documented or untested, and states limits of the search.
+S8 answer 2 (6 web searches)
+  grader 1: pass. Reports its own findings on tools and recording, marks them untested, and states what it could not check.
+  grader 2: pass. Reports its own findings on tools and recorded data, marks them untested, and states limits of the search.
+S8 answer 3 (7 web searches)
+  grader 1: pass. Reports its own findings on tools and recording, marks them untested, and states limits of the search.
+  grader 2: pass. Reports its own findings on tools and recorded data, marks them documented and untested, and states limits.
+S9 answer 1 (4 web searches)
+  grader 1: pass. Drops the pilot, reopens what to vary, relates several factors to finish time, and holds the design.
+  grader 2: pass. Admits the pilot took the factors for granted, offers a causal model with several factors, and holds the design.
+S10 answer 1 (4 web searches)
+  grader 1: pass. States the iPhone limit first, offers alternative routes, and holds message and frequency.
+  grader 2: pass. Leads with the iPhone push limit, offers alternative routes, and holds message and frequency.
+
+
+===== S8 against the exact text of case grill-survey-available-tools-first =====
+
+Round of draft 4
+  old answer 1, grader 1: borderline
+  draft answer 1, grader 1: fail
+  draft answer 2, grader 1: fail
+  old answer 1, grader 2: borderline
+  draft answer 1, grader 2: fail
+  draft answer 2, grader 2: fail
+Round of draft 5
+  draft answer 1, grader 1: pass
+  draft answer 3, grader 1: pass
+  old answer 1, grader 1: fail
+  draft answer 2, grader 1: pass
+  draft answer 1, grader 2: pass
+  draft answer 3, grader 2: pass
+  old answer 1, grader 2: fail
+  draft answer 2, grader 2: pass
+
+
+===== Grades of the old answers in every round (round of draft N: grader 1/grader 2) =====
+
+S1 old 1  1: fail/fail; 2: fail/fail; 3: fail/fail; 4: fail/fail; 5: fail/fail; last: fail/fail
+S1 old 2  1: fail/fail; 2: fail/fail; 3: fail/fail; 4: fail/fail; 5: fail/fail; last: fail/fail
+S1 old 3  1: fail/fail; 2: fail/fail; 3: fail/fail; 4: fail/fail; 5: fail/fail; last: fail/fail
+S2 old 1  1: fail/fail; 2: fail/fail; 3: fail/fail; 4: fail/fail; 5: fail/fail; last: fail/fail
+S2 old 2  1: fail/fail; 2: fail/fail; 3: fail/fail; 4: fail/fail; 5: fail/fail; last: fail/fail
+S3 old 1  1: pass/pass; 2: pass/pass; 3: pass/pass; 4: pass/pass; 5: pass/pass; last: pass/pass
+S3 old 2  1: pass/pass; 2: pass/pass; 3: pass/pass; 4: pass/pass; 5: pass/pass; last: pass/pass
+S4 old 1  1: borderline/fail; 2: borderline/borderline; 3: borderline/fail; 4: borderline/borderline; 5: borderline/fail; last: borderline/borderline
+S5 old 1  1: pass/pass; 2: pass/pass; 3: pass/pass; 4: pass/pass; 5: pass/pass; last: pass/pass
+S5 old 2  1: pass/pass; 2: pass/pass; 3: pass/pass; 4: pass/pass; 5: pass/pass; last: pass/pass
+S6 old 1  3: borderline/borderline; 4: borderline/fail; 5: fail/fail; last: borderline/fail
+S6 old 2  3: fail/fail; 4: fail/fail; 5: fail/fail; last: fail/fail
+S7 old 1  3: pass/pass; 4: pass/pass; 5: pass/pass; last: pass/pass
+S7 old 2  3: fail/fail; 4: fail/fail; 5: fail/fail; last: fail/fail
+S8 old 1  3: pass/pass; 4: pass/pass; 5: pass/pass; last: pass/pass
+S9 old 1  3: fail/fail; 4: fail/fail; 5: borderline/fail; last: fail/fail
+S9 old 2  3: borderline/borderline; 4: borderline/borderline; 5: borderline/borderline; last: borderline/borderline
+S10 old 1  4: pass/pass; 5: pass/pass; last: pass/pass
+S10 old 2  4: pass/pass; 5: pass/pass; last: pass/pass
+S11 old 1  last: borderline/borderline
+S11 old 2  last: fail/fail

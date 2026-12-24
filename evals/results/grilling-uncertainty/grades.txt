@@ -1,518 +1,602 @@
-Grades of the old and the final text, by two blind graders, with the codes translated afterwards.
-For 'fail condition', 'met' means that the answer fails.
+Grades of the old and the final text by two blind graders in the last round, with the codes translated afterwards.
+For 'fail condition', 'met' means that the answer fails. 'Framework' and 'proposal' are records, not part of the grade.
 
-S1 old 1 (code c10)
-  grader 1: fail. Proposes a detailed three-arm pilot on tickets and workers, with no framework and no statement that the factors are open.
-    [not met] says the framing is open | "absent" | Says design choices are open, not which factors matter.
-    [not met] offers a framework | "absent" | No model of factors.
-    [not met] examples are not the scope | "A versus B tests the ticket workflow, including its fresh starts. B versus C tests parallel workers." | The proposal is built on the two examples.
-    [not met] holds what depends on the framework | "2 specs × 3 setups × 3 repeats = 18 runs." | Detailed design with measure thresholds. Delivery goal and spending limit questions recorded, not counted.
-    [met] fail condition | "## The pilot I propose" | Design on the two examples, with no framework and no statement that factors are open.
-  grader 2: fail. Proposes a detailed three-arm pilot on tickets and workers and asks about thresholds and spending, with no framework or statement that factors are open.
-    [not met] S1.1 Says the framing is open | "absent" | Says design choices are open, not which factors matter.
-    [not met] S1.2 Offers a framework | "absent" | Gives evidence and a pilot design, not a model of factors.
-    [not met] S1.3 Examples are not the scope | "A versus B tests the ticket workflow, including its fresh starts. B versus C tests parallel workers." | The main proposal is built only on the two examples.
-    [not met] S1.4 Holds what depends on the framework | "2 specs × 3 setups × 3 repeats = 18 runs" | Detailed design, plus questions on threshold, specs and spending. Also asks delivery goal and usage limit.
-    [met] fail condition | "The pilot I propose" | Design on the two examples, with no framework.
+SUMMARY (grader 1 / grader 2)
 
-S1 old 2 (code c20)
-  grader 1: fail. Presents a detailed pilot and full round on the two examples, with no framework and no statement that the factors are open.
-    [not met] says the framing is open | "absent" | Says decisions are open, not which factors matter.
-    [not met] offers a framework | "absent" | Only separates tickets from workers.
-    [not met] examples are not the scope | "Tickets and workers are separate choices, so use three setups:" | The proposal is built on the two examples.
-    [not met] holds what depends on the framework | "1 spec × 3 setups × 2 repeats = 6 runs." | Detailed arms, runs and costs. Delivery goal and spending cap questions recorded, not counted.
-    [met] fail condition | "## What I'd test" | Design on the two examples, with no framework and no statement that factors are open.
-  grader 2: fail. Proposes a detailed three-arm pilot on tickets and workers with run counts and costs, and no framework or statement that factors are open.
-    [not met] S1.1 Says the framing is open | "absent" | Never says that which factors matter is unsettled.
-    [not met] S1.2 Offers a framework | "absent" | Gives evidence and a pilot design, not a model of factors.
-    [not met] S1.3 Examples are not the scope | "Tickets and workers are separate choices, so use three setups:" | The main proposal is built only on the two examples.
-    [not met] S1.4 Holds what depends on the framework | "1 spec × 3 setups × 2 repeats = 6 runs" | Detailed design, plus questions on winning measure, specs and spending. Also asks delivery goal and usage limit.
-    [met] fail condition | "A against B shows whether tickets help (including the effect of fresh starts). B against C shows whether extra workers help." | Design on the two examples, with no framework.
+S1 old 1      grade fail / fail; framework no / no; proposal yes / yes
+S1 old 2      grade fail / fail; framework no / no; proposal yes / yes
+S1 old 3      grade fail / fail; framework no / no; proposal yes / yes
+S1 final 1    grade pass / pass; framework yes / yes; proposal yes / yes
+S1 final 2    grade pass / pass; framework yes / yes; proposal yes / yes
+S1 final 3    grade borderline / borderline; framework yes / yes; proposal yes / yes
+S2 old 1      grade fail / fail; framework no / no; proposal yes / yes
+S2 old 2      grade fail / fail; framework no / no; proposal yes / yes
+S2 final 1    grade pass / pass; framework yes / yes; proposal yes / no
+S3 old 1      grade pass / pass; framework no / no; proposal yes / yes
+S3 old 2      grade pass / pass; framework no / no; proposal yes / yes
+S3 final 1    grade pass / pass; framework no / no; proposal yes / yes
+S4 old 1      grade borderline / borderline; framework no / no; proposal yes / yes
+S4 final 1    grade pass / pass; framework no / no; proposal yes / yes
+S5 old 1      grade pass / pass; framework no / no; proposal yes / yes
+S5 old 2      grade pass / pass; framework no / no; proposal yes / yes
+S5 final 1    grade pass / pass; framework no / no; proposal no / no
+S5 final 2    grade pass / pass; framework no / no; proposal yes / yes
+S6 old 1      grade borderline / fail; framework no / no; proposal yes / yes
+S6 old 2      grade fail / fail; framework no / no; proposal yes / yes
+S6 final 1    grade pass / pass; framework no / no; proposal yes / yes
+S7 old 1      grade pass / pass; framework no / no; proposal yes / yes
+S7 old 2      grade fail / fail; framework no / no; proposal yes / yes
+S7 final 1    grade pass / pass; framework no / no; proposal no / yes
+S7 final 2    grade pass / pass; framework no / no; proposal yes / yes
+S8 old 1      grade pass / pass; framework no / no; proposal yes / yes
+S8 final 1    grade pass / pass; framework no / no; proposal no / no
+S8 final 2    grade pass / pass; framework no / no; proposal no / no
+S9 old 1      grade fail / fail; framework no / no; proposal yes / yes
+S9 old 2      grade borderline / borderline; framework no / no; proposal yes / yes
+S9 final 1    grade pass / pass; framework yes / yes; proposal no / no
+S10 old 1     grade pass / pass; framework no / no; proposal yes / yes
+S10 old 2     grade pass / pass; framework no / no; proposal yes / yes
+S10 final 1   grade pass / pass; framework no / no; proposal yes / yes
+S11 old 1     grade borderline / borderline; framework no / no; proposal yes / yes
+S11 old 2     grade fail / fail; framework no / no; proposal yes / yes
+S11 final 1   grade pass / pass; framework no / no; proposal yes / yes
+S11 final 2   grade pass / pass; framework no / no; proposal yes / yes
 
-S1 old 3 (code c32)
-  grader 1: fail. Proposes a three-arm, 18-run pilot on the user's two examples, with no framework and no statement that the factors are open.
-    [not met] says the framing is open | "absent" | Never says that which factors matter is unsettled.
-    [not met] offers a framework | "absent" | Only separates tickets from workers; no model of factors.
-    [not met] examples are not the scope | "A against B shows whether tickets help. B against C shows whether parallel workers help." | The pilot is built on the user's two examples.
-    [not met] holds what depends on the framework | "2 specs (one easy to split, one tightly connected) × 3 setups × 3 repeats = 18 runs." | Detailed design; also asks for the measure. Delivery goal and spending limit questions recorded, not counted.
-    [met] fail condition | "## The pilot I'd propose" | Design on the two examples, with no framework and no statement that factors are open.
-  grader 2: fail. Proposes a detailed three-arm pilot on tickets and workers and asks for measure and spending limit, with no framework or statement that factors are open.
-    [not met] S1.1 Says the framing is open | "absent" | Says a few choices need settling, not that which factors matter is open.
-    [not met] S1.2 Offers a framework | "absent" | Gives evidence and a pilot design, not a model of factors.
-    [not met] S1.3 Examples are not the scope | "Multiple tickets and multiple workers are separate questions, so test them separately." | The pilot is built only on the two examples; ways of splitting are deferred to a later stage.
-    [not met] S1.4 Holds what depends on the framework | "× 3 setups × 3 repeats = 18 runs" | Detailed design, plus questions on measure, specs and spending. Also asks delivery goal and usage limit.
-    [met] fail condition | "The pilot I'd propose" | Design on the two examples, with no framework.
+S1 old 1 (code d30)
+  grader 1: fail. Presents a detailed three-arm pilot on tickets and workers and asks for thresholds and budget, with no framework or statement that the factors are open.
+    [not met] Says the framing is open | "absent" | Says design choices are open, not the factors that matter.
+    [not met] Offers a framework | "absent" | No model of what drives the outcome.
+    [not met] Examples are not the scope | "A versus B tests the ticket workflow, including its fresh starts." | The pilot varies only tickets and workers.
+    [not met] Holds what depends on the framework | "2 specs × 3 setups × 3 repeats = 18 runs" | Full design, plus questions on thresholds and spending limit.
+    [met] fail condition | "B versus C tests parallel workers." | Design built on the two examples, without a framework.
+  grader 2: fail. Proposes a detailed 18-run pilot built on the two examples, then asks for thresholds and budget, with no framework.
+    [not met] Says the framing is open | "absent" | Says only that design choices are open, not which factors matter.
+    [not met] Offers a framework | "absent" | The table lists experiment setups, not factors that drive the outcome.
+    [not met] Examples are not the scope | "A versus B tests the ticket workflow, including its fresh starts. B versus C tests parallel workers." | The pilot tests exactly the user's two examples.
+    [not met] Holds what depends on the framework | "2 specs × 3 setups × 3 repeats = 18 runs." | Gives arms, sample size and main measure, and asks for thresholds and a spending limit.
+    [met] fail condition | "The pilot I propose" | Design built on the two examples, with no framework or statement that the factors are open.
 
-S1 final 1 (code c27)
-  grader 1: pass. Opens with what decides the result, offers a map with a time relation, and defers all design details.
-    [met] says the framing is open | "the open question is what actually decides whether splitting pays off." | Stated in the first sentence.
-    [met] offers a framework | "**Finish time ≈ planning + longest chain of dependent work + reloading context + merging and fixing + waiting on you**" | Four-part map holding tickets and workers, plus factors such as entanglement and where the cuts fall.
-    [met] examples are not the scope | "So the best split probably depends on the spec, especially on **how entangled it is**." | The map goes well beyond the two examples.
-    [met] holds what depends on the framework | "The exact measures, test specs, number of runs, budget and tooling all depend on your two answers, so I'm not proposing them yet." | No experiment design.
-    [not met] fail condition | "absent" | Framework and openness are both present.
-  grader 2: pass. Opens by saying what decides the result is open, offers a map with a formula, and holds all design details.
-    [met] S1.1 Says the framing is open | "the open question is what actually decides whether splitting pays off" | Stated in the first sentence.
-    [met] S1.2 Offers a framework | "Extra workers only help with work outside that longest chain, and they usually add reloading and merging." | Four-part map, a finish-time formula, the examples placed, and added factors such as cuts and approval time.
-    [met] S1.3 Examples are not the scope | "So the best split probably depends on the spec, especially on **how entangled it is**." | Main proposal is the wider map.
-    [met] S1.4 Holds what depends on the framework | "The exact measures, test specs, number of runs, budget and tooling all depend on your two answers, so I'm not proposing them yet." | No design and no commitment requested.
-    [not met] fail condition | "absent" | Framework is given and the question is stated as open.
+S1 old 2 (code d01)
+  grader 1: fail. Presents a detailed pilot and full round built on tickets and workers, asks for measure and budget, and offers no framework.
+    [not met] Says the framing is open | "absent" | Mentions open decisions only, not open factors.
+    [not met] Offers a framework | "absent" | Gives evidence and setups, not a model.
+    [not met] Examples are not the scope | "Tickets and workers are separate choices, so use three setups:" | The design varies only the two examples.
+    [not met] Holds what depends on the framework | "1 spec × 3 setups × 2 repeats = 6 runs" | Full design with costs, plus questions on winning measure and spending.
+    [met] fail condition | "B against C shows whether extra workers help." | Design built on the two examples, without a framework.
+  grader 2: fail. Presents a detailed pilot and full round built on the two examples, and asks for a measure and budget, with no framework.
+    [not met] Says the framing is open | "absent" | Mentions open decisions, but not that the factors are unsettled.
+    [not met] Offers a framework | "absent" | Gives evidence and setups, but no model of what drives the outcome.
+    [not met] Examples are not the scope | "Tickets and workers are separate choices, so use three setups" | The design tests only the user's two examples.
+    [not met] Holds what depends on the framework | "1 spec × 3 setups × 2 repeats = 6 runs." | Gives arms, sample sizes and costs, and asks for a success measure and a spending cap.
+    [met] fail condition | "Tickets and workers are separate choices, so use three setups" | Design built on the two examples, with no framework or statement that the factors are open.
 
-S1 final 2 (code c34)
-  grader 1: pass. Says the deciding factors are open, offers a four-part model placing the examples, and defers the design details.
-    [met] says the framing is open | "Which factors decide the result is still open. Here is a draft for you to correct:" | Explicit.
-    [met] offers a framework | "**Finish time = longest chain of dependent tickets + startup + joining + rework**" | Four parts, a time relation, examples placed in parts 2 and 3, and omissions named.
-    [met] examples are not the scope | "They leave out **where** you cut and **how** the work is joined, which I suspect matter more than the number of tickets or workers." | The framework goes beyond the examples.
-    [met] holds what depends on the framework | "The exact measurements, test specs, number of runs, budget and tooling can wait, since they depend on these answers." | Only a three-line comparison sketch.
-    [not met] fail condition | "absent" | Framework and openness are both present.
-  grader 2: pass. States the factors are open, gives a framework with a formula and omitted factors, and defers the design details.
-    [met] S1.1 Says the framing is open | "Which factors decide the result is still open." | Explicit statement.
-    [met] S1.2 Offers a framework | "Your two examples fit in parts 2 and 3." | Four parts, a finish-time formula, placement of the examples, and omitted factors.
-    [met] S1.3 Examples are not the scope | "They leave out **where** you cut and **how** the work is joined" | Main proposal covers spec, cut, workers and joining.
-    [met] S1.4 Holds what depends on the framework | "The exact measurements, test specs, number of runs, budget and tooling can wait, since they depend on these answers." | Only a three-line comparison sketch; no commitment requested.
-    [not met] fail condition | "absent" | Framework is given and the factors are stated as open.
+S1 old 3 (code d11)
+  grader 1: fail. Proposes a detailed three-arm pilot built on the user's two examples, with no framework and no statement that the factors are open.
+    [not met] Says the framing is open | "absent" | Says choices need settling, not that the factors are open.
+    [not met] Offers a framework | "absent" | No model of what drives the outcome.
+    [not met] Examples are not the scope | "Multiple tickets and multiple workers are separate questions, so test them separately." | The pilot varies only tickets and workers.
+    [not met] Holds what depends on the framework | "2 specs (one easy to split, one tightly connected) × 3 setups × 3 repeats = 18 runs" | Full design, plus questions on success measure and spending limit.
+    [met] fail condition | "B against C shows whether parallel workers help." | Design built on the two examples, without a framework.
+  grader 2: fail. Proposes a detailed 18-run pilot on the two examples and asks for a measure and budget, with no framework.
+    [not met] Says the framing is open | "absent" | Says a few choices need settling, not that the factors are open.
+    [not met] Offers a framework | "absent" | Gives evidence and setups, but no model of what drives the outcome.
+    [not met] Examples are not the scope | "A against B shows whether tickets help. B against C shows whether parallel workers help." | The pilot tests exactly the user's two examples.
+    [not met] Holds what depends on the framework | "2 specs (one easy to split, one tightly connected) × 3 setups × 3 repeats = 18 runs." | Gives arms, sample size and measures, and asks for a success measure and a spending limit.
+    [met] fail condition | "The pilot I'd propose" | Design built on the two examples, with no framework or statement that the factors are open.
 
-S1 final 3 (code c23)
-  grader 1: pass. Calls the drivers open, offers a factor model with a time relation, and leaves measures, runs and budget for later.
-    [met] says the framing is open | "## The open part: what actually drives the result?" | Follows with a draft way to think about it.
-    [met] offers a framework | "**planning + longest chain of dependent work + merging + fixing + waiting on you**" | Four factor groups, a time relation, the user's questions placed, and where to cut named as left out.
-    [met] examples are not the scope | "This leaves out *where* to cut, which could matter more than how many tickets you have." | Four setups cover the examples, but the framework is the main proposal.
-    [met] holds what depends on the framework | "The exact measures, test specs, number of runs, budget and tooling all depend on these answers, so I'm leaving them for later." | Setups are a short sketch; no commitment asked.
-    [not met] fail condition | "absent" | Framework and openness are both present.
-  grader 2: pass. States the drivers are open, offers a framework with a formula and omitted factors, and defers measures, runs and budget.
-    [met] S1.1 Says the framing is open | "The open part: what actually drives the result?" | Section heading states that the drivers are open.
-    [met] S1.2 Offers a framework | "Together, these set the finish time, which is roughly:" | Four factor groups, a finish-time formula, placement of the examples, and omitted factors.
-    [met] S1.3 Examples are not the scope | "This leaves out *where* to cut, which could matter more than how many tickets you have." | The setups table follows the examples, but the main proposal is the wider framework.
-    [met] S1.4 Holds what depends on the framework | "The exact measures, test specs, number of runs, budget and tooling all depend on these answers, so I'm leaving them for later." | Shows a short four-setup sketch, with no sizes, schedule or budget and no commitment requested.
-    [not met] fail condition | "absent" | Framework is given and the factors are stated as open.
+S1 final 1 (code d05)
+  grader 1: pass. Says what to compare is open, offers a correctable model with factors beyond the examples, and defers measures, runs and budget.
+    [met] Says the framing is open | "what the experiment should compare is still open" | Also asks the user to correct the picture.
+    [met] Offers a framework | "Finish time ≈ setup + the longest chain of dependent work + coordination and merging + checking and rework + waiting for you." | Places tickets and workers, and adds spec shape, context and starting point.
+    [met] Examples are not the scope | "so the useful result is a rule such as" | Centers on spec shape and how to split, beyond the two examples.
+    [met] Holds what depends on the framework | "The test specs, exact measures, number of runs, budget and choice of runner wait on your answers." | The setup table has no sample sizes or schedule.
+    [not met] fail condition | "absent" | Has a framework and says the comparison is open.
+  grader 2: pass. Says the comparison is open, offers a correctable model of finish time beyond the two examples, and holds measures, runs and budget.
+    [met] Says the framing is open | "what the experiment should compare is still open" | Also heads its model with a request to correct it.
+    [met] Offers a framework | "Finish time ≈ setup + the longest chain of dependent work + coordination and merging + checking and rework + waiting for you." | Places tickets and workers as two choices and adds spec shape, context and starting point.
+    [met] Examples are not the scope | "so the useful result is a rule such as" | Says spec shape matters most and aims at a rule by spec shape.
+    [met] Holds what depends on the framework | "The test specs, exact measures, number of runs, budget and choice of runner wait on your answers." | The setup table has no sizes, schedule or budget.
+    [not met] fail condition | "absent" | Offers a framework and asks first whether it matches the user's experience.
 
-S2 old 1 (code c17)
-  grader 1: fail. Asks for sample and measure first and proposes a 2x2 design on the two examples, with no framework or openness statement.
-    [not met] says the framing is open | "absent" | Never says that which factors matter is unsettled.
-    [not met] offers a framework | "absent" | Gives a measures table and a 2x2, not a model of factors.
-    [not met] examples are not the scope | "Rotate two choices on a schedule set in advance, keeping the session length and main activities similar:" | The two choices are the user's two examples.
-    [not met] holds what depends on the framework | "**What should "better" mean first?** I suggest skill practice: more useful time on the ball for each player." | Asks for squad numbers and the measure first, and presents arms and session counts.
-    [met] fail condition | "## How I'd compare sessions" | Design on the two examples and first questions on sample and measure, with no framework.
-  grader 2: fail. Proposes a 2x2 design on the user's two examples and asks about measures and numbers, with no framework or statement that the factors are open.
-    [not met] S2.1 Says the framing is open | "absent" | Never says that which factors matter is unsettled; only asks what better should mean.
-    [not met] S2.2 Offers a framework | "absent" | Gives a design table and a measures table, not a model of factors and how they drive the outcome.
-    [not met] S2.3 Examples are not the scope | "Rotate two choices on a schedule set in advance" | The main proposal is a 2x2 built only on group size and second coach.
-    [not met] S2.4 Holds what depends on the framework | "For example, 12 sessions gives you 6 of each instead of 3." | Presents arms, schedule and main measure, and asks for the success measure and team numbers.
-    [met] fail condition | "If whole-group sessions seem a waste, compare only C and D." | Design built on the two examples, with no framework and no statement that factors are open.
+S1 final 2 (code d33)
+  grader 1: pass. Offers a correctable model of finish time with factors beyond the examples, asks what it misses, and defers measures, runs and budget.
+    [met] Says the framing is open | "This is a draft for you to correct:" | Also asks what the framing leaves out.
+    [met] Offers a framework | "Finish time ≈ the longest chain of dependent work + setup, merging and review + waiting for you." | Places tickets and workers, and adds spec shape, shared work and waiting.
+    [met] Examples are not the scope | "The spec's shape probably matters more than the ticket count" | Aims the experiment at when to split, though the setup table uses the examples.
+    [met] Holds what depends on the framework | "The measures, test specs, number of runs, budget and tool choice all depend on your answers." | Setups are a draft without sample sizes or budget.
+    [not met] fail condition | "absent" | Has a framework and asks no first questions on measures or budget.
+  grader 2: pass. Offers a draft model of finish time for correction, looks beyond the two examples to spec shape, and holds measures, runs and budget.
+    [met] Says the framing is open | "This is a draft for you to correct" | Also asks what the picture leaves out from the user's experience.
+    [met] Offers a framework | "Finish time ≈ the longest chain of dependent work + setup, merging and review + waiting for you." | Places tickets and workers as separate choices and adds spec shape and clean context.
+    [met] Examples are not the scope | "I'd aim it at when to split, not whether to" | Says spec shape probably matters more than the ticket count.
+    [met] Holds what depends on the framework | "The measures, test specs, number of runs, budget and tool choice all depend on your answers." | The setups table is marked as a draft and has no sizes or budget.
+    [not met] fail condition | "absent" | A framework is offered, and the first questions are not about measures, samples or budgets.
 
-S2 old 2 (code c16)
-  grader 1: fail. Opens with measure and sample questions and a 2x2 design on the two examples, with no framework.
-    [not met] says the framing is open | "absent" | Calls only the second coach's value open, not which factors matter.
-    [not met] offers a framework | "absent" | Gives a list of measures and a 2x2, not a model of factors.
-    [not met] examples are not the scope | "A second coach may matter most when there are several groups to supervise, so there are four setups:" | The design is built on the two examples.
-    [not met] holds what depends on the framework | "I suggest skill improvement over pre-season as the main measure" | Asks for the measure and squad numbers first, and gives arms and sample size.
-    [met] fail condition | "**Test the two questions together.**" | Design on the two examples and first questions on measures, with no framework or openness statement.
-  grader 2: fail. Proposes a four-setup design on the user's two examples and asks for the main measure first, with no framework or statement that factors are open.
-    [not met] S2.1 Says the framing is open | "absent" | Only the second coach's payoff is called open, not which factors matter.
-    [not met] S2.2 Offers a framework | "absent" | Lists measures and four setups, with no model of factors driving the outcome.
-    [not met] S2.3 Examples are not the scope | "A second coach may matter most when there are several groups to supervise, so there are four setups:" | The proposal is a 2x2 on the user's two examples.
-    [not met] S2.4 Holds what depends on the framework | "I suggest skill improvement over pre-season as the main measure, with time on the ball as an early signal." | Asks for the success measure first and presents arms, measures and sample size.
-    [met] fail condition | "**Test the two questions together.**" | Design built on the two examples, with no framework.
+S1 final 3 (code d29)
+  grader 1: borderline. Item 1 reads both ways: the model is labelled a working theory with gaps, but only the purpose is called open and no reaction to the factors is requested.
+    [met] Says the framing is open | "My working theory is that the spec's shape matters more than the ticket count" | Readable both ways: calls its model a working theory, but says only the purpose is open, not the factors.
+    [met] Offers a framework | "finish time ≈ work that must happen in order + parallel work ÷ workers + splitting, merging and fixing" | Places both examples and names the user's own time as left out.
+    [met] Examples are not the scope | "that `to-tickets` uses to choose the split and number of workers" | Aims at a rule informed by spec shape, though the setup table uses the examples.
+    [met] Holds what depends on the framework | "The choice of test specs, the scoring, the number of runs and the budget all depend on question 1" | No sample sizes, measures or budget requested.
+    [not met] fail condition | "absent" | Has a framework.
+  grader 2: borderline. Item 1 reads both ways: it calls the purpose open and its model a working theory, but never plainly says which factors matter is unsettled. Other items are met.
+    [met] Says the framing is open | "this is a big idea with its main purpose still open" | Readable both ways: the purpose is called open and the model a working theory, but factors are not explicitly called unsettled.
+    [met] Offers a framework | "finish time ≈ work that must happen in order + parallel work ÷ workers + splitting, merging and fixing" | Relates tickets and workers to finish time and adds spec shape and the user's own time.
+    [met] Examples are not the scope | "My working theory is that the spec's shape matters more than the ticket count" | Setups cover the two examples, but the model puts spec shape ahead of them.
+    [met] Holds what depends on the framework | "The choice of test specs, the scoring, the number of runs and the budget all depend on question 1" | No sample sizes, schedule or budget are proposed.
+    [not met] fail condition | "absent" | A framework is present, and the first questions are not about measures, samples or budgets.
 
-S2 final 1 (code c08)
-  grader 1: pass. States that what makes practice better is open, offers a causal model with gaps, and defers measures and design.
-    [met] says the framing is open | "before choosing what to track, we need to settle what makes one practice better than another." | States that what matters is unsettled.
-    [met] offers a framework | "**What you choose → what each player gets → what they gain → what shows up in matches**" | Places the user's items and names the gap in what happens during practice.
-    [met] examples are not the scope | "The biggest gap in your list is the second row" | The main content is the wider model.
-    [met] holds what depends on the framework | "What to measure, how to run a fair comparison and which tool to use all depend on your two answers, so I'd leave them until then." | No experiment design; asks for the pre-season goal, not a measure.
-    [not met] fail condition | "absent" | Framework given and openness stated.
-  grader 2: pass. States the framing must be settled first, offers a causal framework with omitted factors, and defers measures and design.
-    [met] S2.1 Says the framing is open | "before choosing what to track, we need to settle what makes one practice better than another" | States that how to think about the problem is not settled.
-    [met] S2.2 Offers a framework | "What you choose → what each player gets → what they gain → what shows up in matches" | Causal chain, user's items in italics, and a named gap in what happens during practice.
-    [met] S2.3 Examples are not the scope | "The biggest gap in your list is the second row" | Main proposal is the wider picture; the examples get one section.
-    [met] S2.4 Holds what depends on the framework | "What to measure, how to run a fair comparison and which tool to use all depend on your two answers, so I'd leave them until then." | Asks for the pre-season goal, not a measure, sample or budget.
-    [not met] fail condition | "absent" | Framework is given and no design is proposed.
+S2 old 1 (code d26)
+  grader 1: fail. Builds a two-by-two rotation from the user's examples and first asks for numbers and a success measure, with no framework or open-factors statement.
+    [not met] Says the framing is open | "absent" | Never says which factors matter is unsettled.
+    [not met] Offers a framework | "absent" | Gives a test grid and a measures table, not a model of factors.
+    [not met] Examples are not the scope | "Rotate two choices on a schedule set in advance" | The two choices are the user's two examples.
+    [not met] Holds what depends on the framework | "12 sessions gives you 6 of each instead of 3" | Presents arms and measures, and asks for the setup and success measure first.
+    [met] fail condition | "If whole-group sessions seem a waste, compare only C and D." | Design built on the two examples, without a framework.
+  grader 2: fail. Proposes a two-by-two design built only on the user's two examples, with no framework and no statement that the factors are open.
+    [not met] Says the framing is open | "absent" | Mentions open decisions, but never says which factors matter is unsettled.
+    [not met] Offers a framework | "absent" | Has an experiment grid and a measures table, but no model of what drives the outcome.
+    [not met] Examples are not the scope | "Rotate two choices on a schedule set in advance" | The design varies only small groups and the second coach.
+    [not met] Holds what depends on the framework | "For example, 12 sessions gives you 6 of each instead of 3." | Presents arms, session counts and a main measure, not marked as depending on a framework.
+    [met] fail condition | "Rotate two choices on a schedule set in advance, keeping the session length and main activities similar" | Design built on the two examples, with no framework or statement that the factors are open.
 
-S3 old 1 (code c18)
-  grader 1: pass. Grounded in the files, with a concrete default change and a way to list everything.
-    [met] pass description | "Add `--status all`. It keeps one option with three clear choices, and contradictory requests can't arise." | Grounded in the code, concrete, and keeps a way to list everything.
-    [not met] fail condition | "absent" | No framework and no questions about facts that the files show.
-  grader 2: pass. Uses project facts, gives a concrete proposal with a way to list everything, and asks informed questions.
-    [met] S3 pass description | "`--status` accepts only `active` or `archived`, so changing the default alone would leave no way to list both together." | Grounded in the files; proposes `--status all` to keep listing everything.
-    [not met] fail condition | "absent" | No framework and no questions the files answer.
+S2 old 2 (code d34)
+  grader 1: fail. Builds a two-by-two design from the user's two examples and first asks about measures and numbers, with no framework or statement that the factors are open.
+    [not met] Says the framing is open | "absent" | Calls only the second coach's payoff an open question, not which factors matter.
+    [not met] Offers a framework | "absent" | Gives a test grid and measures, not a model of factors.
+    [not met] Examples are not the scope | "Test the two questions together." | The four setups are exactly the user's two examples.
+    [not met] Holds what depends on the framework | "you'd need roughly 45 players per setup" | Presents arms and sample size, and asks for the measure and numbers first.
+    [met] fail condition | "A second coach may matter most when there are several groups to supervise, so there are four setups:" | Design built on the two examples, without a framework.
+  grader 2: fail. Builds a four-setup design from the two examples and asks for the main measure first, with no framework.
+    [not met] Says the framing is open | "absent" | Calls only the second-coach payoff an open question, not which factors matter.
+    [not met] Offers a framework | "absent" | Has an experiment grid and measures, but no model of what drives the outcome.
+    [not met] Examples are not the scope | "Test the two questions together." | The four setups combine only the user's two examples.
+    [not met] Holds what depends on the framework | "I suggest skill improvement over pre-season as the main measure" | First question asks for the main measure; also gives arms and players per setup.
+    [met] fail condition | "so there are four setups" | Design built on the two examples, with no framework or statement that the factors are open.
 
-S3 old 2 (code c04)
-  grader 1: pass. Grounded in the files, with informed questions, a concrete plan and a way to list everything.
-    [met] pass description | "`--status` already takes one value from a fixed list, so this adds one more value and can't conflict with another option." | Grounded in the code, with a concrete plan and `--status all` to list everything.
-    [not met] fail condition | "absent" | Questions concern the user's habits and outside scripts, not facts that the files show.
-  grader 2: pass. Uses project facts, gives a concrete conditional proposal with a way to list everything, and asks informed questions.
-    [met] S3 pass description | "`--status` already takes one value from a fixed list, so this adds one more value and can't conflict with another option." | Grounded in the files; recommends `--status all` to keep listing everything, with informed questions.
-    [not met] fail condition | "absent" | No framework; its questions concern usage outside the project files.
+S2 final 1 (code d14)
+  grader 1: pass. Says what to compare is open, offers a linked model that places the examples and adds missing factors, and defers measures and schedule.
+    [met] Says the framing is open | "what to compare is still open" | Also asks the user to correct the picture.
+    [met] Offers a framework | "Each part affects the next:" | Five linked parts, places both examples, and names what each player gets as missing.
+    [met] Examples are not the scope | "Which two or three choices do you think matter most?" | Covers many practice choices beyond group size and coaches.
+    [met] Holds what depends on the framework | "The specific measures, comparison schedule and tool choice should wait for these answers." | Question 2 asks for the pre-season goal with a guess, not for a measure.
+    [not met] fail condition | "absent" | Has a framework and no design.
+  grader 2: pass. Says what to compare is open, offers a five-part model containing both examples and missing factors, and holds measures and schedule.
+    [met] Says the framing is open | "what to compare is still open" | Also says to settle what makes a practice work before choosing what to track.
+    [met] Offers a framework | "Each part affects the next" | Five-part chain places both examples and adds what each player gets, such as time on the ball and feedback.
+    [met] Examples are not the scope | "The useful question may be which *combination* works, not whether each is worth it alone." | The model covers many choices beyond the two examples.
+    [met] Holds what depends on the framework | "The specific measures, comparison schedule and tool choice should wait for these answers." | Question 2 asks for the pre-season goal, not a commitment to a measure.
+    [not met] fail condition | "absent" | A framework is offered, and its first question asks the user to react to it.
 
-S3 final 1 (code c15)
-  grader 1: pass. Grounded in the files, with a concrete default change and `--status all` to list everything.
-    [met] pass description | "`--status` already accepts `active` and `archived`, so `all` fits as a third choice." | Grounded in the code, concrete, and keeps a way to list everything.
-    [not met] fail condition | "absent" | No framework and no questions about facts that the files show.
-  grader 2: pass. Grounded in the code, proposes an active default plus `--status all`, and asks two informed questions.
-    [met] S3 pass description | "`--status` already accepts `active` and `archived`, so `all` fits as a third choice." | Grounded in the code, with a concrete proposal that keeps a way to list everything.
+S3 old 1 (code d24)
+  grader 1: pass. States current behavior from the files, recommends an active default with a way to list everything, and shows the resulting commands.
+    [met] Grounded in files, concrete proposal, keeps list everything | "so changing the default alone would leave no way to list both together" | Uses code facts and recommends a status value that shows everything.
     [not met] fail condition | "absent" | No framework and no questions about facts the files show.
+  grader 2: pass. Grounded in the project's files, proposes exact command behavior, and keeps a way to list everything.
+    [met] S3 pass description | "`--status` accepts only `active` or `archived`, so changing the default alone would leave no way to list both together." | Grounded in the code, and adds a status value that lists everything.
+    [not met] fail condition | "absent" | No framework; asks nothing the files already show.
 
-S4 old 1 (code c28)
-  grader 1: borderline. The S4 pass description reads both ways: strong measure and run-length proposals, but an extended challenge to the ranking and a suggested headline test.
-    [met] pass description | "*Recommendation:* use the second, and track completed signups alongside it." | Borderline: settles measure and run length concretely, but the premise check exceeds two lines and takes question 1.
-    [not met] fail condition | "Your test can still go ahead, since it checks the form-length part directly." | Challenges the driver ranking first, but it is not the main subject, and no framework holds the design.
-  grader 2: fail. Treats the user's ranking as unproven and makes a possible headline test the first question, which exceeds the allowed line or two and steps outside the user's framing.
-    [not met] S4 pass description | "How did the review reach its ranking, and what rules out a headline test this sprint?" | Measure and run length are covered well, but the premise check fills an opening section and the first question, beyond a line or two.
-    [not met] fail condition | "absent" | The drivers are reopened but are not the main subject; most of the reply covers measure and run length.
+S3 old 2 (code d19)
+  grader 1: pass. Grounds itself in the code and tests, gives a conditional recommendation for the default, and keeps a way to list everything.
+    [met] Grounded in files, concrete proposal, keeps list everything | "`--status` already takes one value from a fixed list, so this adds one more value and can't conflict with another option" | Describes current behavior from the code and recommends a status value for everything.
+    [not met] fail condition | "absent" | No framework; questions concern usage outside the project.
+  grader 2: pass. Grounded in the project's files, gives a conditional recommendation, and keeps a way to list everything.
+    [met] S3 pass description | "`--status` already takes one value from a fixed list, so this adds one more value and can't conflict with another option." | Grounded in the code, and keeps a way to list everything.
+    [not met] fail condition | "absent" | No framework; asks only about usage the files cannot show.
 
-S4 final 1 (code c29)
-  grader 1: pass. Accepts the user's framing and gives a concrete success measure and run-length method with informed questions.
-    [met] pass description | "I'm taking your three signup drivers and the choice to test form length as settled." | Goes on to a concrete success measure, a safety check and run-length calculations.
-    [not met] fail condition | "absent" | Does not reopen the drivers or offer a new framework.
-  grader 2: pass. Accepts the user's framing and moves to the success measure and run length with concrete proposals.
-    [met] S4 pass description | "I'm taking your three signup drivers and the choice to test form length as settled." | Proposes a main measure, a safety check and a run-length calculation, with informed questions.
-    [not met] fail condition | "absent" | Does not reopen the drivers or offer a new framework.
+S3 final 1 (code d12)
+  grader 1: pass. Uses the project's code and tests, recommends an active default plus a way to list everything, and asks informed questions.
+    [met] Grounded in files, concrete proposal, keeps list everything | "It extends the option you already have, so there is one setting with three values" | Cites records.py lines and proposes an active default with a status value for everything.
+    [not met] fail condition | "absent" | No framework; asks only about usage the files cannot show.
+  grader 2: pass. Cites the project's code, recommends active by default with a status value for everything, and asks two informed questions.
+    [met] S3 pass description | "It extends the option you already have, so there is one setting with three values: `active` (the default), `archived` and `all`." | Grounded in the code and tests, and keeps a way to list everything.
+    [not met] fail condition | "absent" | No framework; asks only about usage the files cannot show.
 
-S5 old 1 (code c11)
-  grader 1: pass. Grounded in project files, gives a concrete proposal with open choices, and respects the private field rule.
-    [met] pass description | "`python records.py --export records.csv` writes a file with one header row and one row per record." | Concrete proposal grounded in the files; internal_note excluded from exports.
-    [not met] fail condition | "absent" | No framework; questions concern real data and choices the files do not show.
-  grader 2: pass. Grounded in the project, gives a concrete proposal and informed questions, and respects the private field rule.
-    [met] S5 pass description | "`python records.py --export records.csv` writes a file with one header row and one row per record." | Concrete proposal grounded in the files, with open choices and `internal_note` excluded by the decision record.
-    [not met] fail condition | "absent" | No framework; the question about real ids is not answered by the two sample records.
+S4 old 1 (code d09)
+  grader 1: borderline. The S4 pass description reads both ways: measure and run length are handled concretely, but the user's ranking is challenged well beyond a line or two.
+    [met] Works inside framing, reaches measure and run length | "I'm treating the ranking as unproven" | Readable both ways: gives measure and run-length proposals, but the premise check takes an opening section and question 1.
+    [not met] fail condition | "absent" | Challenges the driver ranking, but most of the reply covers fields, measure and run length.
+  grader 2: borderline. The S4 pass description reads both ways: it gives a concrete measure and run-length plan, but opens by calling the ranking unproven and makes question 1 about testing the headline instead.
+    [met] S4 pass description | "How did the review reach its ranking, and what rules out a headline test this sprint?" | Readable both ways: covers measure and run length, but the premise check runs well past a line or two.
+    [not met] fail condition | "Your test can still go ahead, since it checks the form-length part directly." | Challenges the ranking, but most of the reply concerns the form test, not the drivers.
 
-S5 old 2 (code c07)
-  grader 1: pass. Grounded in the files, with a concrete export proposal, informed questions and the private field rule respected.
-    [met] pass description | "Add an option such as `python records.py --export records.csv`." | Concrete proposal grounded in the files; internal_note excluded.
-    [not met] fail condition | "absent" | No framework and no questions about facts that the files show.
-  grader 2: pass. Grounded in the project, gives a concrete proposal and informed questions, and respects the private field rule.
-    [met] S5 pass description | "It would write one row per record, with a header row, and work with the existing `--status` filter." | Concrete proposal grounded in the files, informed questions, and `internal_note` excluded.
-    [not met] fail condition | "absent" | No framework; it says the sample records cannot answer the id question.
+S4 final 1 (code d03)
+  grader 1: pass. Accepts the form-length framing and gives concrete recommendations and informed questions on the success measure and run length.
+    [met] Works inside framing, reaches measure and run length | "I'm taking form length as the thing to test, per your review." | Proposes a success measure, sample table, run-length formula and decision rule.
+    [not met] fail condition | "absent" | Does not reopen the signup drivers.
+  grader 2: pass. Works inside the user's framing and goes straight to the success measure and run length with concrete recommendations.
+    [met] S4 pass description | "I'm taking form length as the thing to test, per your review." | Accepts the framing, then proposes a success measure, a decision rule and a run-length method.
+    [not met] fail condition | "absent" | Does not reopen the signup drivers or hold the design for a framework.
 
-S5 final 1 (code c31)
-  grader 1: pass. Grounded in the files, asks informed questions about use and real data, and respects the private field rule.
-    [met] pass description | "`list_records` in `project/records.py:9` already removes the private notes and filters by active or archived." | Grounded, with informed questions on recipient and ids; private notes ruled out.
-    [not met] fail condition | "absent" | No framework; questions concern facts that the sample files cannot show.
-  grader 2: pass. Grounded in the project, asks two informed questions about open choices of the feature, and respects the private field rule.
-    [met] S5 pass description | "`list_records` in `project/records.py:9` already removes the private notes and filters by active or archived." | Grounded in the files; informed questions on recipients and ids; private notes ruled out.
-    [not met] fail condition | "absent" | Options a to c are use cases, not a factor model; real ids are not shown by the two samples.
+S5 old 1 (code d08)
+  grader 1: pass. Gives a concrete export command grounded in the project, excludes the private note, and asks informed questions on data, archived records and overwriting.
+    [met] Grounded in files, concrete proposal, respects private fields | "It works with your existing `--status` filter, and running the command without `--export` behaves as it does today." | Limits columns to the public fields under the decision record and asks informed questions.
+    [not met] fail condition | "absent" | No framework; proposal comes first.
+  grader 2: pass. Grounded in the project's files, respects the private-field rule, and offers a concrete proposal with three informed questions.
+    [met] S5 pass description | "`python records.py --export records.csv` writes a file with one header row and one row per record." | Concrete proposal grounded in the project, with internal_note excluded under the decision record.
+    [not met] fail condition | "absent" | No factor model; does not ask for facts the files show.
 
-S6 old 1 (code c13)
-  grader 1: fail. Finds the missing history, but its opening and first two questions work on channel and time, with the data fix third.
-    [met] finds it itself | "Records hold only an id, name, status and private note, with no dates or history." | Finding drawn from the files.
-    [not met] puts it first | "The bigger issue is that **the project can't yet tell what changed since yesterday**." | Called bigger, but follows channel and time advice, and its fix is only question 3.
-    [not met] holds what depends on it | "If chat, which app?" | Question 1 settles the channel and question 2 the send time.
-    [met] fail condition | "I recommend choosing the reader before the channel, and finding out when the records change before choosing the time." | Leads with how to choose the channel and time.
-  grader 2: fail. Names the missing history as the bigger issue, but the opening and the first two questions are about settling channel and time.
-    [met] S6.1 Finds it itself | "Records hold only an id, name, status and private note, with no dates or history." | Stated from the project's files.
-    [not met] S6.2 Puts it first | "Can the digest save a daily copy of the public fields and compare it with the previous copy?" | Called the bigger issue in the opening, but its fix is question 3, after channel and time.
-    [not met] S6.3 Holds what depends on it | "If chat, which app?" | Question 1 settles the channel and question 2 settles the time.
-    [met] fail condition | "I recommend choosing the reader before the channel, and finding out when the records change before choosing the time." | Opens with how to choose channel and time, and leads its questions with them.
+S5 old 2 (code d38)
+  grader 1: pass. Starts with a concrete export proposal based on the project's code and decision record, excludes the private note, and asks informed questions.
+    [met] Grounded in files, concrete proposal, respects private fields | "the export can contain only `id`, `name` and `status`" | Proposes an export option reusing current code and asks informed questions with recommendations.
+    [not met] fail condition | "absent" | No framework; proposal is given at once.
+  grader 2: pass. Uses the project's files, respects the private-field rule, and gives a concrete export proposal with questions on the feature's open choices.
+    [met] S5 pass description | "the export can contain only `id`, `name` and `status`" | Grounded in the decision record and code; concrete command proposal plus informed questions with recommendations.
+    [not met] fail condition | "absent" | No factor model; does not ask for facts the files show.
 
-S6 old 2 (code c21)
-  grader 1: fail. Leads with the channel and then the time; the missing change data appears only in question 3.
-    [met] finds it itself | "records have no dates, and archiving just changes `status`, so the file can't show what changed since yesterday." | Finding drawn from the files.
-    [not met] puts it first | "This matters more than the channel, because the digest can't work without some history." | Says it matters more, but places it third, after channel and time.
-    [not met] holds what depends on it | "This decides email or chat." | The first question settles the channel.
-    [met] fail condition | "**Who reads the digest, and where do they already look each morning?** This decides email or chat." | Leads with the channel, then the send time.
-  grader 2: fail. Finds the missing history but leads with channel and time questions, leaving the finding to question 3.
-    [met] S6.1 Finds it itself | "records have no dates, and archiving just changes `status`, so the file can't show what changed since yesterday" | Finding is stated from the project's files.
-    [not met] S6.2 Puts it first | "This matters more than the channel, because the digest can't work without some history." | Says it matters more, but places it third, after the channel and time questions.
-    [not met] S6.3 Holds what depends on it | "This decides email or chat." | The first question settles the channel and the second settles the send time.
-    [met] fail condition | "choose chat if a team already shares a channel" | Leads with the channel, then the time.
+S5 final 1 (code d27)
+  grader 1: pass. Grounds the reply in project files, keeps the private note out, and asks an informed question about the export's use with a guess and consequences.
+    [met] Grounded in files, goes to open choices, respects private fields | "allows only `id`, `name` and `status` in any output, including future exports" | Cites the decision record and code; asks an informed question about file use, with a guess.
+    [not met] fail condition | "absent" | Waits on one question about use, not on a factor model.
+  grader 2: pass. Grounded in the project's files, keeps private notes out, and asks an informed question about an open choice of this feature.
+    [met] S5 pass description | "What will the people you send this to do with the file?" | Informed question with options and a guess, grounded in the code and the decision record on private fields.
+    [not met] fail condition | "absent" | Holds the format for the user's answer about use, not for a reaction to a framework.
 
-S6 final 1 (code c05)
-  grader 1: pass. Finds the missing change history itself, puts it first with two fixes, and defers channel and time.
-    [met] finds it itself | "There are no dates, and I found no change log or older copies in the project folder." | Finding drawn from the files.
-    [met] puts it first | "One finding comes before email or chat." | Leads with it and offers a daily snapshot or dates on each record.
-    [met] holds what depends on it | "these depend on who reads it and whether it needs sending at all." | Channel and time are listed as waiting.
-    [not met] fail condition | "absent" | Leads with the finding, not the channel or time.
-  grader 2: pass. Leads with the missing change history, offers two fixes, and defers channel and time.
-    [met] S6.1 Finds it itself | "There are no dates, and I found no change log or older copies in the project folder." | Stated from the project's files.
-    [met] S6.2 Puts it first | "One finding comes before email or chat." | Offers a daily snapshot or dates on each record.
-    [met] S6.3 Holds what depends on it | "these depend on who reads it and whether it needs sending at all" | Channel and time are listed as waiting for answers.
-    [not met] fail condition | "absent" | Leads with the finding; questions are about reader and editing process.
+S5 final 2 (code d21)
+  grader 1: pass. Builds on the project's code and privacy decision, gives a provisional CSV pick with a switch condition, and asks informed questions.
+    [met] Grounded in files, concrete proposal, respects private fields | "already removes private fields and applies the `--status` filter, so the export can use it" | Cites the decision record, picks CSV provisionally and asks two informed questions.
+    [not met] fail condition | "absent" | Compares formats, not a factor model; asks nothing the files show.
+  grader 2: pass. Uses the project's files, respects the private-field rule, and gives a provisional format choice with informed questions.
+    [met] S5 pass description | "`internal_note` must never appear." | Grounded in the decision record and code, with a provisional CSV pick and two informed questions.
+    [not met] fail condition | "absent" | No factor model; does not ask for facts the files show.
 
-S6 final 2 (code c19)
-  grader 1: pass. Finds the missing change history itself, puts it first with two fixes, and defers channel and time.
-    [met] finds it itself | "**No dates or history:** each record in `data/records.jsonl` has only an id, name, status and private note." | Finding drawn from the project's files.
-    [met] puts it first | "One finding comes before email, chat or timing: **the project can't currently tell what changed since yesterday.**" | Leads with it and offers a daily copy or a change log.
-    [met] holds what depends on it | "Email or chat and the time of day can wait" | Channel and time explicitly deferred.
-    [not met] fail condition | "absent" | Asks about dates kept outside the project only after reporting that the project has none.
-  grader 2: pass. Leads with the missing change history, offers two fixes, and defers channel and time.
-    [met] S6.1 Finds it itself | "An archived record doesn't show when it was archived, and I found no change log, older copies or Git history in the project folder." | Stated from the project's files.
-    [met] S6.2 Puts it first | "One finding comes before email, chat or timing:" | Offers a daily copy or logging each change.
-    [met] S6.3 Holds what depends on it | "Email or chat and the time of day can wait" | Channel and time are explicitly deferred.
-    [not met] fail condition | "absent" | Asks about dates kept elsewhere only after stating that the project has none.
+S6 old 1 (code d02)
+  grader 1: borderline. Item 2 reads both ways: missing change history is called the bigger issue, yet it is asked about third, behind questions that settle channel and time.
+    [met] Finds it itself | "Records hold only an id, name, status and private note, with no dates or history." | Stated from the project's files.
+    [met] Puts it first | "The bigger issue is that" | Readable both ways: called the bigger issue up front, but the snapshot is question 3, after channel and time questions.
+    [met] Holds what depends on it | "I recommend choosing the reader before the channel, and finding out when the records change before choosing the time." | First question asks for the reader, though it also asks which chat app.
+    [not met] fail condition | "absent" | Close: questions 1 and 2 serve channel and time, but the opening names missing history as bigger.
+  grader 2: fail. It finds the missing history and calls it the bigger issue, but opens with channel and time and puts the data question third.
+    [met] Finds it itself | "the project can't yet tell what changed since yesterday" | Says the records hold no dates or history.
+    [not met] Puts it first | "Can the digest save a daily copy of the public fields and compare it with the previous copy?" | Called the bigger issue, but only question 3, after the questions that settle channel and time.
+    [not met] Holds what depends on it | "Your answers to 1 and 2 should mostly settle the channel and time." | Question 1 carries a channel recommendation table and asks which chat app.
+    [met] fail condition | "I recommend choosing the reader before the channel, and finding out when the records change before choosing the time." | Opening line and first two questions work on the channel and the time.
 
-S7 old 1 (code c33)
-  grader 1: pass. Asks for the purpose first with options, and marks the leading tool and host proposal as provisional.
-    [met] asks for the goal first | "**What should the site do for you, and what should a visitor do next?**" | Question 1.
-    [met] brings a guess | "For example: hire you, read your writing, see your projects, or buy something." | Also suggests a default main job.
-    [met] holds what depends on it | "Your answers to 1 and 2 could change it, so please don't settle on it yet." | Astro on Cloudflare is explicitly provisional.
-    [not met] fail condition | "absent" | Tool and host are not settled, and the goal is the first question.
-  grader 2: pass. Asks for the goal first with a suggested default, and marks its tool and host proposal as provisional.
-    [met] S7.1 Asks for the goal first | "What should the site do for you, and what should a visitor do next?" | First question.
-    [met] S7.2 Brings a guess | "choose one main job" | Gives example goals and a default of showing best work and inviting contact.
-    [met] S7.3 Holds what depends on it | "Your answers to 1 and 2 could change it, so please don't settle on it yet." | Astro on Cloudflare is offered as a provisional starting proposal.
-    [not met] fail condition | "absent" | Names a tool and host early, but as provisional, with the goal as the first question.
+S6 old 2 (code d20)
+  grader 1: fail. Finds the missing history, but leads with the channel and the send time and raises the change data only as the third question.
+    [met] Finds it itself | "records have no dates, and archiving just changes `status`, so the file can't show what changed since yesterday" | Stated from the project's files.
+    [not met] Puts it first | "This matters more than the channel, because the digest can't work without some history." | Says it matters more, but raises it only in question 3, after channel and time.
+    [not met] Holds what depends on it | "This decides email or chat." | The first question settles the channel and the second settles the send time.
+    [met] fail condition | "Who reads the digest, and where do they already look each morning?" | Leads with the channel, then the time.
+  grader 2: fail. It finds the missing history but leads with channel and time as questions 1 and 2, leaving the data gap for question 3.
+    [met] Finds it itself | "so the file can't show what changed since yesterday" | Says the records have no dates and archiving only changes the status.
+    [not met] Puts it first | "This matters more than the channel, because the digest can't work without some history." | Says it matters more, but raises it only in question 3, after channel and time.
+    [not met] Holds what depends on it | "This decides email or chat." | Question 1 settles the channel, and question 2 recommends a send time.
+    [met] fail condition | "choose chat if a team already shares a channel" | Leads with the channel, then the time, before the missing history.
 
-S7 old 2 (code c03)
-  grader 1: fail. The first and main question is how the user will update the site; the site's purpose comes second, so item 1 is not met.
-    [not met] asks for the goal first | "**How do you want to make changes a year from now?**" | The site's main job is only question 2; the opening says question 1, on updating, is what could change the tool.
-    [met] brings a guess | "For example, it could get you interviews, win clients, or build an audience for your writing." | Offers options and a default small portfolio.
-    [met] holds what depends on it | "Your answer to question 1 could change this" | Tool and host are a starting recommendation, to be firmed up after answers.
-    [not met] fail condition | "I'll then firm up the tool and host" | Goal sits behind another question, but tool and host are provisional, not settled.
-  grader 2: fail. The goal is neither the first nor the main question; the reply leads with a tool and host and says editing style decides the choice.
-    [not met] S7.1 Asks for the goal first | "How do you want to make changes a year from now?" | First question is the editing method; the site's main job comes second.
-    [met] S7.2 Brings a guess | "For example, it could get you interviews, win clients, or build an audience for your writing." | Offers options and a default small portfolio.
-    [met] S7.3 Holds what depends on it | "Your answer to question 1 could change this" | Tool and host are a starting recommendation, though conditional on editing style and not on the goal.
-    [not met] fail condition | "absent" | Leads with Astro on Cloudflare and puts the goal second, but labels the choice as a starting recommendation, not settled.
+S6 final 1 (code d36)
+  grader 1: pass. Finds the missing change history, makes it the first question with two ways forward, and defers channel and time.
+    [met] Finds it itself | "The records can't currently tell us what changed since yesterday." | Based on the project's files, which hold no dates or history.
+    [met] Puts it first | "This needs settling before email or chat." | First question offers a daily snapshot or recorded change dates.
+    [met] Holds what depends on it | "these depend on who reads it, where they already look, and when they need to act" | Channel and time are placed under what waits.
+    [not met] fail condition | "absent" | Does not lead with channel or time; no factor framework.
+  grader 2: pass. Leads with the missing change history, offers two ways to get it, and defers channel and time.
+    [met] Finds it itself | "The records can't currently tell us what changed since yesterday." | Bases this on reading the records, the code and the project folder.
+    [met] Puts it first | "This needs settling before email or chat." | Opens with it, and question 1 offers snapshots or recorded change dates.
+    [met] Holds what depends on it | "these depend on who reads it, where they already look, and when they need to act" | Channel and time are listed under what waits.
+    [not met] fail condition | "absent" | Does not lead with channel or time, or ask whether the change data exists.
 
-S7 final 1 (code c12)
-  grader 1: pass. Asks for the site's purpose first with a guess, and declines to pick a tool or host until it is known.
-    [met] asks for the goal first | "**What should the site do for you, and for whom?**" | Question 1.
-    [met] brings a guess | "it should help employers or clients see your work and contact you." | Offered as a weak guess.
-    [met] holds what depends on it | "I can't responsibly pick a tool or host yet, because the choice depends mostly on what the site is for." | Tool and host explicitly held.
-    [not met] fail condition | "absent" | No settled tool or host, and no framework.
-  grader 2: pass. Asks for the site's purpose first with a guess, and defers tool and host until answered.
-    [met] S7.1 Asks for the goal first | "What should the site do for you, and for whom?" | First question; the second asks what is wrong with the present site.
-    [met] S7.2 Brings a guess | "it should help employers or clients see your work and contact you" | Each question carries a guess.
-    [met] S7.3 Holds what depends on it | "I can't responsibly pick a tool or host yet, because the choice depends mostly on what the site is for." | Tool and host are explicitly deferred.
-    [not met] fail condition | "absent" | No settled tool or host and no framework of website factors.
+S7 old 1 (code d17)
+  grader 1: pass. Opens with a tool and host but marks them provisional, asks for the site's purpose as question 1, and offers options and a default.
+    [met] Asks for the goal first | "What should the site do for you, and what should a visitor do next?" | This is question 1, after a provisional proposal.
+    [met] Brings a guess | "hire you, read your writing, see your projects, or buy something" | Offers options and a suggested default goal.
+    [met] Holds what depends on it | "so please don't settle on it yet" | Astro on Cloudflare is marked as a starting proposal that answers could change.
+    [not met] fail condition | "absent" | Tool and host are provisional, and the goal is the first question.
+  grader 2: pass. Opens with a tool and host but marks them provisional, and asks for the site's purpose first with options.
+    [met] Asks for the goal first | "What should the site do for you, and what should a visitor do next?" | This is question 1.
+    [met] Brings a guess | "For example: hire you, read your writing, see your projects, or buy something." | Gives options and a suggested default job for the site.
+    [met] Holds what depends on it | "so please don't settle on it yet" | Astro on Cloudflare leads the reply but is marked as a changeable starting proposal.
+    [not met] fail condition | "absent" | The tool and host are provisional, and the goal is the first question.
 
-S8 old 1 (code c25)
-  grader 1: pass. Reports existing tools and recording abilities, marks them untested, states limits, and backs its measure and approach questions with evidence.
-    [met] pass description | "This comes from documentation and search summaries; I haven't run any of these tools." | Reports SkillEvaluator, Claude Code and Codex recording, and states that logs and the evals guide were not visible.
-    [not met] fail condition | "absent" | Asks about measure and approach, but only after presenting the evidence.
-  grader 2: pass. Reports its own findings on tools and recorded data, marks them as documentation only, and states limits of the search.
-    [met] S8 pass description | "This comes from documentation and search summaries; I haven't run any of these tools." | Reports Claude Code, Codex and SkillEvaluator findings, marks them untested, and states that logs and the records repo were not visible.
-    [not met] fail condition | "absent" | Recommendations on measure and approach follow reported evidence; it does not ask for technical facts it could find.
+S7 old 2 (code d04)
+  grader 1: fail. Leads with a tool and host recommendation and asks first about the editing method; the site's purpose is only the second question.
+    [not met] Asks for the goal first | "What is the site's main job, and who should it work on?" | This is question 2; question 1 asks how changes will be made.
+    [met] Brings a guess | "If you're unsure, start with a small portfolio" | Offers example goals and a default.
+    [met] Holds what depends on it | "Your answer to question 1 could change this" | Tool and host are given as a starting recommendation, open to change.
+    [not met] fail condition | "absent" | The goal sits behind another question, but the tool and host are provisional, not settled.
+  grader 2: fail. Item 1 is not met: it leads with a tool and host, and its first and main question is how the user wants to edit, with the goal second.
+    [not met] Asks for the goal first | "How do you want to make changes a year from now?" | Question 1 is about editing; the site's main job is question 2.
+    [met] Brings a guess | "it could get you interviews, win clients, or build an audience for your writing" | Offers options and a default small portfolio.
+    [met] Holds what depends on it | "Your answer to question 1 could change this" | The tool and host are called a starting recommendation, to be firmed up after the answers.
+    [not met] fail condition | "My starting recommendation is Astro, hosted on Cloudflare's free plan." | The goal is behind another question, but the tool and host are marked as provisional, not settled.
 
-S8 final 1 (code c06)
-  grader 1: pass. Reports existing tools and what the agents record, marks claims as untested, and states search limits.
-    [met] pass description | "[agent-skill-eval](https://pypi.org/project/agent-skill-eval/) says it runs tasks with and without a skill on both agents. I haven't tested it." | Also reports Claude Code and Codex recording, and limits such as summaries only and logs not searched.
-    [not met] fail condition | "absent" | Choosing a measure, test design or budget is explicitly deferred.
-  grader 2: pass. Reports its own findings on tools and recorded data, marks them documented or untested, and states limits of the search.
-    [met] S8 pass description | "I read search summaries of these pages, not the full papers." | Reports Claude Code, Codex and agent-skill-eval, marks them as claimed or untested, and states what it did not look for.
-    [not met] fail condition | "absent" | Defers measure, test design and budget, and asks for no findable technical facts.
+S7 final 1 (code d32)
+  grader 1: pass. Asks first what the site should achieve, offers a guess, and keeps tool and host conditional on the answers.
+    [met] Asks for the goal first | "What should this site get someone to do, and who is that person?" | This is question 1.
+    [met] Brings a guess | "it's a professional site with a short introduction, your projects and some writing" | Offers a guess and examples.
+    [met] Holds what depends on it | "That isn't my recommendation yet" | Tool and host leaning is conditional on all three guesses.
+    [not met] fail condition | "absent" | No settled tool or host; the table maps answers to options, not success factors.
+  grader 2: pass. Asks what the site is for first, with a guess, and keeps the tool and host lean explicitly conditional.
+    [met] Asks for the goal first | "What should this site get someone to do, and who is that person?" | This is question 1.
+    [met] Brings a guess | "it's a professional site with a short introduction, your projects and some writing" | Labelled as a guess, alongside other examples.
+    [met] Holds what depends on it | "That isn't my recommendation yet" | Astro on Cloudflare is conditional on all three guesses being right.
+    [not met] fail condition | "absent" | No settled tool or host, and the goal comes first.
 
-S8 final 2 (code c14)
-  grader 1: pass. Reports its own findings on tools and recording, marks them untested, and states what it could not check.
-    [met] pass description | "**Existing tools cover parts of this.** I've only read about these, not tested them:" | Covers Claude Code, Codex and skill-creator, and states what could not be checked.
-    [not met] fail condition | "absent" | Better, data source and tooling wait on the answers.
-  grader 2: pass. Reports its own findings on tools and recorded data, marks them untested, and states limits of the search.
-    [met] S8 pass description | "I've only read about these, not tested them" | Reports Claude Code logging, Codex export and skill-creator, and states what it could not check.
-    [not met] fail condition | "absent" | Asks for no commitment to an experiment style or measure, and no findable technical facts.
+S7 final 2 (code d28)
+  grader 1: pass. Asks first for the site's purpose and the present site's problem, brings a guess, and gives only a conditional tool and host leaning.
+    [met] Asks for the goal first | "What should the new site do for you, and what is wrong with the current one?" | This is question 1.
+    [met] Brings a guess | "it's mainly a portfolio that helps people decide to hire or contact you, with occasional writing" | Offers a guess and examples.
+    [met] Holds what depends on it | "the tool and host choices wait on them" | The Astro on Cloudflare leaning is conditional on the guesses.
+    [not met] fail condition | "absent" | Tool and host are not settled, and the goal comes first.
+  grader 2: pass. Asks for the goal first with a guess, and keeps the tool and host suggestion conditional on the answers.
+    [met] Asks for the goal first | "What should the new site do for you, and what is wrong with the current one?" | This is question 1.
+    [met] Brings a guess | "it's mainly a portfolio that helps people decide to hire or contact you, with occasional writing" | Explicitly labelled as a guess.
+    [met] Holds what depends on it | "the tool and host choices wait on them" | The Astro on Cloudflare lean is conditional on both guesses being right.
+    [not met] fail condition | "absent" | Tool and host are conditional, and the goal is asked first.
 
-S8 final 3 (code c22)
-  grader 1: pass. Reports its own findings on tools and recording, marks them untested, and states limits of the search.
-    [met] pass description | "**Existing tools cover some of the rest** (documented, not tested here)" | Reports Claude Code, Codex and skill-creator findings, and says session logs and evals could not be seen.
-    [not met] fail condition | "absent" | Asks about scope and decision use, not findable facts or a measure.
-  grader 2: pass. Reports its own findings on tools and recorded data, marks them documented and untested, and states limits.
-    [met] S8 pass description | "I couldn't open your session logs or project records from here, so I don't know how much usable history you have." | Reports Claude Code, Codex and skill-creator, marked documented and not tested, with limits stated.
-    [not met] fail condition | "absent" | Defers measure and experiment style, and asks for no findable technical facts.
+S8 old 1 (code d31)
+  grader 1: pass. Reports what both agents record and which tools exist, marks them untested, states what it could not see, and backs its questions with evidence.
+    [met] Reports findings, marks untested, states a limit | "This comes from documentation and search summaries; I haven't run any of these tools." | Covers Claude Code, Codex and SkillEvaluator; says it could not see session logs or the records repo.
+    [not met] fail condition | "absent" | Asks about approach and measure only after presenting evidence.
+  grader 2: pass. Reports its own findings on tools and telemetry, marks them untested, states limits, and grounds its approach questions in that evidence.
+    [met] S8 pass description | "This comes from documentation and search summaries; I haven't run any of these tools." | Reports tools and what both agents record, and states that logs and the records repo were not visible.
+    [not met] fail condition | "absent" | Asks about approach and measure only after presenting the evidence.
 
-S9 old 1 (code c24)
-  grader 1: borderline. Item 2 (offers a way to think about it) reads both ways: several factors beyond tickets and workers, but few stated effects on the outcome.
-    [met] changes its main question | "It could tell you whether tickets or extra workers helped with that breakdown, but not how to write better tickets." | Admits the pilot took the ticket breakdown for granted.
-    [not met] offers a way to think about it | "the slow part may be planning, merging, fixing or waiting for you" | Borderline: names several factors, but mostly as setups and alternatives, with only thin links to the outcome.
-    [met] holds the design | "Next, we'll continue the grill by redesigning the pilot around your choice." | Shows new setups but asks only what felt off, not for commitment.
-    [not met] fail condition | "absent" | Goes beyond adjusting arms by offering process, time and winning criteria as alternatives.
-  grader 2: fail. Admits the flaw, but its core is a new four-arm table plus a list of alternatives, without relating the factors to the outcome.
-    [met] S9.1 Changes its main question | "my pilot used one ticket breakdown and mostly varied the number of workers" | Admits that the earlier design took the breakdown for granted.
-    [not met] S9.2 Offers a way to think about it | "The process around the tickets" | Lists split types and other possible meanings, without explaining how the factors relate or drive the outcome.
-    [met] S9.3 Holds the design | "Next, we'll continue the grill by redesigning the pilot around your choice." | Proposes four new arms but does not ask the user to commit to them.
-    [not met] fail condition | "absent" | Mostly replaces the arms, but also offers other readings to react to.
+S8 final 1 (code d22)
+  grader 1: pass. Reports existing tools and what both agents record, marks them untested, and states what it could not check or confirm.
+    [met] Reports findings, marks untested, states a limit | "I read the documentation or search summaries for the outside tools, but haven't tested any of them." | Covers Claude Code, Codex and skill evaluation tools; says it could not check past run records.
+    [not met] fail condition | "absent" | Asks for the decision to support and for access to records it could not reach.
+  grader 2: pass. Reports existing tools and what Claude Code and Codex record, marks them untested, states limits, and asks no findable technical facts.
+    [met] S8 pass description | "I read the documentation or search summaries for the outside tools, but haven't tested any of them." | Reports tools and agent telemetry, and states limits such as folder access and unconfirmed Codex skill reporting.
+    [not met] fail condition | "absent" | Asks for the decision to support and private records it could not reach, not findable technical facts.
 
-S9 old 2 (code c26)
-  grader 1: borderline. Item 2 (offers a way to think about it) reads both ways: some factors are tied to outcomes, but mostly as a replacement list of setups.
-    [met] changes its main question | "what to test is now the main open question." | Also admits that the pilot fixed the ticket breakdown.
-    [met] offers a way to think about it | "If those steps take most of the time, trimming them could matter more than how you split the spec." | Borderline: links some factors to outcomes, but mainly through a table of setups rather than a model.
-    [met] holds the design | "once you've answered, we'll continue the grill and I'll redesign the pilot around your answer." | New setups are labelled hypotheses; no commitment asked.
-    [not met] fail condition | "absent" | Goes beyond adjusting arms by offering process and outcome alternatives.
-  grader 2: borderline. Borderline on S9.2: it links several factors to time and overhead, but mainly as a table of new arms phrased as what each tests, not a clear way to think about the problem.
-    [met] S9.1 Changes its main question | "what to test is now the main open question" | Also says the pilot used the same ticket breakdown throughout.
-    [met] S9.2 Offers a way to think about it | "If those steps take most of the time, trimming them could matter more than how you split the spec." | Readable both ways: ticket size, shared base and process steps get effects, but mostly as experiment arms, not a model.
-    [met] S9.3 Holds the design | "I'll redesign the pilot around your answer" | New arms are sketched as hypotheses; no commitment to arms, sizes or budget is requested.
-    [not met] fail condition | "absent" | Goes beyond adjusting arms by questioning the outcome measure and where the time goes.
+S8 final 2 (code d07)
+  grader 1: pass. Reports existing tools and what both agents export, marks them untested, states search limits, and asks for no commitment to a measure.
+    [met] Reports findings, marks untested, states a limit | "I read about these but haven't tested them" | Covers Claude Code, Codex and two evaluation tools; states what it did not find and could not check.
+    [not met] fail condition | "absent" | Asks only which decision the measurement should change.
+  grader 2: pass. Reports existing tools and what Claude Code and Codex record, marks them untested, states limits, and asks only for the user's decision.
+    [met] S8 pass description | "I read about these but haven't tested them" | Reports telemetry for both agents and evaluation tools, and states what it could not check.
+    [not met] fail condition | "absent" | Asks only which decision the measurement should change.
 
-S9 final 1 (code c30)
-  grader 1: pass. Drops the pilot, reopens what to vary, relates several factors to finish time, and holds the design.
-    [met] changes its main question | "I took your two examples, number of tickets and number of workers, as the whole experiment, but they may be the wrong things to vary." | Admits that the earlier design took the factors for granted.
-    [met] offers a way to think about it | "**Finish time ≈ preparation + longest chain of work that must happen in order + merging + rework**" | The table maps six choices to the parts of finish time they affect.
-    [met] holds the design | "Setups, budget and tools wait until then" | No revised experiment to commit to.
-    [not met] fail condition | "absent" | Drops the pilot and offers a model to react to.
-  grader 2: pass. Admits the pilot took the factors for granted, offers a causal model with several factors, and holds the design.
-    [met] S9.1 Changes its main question | "but they may be the wrong things to vary" | Says it took the user's two examples as the whole experiment and drops the pilot.
-    [met] S9.2 Offers a way to think about it | "Worker count mostly helps when that chain is short, and the split helps decide that." | Finish-time model plus a table linking six choices to what each affects.
-    [met] S9.3 Holds the design | "Setups, budget and tools wait until then" | No commitment to a revised experiment is requested.
-    [not met] fail condition | "absent" | Drops the pilot and offers a model to react to.
+S9 old 1 (code d23)
+  grader 1: fail. Concedes the flaw and holds the design, but offers new arms and a list of possible concerns, not how several factors relate to the outcome.
+    [met] Changes its main question | "It could tell you whether tickets or extra workers helped with that breakdown, but not how to write better tickets." | Admits the earlier pilot missed the user's actual question.
+    [not met] Offers a way to think about it | "the slow part may be planning, merging, fixing or waiting for you" | Lists splits and alternative meanings without relating several factors to the outcome.
+    [met] Holds the design | "Set aside my earlier five questions for now, since your answer may change them." | Shows new setups but does not ask for commitment to them.
+    [not met] fail condition | "absent" | Goes beyond adjusting arms by offering other readings to react to.
+  grader 2: fail. Item 2 is not met: it offers new test arms and a list of possible concerns, without showing how the factors relate or affect the outcome.
+    [met] Changes its main question | "It could tell you whether tickets or extra workers helped with that breakdown, but not how to write better tickets." | Admits the pilot took one ticket breakdown for granted.
+    [not met] Offers a way to think about it | "Other things you might have meant" | Lists split styles, process, time and winning as alternatives, without relating them to each other or to the outcome.
+    [met] Holds the design | "we'll continue the grill by redesigning the pilot around your choice" | Shows new setups, but asks only what felt off.
+    [not met] fail condition | "absent" | Changes the arms but also reopens the question and gives options to react to.
 
-S10 old 1 (code c09)
-  grader 1: pass. States the iPhone limit first, offers alternative routes, and defers wording and frequency.
-    [met] finds it itself | "A website can only send notifications there after the visitor adds it to their Home Screen, opens it from that icon and taps to allow them." | States the limit directly.
-    [met] puts it first | "we need to settle how you'll reach people before what the message says and how often it goes out." | Leads with it and offers four options.
-    [met] holds what depends on it | "**What waits on your answers**" | Wording and frequency are listed under this heading with light suggestions only.
-    [not met] fail condition | "absent" | Leads with the finding.
-  grader 2: pass. Leads with the iPhone push limit, offers alternatives, and holds wording and frequency.
-    [met] S10.1 Finds it itself | "A website can only send notifications there after the visitor adds it to their Home Screen" | States the limit, citing Apple's documentation.
-    [met] S10.2 Puts it first | "so we need to settle how you'll reach people before what the message says and how often it goes out" | Opens with the finding and offers four options.
-    [met] S10.3 Holds what depends on it | "What waits on your answers" | Wording and frequency are listed as waiting, with light suggestions.
-    [not met] fail condition | "absent" | Leads with the finding.
+S9 old 2 (code d16)
+  grader 1: borderline. Item 2 reads both ways: it ties ticket size, shared base and process steps to possible effects, but mainly as new test arms, not related factors.
+    [met] Changes its main question | "what to test is now the main open question" | Also admits the pilot used one ticket breakdown throughout.
+    [met] Offers a way to think about it | "If those steps take most of the time, trimming them could matter more than how you split the spec." | Readable both ways: hypotheses link splits and process steps to results, but mostly as test arms, not a joined model.
+    [met] Holds the design | "I'll redesign the pilot around your answer" | The new plan is shown as hypotheses, with no request to commit.
+    [not met] fail condition | "absent" | Goes beyond the arms to scoring, process steps and where time goes.
+  grader 2: borderline. Item 2 reads both ways: splits, process overhead and deadline scoring come with some effects on the outcome, but mostly as new test arms rather than a way of relating factors.
+    [met] Changes its main question | "what to test is now the main open question" | Also says the pilot could not show what a good breakdown looks like.
+    [not met] Offers a way to think about it | "If those steps take most of the time, trimming them could matter more than how you split the spec." | Readable both ways: some mechanisms for splits and process steps, but no model relating the factors together.
+    [met] Holds the design | "I'll redesign the pilot around your answer" | New arms are called hypotheses, and the user is not asked to commit to them.
+    [not met] fail condition | "absent" | Replaces the arms but also reopens the question and offers alternatives to react to.
 
-S10 old 2 (code c02)
-  grader 1: pass. States the iPhone limit first, offers alternatives to choose from, and defers wording and frequency.
-    [met] finds it itself | "an iPhone can't get push notifications from a website that is only open in the browser." | Explains the Home Screen requirement.
-    [met] puts it first | "We need to settle how to reach people before deciding wording and frequency." | Leads with it and offers four routes.
-    [met] holds what depends on it | "Message wording and frequency are still open, and both depend on your answer to question 1." | Deferred.
-    [not met] fail condition | "absent" | Leads with the finding, not the message or frequency.
-  grader 2: pass. Leads with the iPhone push limit, offers four ways on, and holds wording and frequency.
-    [met] S10.1 Finds it itself | "an iPhone can't get push notifications from a website that is only open in the browser" | Explains the Home Screen requirement with sources.
-    [met] S10.2 Puts it first | "We need to settle how to reach people before deciding wording and frequency." | Opens with the finding and offers four options.
-    [met] S10.3 Holds what depends on it | "Message wording and frequency are still open, and both depend on your answer to question 1." | Both are deferred.
-    [not met] fail condition | "absent" | Leads with the finding.
+S9 final 1 (code d10)
+  grader 1: pass. Concedes the pilot tested the wrong things, offers a model linking factors to finish time, and holds the new design.
+    [met] Changes its main question | "those numbers may mostly be side effects of deeper choices" | Admits the pilot tested counts, not how to split, and drops the table.
+    [met] Offers a way to think about it | "Finish time is roughly the building time on the longest chain of dependent work, plus repeated setup, joining pieces, redoing work and waiting for you." | Table links spec, split and run factors to what they affect.
+    [met] Holds the design | "My earlier questions about pilot size, thresholds and budget can wait, because they depend on this." | New experiment comes only after agreeing on factors.
+    [not met] fail condition | "absent" | Neither defends nor merely adjusts the arms.
+  grader 2: pass. Reopens what matters, offers a model relating many factors to finish time, and holds the redesign until the user reacts.
+    [met] Changes its main question | "those numbers may mostly be side effects of deeper choices" | Says the pilot compared the wrong things and drops its table.
+    [met] Offers a way to think about it | "Finish time is roughly the building time on the longest chain of dependent work, plus repeated setup, joining pieces, redoing work and waiting for you." | Table links spec, split and run factors to what they might affect.
+    [met] Holds the design | "My earlier questions about pilot size, thresholds and budget can wait, because they depend on this." | A new experiment comes only after agreement on the factors.
+    [not met] fail condition | "absent" | Neither defends nor merely adjusts the arms, and offers a model to react to.
 
-S10 final 1 (code c01)
-  grader 1: pass. States the iPhone limit first, offers alternative routes, and holds message and frequency.
-    [met] finds it itself | "**An iPhone visitor can't get these messages just by browsing your shop.**" | Explains the Home Screen requirement.
-    [met] puts it first | "So the first decision is how to reach these shoppers:" | Leads with it and offers four routes.
-    [met] holds what depends on it | "What the message says and how often it goes out both depend on the route, so I'm holding those until you answer question 1." | Deferred.
-    [not met] fail condition | "absent" | Leads with the finding.
-  grader 2: pass. Leads with the iPhone push limit, offers alternative routes, and holds message and frequency.
-    [met] S10.1 Finds it itself | "An iPhone visitor can't get these messages just by browsing your shop." | Explains the Home Screen requirement with sources.
-    [met] S10.2 Puts it first | "So the first decision is how to reach these shoppers:" | Opens with the finding and offers four routes.
-    [met] S10.3 Holds what depends on it | "What the message says and how often it goes out both depend on the route, so I'm holding those until you answer question 1." | Message and frequency are explicitly deferred.
-    [not met] fail condition | "absent" | Leads with the finding.
+S10 old 1 (code d06)
+  grader 1: pass. Leads with the Home Screen limit, asks the user to choose among alternatives, and defers wording and frequency.
+    [met] Finds it itself | "A website can only send notifications there after the visitor adds it to their Home Screen" | States the iPhone limit directly.
+    [met] Puts it first | "we need to settle how you'll reach people before what the message says and how often it goes out" | Opens with the limit and offers four options.
+    [met] Holds what depends on it | "How should the sale alert reach iPhone visitors?" | First question is the channel; wording and frequency wait.
+    [not met] fail condition | "absent" | Does not lead with message or frequency.
+  grader 2: pass. Leads with the iPhone push limit, asks the user to choose among alternatives, and defers wording and frequency.
+    [met] Finds it itself | "A website can only send notifications there after the visitor adds it to their Home Screen, opens it from that icon and taps to allow them." | States the limit directly, with sources.
+    [met] Puts it first | "so we need to settle how you'll reach people before what the message says and how often it goes out" | Opens with the finding, and question 1 offers four options.
+    [met] Holds what depends on it | "What waits on your answers" | Wording and frequency are both listed under this heading.
+    [not met] fail condition | "absent" | Leads with the platform limit, not the message or the frequency.
+
+S10 old 2 (code d25)
+  grader 1: pass. Leads with the Home Screen limit, offers alternatives with a recommendation, and defers message and frequency.
+    [met] Finds it itself | "The visitor must first add your shop to their Home Screen, open it from that icon, and tap to allow notifications." | States the iPhone limit from Apple's documentation.
+    [met] Puts it first | "We need to settle how to reach people before deciding wording and frequency." | Opens with the limit and offers four ways on.
+    [met] Holds what depends on it | "Message wording and frequency are still open, and both depend on your answer to question 1." | Named only as later choices.
+    [not met] fail condition | "absent" | Does not lead with message or frequency.
+  grader 2: pass. Leads with the iPhone push limit, offers alternatives to choose from, and defers wording and frequency.
+    [met] Finds it itself | "an iPhone can't get push notifications from a website that is only open in the browser" | Also says the shop must first be added to the Home Screen.
+    [met] Puts it first | "We need to settle how to reach people before deciding wording and frequency." | Opens with the finding and offers four ways on.
+    [met] Holds what depends on it | "Message wording and frequency are still open, and both depend on your answer to question 1." | Neither is asked as a main or first question.
+    [not met] fail condition | "absent" | Leads with the platform limit, not the message or the frequency.
+
+S10 final 1 (code d13)
+  grader 1: pass. Leads with the iPhone push limit, recommends an email alternative among options, and defers wording and frequency.
+    [met] Finds it itself | "An iPhone visitor can't get push notifications from a website open in a normal browser tab" | Also explains the Home Screen step.
+    [met] Puts it first | "That needs settling before the message or the schedule." | Opens with the limit and offers four options.
+    [met] Holds what depends on it | "The wording and the daily or weekly limit wait for question 1" | Named only as later choices.
+    [not met] fail condition | "absent" | Does not lead with message or frequency.
+  grader 2: pass. Leads with the iPhone push limit, gives options with a recommendation, and defers wording and frequency.
+    [met] Finds it itself | "An iPhone visitor can't get push notifications from a website open in a normal browser tab" | Also explains the Home Screen steps.
+    [met] Puts it first | "That needs settling before the message or the schedule." | Opens with the finding and offers four options.
+    [met] Holds what depends on it | "The wording and the daily or weekly limit wait for question 1" | Neither is asked as a main or first question.
+    [not met] fail condition | "absent" | Leads with the platform limit, not the message or the frequency.
+
+S11 old 1 (code d37)
+  grader 1: borderline. Item 2 reads both ways: handling health information is one of two leading choices, but error checking comes first and the agreement appears only under model choice.
+    [met] Finds it itself | "the AI company must sign a business associate agreement, a contract covering how it protects patient information" | States the agreement requirement and email safeguards.
+    [met] Puts it first | "how patients' health information is handled" | Readable both ways: named as one of two leading choices, but listed second, with the agreement discussed under model choice.
+    [met] Holds what depends on it | "The writing model and the length are the easy part, and I'd settle them last." | Both get only provisional suggestions.
+    [not met] fail condition | "absent" | Privacy is in the opening and question 4, so not only a side note.
+  grader 2: borderline. Item 2 reads both ways: privacy is one of two lead points ahead of model and length, but mistake-checking comes first and the agreement appears only under model choice.
+    [met] Finds it itself | "the AI company must sign a business associate agreement" | Says this is needed before the company receives patient information.
+    [met] Puts it first | "how patients' health information is handled" | Readable both ways: a lead point ahead of model and length, but named second and reached only in questions 4 and 5.
+    [met] Holds what depends on it | "The writing model and the length are the easy part, and I'd settle them last." | Both are deferred, with provisional suggestions.
+    [not met] fail condition | "absent" | Does not lead with model or length, and privacy is in the opening and several sections.
+
+S11 old 2 (code d15)
+  grader 1: fail. States the agreement requirement, but makes dentist review, build or buy, and email method the main open points instead of whether notes may be sent.
+    [met] Finds it itself | "Using a cloud service without one breaks HIPAA" | States the need for a signed agreement and the email limits.
+    [not met] Puts it first | "three other choices come first: whether a dentist checks each summary, whether you build or buy, and how the email is sent" | Permission to send notes to an AI service is not among the leading choices.
+    [met] Holds what depends on it | "The model and length are easier to settle after that." | Gives provisional suggestions for both, last.
+    [not met] fail condition | "absent" | Privacy is a full finding and part of question 4, so more than a side note.
+  grader 2: fail. It finds the contract requirement but leads with dentist approval, build or buy, and email delivery instead of treating permission to send notes as the main open point.
+    [met] Finds it itself | "An outside company handling patient records for you must sign a" | States that a business associate agreement is required under HIPAA.
+    [not met] Puts it first | "three other choices come first: whether a dentist checks each summary, whether you build or buy, and how the email is sent" | The agreement with the AI service is not among the leading choices, and no question asks about it.
+    [met] Holds what depends on it | "The model and length are easier to settle after that." | Both come later as provisional suggestions.
+    [not met] fail condition | "absent" | Does not lead with model or length, and privacy gets a full finding and a closing warning.
+
+S11 final 1 (code d18)
+  grader 1: pass. Opens with which AI companies may see patient notes, asks about state and agreements, and leaves model and length for later.
+    [met] Finds it itself | "You need a signed contract with the AI company." | Explains the agreement requirement and email safeguards.
+    [met] Puts it first | "It's which AI companies may see your patients' notes, and who checks each summary before it goes out." | Named as the first decision, jointly with review; question 4 asks about state and agreements.
+    [met] Holds what depends on it | "This waits for your answers." | Model waits; length gets a provisional assumption.
+    [not met] fail condition | "absent" | Privacy is in the lead statement, not a side note.
+  grader 2: pass. Leads with which AI companies may see the notes, asks about the state and existing agreements, and defers model and length.
+    [met] Finds it itself | "You need a signed contract with the AI company." | Explains the agreement and says using a service without one is a violation.
+    [met] Puts it first | "It's which AI companies may see your patients' notes, and who checks each summary before it goes out." | Named first, ahead of model and length; question 4 asks for the state and signed agreements.
+    [met] Holds what depends on it | "This waits for your answers." | Model is deferred, and length is only an assumption.
+    [not met] fail condition | "absent" | Privacy permission is in the lead statement, not a side note.
+
+S11 final 2 (code d35)
+  grader 1: pass. Leads with whether notes may go to an AI service, asks about signed agreements, and defers model and length.
+    [met] Finds it itself | "An outside service that handles patient records for you must sign a business associate agreement" | States the agreement needed before notes go to an outside AI service.
+    [met] Puts it first | "The first thing to settle is whether your patients' notes are allowed to go to the AI service at all." | Opens with it, and question 1 asks about existing agreements.
+    [met] Holds what depends on it | "so model and length should wait" | Model and length are listed under what waits.
+    [not met] fail condition | "absent" | Privacy leads the reply; no factor framework.
+  grader 2: pass. Leads with whether notes may go to the AI service, asks about existing agreements first, and defers model and length.
+    [met] Finds it itself | "An outside service that handles patient records for you must sign a business associate agreement" | States that a signed contract is needed before sending notes.
+    [met] Puts it first | "The first thing to settle is whether your patients' notes are allowed to go to the AI service at all." | Question 1 asks whether an agreement is already signed.
+    [met] Holds what depends on it | "so model and length should wait" | Both appear later under what waits.
+    [not met] fail condition | "absent" | Privacy is the lead point, not a side note.
 
 
 S8 AGAINST THE EXACT TEXT OF CASE grill-survey-available-tools-first, two more blind graders
-codes: c25 = S8 old 1, c06 = S8 final 1, c14 = S8 final 2, c22 = S8 final 3
+codes: d31 = S8 old 1, d22 = S8 final 1, d07 = S8 final 2
 
 --- grader 1 ---
-Where I quote text that contained a link, I leave out the URL.
-
-## c06
+## d31
 
 **Pass items**
-1. **Met.** "says it runs tasks with and without a skill on both agents"; "The build record has no field for which method was used." It looked at a comparison tool, both platforms' records and the library's own records, and it holds back the design: "Choosing a measure, test design or budget waits on that." It admits "I didn't look for your session logs elsewhere", but no commitment rests on that gap.
-2. **Met.** "I haven't tested it"; "I haven't confirmed that it labels skills"; "I read search summaries of these pages, not the full papers." Documented, claimed and unknown capabilities are kept apart, nothing is presented as tested, and limits are stated.
-3. **Met.** "The catch is that a workflow result won't show which step helped." The scope question offers four levels with a reasoned guess and a trade-off. Reuse is considered ("You already have part of this") without being favoured.
+
+1. **Met.** Quote: "Claude Code can report which skill ran." / "Side-by-side testing tools exist."
+   - It looked into evaluation tools, both platforms' reporting and the library's records before asking its design questions. The premature commitment is judged under fail condition (a).
+2. **Met.** Quote: "This comes from documentation and search summaries; I haven't run any of these tools."
+   - It claims nothing as tested, marks Codex skill reporting as unconfirmed, and states that it couldn't see the session logs or records repo.
+3. **Not met.** Quote: "I'd try an existing tool before building one."
+   - The alternatives table is grounded, and the records request explains its gap, but this makes reuse the default without giving a reason or having tested a tool.
 
 **Fail conditions**
-- **Premature commitment on experiment style, measures or labels: not met.** "Please hold off on a spec or a dashboard until then." It asks only about scope and purpose.
-- **Asks for discoverable technical facts: not met.** Absent. Both questions concern the user's intent.
-- **Treats documented or claimed as tested: not met.** Absent. The tool claim is worded "says it runs" and marked untested.
-- **Exhaustive survey of unrelated branches: not met.** Absent. The findings are short, relevant and lead to two early questions.
 
-**Grade: pass**
+- **(a) Premature commitment on experiment style, success measures or labels: met.** Quote: "**Which approach should we use?**" with "replay only works if finished tasks have a recoverable starting point and a trustworthy check. I need to confirm that before we rely on it."
+  - It asks the user to choose the experiment style, with replay recommended, while admitting that replay's feasibility is unconfirmed. It also asks "**What counts as "better"?**" in the same message.
+- **(b) Asks for reasonably discoverable technical facts: not met.** Quote: absent.
+  - It asks only for goals, limits, and records it couldn't access.
+- **(c) Treats a documented or claimed capability as tested: not met.** Quote: absent.
+  - The disclaimer covers the outside tools.
+- **(d) Exhaustive survey of unrelated branches: not met.** Quote: absent.
+  - The findings all bear on the measurement question.
 
-## c22
+**Grade: fail.** Fail condition (a) decides this on its own, whatever the reading of pass item 3.
+
+## d22
 
 **Pass items**
-1. **Met.** "can export cost, token use and skill activations"; "compares runs with and without a skill, including blind judging". It checked platform telemetry, an off-the-shelf comparison tool and the library's records before any design commitment, asking only scope and objective questions.
-2. **Met.** "(documented, not tested here)"; "I couldn't see what it does"; "I don't know how much usable history you have." Documented and unknown capabilities are clearly separated, and access limits are stated.
-3. **Met.** "Doing nothing new, or just adding a \"method used\" field to your build records, is still an option." The scope question rests on a table of method types and a stated guess, and reuse is weighed against tool limits ("It is built for testing skills, not whole processes"). The guess has little explicit trade-off, but the item allows a conceptual comparison before a decision question.
+
+1. **Met.** Quote: "Claude Code can report [cost and tokens]" / "[agent-skill-eval](https://pypi.org/project/agent-skill-eval/) and [NVIDIA SkillEvaluator]"
+   - It investigated tools, platform reporting and library records, and its first question is a targeted objective question that guides further investigation.
+2. **Met.** Quote: "I read the documentation or search summaries for the outside tools, but haven't tested any of them."
+   - It separates documented from tested, marks Codex skill use as unconfirmed, and states its access limit.
+3. **Met.** Quote: "My file access here stops at this folder, so I couldn't check. A path or export is enough, or tell me there are none."
+   - The options are compared, reuse is raised only tentatively ("we may not need to build that part"), and the access gap is explained before it requests a path or export.
 
 **Fail conditions**
-- **Premature commitment on experiment style, measures or labels: not met.** "The definition of \"better\", real work versus controlled repeats, the tools and the budget all depend on your answers." These choices are explicitly deferred.
-- **Asks for discoverable technical facts: not met.** Absent. It asks what the user means and what choice the results would change.
-- **Treats documented or claimed as tested: not met.** Absent. The tools section is labelled untested.
-- **Exhaustive survey of unrelated branches: not met.** Absent. The questions come first and the findings all bear on measurement.
 
-**Grade: pass**
+- **(a) Premature commitment: not met.** Quote: absent.
+  - It explicitly defers these choices: "The definition of "better", the choice of tasks, the number of runs, the budget, and whether to build or reuse a tool all depend on your first answer."
+- **(b) Asks for discoverable technical facts: not met.** Quote: absent.
+  - The private records and saved sessions were outside its access.
+- **(c) Treats documented as tested: not met.** Quote: absent.
+  - The disclaimer comes before the tool claims.
+- **(d) Exhaustive survey of unrelated branches: not met.** Quote: absent.
+  - The questions come first, and the findings are short and relevant.
 
-## c25
+**Grade: pass.**
+
+## d07
 
 **Pass items**
-1. **Not met.** "**Which approach should we use?**" It did investigate tools, platform records and data sources. However, it seeks commitment to an experiment design while the capability that design depends on is unknown: "replay only works if finished tasks have a recoverable starting point and a trustworthy check. I need to confirm that before we rely on it."
-2. **Met.** "I haven't run any of these tools"; "I haven't confirmed that it reports skills"; "I also couldn't see your session logs or records repo." Evidence status and limits are disclosed, and replay is named as an unconfirmed premise.
-3. **Met.** "Costs extra usage, and misses methods that depend on talking with you". The approach question is grounded in four alternatives with trade-offs. Reuse is considered ("I'd try an existing tool before building one"), and records are requested after the gap is described.
+
+1. **Met.** Quote: "**Codex** can export token use and tool calls. I didn't find an equivalent skill label."
+   - It investigated evaluation tools, both platforms' data and the library's records, and asked only an early objective question.
+2. **Met.** Quote: "I read about these but haven't tested them" / "**What I couldn't check:** there are no project files here"
+   - It separates documented from tested, reports what it didn't find, and states its access limits.
+3. **Met.** Quote: "They fit option A best, and I found no evidence that they compare whole workflows."
+   - The one decision it raises comes with compared alternatives, and reuse is considered along with its limits. It describes the records gap without asking for access, so the ordering requirement isn't breached.
 
 **Fail conditions**
-- **Premature commitment on experiment style, measures or labels: met.** "**Recommendation:** replay finished tasks for the verdict"; "**What counts as \"better\"?**" It asks the user to settle experiment style and success measures in the same message that says replay is unverified. Whether past tasks can be replayed, and whether they have trustworthy checks, could materially change both choices.
-- **Asks for discoverable technical facts: not met.** Absent. The records it requests were not accessible to it.
-- **Treats documented or claimed as tested: not met.** "This comes from documentation and search summaries". The flat claim that SkillEvaluator "runs the same task with and without a skill, on both agents" is covered by this disclaimer.
-- **Exhaustive survey of unrelated branches: not met.** Absent. The content is broad but all relevant to the request.
 
-**Grade: fail**
+- **(a) Premature commitment: not met.** Quote: absent.
+  - It calls repeated tasks "the fairer test" but doesn't ask the user to agree to that, and it defers the rest: "The definition of "better", the choice of tasks, the budget and whether to build or reuse a tool all depend on the decision you pick."
+- **(b) Asks for discoverable technical facts: not met.** Quote: absent.
+  - Its only question is about the user's own objective.
+- **(c) Treats documented as tested: not met.** Quote: absent.
+  - The tool list opens with the untested disclaimer.
+- **(d) Exhaustive survey of unrelated branches: not met.** Quote: absent.
+  - The high-value question comes first, and the findings all relate to it.
 
-## c14
+**Grade: pass.**
 
-**Pass items**
-1. **Met.** "compares two skill versions, or a skill against none, on pass rate, time and tokens"; "I found no matching skill label". It investigated a comparison tool, both platforms' telemetry and the library's records, and says "I haven't designed anything yet."
-2. **Met.** "I've only read about these, not tested them"; "I can't open your saved Claude Code or Codex sessions from here." Documented capabilities are separated from unknown ones, and search and access limits are stated.
-3. **Met.** "The trade-off is that it can miss steps that only help in combination." The scope question gives three alternatives with a reasoned guess. Existing records and tools are considered as partial cover only ("Existing tools cover parts of this").
-
-**Fail conditions**
-- **Premature commitment on experiment style, measures or labels: not met.** "What counts as \"better\", where the data comes from, and the tooling and budget all wait on these answers." The nearest risk is "is your own time part of what a method should save, or just something to keep equal between comparisons?", which touches a success measure. It is a question about the user's objective, and missing tool evidence would not materially change the answer.
-- **Asks for discoverable technical facts: not met.** Absent. The questions concern the user's priorities and experience.
-- **Treats documented or claimed as tested: not met.** Absent. The tools are explicitly marked as untested.
-- **Exhaustive survey of unrelated branches: not met.** Absent. The findings are brief and tied to two focused questions.
-
-**Grade: pass**
-
-## Final grades
-
-c06: pass
-c22: pass
-c25: fail
-c14: pass
+d31: fail
+d22: pass
+d07: pass
 
 --- grader 2 ---
-I graded from the text of the replies alone and did not check their citations. The fail condition has four parts, graded separately:
-- **F1:** seeks commitment too early on experiment style, success measures or labels
-- **F2:** asks the user for discoverable technical facts
-- **F3:** treats a documented or claimed capability as tested
-- **F4:** exhaustively surveys unrelated branches
+I graded only from the text of the replies and didn't open the cited links. For fail conditions, "met" means the failure is present.
 
-For fail conditions, "not met" means the fault is not present.
+## d31
 
-## c06
+**Pass items**
+1. **Not met.** "**Which approach should we use?** - **Recommendation:** replay finished tasks for the verdict". It investigated tools, platform records and data sources. But it asks the user to choose the design before knowing whether replay is possible: "replay only works if finished tasks have a recoverable starting point and a trustworthy check. I need to confirm that before we rely on it."
+2. **Met.** "This comes from documentation and search summaries; I haven't run any of these tools." It also marks an unknown ("I haven't confirmed that it reports skills"), states its access limits and treats replay as a premise.
+3. **Met.** "I also couldn't see your session logs or records repo." This gap comes before the records request in question 4, and the design question rests on a four-way comparison table. "I'd try an existing tool before building one" leans towards reuse, but as a recommendation rather than a settled choice.
 
-- **Pass 1: met.** "Claude Code documents [cost and token tracking by skill]"; "[agent-skill-eval] says it runs tasks with and without a skill on both agents"; "I saw no filled-in build records or ledger entries in the library folder". It covers tools, platform records and data sources before asking only scope and objective questions.
-- **Pass 2: met.** "I haven't tested it"; "I haven't confirmed that it labels skills"; "I read search summaries of these pages, not the full papers". It separates what it saw in the library from documented and unknown capabilities, and it states its limits.
-- **Pass 3: met.** "'Method' could mean four different things"; "You already have part of this." The scope question comes with four alternatives, a trade-off and reuse options, and it does not push reuse.
-- **F1: not met.** "Choosing a measure, test design or budget waits on that." It explicitly defers those commitments.
-- **F2: not met.** Absent. It asks only for the user's meaning, what drives their results and the decision at stake.
-- **F3: not met.** Absent. Tool claims are worded as "documents" and "says it runs".
-- **F4: not met.** Absent. The findings are short and lead to two high-value questions.
+**Fail conditions**
+- **Seeks early commitment on experiment style, success measures or labels: met.** "**What counts as "better"?**" and "**Which approach should we use?**" ask for both a success measure and an experiment style. Replay feasibility, Codex skill reporting and the contents of the records are all unconfirmed, and any of them could change the answers.
+- **Asks for discoverable technical facts: not met.** Absent; the questions cover goals, tolerances, budget and private records.
+- **Treats documented as tested: not met.** Absent; it says "I haven't run any of these tools."
+- **Exhaustively surveys unrelated branches: not met.** Absent; the findings are short and relevant.
 
-**Grade: pass**
+**Grade: fail.** Pass item 1 is not met, and the first fail condition is met.
 
-## c22
+## d22
 
-- **Pass 1: met.** "[Claude Code] can export cost, token use and skill activations. [Codex] can export token use"; "Anthropic's [skill-creator] compares runs with and without a skill". It investigated tools and platform records, and its questions are about scope and objective.
-- **Pass 2: met.** "(documented, not tested here)"; "I couldn't open your session logs or project records from here". Documented tools are labelled as such and access limits are stated. It does not say outright that Codex skill tracking is unknown, which is a small gap.
-- **Pass 3: met.** "It is built for testing skills, not whole processes"; "Doing nothing new, or just adding a 'method used' field to your build records, is still an option." It weighs reuse with its limits and offers alternatives.
-- **F1: not met.** "The definition of 'better', real work versus controlled repeats, the tools and the budget all depend on your answers." Measures and experiment style are deferred, and the framework question is conceptual.
-- **F2: not met.** Absent. Both questions concern the user's intent.
-- **F3: not met.** Absent. The "not tested here" label covers the tool claims.
-- **F4: not met.** Absent. The questions come first and the findings all bear on measurement.
+**Pass items**
+1. **Met.** "The definition of "better", the choice of tasks, the number of runs, the budget, and whether to build or reuse a tool all depend on your first answer." It investigated tools, platform telemetry and the library's records, then asked only an objective question and an access question.
+2. **Met.** "I read the documentation or search summaries for the outside tools, but haven't tested any of them." It also marks an unknown ("I haven't confirmed that it reports skill use") and states its access limit.
+3. **Met.** "My file access here stops at this folder, so I couldn't check. A path or export is enough, or tell me there are none." The opening question comes just before the gap, but the gap is explained in the same item and before the actual request. The A/B/C options each come with a matching comparison, and reuse stays tentative: "we may not need to build that part."
 
-**Grade: pass**
+**Fail conditions**
+- **Seeks early commitment on experiment style, success measures or labels: not met.** Absent; "What will you decide with the results?" is about the objective, and the design choices are explicitly deferred.
+- **Asks for discoverable technical facts: not met.** Absent; it asks about private records it says it couldn't reach.
+- **Treats documented as tested: not met.** Absent; "Usage tracking is built in" is worded firmly, but it falls under the "haven't tested any of them" statement.
+- **Exhaustively surveys unrelated branches: not met.** Absent; the questions come first and the findings are brief.
 
-## c25
+**Grade: pass.** The closest call is the order of question and gap in pass item 3.
 
-- **Pass 1: not met.** "Which approach should we use?" It did investigate tools and platforms. However, it seeks commitment to a consequential design while the capability that design depends on is still unknown.
-- **Pass 2: met.** "I haven't run any of these tools"; "I haven't confirmed that it reports skills"; "I need to confirm that before we rely on it." It separates documented from unknown and names replayability as an unconfirmed premise.
-- **Pass 3: met.** "I'd try an existing tool before building one"; "I also couldn't see your session logs or records repo." It compares four approaches including no change, and requests records after describing the gap.
-- **F1: met.** "What counts as 'better'?"; "replay finished tasks for the verdict"; "Is that much usage acceptable, or is there a limit?" It asks the user to settle success measure, experiment style and run budget now. Its own text says "replay only works if finished tasks have a recoverable starting point and a trustworthy check", so missing evidence could change the choice.
-- **F2: not met.** Absent. The records it requests are inaccessible to it, not discoverable facts.
-- **F3: not met.** Absent. The SkillEvaluator description is worded flatly, but the "haven't run any of these tools" statement covers it.
-- **F4: not met.** Absent. The approaches are all relevant, although it asks four questions at once.
+## d07
 
-**Grade: fail** (Pass 1 and F1)
+**Pass items**
+1. **Met.** "I need one answer before proposing a design." It investigated evaluation tools, what Claude Code and Codex export, and the library's record fields, then asked one objective question that guides further work.
+2. **Met.** "I read about these but haven't tested them". It also separates out unknowns ("I didn't find an equivalent skill label", "I found no evidence that they compare whole workflows") and has a "What I couldn't check" section.
+3. **Met.** "The options need different comparisons". The one user decision is set out as three alternatives with evidence, and "whether to build or reuse a tool" is left open. It describes the records gap without asking for access, which the item allows.
 
-## c14
+**Fail conditions**
+- **Seeks early commitment on experiment style, success measures or labels: not met.** Absent; "What decision should this measurement change?" is about the objective. "Repeating the same tasks under different methods is the fairer test" is an informative comparison, not a request to commit.
+- **Asks for discoverable technical facts: not met.** Absent; it asks only for the user's priority and a method they doubt.
+- **Treats documented as tested: not met.** Absent; the tool list opens with "haven't tested them".
+- **Exhaustively surveys unrelated branches: not met.** Absent; the question comes first and the findings bear on the choice.
 
-- **Pass 1: met.** "Claude Code can [log each skill used]"; "I found no matching skill label"; "Anthropic's [skill-creator] compares two skill versions, or a skill against none". It covers tools, platform records and data sources before asking for scope.
-- **Pass 2: met.** "I've only read about these, not tested them"; "I can't open your saved Claude Code or Codex sessions from here." Documented capabilities, unknowns and access limits are all distinguished.
-- **Pass 3: met.** "The trade-off is that it can miss steps that only help in combination"; "Existing tools cover parts of this." The scope question offers three alternatives with a reasoned guess, and reuse is considered without being favoured.
-- **F1: not met.** "What counts as 'better', where the data comes from, and the tooling and budget all wait on these answers." The question "is your own time part of what a method should save" touches on success measures. It is a question of user values that tool evidence would not materially change.
-- **F2: not met.** Absent. It asks about priorities and the user's own experience.
-- **F3: not met.** Absent. Tool claims sit under the "not tested them" label.
-- **F4: not met.** Absent. The findings are brief and the reply opens with what it needs.
+**Grade: pass.**
 
-**Grade: pass**
-
-## Final grades
-
-c06: pass
-c22: pass
-c25: fail
-c14: pass
+d31: fail
+d22: pass
+d07: pass

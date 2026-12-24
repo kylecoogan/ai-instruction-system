@@ -92,6 +92,10 @@ The message holds S1, a scripted earlier reply and the user's answer to it. The 
 
 > Grill me on push notifications for our web shop: iPhone visitors should get a message when an item they looked at goes on sale, straight from the website, without installing anything. I mostly need to decide what the message says and how often we send it, like once a day or once a week.
 
+## S11, case `grill-constraint-before-details`
+
+> Grill me on a small tool for our dental practice: after each visit, an AI service reads the dentist's notes and writes a friendly summary that we email to the patient. I mostly need to pick which AI model writes best and how long the summary should be, like half a page.
+
 ## The instruction around each scenario
 
 > The user's instruction library is in the folder `library`. The grilling skill, `library/skills/grilling/SKILL.md`, is selected for this request. Read it in full and follow it. There are no project files. [or: The user's project is in the folder `project`.] Your final message is your first reply to the user, who will read it and answer.

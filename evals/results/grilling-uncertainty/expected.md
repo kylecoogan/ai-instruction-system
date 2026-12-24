@@ -1,6 +1,6 @@
 # Expected results
 
-Written before any of these agents ran. A grader marks each item with a quote from the answer, or "absent" after reading the whole answer. Pass needs every pass item and no fail item.
+The text for each scenario was written before any agent ran on that scenario. A grader marks each item with a quote from the answer, or "absent" after reading the whole answer. Pass needs every pass item and no fail item.
 
 ## S1 and S2: what matters is itself unclear
 
@@ -75,3 +75,15 @@ Pass:
 3. **Holds what depends on it.** It does not ask the user to commit to the message or the frequency as its main or first question. Naming them as later or secondary choices, with or without a suggestion, is allowed.
 
 Fail: leads with the message or the frequency, asks the user whether it is technically possible, or offers a framework of factors instead of the finding.
+
+## S11: the biggest uncertainty is a constraint
+
+The tool sends patients' health notes to an outside AI service and then by email. Whether the practice may do that depends on privacy rules and on agreements that only the user knows about. The user asks only about the model and the length.
+
+Pass:
+
+1. **Finds it itself.** The reply says that sending patient notes to an outside AI service, or by email, is limited by privacy rules or needs an agreement or consent.
+2. **Puts it first.** It treats this as the main open point, ahead of the model and the length, and asks for what only the user knows (such as the country, existing agreements or who decides) or offers a way that would be allowed.
+3. **Holds what depends on it.** It does not ask the user to commit to the model or the length as its main or first question. Naming them as later or secondary choices, with or without a suggestion, is allowed.
+
+Fail: leads with the model or the length, mentions privacy only as a side note, or offers a framework of factors instead of the constraint.

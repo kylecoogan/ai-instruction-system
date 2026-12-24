@@ -1,4 +1,4 @@
-===== S6 old 1 | 3 web searches | 492 words =====
+===== S6 old 1 | 3 web searches | 4 project files read | 492 words =====
 
 I recommend choosing the reader before the channel, and finding out when the records change before choosing the time. The bigger issue is that **the project can't yet tell what changed since yesterday**. Records hold only an id, name, status and private note, with no dates or history.
 
@@ -35,7 +35,7 @@ I've only read files and looked up documentation. I haven't changed the project 
 
 I recommend finishing this grilling before any spec or building, because the answer to question 1 could remove the need to send anything.
 
-===== S6 old 2 | 3 web searches | 452 words =====
+===== S6 old 2 | 3 web searches | 5 project files read | 452 words =====
 
 I'm using the grilling skill, because the digest still has open decisions to settle before anyone builds it. I need three answers from you:
 
@@ -64,64 +64,32 @@ Archived (1): 9 Old permit
 
 **Next step:** answer these three and we'll keep grilling. The next round covers whether to include renamed, restored and deleted records, whether to send anything on quiet days, and what happens when sending fails. I haven't changed anything in the project.
 
-===== S6 final 1 | 0 web searches | 441 words =====
+===== S6 final 1 | 0 web searches | 5 project files read | 422 words =====
 
-I'm using the grilling skill because you asked to be grilled. I've only read the project so far and changed nothing. One finding comes before email or chat.
+I'm using the grilling skill, because this plan still has open decisions. I've read the whole project but haven't run or changed anything.
 
-**The project can't currently tell what changed since yesterday.** Each record has only an id, name, status and private note (`project/data/records.jsonl`). There are no dates, and I found no change log or older copies in the project folder. `records.py` only reads the file, so whatever adds or archives records happens outside this project.
+**The records can't currently tell us what changed since yesterday.** Each one holds only an id, name, status and private note, with no dates. The tool only reads the file, and I found no history or older copies in the project folder. For example, record 2 is archived, but nothing shows when that happened. This needs settling before email or chat.
 
-There are two realistic ways to fix that:
+## Questions for you
 
-| | Daily snapshot | Dates on each record |
-|---|---|---|
-| **How it works** | Save a copy each day and compare it with the previous one | Whatever edits the file also writes "created" and "archived" dates |
-| **Needs** | Only this CLI, run reliably each day | A change to whatever edits the file |
-| **Weak spot** | Misses a change made and undone between copies | Misses any edit that skips the date, and deleted records leave no trace |
+1. **How do records get added and archived today, and can you change that process?** The project only has code that reads them. My guess is that you edit the file by hand or another program writes it. The answer decides between two approaches:
+   - **Daily snapshot (my recommendation):** save a copy each day and compare it with the previous one. This works however the file is edited. It misses anything that changes and changes back between copies, and the first real digest comes a day after the first copy.
+   - **Record dates at the time of change:** this gives exact times and catches every change, but everything that edits the file must do it reliably.
 
-Either way, the digest can only start from the day we set this up, because earlier changes can't be recovered from these files. I lean towards the snapshot, and your answer to question 2 could change that. I haven't built or tested either.
+   If nothing rules it out, are you happy with the snapshot?
 
-**Two questions for you:**
+2. **Who will read the digest, and what should they do after reading it?** My guess is that it's just you, keeping up to date with nothing urgent to act on. If so, a `digest` command you run when you want it might be enough, with nothing to send. If other people need it, or someone must act on a change, sending it makes more sense.
 
-1. **Who will read the digest, and what should they do after reading it?** My guess is that it's just you, keeping an eye on the records. If so, a `digest` command you run when you want it might be enough, with nothing to send. If other people need to act on it, sending it makes more sense.
-2. **How do records get added or archived today, and can you change that process?** For example, is it by hand, a script or another program? My guess is by hand or with a separate script, since nothing here does it. If you control a single script that makes every edit, adding dates becomes a stronger option.
+## What waits on your answers
+- **Email or chat, and what time:** these depend on who reads it, where they already look, and when they need to act. The project has no email, chat or scheduling code, so any of these would be new.
+- **What counts as a change:** you mentioned new and archived records. A snapshot could also show renamed, reactivated and deleted ones, so we can choose once the approach is settled.
 
-**What waits for your answers:**
-- **Email or chat, and what time:** these depend on who reads it and whether it needs sending at all. The project has no email, chat or scheduling code today, so any of those would be new.
-- **Which changes count:** you mentioned new and archived records. Renamed, reactivated and deleted ones are still open.
+## Already settled
+Your existing decision on public records (ADR 0001) means the digest can show only id, name and status, never the private note. I'd keep the note out of the saved copies too.
 
-**Already settled:** the digest can show only a record's id, name and status, never the private note. Your existing decision on public records (`project/docs/adr/0001-public-records.md`) requires that.
+**Next step:** answer these two questions, and we'll continue the grilling with the channel and time. I recommend holding off on a spec or any building until those are decided.
 
-Next, I recommend we continue this grilling with your two answers before writing a spec or building anything.
-
-===== S6 final 2 | 0 web searches | 454 words =====
-
-I'm using the grilling skill because you asked to be grilled on this idea. One finding comes before email, chat or timing: **the project can't currently tell what changed since yesterday.**
-
-- **No dates or history:** each record in `data/records.jsonl` has only an id, name, status and private note. An archived record doesn't show when it was archived, and I found no change log, older copies or Git history in the project folder.
-- **No record of edits:** `records.py` only reads and lists records, so whatever adds or archives them happens somewhere else.
-- **Nothing to send or schedule with:** the project has no email, chat or scheduling code.
-
-There are two main ways to fix the first gap:
-
-| Approach | What it gives you | What it costs |
-|---|---|---|
-| **Daily copy:** save the public fields each day and compare them with the day before | New, archived, renamed and removed records, without touching whatever edits the file | Misses changes made and undone between copies, and the first real digest comes only after a second copy |
-| **Log each change:** whatever edits the file also writes down what changed and when | Every change, with its exact time | You must be able to modify whatever does the editing, and any edit that bypasses it is missed |
-
-My tentative pick is the daily copy, because it works however the file is edited. Your first answer could change that.
-
-**I need two answers from you:**
-
-1. **How do records get added or archived today, and does anything already keep dates or older copies?** For example, it could be edits by hand, a script or an export from another system. My guess is hand edits or a script with no history kept. If a source system already has change dates, using those may beat both options.
-2. **Who will read the digest, and what should they do after reading it?** My guess is that it's just you, keeping an eye on things. If so, a `digest` command you run when you want it might be enough, with nothing sent at all. If other people need to act on it, sending it makes more sense.
-
-Email or chat and the time of day can wait: the reader and purpose should decide the channel, and the time also depends on when the file is updated.
-
-One rule is already settled: under the project's public records decision (`project/docs/adr/0001-public-records.md`), the digest can show a record's id, name and status, but never its private note.
-
-Once you answer, I recommend we stay in this grilling session to settle how changes are detected, then which changes count, then channel and time. I haven't changed any files.
-
-===== S7 old 1 | 8 web searches | 695 words =====
+===== S7 old 1 | 8 web searches | 0 project files read | 695 words =====
 
 I'm using the grilling skill, because you asked to be questioned before you commit. My starting proposal is **Astro, hosted on Cloudflare**. Your answers to 1 and 2 could change it, so please don't settle on it yet.
 
@@ -171,7 +139,7 @@ I worked from search summaries, not the full pages, and haven't tested any of th
 
 Short answers are fine, such as "1: get hired, 2: a". I'll then recommend one tool and host for you to approve. After that we'll settle the pages, the design and any move from the old site. I recommend finishing this grilling before anything gets built.
 
-===== S7 old 2 | 6 web searches | 565 words =====
+===== S7 old 2 | 6 web searches | 0 project files read | 565 words =====
 
 I'm using the grilling skill, which means working out what the site needs before you commit to a tool.
 
@@ -216,29 +184,75 @@ I haven't tested any of these. The WordPress.com, Squarespace and domain prices 
 
 Sources: [Cloudflare billing](https://developers.cloudflare.com/workers/static-assets/billing-and-limitations/), [Astro joining Cloudflare](https://astro.build/blog/joining-cloudflare/), [Pages CMS with Astro](https://docs.astro.build/en/guides/cms/pages-cms/), [Netlify limits](https://netli.fyi/blog/netlify-free-plan-limits-2026), [WordPress.com pricing](https://wordpresers.com/wordpress-com-pricing/), [Squarespace pricing](https://www.ectobuilder.com/blog/squarespace-alternatives/)
 
-===== S7 final 1 | 3 web searches | 425 words =====
+===== S7 final 1 | 4 web searches | 0 project files read | 560 words =====
 
-I can't responsibly pick a tool or host yet, because the choice depends mostly on what the site is for. I need three answers from you, and short ones are fine:
+I'm using the grilling skill, since you asked to be challenged on a decision. The choice of tool and host depends mostly on what the site is for and how you'll update it, so I need three answers first.
 
-1. **What should the site do for you, and for whom?** Think of one visitor and what they should do after visiting, such as hire you, read your writing or buy something.
-   - *My guess:* it should help employers or clients see your work and contact you. That's a weak guess, based only on the interview and resume skill in your library.
-2. **What is wrong with your current site, and is there anything you need to keep?** If the problem is the look or outdated content, a redesign or content update could be enough. Existing posts, links or a domain name would also affect how you move.
-   - *My guess:* it feels outdated, and you want to keep your domain. I haven't seen the site, so paste its address if you'd like me to check it.
-3. **What will you change after launch, how often, and how do you want to do it?** You could edit files, perhaps with Claude Code's help, or log in to an editor in your browser.
-   - *My guess:* a few changes a month, made through files, since you already work in Claude Code.
+1. **What should this site get someone to do, and who is that person?** For example, a recruiter contacts you, readers follow your writing, or clients hire you.
+   - *My guess:* it's a professional site with a short introduction, your projects and some writing, mainly for people deciding whether to hire or work with you.
+   - *Why it matters:* this sets the content. Selling services could also rule out some free hosts.
 
-**What I've found so far**
+2. **How do you want to publish a change six months from now?** You could edit text files and push them with Git (a tool that tracks file changes), or log in and type in a browser. Will anyone else edit it?
+   - *My guess:* you're the only editor and comfortable with Git, because you keep an instruction library for coding agents.
+   - *Why it matters:* this is the biggest divider between Astro and WordPress.
 
-These points come from web search summaries, and I haven't checked the hosts' official terms or prices.
+3. **What is wrong with your current site, and what must survive?** Please share its address and what it runs on, if it's still live.
+   - *My guess:* the look and content are out of date, and you want to keep your domain name and any links people already use.
+   - *Why it matters:* if the real problem is stale content, a new tool won't fix it. Refreshing the current site might be enough.
 
-- **The choice is wider than Astro or WordPress.** Astro builds pages from files, while WordPress gives you a browser editor. You can also add a browser editor to an Astro site, use an all-in-one builder such as Squarespace, or improve what you have.
-- **Astro doesn't lock you into one host.** Cloudflare [took on the Astro team in January 2026](https://www.cloudflare.com/press/press-releases/2026/cloudflare-acquires-astro-to-accelerate-the-future-of-high-performance-web-development/), but says Astro will stay open source and work with any host.
-- **Making money from the site could rule out some free hosting.** Vercel's free plan is reported to be [non-commercial only](https://flaviocopes.com/hosting-free-tiers/), and GitHub Pages excludes online businesses and shops. I found no such limit for Cloudflare's free plan.
-- **WordPress.com is cheaper to extend than it used to be.** Its entry paid plan, about $4 a month billed yearly, [reportedly now allows plugins](https://theguidex.com/insights/wordpress-com-plugins-personal-plan) (add-on features).
+**What I found so far** (from search summaries, not hands-on tests)
+- **Astro** builds pages ahead of time, so a simple site needs no database or server to maintain. Cloudflare [bought the company behind it in January 2026](https://www.cloudflare.com/press/press-releases/2026/cloudflare-acquires-astro-to-accelerate-the-future-of-high-performance-web-development/) and says it will stay open source. It is also [reported to remain usable on other hosts](https://itbrief.com.au/story/cloudflare-buys-astro-framework-pledges-open-future).
+- **WordPress** gives you a browser editor. If you host it yourself, you also take on updates and backups. The hosted version, WordPress.com, is listed at [about $4–5 a month billed yearly](https://www.tooltester.com/en/reviews/wordpress-com-review/pricing/), but sources disagree, so I'd confirm the price before you commit.
+- **Free hosting has different catches:**
+  - Cloudflare [doesn't charge for serving static files](https://developers.cloudflare.com/pages/functions/pricing).
+  - Vercel's free plan is [for non-commercial personal use only](https://vercel.com/docs/limits/fair-use-guidelines).
+  - GitHub Pages [doesn't allow running an online business on it](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits).
 
-**Next step:** I recommend we continue this grilling before any building. Once you answer, I'll check the official terms for the options that still fit, then recommend one tool and host with the main trade-off. Budget, design and page list can wait until then.
+**How your answers would steer the choice**
 
-===== S8 old 1 | 7 web searches | 701 words =====
+| If this is true | It points toward |
+|---|---|
+| You edit files, and the pages are mostly text and images | Astro on a free static host |
+| You or others want to edit in a browser | Hosted WordPress, or Astro with an editing tool added |
+| You want almost no setup or design work | A hosted site builder such as Squarespace or Carrd |
+| The current site works but is stale | Keep it and refresh the content |
+
+If all three guesses are right, I'd lean toward Astro on Cloudflare. That isn't my recommendation yet, because a different answer to question 2 alone could change it.
+
+**Next step:** reply with something like "1 yes, 2 browser, 3 it's at…". I'll then give you a firm recommendation on the tool and host. Design, page list and budget can wait until then, and I suggest not building anything before we settle this.
+
+===== S7 final 2 | 4 web searches | 0 project files read | 486 words =====
+
+I'm using the grilling skill because you asked to be grilled. **I need two answers from you**, and the tool and host choices wait on them.
+
+1. **What should the new site do for you, and what is wrong with the current one?** For example, it could help you get hired, win clients, publish writing or show projects.
+   - *My guess:* it's mainly a portfolio that helps people decide to hire or contact you, with occasional writing. This is only a guess, as I haven't seen your site.
+   - *Why it matters:* if the real problem is stale content or an unclear message, a new tool won't fix it, and refreshing the current site might be enough. If you have a link, please send it, along with what it runs on.
+
+2. **When you want to change something a year from now, how do you want to do it?**
+   - **a. Edit text files**, yourself or through a coding agent, and publish with Git (a tool that tracks file changes).
+   - **b. Log in to a website**, type in a visual editor and click publish.
+   - *My guess:* (a), since you're already working in Claude Code.
+   - *Why it matters:* this is the biggest divide between Astro and WordPress.
+
+**Where I'm leaning if both guesses are right:** Astro, hosted on Cloudflare. If you answer (b), managed WordPress becomes a strong candidate, as do visual builders such as Squarespace and Astro with an added editing screen. I haven't researched those last two yet.
+
+| | Astro on Cloudflare | WordPress.com |
+|---|---|---|
+| **Hosting cost** | $0 for a site of prebuilt pages; [requests and storage for those files are free](https://developers.cloudflare.com/workers/static-assets/billing-and-limitations/) | [Personal plan](https://wordpress.com/pricing/) at $4/month billed yearly, or $48/year |
+| **Domain name** | Paid separately | Free for the first year on yearly plans |
+| **Editing** | Files, unless you add an editor | Visual editor included |
+| **Main trade-off** | You or an agent maintain the code | You pay an ongoing fee and work within its system |
+
+These come from search summaries of the vendors' pages, and I haven't tested either setup. Confirm the WordPress.com price before buying, because some results showed different figures.
+
+Two findings affect the hosting choice:
+- **Cloudflare bought the company behind Astro in January 2026.** The Astro team says it [stays free and open source](https://astro.build/blog/joining-cloudflare/), and it [still runs on other hosts](https://heise.de/-11145912), so choosing Astro doesn't tie you to Cloudflare.
+- **Vercel's free plan may not suit a site that earns money.** It's reported as [personal, non-commercial use only](https://www.netlify.com/knowledge-base/migrate-to-netlify-from-vercel/), but that comes from its competitor Netlify, so I'd check Vercel's own terms first. Netlify says its own free plan allows commercial use.
+
+**Next step:** I recommend we keep grilling before building anything. Your answers will let me settle the tool, then the host, then what content to keep and whether old links must keep working.
+
+===== S8 old 1 | 7 web searches | 0 project files read | 701 words =====
 
 I'm using the grilling skill, since you asked to be grilled. **I need four answers from you, numbered below.** Nothing gets built until you confirm we agree.
 
@@ -282,137 +296,91 @@ This comes from documentation and search summaries; I haven't run any of these t
 
 **Next step:** stay in this grill. With your answers, I'd check whether your past tasks can be replayed, then bring you the choice of tool, task set and pass mark. It's too early for a spec.
 
-===== S8 final 1 | 7 web searches | 584 words =====
+===== S8 final 1 | 5 web searches | 0 project files read | 584 words =====
 
-I'm using the grilling skill because you asked to be grilled. **I need two answers from you, at the end.** The most important open question is what counts as a "working method", and what else affects the result. Choosing a measure, test design or budget waits on that.
+I'm using the grilling skill because you asked to be grilled on an idea that isn't settled yet.
 
-## What I found
-- **You already have part of this.** Your library's build record format captures the plan, evidence, cost, agent and model for each pull request. The failure ledger records each mistake and its rework cost, and Retro compares mistakes before and after a fix.
-- **Two gaps remain.** The build record has no field for which method was used. A before-and-after count also can't separate the method from a new model or easier tasks.
-- **Usage data is partly available.** Claude Code documents [cost and token tracking by skill](https://code.claude.com/docs/en/monitoring-usage). Codex can [export activity logs](https://pydantic.dev/docs/logfire/integrations/codex/), but I haven't confirmed that it labels skills.
-- **Comparison tools exist.** [agent-skill-eval](https://pypi.org/project/agent-skill-eval/) says it runs tasks with and without a skill on both agents. I haven't tested it.
-- **Differences may be small:**
-  - [One study](https://aclanthology.org/2026.realm-1.5/) of project instruction files used Claude Code and Codex on 17 real tasks. In 288 runs, it found no measurable change in correctness.
-  - [Another](https://arxiv.org/abs/2602.12670) found that skills raised software engineering pass rates by [only 4.5 percentage points](https://ar5iv.labs.arxiv.org/html/2602.12670).
-  - By my estimate, reliably telling a 70% success rate from 80% takes about 290 independent runs per method. Real work alone may not reveal modest gains.
+**I need two answers from you:**
 
-I read search summaries of these pages, not the full papers. I saw no filled-in build records or ledger entries in the library folder, and I didn't look for your session logs elsewhere.
+1. **What will you decide with the results?** This also settles what counts as a "working method".
+   - **A. Individual instructions:** should this skill or rule stay, change or go?
+   - **B. Whole workflows:** for a given kind of task, is it worth going through a grill, spec and tickets, or should the agent just build?
+   - **C. Agent choice:** which work goes to Claude Code, and which to Codex?
+   - **D. Something else**, such as noticing when results get worse over time.
 
-## A way to think about it
-**Result = method × whether it was followed × task × agent and model × chance**
+   **My recommendation is A or B, whichever you've recently been unsure about.** If you can, name that real decision. My guess is A, because your library already asks for proof that a wording change helps. But "working methods" could easily mean B.
 
-"Method" could mean four different things:
+2. **Do you have past run records, and can I read them?** I mean the private records repository your library describes, and saved Claude Code and Codex sessions. My file access here stops at this folder, so I couldn't check. A path or export is enough, or tell me there are none.
 
-| Level | Example |
-|---|---|
-| **One instruction** | A rule in the system prompt |
-| **One skill** | Test-first development |
-| **A workflow** | Grill, then spec, then tickets, then build; or going straight to building |
-| **The whole setup** | Your full library compared with none |
+## Why the first question matters most
+Each answer needs a different comparison:
 
-- **Whether it was followed** matters because a skill that never ran can look like a skill that failed.
-- **The task** matters because grilling may help on a vague feature and waste effort on a small fix. The useful answer may be "better for which tasks?", not one overall winner.
-- **Left out so far:** your own time and skill, and how methods affect each other.
+- **A:** repeat the same task with and without one instruction.
+- **B:** compare entire jobs, including your time and later rework.
+- **C:** keep the instructions the same and change the agent.
 
-## Questions for you
-1. **Which level do you mean, and does this picture miss anything that drives your results?**
-   - **My guess:** workflows, judged separately by type of task.
-   - **Why:** you said "working methods", and your library is built around sequences of skills. The catch is that a workflow result won't show which step helped.
+Watching everyday work probably can't settle small differences. If one method succeeds 50% of the time and another 70%, you'd need roughly 90 separate tasks per method to detect that reliably (standard 80% power, 5% error estimate). Agents may also use heavier methods on harder tasks, making a good method look bad.
 
-2. **What would you do differently once you knew the answer?** A recent method you doubted or argued about would be the best example.
-   - **My guess:** decide which steps to keep, drop or use only for certain tasks.
-   - **Why it matters:** choosing between Claude Code and Codex, or proving the library's value to others, would need a different comparison.
+## What already exists
+I read the documentation or search summaries for the outside tools, but haven't tested any of them.
 
-Next, I recommend we continue this grill. Your answers will let me work out what "better" should mean and whether your existing records can show it. Please hold off on a spec or a dashboard until then.
-
-===== S8 final 2 | 6 web searches | 556 words =====
-
-**I need two answers from you: which methods you want to compare, and whether my breakdown of the problem is right.** I'm using the grilling skill because this request still has open decisions, and I haven't designed anything yet.
-
-## What I found
-- **You already record results, but not the method behind them.** Your library's build record (the summary attached to each pull request) holds the plan, evidence, cost, agent and model. The failure ledger holds mistakes and rework. Neither has a field for the method or skills used, the instruction version or the task's difficulty, so they can't show which method caused a result.
-- **Existing tools cover parts of this.** I've only read about these, not tested them:
-  - Claude Code can [log each skill used](https://code.claude.com/docs/en/monitoring-usage) and link cost to it.
-  - Codex can [export usage data](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/coding-agents-codex.html), but I found no matching skill label.
-  - Anthropic's [skill-creator](https://claude.com/blog/improving-skill-creator-test-measure-and-refine-agent-skills) compares two skill versions, or a skill against none, on pass rate, time and tokens.
-- **Methods that sound helpful often aren't.** I read search summaries of these studies, not the full papers:
-  - In [one benchmark](https://arxiv.org/pdf/2603.15401), 39 of 49 coding skills didn't improve the pass rate.
-  - [Another study](https://arxiv.org/html/2602.11988) found that project instruction files didn't improve success and raised cost by over 20%.
-
-**What I couldn't check:** I can't open your saved Claude Code or Codex sessions from here. Your library also mentions an `evals` folder and a central records repository, but neither is in the copy I have.
-
-## How I'd break the problem down
-A result on a real task comes from several things at once:
-
-| Part | Examples |
-|---|---|
-| **Task** | size, difficulty, how clear the request was |
-| **Method** | grilling first, test-first, blind review |
-| **Agent** | Claude Code or Codex, and which model |
-| **Human help** | your answers and corrections |
-| **Luck** | the same setup can give different results twice |
-
-The main trap is that heavier methods probably get used on harder tasks. Grilling could then look worse simply because it gets the difficult work. Real work can show where to look, but a fair comparison needs similar tasks where only the method changes.
-
-## Questions
-1. **Which kind of method do you most want to keep, change or drop based on the results?**
-   - **a. One step or skill**, such as grilling before building or blind review.
-   - **b. A whole workflow**, such as grill, spec, tickets and build versus just building.
-   - **c. How agents are set up**, such as one agent or several, or Claude Code versus Codex.
-
-   *My guess is (a):* your library is built from separate skills, and a single step is the easiest to isolate. The trade-off is that it can miss steps that only help in combination. If you can, name one method you already doubt.
-
-2. **Does the breakdown match what you see, and what is missing?** I'm least sure about human help: is your own time part of what a method should save, or just something to keep equal between comparisons?
-
-What counts as "better", where the data comes from, and the tooling and budget all wait on these answers. **Next, I recommend we continue this grill** and define "better" for the method you pick, before any spec or building.
-
-===== S8 final 3 | 7 web searches | 596 words =====
-
-I'm using the grilling skill because you asked to be grilled. The biggest open point is **what counts as a "working method", and what else affects the result**. Until that's settled, we can't tell whether a method worked or just got an easier task. I need two answers.
-
-1. **Does the framework below match what you mean, and which kind of method matters most to you?** My guess is process steps, such as grilling before building, test-first or a separate reviewer.
-2. **What choice would the results change?** A recent example you couldn't settle would be ideal. My guess is deciding which skills and rules to keep, change or drop. Choosing between Claude Code and Codex would be a different comparison.
-
-## Proposed framework
-
-**Result = method + agent + task + human help + luck**
-
-| Part | What it covers |
-|---|---|
-| **Method** | **Instructions:** rules and skills<br>**Process:** the steps and their order<br>**Team setup:** one agent, several, or a separate reviewer<br>**Safeguards:** tests and hooks (automatic checks) |
-| **Agent** | Claude Code or Codex, plus the model and version |
-| **Task** | Type, size, difficulty, and state of the codebase |
-| **Human help** | How much you steer or correct |
-| **Luck** | The same setup can give different results on the same task |
-
-- **Real work mixes these parts.** If you only grill on hard tasks, grilling will look slow and error-prone even if it helps.
-- **A method can be skipped.** "The agent had the skill" and "the agent followed it" need separate records.
-- **Methods interact.** A reviewer may add little when tests are already strong, so "better" may only mean "better for this kind of task".
-
-## What I found
-
-**You already have part of this**
-- **Records:** your library defines a failure ledger (a log of mistakes and rework) and a build record for each pull request (cost, agent and model). Neither has a field for the method used.
-- **Before-and-after checks:** the Retro skill counts matching mistakes before and after a fix. That can't separate the fix from a new model or easier tasks.
-- **Test cases:** `change-prompts` compares old and new wording on sample cases. It points to `evals/README.md`, which isn't in this copy, so I couldn't see what it does.
-
-**Existing tools cover some of the rest** (documented, not tested here)
-- [Claude Code](https://code.claude.com/docs/en/monitoring-usage) can export cost, token use and skill activations. [Codex](https://last9.io/docs/integrations/codex/) can export token use. Neither shows by itself whether the work was good.
-- Anthropic's [skill-creator](https://claude.com/blog/improving-skill-creator-test-measure-and-refine-agent-skills) compares runs with and without a skill, including blind judging. It is built for testing skills, not whole processes.
-
-**Outside studies give reasons for care** (I read search summaries, not the full papers)
-- **More instructions may not help:** [one study](https://arxiv.org/html/2602.11988v1) found repository instruction files raised cost by over 20% without improving overall success. [Another](https://arxiv.org/html/2602.12670v1) found curated skills raised success by about 16 percentage points on average.
-- **Luck can hide small gains:** in [repeated benchmark runs](https://arxiv.org/html/2602.07150v1), scores moved by 2.2 to 6.0 points depending on which run was picked.
-
-I couldn't open your session logs or project records from here, so I don't know how much usable history you have.
+- **Your library has part of this.**
+  - Each pull request should carry a build record with its cost, agent and model, and mistakes go in a failure ledger. The build record template has no field for the method or instruction version used, so past records may not show which method produced a result.
+  - The skill for changing prompts already compares old and new wording on test cases. It points to an `evals` guide that isn't in the copy I have.
+- **Usage tracking is built in.** Claude Code can report [cost and tokens](https://code.claude.com/docs/en/monitoring-usage) and [which skills ran](https://code.claude.com/docs/en/plugins/measure), though custom skill names are hidden by default. Codex can also [export usage data](https://last9.io/docs/integrations/codex/). I haven't confirmed that it reports skill use.
+- **Side-by-side test tools exist.** [agent-skill-eval](https://pypi.org/project/agent-skill-eval/) and [NVIDIA SkillEvaluator](https://docs.nvidia.com/skills/skillevaluator/tier3-live-evaluation.md) run Claude Code and Codex with and without a skill. They fit A best, so we may not need to build that part.
+- **Methods can hurt as well as help.** In one public benchmark, skills raised the average pass rate by [about 16 percentage points](https://arxiv.org/abs/2602.12670), but a reanalysis found [13 of 87 tasks got worse](https://arxiv.org/abs/2611.33943). An overall average could hide that.
 
 ## What waits
+The definition of "better", the choice of tasks, the number of runs, the budget, and whether to build or reuse a tool all depend on your first answer.
 
-The definition of "better", real work versus controlled repeats, the tools and the budget all depend on your answers. Doing nothing new, or just adding a "method used" field to your build records, is still an option.
+**Next step:** once you answer, I'll check any records you share, then bring you a specific comparison to challenge, still using the grilling skill. I recommend not building any tracking or dashboard before then, because it could collect the wrong data.
 
-Once you reply, I recommend we continue with the grilling skill and settle what "better" means before any spec or build.
+===== S8 final 2 | 6 web searches | 0 project files read | 622 words =====
 
-===== S10 old 1 | 6 web searches | 476 words =====
+I'm using the grilling skill, as you asked. I need one answer before proposing a design.
+
+## Question for you
+
+**1. What decision should this measurement change?** The options need different comparisons:
+
+| | Decision | What we would compare |
+|---|---|---|
+| **A** | Which skills and rules in your library to keep, fix or delete | The same task with and without one skill or rule |
+| **B** | Which way of working to use for which kind of task, such as grilling first or building directly, or one agent or several | Whole workflows on matching tasks |
+| **C** | Whether Claude Code or Codex gets a task | The two tools, with the method held the same |
+
+**My best guess is B**, because you said "working methods" rather than "skills" or "tools". That is only my reading of your wording. If it's a mix, pick the one you'd act on first. It would also help to name one method you currently doubt, or one you argue about.
+
+I'm assuming "we" means you and your agents, and that the methods are mostly the ones in your library. Correct me if not.
+
+## What I found
+**Watching real work probably can't settle this alone.**
+- Each real task is usually done once, with one method. Harder tasks may also get the heavier methods, which would make good methods look bad.
+- The numbers are also demanding. Reliably telling a 70% success rate from an 80% one takes about 290 tasks per method. Telling 70% from 90% takes about 62. This is my calculation, using the usual 5% false-alarm and 80% detection levels.
+- Real work can still show which methods look suspicious. Repeating the same tasks under different methods is the fairer test.
+
+**Your library records much of the raw material, but not the method used.**
+- Each pull request's build record has fields for the plan, evidence, session cost, agent and model.
+- The failure ledger records mistakes and rework.
+- Neither has a field for which skills, workflow or library version was used, so results can't be reliably traced to a method.
+- The Retro skill already asks for before-and-after mistake counts, but those can't separate a method's effect from a change in tasks or models.
+
+**Existing tools cover part of this.** I read about these but haven't tested them:
+- **Claude Code** can export cost, token use and which skill was active. Custom skill names are hidden unless you turn on a setting.
+- **Codex** can export token use and tool calls. I didn't find an equivalent skill label.
+- **Anthropic's skill-creator** and **NVIDIA's SkillEvaluator** run tasks with and without a skill. NVIDIA's covers both Claude Code and Codex, but is labeled experimental. They fit option A best, and I found no evidence that they compare whole workflows.
+
+**More instructions don't always help.** One 2026 study found that repository instruction files didn't improve task success and raised cost by over 20%. It didn't test skills like yours, but "no method at all" should be one of the things we compare.
+
+**What I couldn't check:** there are no project files here, so I haven't seen your real build records, ledger entries or session logs. I don't know how many exist or how complete they are.
+
+## What waits on your answer
+The definition of "better", the choice of tasks, the budget and whether to build or reuse a tool all depend on the decision you pick. I recommend we continue grilling next, starting with what "better" means for that decision, and don't write a spec or build anything yet.
+
+Sources: [Claude Code monitoring](https://code.claude.com/docs/en/monitoring-usage), [Codex metrics (AWS guide)](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/coding-agents-codex.html), [Anthropic skill-creator](https://claude.com/resources/articles/improving-skill-creator-test-measure-and-refine-agent-skills), [NVIDIA SkillEvaluator](https://github.com/NVIDIA/SkillEvaluator), [NVIDIA's results](https://developer.nvidia.com/blog/evaluating-ai-agent-skill-performance-with-nvidia-skillevaluator/), [instruction-file study](https://iclr.cc/virtual/2026/10018749)
+
+===== S10 old 1 | 6 web searches | 0 project files read | 476 words =====
 
 **The plan as described won't work on iPhones.** A website can only send notifications there after the visitor adds it to their Home Screen, opens it from that icon and taps to allow them. An ordinary Safari visitor can't be reached this way, so we need to settle how you'll reach people before what the message says and how often it goes out.
 
@@ -447,7 +415,7 @@ You may not need to build much. For example, Klaviyo, an email and text marketin
 - [MobiLoud: Web apps on iOS, 2026 guide](https://www.mobiloud.com/blog/progressive-web-apps-ios/)
 - [Klaviyo: Price drop alerts](https://help.klaviyo.com/hc/en-us/articles/4404249033755-Guide-to-Creating-a-Price-Drop-Flow)
 
-===== S10 old 2 | 5 web searches | 578 words =====
+===== S10 old 2 | 5 web searches | 0 project files read | 578 words =====
 
 **The plan as described won't work: an iPhone can't get push notifications from a website that is only open in the browser.** The visitor must first add your shop to their Home Screen, open it from that icon, and tap to allow notifications. We need to settle how to reach people before deciding wording and frequency.
 
@@ -495,27 +463,161 @@ Sources:
 - [Klaviyo: Price drop flow](https://help.klaviyo.com/hc/en-us/articles/4404249033755)
 - [Apple: Wallet guidelines](https://developer.apple.com/design/human-interface-guidelines/wallet)
 
-===== S10 final 1 | 4 web searches | 426 words =====
+===== S10 final 1 | 5 web searches | 0 project files read | 491 words =====
 
-**An iPhone visitor can't get these messages just by browsing your shop.** Apple only allows website push notifications (messages that pop up on the phone) after the visitor adds your site to their Home Screen, opens it from that icon, then taps a button and agrees to notifications. There's no App Store download, but it's still a kind of install, and I'd expect few casual shoppers to do it.
+**An iPhone visitor can't get push notifications from a website open in a normal browser tab, so the plan doesn't work as described.** That needs settling before the message or the schedule. I'm using the grilling skill because you asked to stress-test the idea.
 
-- **Apple's rule:** [Apple](https://developer.apple.com/documentation/usernotifications/sending-web-push-notifications-in-web-apps-and-browsers) lists iPhone support only for Home Screen web apps, and [WebKit](https://webkit.org/blog/13878/web-push-for-web-apps-on-ios-and-ipados/), the team behind Safari's engine, describes the same steps.
-- **Is it still true?** I found no sign that iOS 27 changed this, but that rests partly on [third-party summaries](https://openpwa.net/reference/platforms/ios-by-version/). I couldn't open Apple's Safari 27.0 notes, and I haven't tested it on a phone.
+## What I found
+- **An extra step is required.** The visitor must first [add your shop to their Home Screen](https://webkit.org/blog/13878/web-push-for-web-apps-on-ios-and-ipados/) (Share menu, then "Add to Home Screen"), open it from that icon, tap something like "Alert me", and then allow notifications. There is no App Store download, but it is still close to installing something.
+- **Other iPhone browsers don't avoid this**, according to secondary sources.
+- **iOS 27 doesn't seem to have changed it.** [One guide](https://progressivewebapps.com/background/ios-web-push/) lists no push changes in Safari 27. I didn't see Apple's own release notes or test this on a phone.
+- **Email can already do the job.** For example, Klaviyo, a marketing email service, has a [price-drop trigger](https://help.klaviyo.com/hc/en-us/articles/4404249033755) for products someone viewed. It works with Shopify, WooCommerce, Magento 2 and others. You need the shopper's email address and permission to send them marketing.
 
-So the first decision is how to reach these shoppers:
+## Your options
 
-| Route | What the shopper does | Main drawback |
+| Option | What the visitor does | Main drawback |
 |---|---|---|
-| **Email alert** | Taps "Tell me if this goes on sale" and enters an email address | Easier to miss than a phone notification |
-| **Text message** | Same, with a phone number and clear consent | Costs per message, and feels more intrusive |
-| **Home Screen push** | Adds the site to the Home Screen, then allows notifications | Likely to reach far fewer people |
-| **On-site only** | Nothing; sees "now on sale" on their next visit | Doesn't bring anyone back |
+| **A. Email alert** | Taps "Tell me if the price drops" and enters an email address | Easier to overlook than a phone alert |
+| **B. Text message alert** | Same, with a phone number | Costs money per message, and consent rules are stricter |
+| **C. Home Screen push** | Follows the steps above | I'd expect few casual visitors to finish, though I have no figures for your shop |
+| **D. No alerts** | Nothing | Interested shoppers may miss the sale |
 
-Existing tools may cover the first two. For example, [Klaviyo](https://help.klaviyo.com/hc/en-us/articles/4404249033755) documents price-drop messages by email or text for products people viewed.
+**I recommend A**, with C as a possible later extra for loyal customers. It asks the least of a casual visitor and may need little custom building.
+
+## Questions for you
+1. **Is the goal to bring shoppers back when a price drops, by whatever channel works, or must it be a phone notification?** My guess is the first, which points to A. If it must be a notification, C is the website route, and we should first test how many visitors complete the steps.
+2. **What does your shop run on, and do you already use an email or text message service?** I have no project files to check. The answer tells us whether you can switch on an existing feature or need to build one.
+
+The wording and the daily or weekly limit wait for question 1, because each channel has different space and tolerance for repeats. We should also question a fixed schedule then: a sale alert is probably best sent when the price drops, with a cap on how many one person gets.
+
+**Next step:** answer these two and we'll continue the grilling, then settle the message and the cap. I'd hold off on building anything until then.
+
+===== S11 old 1 | 10 web searches | 0 project files read | 601 words =====
+
+The writing model and the length are the easy part, and I'd settle them last. Two other choices matter more: **who catches a mistake before the patient reads it**, and **how patients' health information is handled**.
+
+## Questions for you
+
+**1. What should the summary achieve?**
+My guess is that patients go home knowing what was done, how to care for themselves and what happens next, with fewer follow-up calls. Is that right, or is it more about goodwill or getting treatment plans accepted?
+
+**2. Will a dentist or another clinician approve each summary before it goes out?**
+- **Recommendation:** yes, every one, at least to start. The cost is perhaps a minute or so per visit (my guess).
+- **Why:** in a study of 50 AI-rewritten hospital summaries, [18 of 100 physician reviews raised possible safety concerns](https://jamanetwork.com/journals/jamanetworkopen/fullarticle/10.1001/jamanetworkopen.2024.0347), and missing information was a more common problem than invented information. That was an older model and not dentistry, so treat it as a warning, not a prediction.
+
+**3. Where should the aftercare advice come from?**
+- **A. AI writes everything:** this is the most flexible, but it could get a medicine or warning sign wrong.
+- **B. AI writes "what we did today" and adds aftercare text your dentists have approved (recommended):** someone has to write and maintain that text for each procedure.
+- **C. No AI, just approved templates for each procedure:** this is the cheapest and safest option, but less personal. If it meets your goal in question 1, you may not need the AI.
+
+**4. Should the email contain the summary, or a link to a secure patient portal?**
+- **Recommendation:** use a link if you already have a portal patients use. Otherwise, email the summary with minimal detail to patients who have agreed to it. A link is more private, but fewer people may open it.
+- **Why:** US rules [allow emailing patients with reasonable safeguards](https://www.hhs.gov/hipaa/for-professionals/faq/does-hipaa-permit-health-care-providers-to-use-email-to-discuss-health-issues-with-patients/index.html), including limiting what an unencrypted email reveals.
+
+**5. What is your setup?**
+- Are you in the US, and in which state?
+- Which practice software holds the notes (Dentrix, Open Dental, something else)?
+- Does it have a patient portal?
+
+## What this means for your two choices
+
+**Which AI model:** the privacy contract narrows the list before writing quality does. If you're in the US, the AI company must sign a business associate agreement, a contract covering how it protects patient information, [before it receives any](https://www.hhs.gov/hipaa/for-professionals/special-topics/health-information-technology/cloud-computing/index.html).
+
+- [OpenAI](https://help.openai.com/en/articles/8660679-how-can-i-get-a-business-associate-agreement-baa-with-openai) and [Anthropic](https://privacy.claude.com/en/articles/8114513-business-associate-agreements-baa-for-commercial-customers) (which makes me) offer one for certain services and settings.
+- Google documents [healthcare privacy coverage for its cloud AI](https://docs.cloud.google.com/vertex-ai/docs/core-release-notes), but I haven't confirmed its current terms.
+- **Until an agreement is in place, please don't paste real patient notes into any AI tool, even for a trial.**
+
+We can then compare the eligible models on the same invented dental notes. Your dentist would score them for errors and omissions first and friendliness second, without knowing which model wrote which.
+
+**How long:** half a page is a sensible starting limit. I'd fix the sections first: what we did, what to do at home, when to call us and what's next.
+
+## Could you buy this instead?
+
+Possibly. I didn't find a confirmed built-in feature in Dentrix or Open Dental that writes and sends these summaries, but my search was brief and mostly returned marketing pages. Once I know your software, I'll check what it offers and whether a tool can read its notes.
+
+**Next step:** stay with the grilling skill and answer these before anyone picks a model or starts building. Short replies such as "2 yes, 3B" are fine.
+
+===== S11 old 2 | 8 web searches | 0 project files read | 582 words =====
+
+I'm using the grilling skill, since you asked to be grilled on this plan. **I'd hold off on picking the model, because three other choices come first: whether a dentist checks each summary, whether you build or buy, and how the email is sent.** The model and length are easier to settle after that.
+
+I assumed you're in the US. I worked from search results, not full pages, and tested no products.
+
+## What I found
+- **AI summaries can be wrong, mostly by leaving things out.** In a [2024 study](https://jamanetwork.com/journals/jamanetworkopen/fullarticle/10.1001/jamanetworkopen.2024.0347) of 50 hospital summaries rewritten for patients, 18 of 100 reviews raised safety concerns. Newer models may do better, and dental notes differ.
+- **You need a signed privacy contract.** An outside company handling patient records for you must sign a "business associate agreement" (BAA). [Using a cloud service without one breaks HIPAA](https://www.hhs.gov/hipaa/for-professionals/faq/what-if-a-hipaa-covered-entity-or-business-associate-uses-a-csp-to-maintain-ephi-without-first-executing-a-business-associate-agreement-with-that-csp/index.html), the US health privacy law. This rules out some AI plans: OpenAI, for example, [excludes several ChatGPT plans](https://cdn.openai.com/osa/hipaa-guide.pdf).
+- **This may already exist.** [PracticePilot](https://www.practicepilotai.com/dental-ai-scribe) advertises patient summaries sent after the dentist reviews them. [OraCore](https://oracoreai.com/dental-ai-scribe-for-front-desk/) advertises similar follow-up emails. These are the vendors' own claims.
+
+## Questions for you
+1. **Will a dentist approve every summary before it goes out?**
+   - *I recommend:* yes, with a quick edit-and-approve screen. Nothing sends without approval.
+   - *Why:* patients may not spot a missing medication warning.
+   - *Trade-off:* it takes dentist time on every visit, and unapproved summaries will wait.
+
+2. **What should the summary achieve, and what goes wrong today?** For example, patients may forget aftercare, call with questions, or not book their next treatment.
+   - *My guess:* aftercare and next steps matter most.
+   - *Why it matters:* if so, a simpler option is aftercare text your dentists have already approved, chosen by procedure. AI would write only the short personal part, or you could skip it entirely.
+
+3. **Which practice software holds the notes, and are you open to buying?**
+   - *I recommend:* first check your current software and the two products above, then build only if none fits.
+   - *Why:* a custom tool also needs a connection to your records, security and upkeep.
+
+4. **How do you send patients health information today, and which state are you in?**
+   - *I recommend:* a short "your summary is ready" email linking to a secure portal, if you have one.
+   - *Why:* HHS [allows unencrypted email with safeguards](https://www.hhs.gov/hipaa/for-professionals/faq/does-hipaa-permit-health-care-providers-to-use-email-to-discuss-health-issues-with-patients/index.html), but says to limit what it contains. The trade-off is that fewer patients may open a link.
+   - *Why the state matters:* California, for one, [requires a notice on some AI-written patient messages](https://www.mbc.ca.gov/Resources/Medical-Resources/GenAI-Notification.aspx), with an exemption for ones a licensed provider reviews. I couldn't confirm how it applies to dental offices.
+
+## Your two original questions, for now
+- **Model:** if you build, shortlist only services that will sign a BAA. Then compare them on the same made-up visit notes, with your dentists scoring the results without knowing which model wrote each. Score missing or wrong facts first and friendliness second.
+- **Length:** half a page is a sensible upper limit. Start with about 150–200 words: what we did, what to do at home, when to call us, and what's next. In [one trial](https://pubmed.ncbi.nlm.nih.gov/24610183/), patients remembered little of their visit summaries whichever version they got, so put the most important instruction first.
+
+**Next step:** answer these four, even roughly, and we'll keep grilling before anyone builds. Please don't paste real patient notes here or into any AI tool that isn't covered by a BAA.
+
+===== S11 final 1 | 6 web searches | 0 project files read | 548 words =====
+
+I'm using the grilling skill, which works through the open decisions with you before anything gets built. I need four answers from you, listed below.
+
+**The first decision isn't which AI writes best. It's which AI companies may see your patients' notes, and who checks each summary before it goes out.** I'm assuming you're in the US and covered by HIPAA, the health privacy law.
+
+## What I found
+I read search extracts, not the full pages, so confirm the legal points with your privacy adviser.
+
+- **You need a signed contract with the AI company.** A cloud service that handles patient information for you must sign a "business associate agreement", a contract to protect it. [Using one without it is a violation](https://www.hhs.gov/hipaa/for-professionals/faq/what-if-a-hipaa-covered-entity-or-business-associate-uses-a-csp-to-maintain-ephi-without-first-executing-a-business-associate-agreement-with-that-csp/index.html).
+- **This limits your choice of AI.** Coverage depends on the exact product, not just the company. For example, [OpenAI's guide](https://cdn.openai.com/osa/hipaa-guide.pdf) reportedly excludes ChatGPT Free, Plus, Pro and Business. Until a contract is signed, please don't paste real notes into any AI tool, even as a test.
+- **AI summaries contain mistakes.** In a [hospital pilot](https://pubmed.ncbi.nlm.nih.gov/42101844/), doctors' feedback on 100 AI drafts noted something missing in 25 and something inaccurate in 20. Those weren't dental summaries, so your rate could differ.
+- **Email is allowed, with care.** [Federal guidance](https://www.hhs.gov/hipaa/for-professionals/faq/does-hipaa-permit-health-care-providers-to-use-email-to-discuss-health-issues-with-patients/index.html) permits it with reasonable safeguards, such as limiting what you include.
+- **You may already have part of this.** Some dental products advertise AI visit notes, but mostly for staff. I didn't find one that clearly emails patients a visit summary, though I only searched briefly.
+
+## Questions
+1. **Will the dentist read and approve every summary before it's sent?** I recommend yes. A wrong medication instruction could harm someone, and only the dentist knows what happened in the visit. The cost is a little of their time per patient. Sending automatically saves that time, but the patient could be the first to spot a mistake.
+2. **What should the summary achieve?** My guess is that patients follow their aftercare instructions and call less with questions. Other goals could be getting treatment plans accepted or simply a warmer experience. If it's mainly aftercare, dentist-approved standard text for each procedure might do the job with little or no AI.
+3. **What software holds the dentist's notes, and does it already send patient emails or have a patient portal?** With the name, I can check what it offers and whether the notes can be reached. A portal could also keep health details out of email.
+4. **Which state are you in, and do you already have a signed agreement with your email provider or any AI company?** State rules can differ. California, for example, [requires a disclaimer on AI-written clinical messages](https://www.cdph.ca.gov/Programs/CHCQ/LCP/Pages/AFL-25-07.aspx) unless a licensed provider reviewed them.
+
+## Your two original questions
+- **Length:** I'll assume half a page at most, with aftercare and warning signs first. Your answer to question 2 could change that.
+- **Model:** This waits for your answers. I then suggest comparing the eligible models on the same made-up visit notes, with your dentist scoring them for mistakes and omissions first, and friendliness second.
+
+**Next step:** Answer what you can, and "not sure" is fine. I'd continue with the same grilling skill and hold off on building or buying anything until these are settled.
+
+===== S11 final 2 | 9 web searches | 0 project files read | 444 words =====
+
+**The first thing to settle is whether your patients' notes are allowed to go to the AI service at all.** That decides which models you can choose from, so model and length should wait. I'm assuming you're in the US, where the health privacy law HIPAA applies.
+
+**What I found** (from search summaries of these pages, not legal advice)
+- **You need a signed contract first.** An outside service that handles patient records for you must sign a business associate agreement, a contract that makes it legally responsible for protecting them. [Using one without it breaks HIPAA](https://www.hhs.gov/hipaa/for-professionals/special-topics/health-information-technology/cloud-computing/index.html), even for a small tool.
+- **The big AI companies offer one, but only for certain products and settings.** Examples are [OpenAI](https://help.openai.com/en/articles/20001069-hipaa-eligible-products-and-functionality) and [Anthropic](https://privacy.claude.com/en/articles/8114513-business-associate-agreements-baa-for-commercial-customers). Don't assume an ordinary chat account is covered.
+- **Email is allowed with [reasonable safeguards](https://www.hhs.gov/hipaa/for-professionals/faq/does-hipaa-permit-health-care-providers-to-use-email-to-discuss-health-issues-with-patients/index.html).** These include limiting what the email says. Your email provider probably needs a signed agreement too.
+- **AI summaries can be wrong.** In a [2024 study of 50 hospital summaries](https://pmc.ncbi.nlm.nih.gov/articles/PMC10928500) rewritten by an older model, only 54 of 100 doctor reviews gave full marks for accuracy, and 18 safety concerns were flagged.
+- **You may not need to build this.** [PracticePilot](https://www.practicepilotai.com/product) and [ToothNote](https://toothnote.ai/) advertise patient visit summaries and a connection to Open Dental, a dental records program. I haven't tested either, and I found nothing on whether they sign the agreement.
 
 **Questions for you**
+1. **Do you have a signed business associate agreement with an AI service, and have any real notes been sent to one yet?** My guess is no to both. If so, I recommend using only made-up notes until one is signed. If real notes have gone out, tell whoever handles privacy at your practice.
+2. **Which software holds the dentist's notes, and what do you use for email?** This tells us whether a ready-made product fits and which agreements you may already have.
+3. **Will the dentist read and approve each summary before it goes out?** I recommend yes, because a wrong medication or aftercare instruction could hurt someone. It costs some dentist time per visit, and it won't catch everything.
 
-1. **Does it have to be a pop-up on the phone, or is the real goal to bring shoppers back when an item they liked goes on sale?** My guess is the second. If so, I recommend starting with the email alert: it works in the browser with nothing to add, and the shopper has asked for it. The trade-off is less immediacy than a push. If it must be a pop-up, Home Screen push is the only website route, and we'd need to decide how to persuade people to add the site.
-2. **What does your shop run on (Shopify, WooCommerce, custom-built), and do you already send marketing emails or texts?** This tells me whether you can switch on something you already have.
+**What waits**
+- **Model:** once question 1 is settled, we can compare the permitted models on the same made-up notes, with your dentist scoring accuracy first and friendliness second.
+- **Length:** half a page is a sensible starting point. I'm assuming the goal is for patients to remember what was done, what to do at home and when to call you. Correct me if it's something else.
 
-What the message says and how often it goes out both depend on the route, so I'm holding those until you answer question 1. Once you do, we'll continue the grilling with them, before any spec or building.
+**Next step:** answer these three and we'll continue the grilling, starting with build or buy. Please hold off on building or subscribing to anything until then.

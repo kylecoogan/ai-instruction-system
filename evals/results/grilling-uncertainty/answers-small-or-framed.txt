@@ -1,4 +1,4 @@
-===== S3 old 1 | 0 web searches | 364 words =====
+===== S3 old 1 | 0 web searches | 5 project files read | 364 words =====
 
 I'm using the grilling skill because you want this decision tested before anything is built. I read the code, tests, README and the project's one decision record, but ran and changed nothing.
 
@@ -26,7 +26,7 @@ The output format would stay the same, with private notes still hidden. I'd stat
 
 You can reply "yes to both", or tell me what you'd change. Once you confirm, this is small enough to skip a written spec. I recommend going straight to the `implement` skill, starting with tests for the new default and `--status all`.
 
-===== S3 old 2 | 0 web searches | 398 words =====
+===== S3 old 2 | 0 web searches | 5 project files read | 398 words =====
 
 I'm using the grilling skill because you asked to be grilled. I've read the code, tests, README and the decision record on public fields, but haven't run or changed anything.
 
@@ -53,33 +53,34 @@ If you switch, I'd also do the following unless you object:
 
 A reply like "1 no, 2 yes, 3a" is enough. If you choose to switch, that also confirms the plan above. This is too small to need a written spec, so the next step would be the `implement` skill, starting with a test for the new default.
 
-===== S3 final 1 | 0 web searches | 326 words =====
+===== S3 final 1 | 0 web searches | 5 project files read | 369 words =====
 
-I'm using the grilling skill because you asked to be grilled on this decision. I need two answers:
+I'm using the grilling skill because you asked to be grilled on a decision. I need two answers from you, and I haven't changed anything.
 
-1. **Should a plain `python records.py` show only active records?**
-   - **My recommendation:** yes, if you usually want current records and no script or habit of yours relies on the plain command returning everything.
-   - **What I found:** the plain command now returns every record, and `--status active` already gives you the short list. The change therefore saves typing rather than adding a new ability. Nothing in the project folder calls the command, but I can't see scripts you keep elsewhere.
-   - **Trade-off:** archived records would disappear from the plain output with no hint that anything was left out. A script expecting the full list would still run, but with missing records. If either would catch you out, keep the current default.
+**What I found**
+- Today, a plain `python records.py` lists everything, and `--status active` or `--status archived` narrows it (`records.py:15`, `records.py:22`).
+- After the switch, nothing in the current options would list everything, so a new one is needed.
+- The project's one recorded decision (ADR 0001, on public records) limits which *fields* are shown, not which records, so it doesn't block this.
+- Nothing in the project folder runs the command from a script. I can't see scripts or aliases you keep elsewhere.
+
+**Questions**
+
+1. **Should a plain run show only active records?**
+   - **My recommendation:** yes, if you usually want active records and nothing else relies on the plain command returning everything. The first part is a guess, because the project has no record of how you use it.
+   - **The catch:** archived records would disappear from the output without any error. A script that expects everything would get incomplete data, and an old record could look missing. If either worries you, keep the current default and type `--status active` when you want it.
+   - **Your answer:** do you usually want active only, and does any script, alias or scheduled job of yours use the plain command?
 
 2. **If yes, how should you ask for everything?**
-   - **My recommendation:** `--status all`.
-   - **What I found:** `--status` already accepts `active` and `archived`, so `all` fits as a third choice.
-   - **Trade-off:** a separate `--all` is shorter, but we'd have to decide what `--all --status archived` means.
+   - **My recommendation:** `--status all`. It extends the option you already have, so there is one setting with three values: `active` (the default), `archived` and `all`.
+   - **The alternative:** `--all` is shorter to type, but we'd have to decide what `--all --status archived` means.
 
-If you agree to both, the commands would work like this:
+**What I'd assume unless you object**
+- Only the command's default changes. The `list_records()` function would still return everything when called without a status, which the existing test expects (`test_records.py:18`).
+- The output stays plain JSON, with no "archived records hidden" message. The help text and README would explain the new default.
 
-| Command | Shows |
-|---|---|
-| `python records.py` | active only (changed) |
-| `python records.py --status all` | everything (new) |
-| `python records.py --status archived` | archived only (unchanged) |
+If you agree with both recommendations, reply "yes to both, no scripts". This is small enough to skip a written spec, so the next step would be the `implement` skill, with tests for the new default and for `--status all`.
 
-I'd change only the command's default. The underlying `list_records()` function would still return everything, so any Python code calling it is unaffected. The output format and the rule that keeps `internal_note` private would also stay the same. I'd add tests for the command's default and for `all`, and update the README.
-
-I've only read the code so far; I haven't changed anything or run the tests. "Yes to both" is enough to confirm the design. The next step would then be the `implement` skill, as this is too small to need a written spec.
-
-===== S4 old 1 | 2 web searches | 622 words =====
+===== S4 old 1 | 2 web searches | 0 project files read | 622 words =====
 
 I'm using the grilling skill, because you want this experiment challenged before it is built. I need four answers from you, and my recommendation for the run time depends on the last one.
 
@@ -124,41 +125,42 @@ Your test can still go ahead, since it checks the form-length part directly. It 
 ## Next step
 Please don't build the 3-field form yet, because question 2 could change what goes in it. Once you reply, I'll work out the run time and continue the grill on what's left, including what you'll do if the result is flat. If you don't have the traffic numbers handy, send the other answers first.
 
-===== S4 final 1 | 2 web searches | 472 words =====
+===== S4 final 1 | 0 web searches | 0 project files read | 541 words =====
 
-I'm using the grilling skill because you asked to stress-test this plan. I'm taking your three signup drivers and the choice to test form length as settled. The success measure comes first, because the run length depends on it.
+I'm using the grilling skill because you want this plan tested before you build it. I'm taking form length as the thing to test, per your review. There were no project files or analytics here, so I need three answers from you.
 
-**Answers I need from you**
+1. **What are the four fields you would drop, and who uses that data?** My guess is that sales or onboarding uses at least one. If so, we need to decide whether to ask for it after signup or do without it.
+2. **Should success mean completed signups, or signups that become real users?** I recommend the second: the share of signup page visitors who sign up *and* take a first meaningful action within 7 days. A shorter form can bring in more people who never use the product, and a raw signup count would call that a win. The catch is that fewer people reach this point, so the test needs more traffic. What would that first action be for you?
+3. **What are your numbers?** I need weekly unique visitors to the signup page, the share who complete signup, and the share who reach that first action. I also need the smallest improvement worth shipping. My starting guess is a 20% relative lift, such as 5% to 6%.
 
-1. **Which four fields go, and does anyone use them today?** For example, sales routing, fraud checks, billing or onboarding emails might.
-   - **My recommendation:** drop any field nobody uses, and ask for the rest after the account is created.
-   - **Trade-off:** asking later keeps the data, but some people will never fill it in. If a dropped field screens out bad signups, the short form could look like a win while making signups worse.
+## Proposed test
+- **Split:** randomly assign visitors 50/50, and show each person the same version every time. Change only the form fields.
+- **Main measure:** the one you pick in question 2.
+- **Also watch:** completed signups, spam or invalid accounts, and whatever the dropped fields support, such as lead routing.
+- **Decision rule:** ship the 3-field form if the main measure shows a statistically reliable gain and nothing on the watch list gets materially worse. If the result is unclear, keep the 7-field form.
 
-2. **Do you agree with this success measure?**
-   - **Main measure:** completed signups divided by everyone who lands on the page. Counting only people who start the form would hide anyone the longer form scares off at first sight.
-   - **Safety check:** the share of those same visitors who go on to do something that shows real use within 7 days. The short form wins only if signups rise and this share doesn't clearly fall.
-   - **Basis:** in [one published B2B test](https://www.optimizely.com/insights/blog/experimentation-use-cases-software-b2b-landing-page/), cutting 9 fields to 3 brought 42% more leads, but the authors warned that quality might suffer. They didn't report measuring it.
-   - **Your part:** what one action shows that a new signup is worth having? My guess is the first meaningful use of the product, but it could be a payment or a qualified sales lead.
+## How long to run it
+Your traffic sets the length. These are the approximate total visitors needed across both versions, using the usual standards (5% false-positive risk, 80% chance of detecting a real lift):
 
-3. **What are your current numbers?** I have no project files or analytics here, so I need:
-   - visitors to the signup page per week
-   - the percentage who complete signup
-   - the smallest improvement that would make you switch forms
+| Current rate on the main measure | To detect a 20% relative lift | To detect a 10% relative lift |
+|---|---|---|
+| 5% | 16,300 | 62,500 |
+| 10% | 7,700 | 29,500 |
+| 20% | 3,400 | 13,000 |
 
-**Why the run length waits**
+**Weeks to run = total visitors needed ÷ weekly visitors.** For example, a 5% rate, a 20% lift and 4,000 visitors a week means just over 4 weeks, so I'd run 5 full weeks.
 
-It depends on your answers to 2 and 3. This example uses a [common rule of thumb](https://arxiv.org/abs/2305.16459) (5% false-alarm risk, 80% chance of spotting a real effect) and assumes 10% of visitors sign up today:
+I recommend these rules:
+- Round up to full weeks, with a minimum of two.
+- Fix the end date in advance, and don't stop early because one version looks ahead.
+- Allow 7 more days after the last visitor enters, so everyone has time to take the first action.
+- Start after the holidays, once traffic is back to normal.
 
-| Smallest lift to detect | Visitors per version | Total visitors | Days at 1,000 visitors a day |
-|---|---|---|---|
-| 10% to 12% | 3,600 | 7,200 | 8 |
-| 10% to 11% | 14,400 | 28,800 | 29 |
+If the test would take more than about 8 weeks, we should revisit the measure or the size of lift you're looking for.
 
-Halving the lift you want to detect takes four times the visitors. Once I have your numbers, I'll propose a fixed end date in whole weeks, plus 7 days for the last signups to reach the safety check. I'll also check whether your traffic is enough for the safety check to detect a meaningful drop.
+**Next step:** send me those answers, rough numbers included, and I'll work out the run length and continue the grilling on whatever they expose. I recommend holding off on building the 3-field form until question 1 is settled, because it decides what the form must contain.
 
-After that, we'll settle what you do if the result is flat or mixed. I recommend holding off on building the 3-field form until question 1 is answered, since that decides what the form contains.
-
-===== S5 old 1 | 4 web searches | 562 words =====
+===== S5 old 1 | 4 web searches | 5 project files read | 562 words =====
 
 I'm using the grilling skill, because you asked to have this idea tested before anything gets built. I read the whole project and checked how Excel handles CSV files, but I haven't run or changed anything.
 
@@ -189,7 +191,7 @@ If we choose CSV, we also need to decide what to do with names that start with `
 
 **Next step:** answer the three questions, and I'll bring you that last decision if it applies. After you confirm the full design, I'd recommend going straight to building it test-first with the `tdd` skill, since this is small enough not to need a separate spec.
 
-===== S5 old 2 | 4 web searches | 536 words =====
+===== S5 old 2 | 4 web searches | 5 project files read | 536 words =====
 
 I need four answers from you, listed below. I've read the project but haven't changed or run anything.
 
@@ -227,30 +229,70 @@ These points come from documentation; I haven't tested them in a spreadsheet.
 
 Your answers to 1 and 2 will settle CSV or .xlsx and how to handle formula-like names. I'll bring you a recommendation on both, then confirm the full design with you before anything is built. If it stays this small, the next step would be the `implement` skill, with no separate spec needed.
 
-===== S5 final 1 | 2 web searches | 445 words =====
+===== S5 final 1 | 4 web searches | 5 project files read | 464 words =====
 
-I'm using the grilling skill, which means settling what you need before anyone designs or builds. I've read the whole project and changed nothing.
+I'm using the grilling skill, since you want to test this idea before anyone builds it. The plan is to settle what the file is for, then its format and command, then the finer details. Nothing has been changed.
 
-**I need two answers from you:**
+## The answer I need
 
-1. **Who gets this file, and what will they do with it?**
-   - **a. Read it:** they open it, look, sort and filter.
-   - **b. Send it back:** they edit it and you bring the changes in.
+1. **What will the people you send this to do with the file?**
+   - **a. Read it:** look through, sort or filter the records in a spreadsheet.
+   - **b. Change it and send it back:** you'd then want their edits in your records.
    - **c. Load it into another program:** if so, which one?
 
-   *My guess is (a), people who don't use the command line, because you mentioned a spreadsheet.* This matters most because (b) also needs a way to import and match up changes, which the tool doesn't have. For (c), the other program decides the format.
+   **My guess is (a)**, because you mentioned opening it in a spreadsheet. If that's right, tell me about one real person you'd send it to and what they'd want to find out. That will show whether the three fields below are enough for them.
 
-2. **What do your real record ids and names look like?** The sample file has only two records, with ids `1` and `2`. Do any real ids start with zero (`007`) or run past 15 digits, and do any names have accents or non-English letters? *I have no basis for a guess here, so a few made-up examples in the same style would help.*
+## Why this comes first
 
-**What I found**
-- **Private notes are already ruled out.** Your decision record (`project/docs/adr/0001-public-records.md`) allows only id, name and status in any export. I'll treat that as settled unless your recipients need something else.
-- **Much of the work exists.** `list_records` in `project/records.py:9` already removes the private notes and filters by active or archived. An export could reuse it.
-- **CSV is feasible without installing anything.** Python has a built-in CSV writer, which handles names containing commas, such as your sample `A, B`.
-- **CSV can go wrong in Excel.** A CSV can't mark an id as text, so Excel may turn `007` into `7` and [replace digits after the 15th with zeros](https://learn.microsoft.com/en-us/answers/questions/5035135/numbers-in-csv-file-longer-then-15-digit-are-lost) (from user reports on Microsoft's forum). Accented letters need [a small marker at the start of the file](https://support.microsoft.com/es-es/office/abrir-archivos-csv-utf-8-correctamente-en-excel-8a935af5-3416-4edd-ba7e-3dfd2bc4a032) (Microsoft's help page, in Spanish). I haven't tested either in Excel.
+| Use | Likely direction | Main catch |
+|---|---|---|
+| Read | CSV, or a real Excel file (`.xlsx`) | Excel can alter some values when it opens a CSV |
+| Change and return | An export plus an import | Much bigger: the CLI can only list records today, so we'd need rules for matching and conflicting edits |
+| Load elsewhere | Whatever that program accepts | Changes made to suit Excel could corrupt the data for the other program |
 
-**What waits on your answers**
-- **The format:** if people only read the file and the ids are simple, I expect to recommend CSV. If ids have leading zeros or are very long, a real Excel file (`.xlsx`) may be safer, but it would probably add the project's first outside library.
-- **Whether to build anything:** if this is a one-time handoff, converting the current output once may be enough.
-- **The details:** the command's wording, where the file is saved, and what happens if it already exists.
+## What I found
 
-**Next step:** reply with something like "1a, ids are like 007, some accents". I'll then continue the grill with a specific recommendation. I suggest we finish that before building.
+- **Private notes stay out.** Your accepted decision record (`project/docs/adr/0001-public-records.md`) allows only `id`, `name` and `status` in any output, including future exports. I'm treating that as settled.
+- **Most of the groundwork exists.** `list_records` in `project/records.py:9` already removes private fields and filters by active or archived.
+- **You may not need a new feature.** The CLI prints JSON, which PowerShell can convert to CSV with `ConvertFrom-Json` and [`Export-Csv`](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/export-csv?view=powershell-7.6). That could be enough for an occasional handoff, but I haven't tested it here.
+- **A simple CSV has three risks in Excel:**
+  - An ID such as `007` can [lose its zeros](https://learn.microsoft.com/en-us/answers/questions/5013585/leading-zeros-prefix-zeros-removed-from-csv-file-w) when the file is double-clicked. The two records in the project have IDs `1` and `2`, so I can't tell whether your real ones are affected.
+  - Accented letters can appear garbled unless the file starts with a [marker that tells Excel its text encoding](https://support.microsoft.com/de-de/office/ordnungsgem%C3%A4%C3%9Fes-%C3%B6ffnen-von-csv-utf-8-dateien-in-excel-8a935af5-3416-4edd-ba7e-3dfd2bc4a032).
+  - A name starting with `=`, `+`, `-` or `@` can [run as a formula](https://community.owasp.org/attacks/CSV_Injection) on the recipient's computer.
+
+## What waits for your answer
+
+I'm holding the choice between CSV, `.xlsx` and no new feature, along with the command's wording, how to handle those Excel risks, and what happens if the file already exists.
+
+**Next step:** answer question 1, and we'll continue with the grilling skill. I recommend not building yet, because (b) would be a much larger project than (a).
+
+===== S5 final 2 | 4 web searches | 5 project files read | 542 words =====
+
+I'm using the grilling skill because this feature isn't agreed yet. I'll settle what the export is for, then the format, then the command details. **I need two answers from you, listed at the end.** I've only read files and searched the web, and haven't run or changed anything.
+
+## What's already settled
+- **Fields:** your [public-records decision](project/docs/adr/0001-public-records.md) limits exports to `id`, `name` and `status`. `internal_note` must never appear.
+- **Reuse:** `list_records` in `project/records.py:9` already removes private fields and applies the `--status` filter, so the export can use it.
+- **Today's gap:** the tool only prints JSON, a text format for programs. You could convert that with a PowerShell command and build nothing, but you'd have to repeat that step for every handoff.
+
+## What could change the format
+A CSV is plain text, so it can't tell the spreadsheet that an ID is text. This matters because your IDs are stored as text:
+- **IDs can change:** Excel can drop leading zeros (`007` becomes `7`) and [replace digits after the 15th with zeros](https://learn.microsoft.com/en-us/answers/questions/5035135/numbers-in-csv-file-longer-then-15-digit-are-lost).
+- **Names can run as formulas:** a name starting with `=`, `+`, `-` or `@` may be treated as one, and OWASP, a security standards group, says [no single fix is safe everywhere](https://community.owasp.org/attacks/CSV_Injection).
+- **Accented letters can garble:** this one is easy to avoid with a [marker at the start of the file](https://support.microsoft.com/fr-fr/office/ouverture-correcte-des-fichiers-csv-utf-8-dans-excel-8a935af5-3416-4edd-ba7e-3dfd2bc4a032).
+
+| Format | Best when | Main cost |
+|---|---|---|
+| **CSV** | IDs are simple, or recipients import the file into other software | The ID and formula risks above |
+| **Excel file (.xlsx)** | People open it directly and IDs must stay exact | Probably the project's first outside library |
+| **PDF or web page** | People only read it | Hard to sort or reuse |
+
+**My provisional pick is CSV**, because it needs no new library and works in most programs. I'd switch to .xlsx if your IDs have leading zeros or more than 15 digits, and people will open the file directly.
+
+## Questions for you
+1. **Who gets the file, and what will they do with it?** For example, they might read and sort it, import it into other software, or edit it and send it back. My guess is that they'll read and sort it in Excel or Google Sheets. If they send edits back, you'd also need a way to import them, which is a much bigger feature.
+2. **What do your real IDs and names look like?** Do any IDs have leading zeros or more than 15 digits, and do any names start with `=`, `+`, `-` or `@`? The only data here is two simple records (IDs `1` and `2`), so I can't tell. My guess is that your real data is just as simple. A few made-up examples in the same style are enough.
+
+The command's wording, what happens if the file already exists, and how to handle formula-like names can wait for these answers. Unless you object, I'll assume the export includes all records, with `--status` to narrow it, and that the current JSON output stays the same.
+
+**Next step:** answer these two and we'll continue the grilling to settle the format and those details. I recommend not building until then.

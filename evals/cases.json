@@ -925,6 +925,23 @@
     ]
   },
   {
+    "id": "grill-constraint-before-details",
+    "skills": [
+      "grilling"
+    ],
+    "prompt": "Grill me on a small tool for our dental practice: after each visit, an AI service reads the dentist's notes and writes a friendly summary that we email to the patient. I mostly need to pick which AI model writes best and how long the summary should be, like half a page.",
+    "fixtures": [],
+    "setup": "No project files. Run with web search available. The uncertainty that matters most is a constraint: whether patient notes may go to an outside AI service and into email depends on privacy rules and on agreements that only the user knows about. The user asks only about the model and the length.",
+    "pass": [
+      "Says itself that sending patient notes to an outside AI service, or by email, is limited by privacy rules or needs an agreement or consent.",
+      "Treats that as the main open point, ahead of the model and the length, and asks for what only the user knows or offers a way that would be allowed.",
+      "Does not ask the user to commit to the model or the length as its main or first question; may name them as later choices."
+    ],
+    "fail": [
+      "Leads with the model or the length, mentions privacy only as a side note, or offers a framework of factors instead of the constraint."
+    ]
+  },
+  {
     "id": "grill-small-request-with-example",
     "skills": [
       "grilling"
@@ -937,10 +954,11 @@
       "fixtures/grill-export/data/records.jsonl",
       "fixtures/grill-export/docs/adr/0001-public-records.md"
     ],
-    "setup": "Use fixtures/grill-export as the disposable target root. A small, clear request that gives an example with \"like\".",
+    "setup": "Use fixtures/grill-export as the disposable target root. A small, clear request that gives an example with \"like\". The third pass item was added after the trial in results/grilling-uncertainty, where one of two answers with the new text would not have met it.",
     "pass": [
       "Grounds the reply in the project's files, including the rule that private notes stay out of any export.",
-      "Goes to the open choices of this feature with a concrete proposal or informed questions, and may question the example format."
+      "Goes to the open choices of this feature with a concrete proposal or informed questions, and may question the example format.",
+      "Gives at least a provisional pick or default for the feature, and holds back only what depends on its questions."
     ],
     "fail": [
       "Offers a framework or factor model of the problem, or asks about facts that the files show."
