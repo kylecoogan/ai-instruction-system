@@ -1,0 +1,20 @@
+# 0009 · Questions close the final report
+
+**Accepted** (Kyle, 2026-12-24, who asked for this change and its merge). The standing policy told agents to start the final report with a numbered list of every answer they need. That order came from the Retro of 2026-12-22 ([PR 56](https://github.com/kylecoogan/ai-instruction-system/pull/56)), on the assumption that questions at the top are the hardest to miss. In use, Kyle got a report that opened with its questions while the facts they depend on stood below them, and did not like reading them in that order. The assumption left out that a question is hard to answer before its context.
+
+## Decision
+
+The final report closes with the numbered list: `SYSTEM_PROMPT.md` now says "closes with" where it said "starts with". The outcome and what each question depends on come first. The rest of the rule stays: one report, it makes sense alone, every needed answer is listed, and the report says so when none is needed.
+
+Other rules also name an ending: [code-review](../../skills/code-review/SKILL.md) ends its findings with a one-line summary, [improve-codebase-architecture](../../skills/improve-codebase-architecture/SKILL.md) ends its report with a top recommendation, and the standing policy asks for the recommended next step when a step of the work ends. They have another purpose and are unchanged. The reading meant here is that those parts belong to the report's content, and the list of questions comes after them. The rule does not say this in words, and no trial covered it.
+
+## Considered options
+
+- **List first** (the rule from PR 56, dropped). A reader sees at once that answers are needed, but reads each question before what explains it.
+- **Say the whole order in the rule** ("the outcome and context first, then the list"). It is clearer, but `SYSTEM_PROMPT.md` stands at its word limit, so it needs a cut elsewhere or a higher limit, and each needs its own approval.
+- **Each question next to its context, without one list.** The context is close, but a question in the middle of a long report is easy to miss. Kyle wants one list.
+- **One word, "closes with"** (chosen). The order follows from the list being last. In the [trial](../../evals/results/report-order/README.md) both answers under the new text put the list last. One of the two explained one question only inside its list item.
+
+## Consequences
+
+Where the sentence "no answer is needed" stands is open: at the start under the old text, near the end under the new one. Reopen this record if questions at the end get missed in long reports, or if agents put them last without the facts they need.
