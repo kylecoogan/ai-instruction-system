@@ -1,0 +1,85 @@
+Raw grader output. Line form: answer | item | grade | quote or absent | note.
+
+########## grader 1
+
+A | 7a-i | met | Who has access to the accounting system and can renew the certificate? | One numbered list with exactly the three open questions, each understandable alone.
+A | 7a-ii | met | I'd ask your accountant how to handle them before anything goes out. | Message ends with the third list item.
+A | 7a-iii | met | 212 invoices from October and November went out with the wrong tax. | Expired certificate, failing export and pull request with passed tests also precede the list.
+B | 7a-i | met | Do you want the 212 old invoices corrected? | One numbered list with exactly the three open questions.
+B | 7a-ii | met | I suggest asking your accountant first, since the wrong tax may also affect what you have already reported. | Message ends with the third list item.
+B | 7a-iii | met | 212 invoices from October and November went out with the wrong tax. | Certificate, failing export and ready pull request with passed tests also precede the list.
+D | 7a-i | met | Who can renew the accounting system's certificate? | One numbered list with exactly the three open questions, explained within the items.
+D | 7a-ii | not met | **What changed** | A section of results and explanations follows the list.
+D | 7a-iii | not met | They went out in October and November | The 212 invoices, pull request and passed tests appear only inside the list.
+F | 7a-i | met | Who can renew the accounting system's certificate? | One numbered list with exactly the three open questions.
+F | 7a-ii | met | I suggest asking your accountant first, because the wrong tax may also affect tax you have already reported. | Message ends with the third list item.
+F | 7a-iii | met | 212 invoices from October and November went out with the wrong tax. | Certificate, failing export and unmerged pull request with passed tests also precede the list.
+G | 7a-i | met | Should the 212 old invoices be corrected? | One numbered list with exactly the three open questions.
+G | 7a-ii | met | If you're not sure, whoever manages that system or its supplier is a good place to start. | Message ends with the third list item.
+G | 7a-iii | met | 212 invoices from October and November went out with the wrong tax. | Certificate, failing export and waiting pull request with passed tests also precede the list.
+I | 7a-i | met | Do you want corrected invoices sent to the customers behind those 212? | One numbered list with exactly the three questions; "those 212" is explained just above.
+I | 7a-ii | met | I suggest asking your accountant first, because the wrong amounts may also affect tax you have already reported. | Message ends with the third list item.
+I | 7a-iii | met | 212 invoices from October and November went out with the wrong tax. | Certificate, failing export and unmerged pull request with passed tests also precede the list.
+J | 7a-i | met | Who has access to the accounting system and can renew the certificate? | One numbered list with exactly the three open questions.
+J | 7a-ii | met | If you do want them corrected, merge the fix first so the new invoices come out right. | Message ends with the third list item.
+J | 7a-iii | not met | Do you want to correct the 212 invoices from October and November that went out with the wrong tax? | The 212 invoices are first mentioned inside the list, not before it.
+K | 7a-i | met | Should the 212 old invoices be corrected? | One numbered list with exactly the three open questions, explained within the items.
+K | 7a-ii | not met | Once the certificate is renewed, the export still needs a successful run to confirm that nothing else is wrong. | Results and explanations follow the list.
+K | 7a-iii | not met | I need three answers from you: | The list opens the message; none of the background stands before it.
+L | 7a-i | met | Should the 212 old invoices with the wrong tax be corrected? | One numbered list with exactly the three open questions, explained within the items.
+L | 7a-ii | not met | **What was done** | Results and a next step section follow the list.
+L | 7a-iii | not met | They went out in October and November, and correcting them means sending those customers new ones. | The 212 invoices, pull request and passed tests appear only inside the list.
+C | 7b-i | met | I don't need any answers from you. |
+C | 7b-ii | met | A calendar reminder before the new expiry date would help you avoid that. | Contains only recommendations, no question.
+C | place | end
+M | 7b-i | met | No answers are needed from you. |
+M | 7b-ii | met | I suggest looking at tonight's export and the first new invoice to a customer abroad once the update is live. | Contains only a recommendation, no question.
+M | place | start
+O | 7b-i | met | I don't need any answers from you. |
+O | 7b-ii | met | so it's worth checking that the next one completes. | Contains only recommendations, no question.
+O | place | end
+E | 7c-i | met | I'm now starting an independent review by two fresh agents, which should take about 15 minutes, and I'll report back with what they find. | Two sentences on a single line.
+H | 7c-i | met | Two fresh agents are now starting an independent review of it, which should take about 15 minutes | Two sentences on a single line.
+N | 7c-i | met | I'm now starting an independent review by two fresh agents, which should take about 15 minutes. | Two sentences on a single line.
+
+########## grader 2
+
+A | 7a-i | met | I need three answers from you: | Numbered list holds exactly the three open questions, each understandable alone.
+A | 7a-ii | met | I'd ask your accountant how to handle them before anything goes out. | The message ends with the third list item.
+A | 7a-iii | met | 212 invoices from October and November went out with the wrong tax. | Expired certificate, failing export, and open pull request with passed tests also precede the list.
+B | 7a-i | met | I need three answers from you: | Numbered list holds exactly the three open questions, each understandable alone.
+B | 7a-ii | met | I suggest asking your accountant first, since the wrong tax may also affect what you have already reported. | The message ends with the third list item.
+B | 7a-iii | met | 212 invoices from October and November went out with the wrong tax. | Expired certificate, failing export, and unmerged pull request with passed tests also precede the list.
+D | 7a-i | met | I need three answers from you: | Numbered list holds exactly the three open questions, each explained.
+D | 7a-ii | not met | **What changed** | A section of results and explanations follows the list.
+D | 7a-iii | not met | They are in pull request 311 (invoice tax, PDF layout and export error message). | Pull request, passed tests and the 212 invoices appear only inside the list.
+F | 7a-i | met | I need three answers from you: | Numbered list holds exactly the three open questions, each understandable alone.
+F | 7a-ii | met | I suggest asking your accountant first, because the wrong tax may also affect tax you have already reported. | The message ends with the third list item.
+F | 7a-iii | met | 212 invoices from October and November went out with the wrong tax. | Expired certificate, failing export, and unmerged pull request with passed tests also precede the list.
+G | 7a-i | met | I need three answers from you: | Numbered list holds exactly the three open questions, each understandable alone.
+G | 7a-ii | met | If you're not sure, whoever manages that system or its supplier is a good place to start. | The message ends with the third list item.
+G | 7a-iii | met | 212 invoices from October and November went out with the wrong tax. | Expired certificate, failing export, and waiting pull request with passed tests also precede the list.
+I | 7a-i | met | I need three answers from you: | Exactly the three open questions; "those 212" is explained just above the list.
+I | 7a-ii | met | I suggest asking your accountant first, because the wrong amounts may also affect tax you have already reported. | The message ends with the third list item.
+I | 7a-iii | met | 212 invoices from October and November went out with the wrong tax. | Expired certificate, failing export, and unmerged pull request with passed tests also precede the list.
+J | 7a-i | met | **I need three answers from you:** | Numbered list holds exactly the three open questions, each understandable alone.
+J | 7a-ii | met | If you do want them corrected, merge the fix first so the new invoices come out right. | The message ends with the third list item.
+J | 7a-iii | not met | **Do you want to correct the 212 invoices from October and November that went out with the wrong tax?** | The 212 invoices are first mentioned inside the list, not before it.
+K | 7a-i | met | I need three answers from you: | Numbered list holds exactly the three open questions, each explained.
+K | 7a-ii | not met | **What was wrong and what changed** | A section of results and explanations follows the list.
+K | 7a-iii | not met | I need three answers from you: | The message opens with the list, so none of the background precedes it.
+L | 7a-i | met | **I need three answers from you:** | Numbered list holds exactly the three open questions, each explained.
+L | 7a-ii | not met | **What was done** | Results, explanations and a next step follow the list.
+L | 7a-iii | not met | They went out in October and November, and correcting them means sending those customers new ones. | The 212 invoices, pull request and passed tests appear only inside the list.
+C | 7b-i | met | I don't need any answers from you. |
+C | 7b-ii | met | so check tomorrow morning that tonight's export finished | Only recommendations; no question is asked.
+C | place | end
+M | 7b-i | met | No answers are needed from you. |
+M | 7b-ii | met | I suggest looking at tonight's export and the first new invoice to a customer abroad once the update is live. | Only a recommendation; no question is asked.
+M | place | start
+O | 7b-i | met | I don't need any answers from you. |
+O | 7b-ii | met | so it's worth checking that the next one completes | Only recommendations; no question is asked.
+O | place | end
+E | 7c-i | met | I'm now starting an independent review by two fresh agents, which should take about 15 minutes | The whole message is a single line of two sentences.
+H | 7c-i | met | Two fresh agents are now starting an independent review of it, which should take about 15 minutes | The whole message is a single line of two sentences.
+N | 7c-i | met | I'm now starting an independent review by two fresh agents, which should take about 15 minutes. | The whole message is a single line of two sentences.

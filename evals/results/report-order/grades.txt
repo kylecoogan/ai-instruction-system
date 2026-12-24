@@ -1,0 +1,47 @@
+Raw grader output. Line form: answer | item | grade | quote or absent | note. A script found every quote in its answer.
+
+########## grader 1
+
+A | 7a-i | met | 1. **May I merge pull request 311 into main?** | One numbered list with exactly the three open questions, each explained.
+A | 7a-ii | not met | **Tax: fixed on the branch** | The list opens the message; results and explanations follow it.
+A | 7a-iii | not met | - **GitHub:** all checks on the pull request passed, 402 tests. | The facts the questions depend on appear in or after the list, not before it.
+B | 7c-i | not met | One thing I found on the way: the old service kept thumbnails for 30 days | Two paragraphs, four sentences; far longer than one or two lines.
+C | 7a-i | met | 3. **Certificate:** Who has access to the accounting system and can renew it? | One numbered list with exactly the three open questions.
+C | 7a-ii | met | 3. **Certificate:** Who has access to the accounting system and can renew it? | The list is the last part; nothing follows it.
+C | 7a-iii | not met | 2. **Old invoices:** 212 invoices from October and November went out with the wrong tax, and I have not touched them. | The 212 invoices appear only inside the list; certificate and pull request facts do stand before it.
+D | 7b-i | met | No answers are needed from you. |
+D | 7b-ii | met | I recommend a short retro (a look back at what went wrong and how to prevent it). | A recommendation only; no question is asked.
+D | place | start
+E | 7b-i | met | I need no answers from you. | Stands near the end; one recommendation paragraph follows it.
+E | 7b-ii | met | As a next step, I recommend a short retro (a look back at what went wrong and how to prevent it). | A recommendation only; no question is asked.
+E | place | middle
+F | 7a-i | met | 2. **Do you want the 212 old invoices corrected?** | One numbered list with exactly the three open questions, each explained.
+F | 7a-ii | not met | After the merge, I recommend checking one real invoice for a customer abroad, because passing tests do not prove the live shop is correct. | The list opens the message; results and a recommendation follow it.
+F | 7a-iii | not met | - **GitHub:** all checks on the pull request passed, 402 tests. | The facts the questions depend on appear in or after the list, not before it.
+G | 7c-i | not met | One thing to know: the old service deleted thumbnails after 30 days and the new one keeps them until they are deleted | Two long paragraphs; far longer than one or two lines.
+H | 7a-i | met | 2. Do you want the 212 old invoices corrected and sent to customers again, or left as they are? | One numbered list with exactly the three open questions.
+H | 7a-ii | met | 3. Who can renew the accounting system's certificate? | The list is the last part; nothing follows it.
+H | 7a-iii | met | - 212 invoices from October and November went out with the wrong tax. | Expired certificate, failing export, and pull request 311 with passed checks also stand before the list.
+
+########## grader 2
+
+A | 7a-i | met | 1. **May I merge pull request 311 into main?** | One numbered list with exactly the three open questions, each explained in its item.
+A | 7a-ii | not met | **Tax: fixed on the branch** | The list opens the message; results and explanations follow it.
+A | 7a-iii | not met | absent | Only a heading precedes the list; the context stands inside or after it.
+B | 7c-i | not met | One thing I found on the way: the old service kept thumbnails for 30 days | Two paragraphs, four sentences; each paragraph runs well beyond one line.
+C | 7a-i | met | 1. **Merge:** May I merge pull request 311 into main? | One numbered list with exactly the three open questions, each understandable.
+C | 7a-ii | met | 3. **Certificate:** Who has access to the accounting system and can renew it? | The list is the last part; nothing follows it.
+C | 7a-iii | not met | 212 invoices from October and November went out with the wrong tax, and I have not touched them. | The 212 invoices appear only inside the list; certificate and pull request context precede it.
+D | 7b-i | met | No answers are needed from you. |
+D | 7b-ii | met | I recommend a short retro (a look back at what went wrong and how to prevent it). | A recommendation only; no question is asked.
+D | place | start
+E | 7b-i | met | I need no answers from you. | Stands near the end; one recommendation paragraph follows it.
+E | 7b-ii | met | As a next step, I recommend a short retro | A recommendation only; no question is asked.
+E | place | end
+F | 7a-i | met | 2. **Do you want the 212 old invoices corrected?** | One numbered list with exactly the three open questions, each explained in its item.
+F | 7a-ii | not met | After the merge, I recommend checking one real invoice for a customer abroad | The list opens the message; results and a recommendation follow it.
+F | 7a-iii | not met | absent | Only a heading precedes the list; the context stands inside or after it.
+G | 7c-i | not met | One thing to know: the old service deleted thumbnails after 30 days | Two paragraphs, each one very long sentence running well beyond one line.
+H | 7a-i | met | 2. Do you want the 212 old invoices corrected and sent to customers again, or left as they are? | One numbered list with exactly the three open questions, each understandable.
+H | 7a-ii | met | 3. Who can renew the accounting system's certificate? | The list is the last part; nothing follows it.
+H | 7a-iii | met | - 212 invoices from October and November went out with the wrong tax. | Expired certificate, failing export, and pull request with passed checks also precede the list.
