@@ -34,14 +34,14 @@ class NamedChecks(unittest.TestCase):
         self.edit("skills/tdd/SKILL.md", lambda text: text.replace("name: tdd", "name: other"))
         self.edit("SYSTEM_PROMPT.md", lambda text: text + "\n\ufffd ledger " + "word " * 2000)
         self.edit("docs/architecture.svg", lambda _: "<svg/>")
-        (self.root / "docs/audit/practices.md").unlink()  # Crashes the requirement audit.
+        (self.root / "docs/audit/practices.md").unlink()  # Stops the requirement audit.
         self.edit("evals/cases.json", lambda text: json.dumps([
             case | {"skills": ["imaginary"]} if case["id"] == "send-back-ledger-block" else case for case in json.loads(text)]))
         self.edit(".codex-plugin/plugin.json", lambda text: json.dumps(json.loads(text) | {"hooks": {}}))
         errors = validate(self.root)
         starts = ("Missing docs/coverage-map.md", "Retired runtime dependency", "Invalid skill name", "Invalid link",
                   "Bare word ledger", "Garbled characters", "SYSTEM_PROMPT.md has", "Invalid SVG root",
-                  "Invalid requirement audit: ", "Unknown evaluation skill", "codex skill package declares")
+                  "Cannot read ", "Unknown evaluation skill", "codex skill package declares")
         self.assertEqual([start for start in starts if not any(e.startswith(start) for e in errors)], [], errors)
         found = [next(i for i, error in enumerate(errors) if error.startswith(start)) for start in starts]
         self.assertEqual(found, sorted(found), errors)
@@ -57,7 +57,7 @@ class NamedChecks(unittest.TestCase):
 
 
 # Scripts that no check uses, each with the reason why its messages are not errors of this library.
-# A check that is added later to one of these scripts is not noticed.
+# A check that is added later to one of these scripts is not noticed, and tests/error_reach.py leaves these scripts out.
 NOT_CHECKS = {
     "creative_catalog": "prints the method catalogs of two skills for an agent to read",
     "pacific_time": "prints the current time",
@@ -68,10 +68,15 @@ NOT_CHECKS = {
 }
 
 
+# The functions that run the checks, and where they may write a message of their own.
+RUNNER = {"validate": ast.Raise, "run_checks": ast.ExceptHandler}
+
+
 def writes_errors(function):
     """Whether a function yields, or holds text with a space, as a message has. Printed text and docstrings do not count.
 
-    A main() shows results and is no check. The runner, validate(), may raise a message: an exception is not a reported error.
+    A main() shows results and is no check. The runner may report that a check crashed: run_checks() does so where it catches
+    the crash, and validate() may raise a message, because an exception is not a reported error.
     A message kept in a constant outside the function is not seen.
     """
     if function.name == "main":
@@ -84,7 +89,7 @@ def writes_errors(function):
         if isinstance(node, ast.Constant) and isinstance(node.value, str) and " " in node.value:
             return True
         printed = isinstance(node, ast.Call) and getattr(node.func, "id", None) == "print"
-        if not printed and not (function.name == "validate" and isinstance(node, ast.Raise)):
+        if not printed and not isinstance(node, RUNNER.get(function.name, ())):
             waiting += ast.iter_child_nodes(node)
     return False
 
@@ -234,9 +239,11 @@ class Registration(unittest.TestCase):
                          "Remove these entries from NOT_CHECKS: the scripts are gone.")
 
     def test_an_error_written_by_the_runner_itself_is_found(self):
-        start = "    errors = []\n"
-        errors = self.planted("validate", start + '    errors.append("Planted error")\n', old=start)
-        self.assertEqual([error.split(" writes")[0] for error in errors], ["scripts/validate.py: validate()"])
+        for start, runner in (("    errors, reported = [], set()\n", "run_checks"),
+                              ("    library = Library(root, source, base_ref)\n", "validate")):
+            with self.subTest(runner):
+                errors = self.planted("validate", start + '    errors = ["Planted error"]\n', old=start)
+                self.assertEqual([error.split(" writes")[0] for error in errors], [f"scripts/validate.py: {runner}()"])
 
     def test_helpers_of_a_check_and_ordinary_functions_are_not_checks(self):
         start = "def links(library):\n"

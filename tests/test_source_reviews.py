@@ -32,11 +32,11 @@ class SourceReviewTests(unittest.TestCase):
 
     def check(self, *reviews):
         self.register.write_text(json.dumps({"reviews": reviews}), encoding="utf-8")
-        return "\n".join(validate_source_reviews(self.root))
+        return "\n".join(list(validate_source_reviews(self.root)))
 
     def test_checked_in_humanlayer_entry_and_notice(self):
         root = Path(__file__).resolve().parents[1]
-        self.assertEqual(validate_source_reviews(root), [])
+        self.assertEqual(list(validate_source_reviews(root)), [])
 
     def test_library_validator_rejects_a_damaged_register(self):
         read_text = Path.read_text
@@ -71,24 +71,24 @@ class SourceReviewTests(unittest.TestCase):
         second = dict(copy.deepcopy(self.first), id="second", source="https://example.org/b")
         extra = dict(copy.deepcopy(self.first), id="third", source="https://example.org/c")
         self.check(self.first, second)
-        self.assertEqual(validate_source_reviews(self.root, prior), [])  # Register introduced here.
+        self.assertEqual(list(validate_source_reviews(self.root, prior)), [])  # Register introduced here.
         git("add", "--", "provenance/source-reviews.json")
         git("commit", "--quiet", "-m", "First review records")
         base = git("rev-parse", "HEAD")
 
         self.register.write_text(json.dumps({"reviews": [self.first, second, extra]}, indent=2,
                                             sort_keys=True), encoding="utf-8")
-        self.assertEqual(validate_source_reviews(self.root, base), [])
+        self.assertEqual(list(validate_source_reviews(self.root, base)), [])
         changed = dict(self.first, reason="A different disposition rationale.")
         for label, rows in (("edit", [changed, second]), ("delete", [self.first]),
                             ("reorder", [second, self.first])):
             with self.subTest(label=label):
                 self.assertEqual(self.check(*rows), "")  # Structurally valid in isolation.
-                errors = validate_source_reviews(self.root, base)
+                errors = list(validate_source_reviews(self.root, base))
                 self.assertTrue(any("Source review history changed" in error for error in errors))
 
         self.assertTrue(any("Cannot read source review history" in e
-                            for e in validate_source_reviews(self.root, "missing-ref")))
+                            for e in list(validate_source_reviews(self.root, "missing-ref"))))
 
     def test_copy_requires_known_rights_and_verified_blob(self):
         self.first["revision"] = "4" * 40
@@ -138,7 +138,7 @@ class SourceReviewTests(unittest.TestCase):
         for document in ([], {"reviews": {}}):
             with self.subTest(document=document):
                 self.register.write_text(json.dumps(document), encoding="utf-8")
-                self.assertEqual(validate_source_reviews(self.root),
+                self.assertEqual(list(validate_source_reviews(self.root)),
                                  ["Invalid source review register: expected a reviews list"])
 
     def test_invalid_register_in_history(self):
@@ -148,7 +148,7 @@ class SourceReviewTests(unittest.TestCase):
         throwaway_git.git(self.root, "commit", "--quiet", "-m", "Damaged register")
         base = throwaway_git.git(self.root, "rev-parse", "HEAD")
         self.assertEqual(self.check(self.first), "")
-        self.assertEqual(validate_source_reviews(self.root, base), [
+        self.assertEqual(list(validate_source_reviews(self.root, base)), [
             f"Cannot read source review history at {base}: invalid review register at {base}"])
 
     def test_invalid_history_and_document(self):
@@ -156,4 +156,4 @@ class SourceReviewTests(unittest.TestCase):
         self.first["retrieved_on"] = "2026-02-31"
         self.assertIn("needs a revision or ISO retrieval date", self.check(self.first))
         self.register.write_text("{", encoding="utf-8")
-        self.assertIn("Invalid source review register", validate_source_reviews(self.root)[0])
+        self.assertIn("Invalid source review register", list(validate_source_reviews(self.root))[0])

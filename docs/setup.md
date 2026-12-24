@@ -76,8 +76,10 @@ From the instruction repository root, run:
 ```sh
 python scripts/validate.py
 python -m ruff check
-python -m unittest discover -s tests -v
+python -m tests.error_reach
 ```
+
+The last command runs every test, then fails when no test reached an error message of the checking scripts. [error_reach.py](../tests/error_reach.py) says what that does not prove. It needs Python 3.12 or newer. On 3.11, `python -m unittest discover -s tests -v` runs the tests alone.
 
 Ruff finds syntax errors, undefined names and unused code. It is only needed for this check. [pyproject.toml](../pyproject.toml) sets its version and rules, for CI too. Install it once in a virtual environment, because some systems refuse installs into their own Python. Reading `--group` needs pip 25.1 or newer, so upgrade pip first:
 

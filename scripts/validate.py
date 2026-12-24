@@ -6,17 +6,20 @@ import json
 import re
 import subprocess
 import sys
+import traceback
 import xml.etree.ElementTree as ET
 from pathlib import Path, PurePosixPath
 from urllib.parse import unquote, urlsplit
 
 if __package__:
     from ._git import git_in
+    from ._read import UnreadableFile, read
     from .audit_trace import audit_errors
     from .source_reviews import validate_source_reviews
     from .skill_integrity import invocation_errors, skill_integrity as skill_integrity_errors
 else:
     from _git import git_in
+    from _read import UnreadableFile, read
     from audit_trace import audit_errors
     from source_reviews import validate_source_reviews
     from skill_integrity import invocation_errors, skill_integrity as skill_integrity_errors
@@ -38,10 +41,6 @@ CORE = {"verify-outcome", "manage-context", "research", "code-review", "blind-re
         "change-prompts", "retro", "tdd", "prototype", "codebase-design"}
 LINK = re.compile(r"!?\[[^\]\n]*\]\(\s*(?:<([^>\n]+)>|([^\s)]+))(?:\s+[\"'][^\n]*?[\"'])?\s*\)")
 DEFINITION = re.compile(r"^\s{0,3}\[[^\]]+\]:\s*(?:<([^>]+)>|(\S+))", re.M)
-
-
-def read(path):
-    return path.read_text(encoding="utf-8-sig")
 
 
 def prose(text):
@@ -68,6 +67,17 @@ class Library:
         self.root = Path(root).resolve()
         self.skills = self.root / "skills"
         self.source, self.base_ref = source, base_ref
+        self.unreadable = {}  # {path: UnreadableFile}, which the runner reports once for all checks.
+
+    def text(self, path, encoding="utf-8-sig"):
+        """Read a file. Bytes that are no UTF-8 are left out and noted, so that the other errors in the library still show."""
+        try:
+            return read(path, encoding)
+        except UnreadableFile as error:
+            if error.text is None:
+                raise
+            self.unreadable.setdefault(path, error)
+            return error.text
 
     @functools.cached_property
     def entrypoints(self):
@@ -83,28 +93,13 @@ class Library:
         documents = [*self.root.glob("*.md")]
         for folder in ("skills", "docs", "evals", "provenance"):
             documents.extend((self.root / folder).rglob("*.md"))
-        return {doc: prose(read(doc)) for doc in documents}
+        return {doc: prose(self.text(doc)) for doc in documents}
 
     @functools.cached_property
     def system_prompt(self):
         """The text, or None without the file, which the required files check reports."""
         path = self.root / "SYSTEM_PROMPT.md"
-        return read(path) if path.is_file() else None
-
-
-def check_name(check):
-    return check.__name__.replace("_", " ")
-
-
-def crash_is_an_error(check):
-    """Report a crash in this check as an error after the ones it found, so that the full run continues."""
-    @functools.wraps(check)
-    def guarded(library):
-        try:
-            yield from check(library)
-        except (OSError, ValueError, KeyError, TypeError, AttributeError, subprocess.SubprocessError) as exc:
-            yield f"Invalid {check_name(check)}: {exc}"
-    return guarded
+        return self.text(path) if path.is_file() else None
 
 
 def required_files(library):
@@ -167,22 +162,23 @@ def links(library):
         yield from document_links(library.root, doc, library.bodies)
 
 
-def skill_header(path):
+def skill_header(text):
     """The metadata between the --- lines, or None when it or the procedure after it is missing."""
-    match = re.match(r"\A---\n(.+?)\n---\n(.+)\Z", read(path), re.S)
+    match = re.match(r"\A---\n(.+?)\n---\n(.+)\Z", text, re.S)
     return match[1] if match and match[2].strip() else None
 
 
-def invocation_settings(path, header):
+def invocation_settings(library, path):
+    header = skill_header(library.text(path))
     if header is None:
         yield f"Missing skill metadata or procedure: {path}"
     else:
-        yield from invocation_errors(path, header)
+        yield from invocation_errors(path, header, library.text)
 
 
-def skill(path):
-    header = skill_header(path)
-    yield from invocation_settings(path, header)
+def skill(library, path):
+    yield from invocation_settings(library, path)
+    header = skill_header(library.text(path))
     if header is None:
         return
     for key in ("name", "description"):
@@ -203,7 +199,7 @@ def skill(path):
 
 def skill_metadata(library):
     for path in library.entrypoints:
-        yield from skill(path)
+        yield from skill(library, path)
 
 
 def skill_integrity(library):
@@ -211,12 +207,11 @@ def skill_integrity(library):
 
 
 def source_reviews(library):
-    yield from validate_source_reviews(library.root, library.base_ref)
+    yield from validate_source_reviews(library.root, library.base_ref, library.text)
 
 
-@crash_is_an_error
 def requirement_audit(library):
-    yield from audit_errors(library.root)
+    yield from audit_errors(library.root, library.text)
 
 
 def scoped(name):
@@ -245,10 +240,9 @@ def inventory_fingerprint(files):
     return hashlib.sha256(records.encode()).hexdigest()
 
 
-@crash_is_an_error
 def provenance(library):
     root = library.root
-    manifest = json.loads(read(root / "provenance/upstream.json"))
+    manifest = json.loads(library.text(root / "provenance/upstream.json"))
     if (manifest["repository"].removesuffix(".git") != "https://github.com/mattpocock/skills"
             or manifest["revision"] != REVISION):
         yield "Review the archive revision and recompute its independent source inventory"
@@ -285,10 +279,9 @@ def provenance(library):
                 yield f"Source blob mismatch: {name}"
 
 
-@crash_is_an_error
 def evaluations(library):
     root = library.root
-    cases = json.loads(read(root / "evals/cases.json"))
+    cases = json.loads(library.text(root / "evals/cases.json"))
     ids = set()
     for case in cases:
         ident = case["id"]
@@ -345,17 +338,16 @@ def nested_manifests(root, entries):
                        "Move the nested plugin to its own source directory outside this plugin or a separate repository.")
 
 
-@crash_is_an_error
 def native_packaging(library):
     root = library.root
-    marketplace = json.loads(read(root / ".agents/plugins/marketplace.json"))
+    marketplace = json.loads(library.text(root / ".agents/plugins/marketplace.json"))
     entries = marketplace["plugins"]
-    codex_name = json.loads(read(root / ".codex-plugin/plugin.json"))["name"]
+    codex_name = json.loads(library.text(root / ".codex-plugin/plugin.json"))["name"]
     if (len(entries) != 1 or entries[0]["name"] != codex_name or
             entries[0]["source"] != {"source": "local", "path": "./"}):
         yield "Marketplace entry must point at the canonical local package"
-    claude_market = json.loads(read(root / ".claude-plugin/marketplace.json"))
-    claude_name = json.loads(read(root / ".claude-plugin/plugin.json"))["name"]
+    claude_market = json.loads(library.text(root / ".claude-plugin/marketplace.json"))
+    claude_name = json.loads(library.text(root / ".claude-plugin/plugin.json"))["name"]
     claude_entries = claude_market.get("plugins") or []
     if (claude_market.get("name") != marketplace["name"] or not claude_entries or
             claude_entries[0].get("name") != claude_name or claude_entries[0].get("source") != "./"):
@@ -369,7 +361,7 @@ def native_packaging(library):
         yield "Claude marketplace entry pins a version: remove it so installs follow each commit on main"
     for harness in ("codex", "claude"):
         file = root / f".{harness}-plugin/plugin.json"
-        package = json.loads(read(file))
+        package = json.loads(library.text(file))
         if not SKILL_NAME.fullmatch(package["name"]):
             yield f"Invalid {harness} plugin name"
         path = package.get("skills", "./skills/" if harness == "claude" else "")
@@ -422,7 +414,7 @@ GARBLED = re.compile(f"[\u00c2-\u00df]{_CONTINUATION}|[\u00e0-\u00ef]{_CONTINUAT
 def garbled_text(library):
     root = library.root
     for path in [root / "SYSTEM_PROMPT.md", *sorted((root / "skills").rglob("*.md"))]:
-        for number, line in enumerate(read(path).splitlines() if path.is_file() else (), 1):
+        for number, line in enumerate(library.text(path).splitlines() if path.is_file() else (), 1):
             if GARBLED.search(line):
                 yield (f"Garbled characters in {path.relative_to(root).as_posix()}:{number}: UTF-8 text was saved through "
                        "another encoding, so agents read broken words. Restore the character and save the file as UTF-8")
@@ -488,7 +480,7 @@ def triage_roles(library):
     defined = set(re.findall(r"^\|\s*`([a-z-]+)`", table, re.M))
     for p in [root / "GLOSSARY.md", *(root / "skills").rglob("*.md")]:
         if p.exists():
-            for name in sorted(set(role.findall(read(p))) - defined):
+            for name in sorted(set(role.findall(library.text(p))) - defined):
                 yield f"Undefined triage role in {p.relative_to(root).as_posix()}: {name}"
 
 
@@ -497,7 +489,7 @@ def ledger_wording(library):
     root = library.root
     for p in [root / "SYSTEM_PROMPT.md", root / "GLOSSARY.md", *(root / "skills").rglob("*.md")]:
         if p.exists():
-            text = read(p)
+            text = library.text(p)
             for number in bare_ledger_lines(text):
                 yield (f"Bare word ledger in {p.relative_to(root).as_posix()}:{number}: plain \"ledger\" can mean the failure "
                        f"ledger or the source list, so write failure ledger, ledger entry or source ledger "
@@ -508,7 +500,7 @@ def retired_command(library):
     root = library.root
     command = re.compile(r"\bpython[3]?\s+(\S*/)?materialize_upstream\.py\b")
     for p in [root / "SYSTEM_PROMPT.md", *(root / "skills").rglob("*.md")]:
-        if p.exists() and command.search(read(p)):
+        if p.exists() and command.search(library.text(p)):
             yield f"Retired runtime materialization command: {p.relative_to(root)}"
 
 
@@ -536,9 +528,9 @@ LEDGER_BLOCK_OWNERS = {"finder": "skills/code-review/SKILL.md", "retro": "skills
 SEND_BACK_EVAL = "send-back-ledger-block"
 
 
-def ledger_field_list(root):
+def ledger_field_list(library):
     """Read the one field list. Returns ({kind: {label: row}}, errors)."""
-    data = json.loads(read(root / LEDGER_FIELDS))
+    data = json.loads(library.text(library.root / LEDGER_FIELDS))
     fields, errors = {}, []
     for kind in LEDGER_KINDS:
         fields[kind] = {}
@@ -555,26 +547,24 @@ def ledger_field_list(root):
     return fields, errors
 
 
-def ledger_blocks(root):
+def ledger_blocks(library):
     """Yield (file, kind, label) for every field line in a ledger-entry or build-record block in skills/."""
     kind_of = {fence: kind for kind, fence in LEDGER_KINDS.items()}
-    for path in sorted((root / "skills").rglob("*.md")):
-        for match in LEDGER_FENCE.finditer(read(path)):
+    for path in sorted(library.skills.rglob("*.md")):
+        for match in LEDGER_FENCE.finditer(library.text(path)):
             for line in match[3].splitlines():
                 label = line.partition(":")[0].strip()
                 if label:
-                    yield path.relative_to(root).as_posix(), kind_of[match[2]], label
+                    yield path.relative_to(library.root).as_posix(), kind_of[match[2]], label
 
 
-@crash_is_an_error
 def failure_ledger(library):
     """One field list: every template field must be in it, and code review and Retro keep their blocks."""
-    root = library.root
-    fields, errors = ledger_field_list(root)
+    fields, errors = ledger_field_list(library)
     yield from errors
     used = {kind: set() for kind in LEDGER_KINDS}
     shown = {}
-    for file, kind, label in ledger_blocks(root):
+    for file, kind, label in ledger_blocks(library):
         if label not in fields[kind]:
             yield (f"Field {label!r} in the {LEDGER_KINDS[kind]} block of {file} is missing from "
                    f"{LEDGER_FIELDS}: every project reads that one field list, so add the field there "
@@ -594,11 +584,11 @@ def failure_ledger(library):
             continue
         for label in sorted(wanted - shown[file]):
             yield f"Ledger block in {file} lacks {writer} field {label!r}: the {writer} fills it, so add it to the block"
-    yield from send_back_eval(root, fields)
+    yield from send_back_eval(library, fields)
 
 
-def send_back_eval(root, fields):
-    cases = {case["id"]: case for case in json.loads(read(root / "evals/cases.json"))}
+def send_back_eval(library, fields):
+    cases = {case["id"]: case for case in json.loads(library.text(library.root / "evals/cases.json"))}
     if SEND_BACK_EVAL not in cases:
         yield f"Missing evaluation {SEND_BACK_EVAL}: a send-back must be tested for a complete ledger block"
         return
@@ -622,12 +612,12 @@ def architecture_diagram(library):
         if svg.tag != "{http://www.w3.org/2000/svg}svg" or not svg.get("viewBox"):
             yield "Invalid SVG root or viewBox"
     except (ET.ParseError, OSError) as exc:
-        yield f"Invalid SVG: {exc}"
+        yield f"Invalid SVG docs/architecture.svg: {exc}"
 
 
 # Every check, by name, in the order of the full run. A check takes a Library and yields its errors.
 # Its name is its function's name with spaces.
-CHECKS = {check_name(check): check for check in (
+CHECKS = {check.__name__.replace("_", " "): check for check in (
     required_files, retired_files, skill_folders, skill_metadata, links, skill_integrity,
     policy_wording, triage_roles, ledger_wording, retired_command, garbled_text,
     critical_rules, skill_pointers, system_prompt_size, source_reviews, readme_diagram, architecture_diagram,
@@ -635,15 +625,31 @@ CHECKS = {check_name(check): check for check in (
 )}
 
 
+def run_checks(library, checks):
+    """Return the errors of the given checks. A crash ends only its own check, and an unreadable file is reported once."""
+    errors, reported = [], set()
+    for name, check in checks.items():
+        try:
+            for error in check(library):
+                errors.append(error)
+        except UnreadableFile as exc:
+            library.unreadable.setdefault(exc.path, exc)
+        except (OSError, ValueError, subprocess.SubprocessError) as exc:
+            errors.append(f"Invalid {name}: {exc}")
+        except Exception as exc:  # The text of other exceptions, such as KeyError, seldom explains itself.
+            place = traceback.extract_tb(exc.__traceback__)[-1]
+            errors.append(f"Invalid {name}: {type(exc).__name__}: {exc} ({Path(place.filename).name}:{place.lineno})")
+        errors.extend(str(error) for path, error in library.unreadable.items() if path not in reported)
+        reported.update(library.unreadable)
+    return errors
+
+
 def validate(root=ROOT, source=None, base_ref=None, *, check=None):
     """Return the errors of every check in CHECKS, or only those of the check with the given name."""
     if check is not None and check not in CHECKS:
         raise ValueError(f"Unknown check {check!r}. Valid names: {', '.join(CHECKS)}")
     library = Library(root, source, base_ref)
-    errors = []
-    for name in CHECKS if check is None else (check,):
-        errors.extend(CHECKS[name](library))
-    return errors
+    return run_checks(library, CHECKS if check is None else {check: CHECKS[check]})
 
 
 if __name__ == "__main__":

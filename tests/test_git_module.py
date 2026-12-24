@@ -67,7 +67,7 @@ class NamedFolder(unittest.TestCase):
         self.commit(project)
         (project / REGISTER).write_text('{"reviews": []}', encoding="utf-8")
         with patch.dict(os.environ, self.inherited):
-            errors = validate_source_reviews(project, "base")
+            errors = list(validate_source_reviews(project, "base"))
             blobs = git_blobs(project, "base")
         self.assertEqual(len(errors), 1, errors)
         self.assertIn("Source review history changed since base", errors[0])
@@ -102,7 +102,7 @@ class NamedFolder(unittest.TestCase):
         (project / REGISTER).write_text('{"reviews": []}', encoding="utf-8")
         self.commit(project)
         for start, errors, command in (
-                ("Cannot read source review history at absent: ", validate_source_reviews(project, "absent"),
+                ("Cannot read source review history at absent: ", list(validate_source_reviews(project, "absent")),
                  ("rev-parse", "--verify", "--end-of-options", "absent^{commit}")),
                 ("Invalid provenance: ", validate(ROOT, source=project, check="provenance"),
                  ("ls-tree", "-rz", REVISION, "--"))):
@@ -128,8 +128,8 @@ class NamedFolder(unittest.TestCase):
                 clone = self.root / lacks.partition(":")[0]
                 git(self.root, "clone", "-q", f"--filter={lacks}", project.as_uri(), clone)
                 for step in steps:
-                    error, = validate_source_reviews(clone, "base")
-                    self.assertEqual(validate_source_reviews(clone, "base"), [error], "the check downloaded something")
+                    error, = list(validate_source_reviews(clone, "base"))
+                    self.assertEqual(list(validate_source_reviews(clone, "base")), [error], "the check downloaded something")
                     self.assertTrue(error.startswith("Cannot read source review history at base: Command '['git', '-C', "), error)
                     advice = re.search("This is a partial clone, so it may lack what the command reads, and this check never "
                                        "contacts a remote. If so, run (git .+) yourself to download it, then check again.$", error)
@@ -137,7 +137,7 @@ class NamedFolder(unittest.TestCase):
                     command = shlex.split(advice[1])[1:]
                     self.assertEqual(command[:3], ["-C", str(clone), step])
                     git(self.root, *command)
-                self.assertIn("Source review history changed since base", validate_source_reviews(clone, "base")[0])
+                self.assertIn("Source review history changed since base", list(validate_source_reviews(clone, "base"))[0])
 
     def test_a_failed_look_at_the_clone_settings_keeps_the_first_error(self):
         started = []

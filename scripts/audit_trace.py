@@ -5,6 +5,11 @@ import re
 import sys
 from pathlib import Path
 
+if __package__:
+    from ._read import read
+else:
+    from _read import read
+
 
 BASELINE = "0739ad16467126116ceabfe8b368aa6264fc17dd7463910167f5361c5c1aff51"
 CLAUSE_INVENTORY = "4c9e16e2370d9397be256c89241e1331a6b89267b199852d74bc8f6b42e390e2"
@@ -28,10 +33,10 @@ def operative_owner(root, path):
     return path.suffix.lower() == ".md" or parts[1] == "scripts"
 
 
-def audit_errors(root):
+def audit_errors(root, read=read):
     root = Path(root).resolve()
     audit = root / "docs/audit"
-    baseline = (audit / "design-baseline.md").read_text(encoding="utf-8")
+    baseline = read(audit / "design-baseline.md", "utf-8")
     if hashlib.sha256(baseline.encode()).hexdigest() != BASELINE:
         yield "Design baseline changed: review the supplied source and stable trace line numbers"
 
@@ -42,7 +47,7 @@ def audit_errors(root):
     seen = set()
     for name in TRACES:
         doc = audit / name
-        for line in doc.read_text(encoding="utf-8").splitlines():
+        for line in read(doc, "utf-8").splitlines():
             if not re.match(r"^\|\s*L\d+", line):
                 continue
             cells = [s.strip() for s in line.strip("|").split("|")]
@@ -68,21 +73,24 @@ def audit_errors(root):
     for line in sorted(expected - covered):
         yield f"Untraced design baseline line L{line}"
 
-    decisions = (audit / "upstream-decisions.md").read_text(encoding="utf-8")
-    ledger = json.loads((root / "provenance/upstream.json").read_text(encoding="utf-8"))
+    decisions = read(audit / "upstream-decisions.md", "utf-8")
+    ledger = json.loads(read(root / "provenance/upstream.json", "utf-8"))
     for entry in ledger["files"]:
         if "reason" in entry and ("`" + entry["source"] + "`") not in decisions:
             yield f"Excluded upstream source missing from semantic review: {entry['source']}"
 
 
 def main():
-    errors = list(audit_errors(Path(__file__).resolve().parents[1]))
-    for error in errors:
-        print(error, file=sys.stderr)
-    if not errors:
-        print("Requirement audit verified.")
-    return 1 if errors else 0
+    # validate.py imports this module, so it can only be imported once this one is complete.
+    if __package__:
+        from .validate import validate
+    else:
+        from validate import validate
+    errors = validate(check="requirement audit")
+    if errors:
+        sys.exit("\n".join(errors))
+    print("Requirement audit verified.")
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    main()
