@@ -11,7 +11,7 @@ Keep the durable spec separate from temporary implementation tickets. Preserve n
 
 ## Process
 
-1. Explore the repo to understand the current state of the codebase, if you haven't already. Use the project's domain glossary vocabulary throughout the spec, and respect any ADRs in the area you're touching. Carry over the premise evidence from the grill, and any [delivery goal](../../GLOSSARY.md) or usage limit the user set for this work. If they set none, record the standing goal without asking.
+1. Explore the repo to understand the current state of the codebase, if you haven't already. Use the project's domain glossary vocabulary throughout the spec, and respect any ADRs in the area you're touching. Carry over the premise evidence from the grill, and any [delivery goal](../../GLOSSARY.md) or usage limit the user has set. If they set no goal, record the standing one without asking.
 
 2. Sketch out the seams at which you're going to test the feature. Existing seams should be preferred to new ones. Use the highest seam possible. If new seams are needed, propose them at the highest point you can. The fewer seams across the codebase, the better - the ideal number is one.
 
@@ -91,7 +91,7 @@ One line each, or "None recorded". Record these only here, not again under Decis
 
 ## Delivery goal
 
-"Quickest, then least usage" (the standing goal), or the goal the user set for this work, and any usage limit they set (soft or hard), as defined in the glossary.
+"Quickest, then least usage", or the goal the user has set instead, and any usage limit they have set (soft or hard), as defined in the glossary.
 
 ## Testing Decisions
 

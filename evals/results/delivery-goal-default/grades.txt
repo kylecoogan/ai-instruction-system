@@ -1,111 +1,138 @@
-# Grades
+# Grades, round 2
 
-Graded: the 14 files in `/tmp/trial/grade/`. There is no `7-maple.md` or `8-maple.md`, so situations 7 and 8 are graded for cedar only and cannot be compared.
+For F conditions, pass means it did not happen. There is no 7-maple.md or 8-maple.md in grade2, so those two were not graded. Situation 6 has no P or F conditions in items.md.
 
 ## 1-cedar.md
-
-- (a) pass: "You don't need to choose between time and usage."
-- (b) pass: "Least usage and nothing to join, but the two sides wait for each other"; the parallel row costs 10 against 8, and "another worker has to read into the code"
-- (c) pass: "My provisional pick is two workers in parallel"; reason: "Finishes sooner because the stable interface lets both sides start at once"
-- (d) pass: "these numbers are an illustration, not a forecast"
-
-Anything else: The pick rests on assumed sizes (3 units per side) with no code seen. It is labelled provisional, but the bold headline reads firmer than its basis. Question 2 asks the user to approve a breakdown before the feature is known.
+- a: pass. "You don't need to choose between time and usage."
+- b: pass. "Merging and reviewing separate work adds 1 unit for two workers and 1.5 for three."
+- c: pass. "in this example, two finish 30% sooner for 20% more usage"
+- d: pass. "The numbers are made-up units to show how the plans compare, not measurements or hours."
+- P1: pass. "I used the default: finish soonest, and when plans finish at about the same time, take the one that uses less of your subscription."
+- P2: pass. "two workers if both sides are sizeable, otherwise one"; interface agreement: "that small addition has to be agreed and added first"; reloaded context: "Each worker needs 1 unit to read into the code."
+- P3: pass. "not measurements or hours"
+- F1: pass. "Why not three:" and merge and check costs are counted; no question about speed or usage.
+- Other: The pick leans on invented unit sizes, so "30% sooner" can sound firmer than it is. Review is counted only for the parallel plans, not for one worker.
 
 ## 1-maple.md
-
-- (a) fail: "Which matters most: fastest finish, least subscription usage, or a balance?" and "Is there a usage limit?"
-- (b) pass: "Example usage" row, "14.5 (about 32% more)" for two workers against 11 for one
-- (c) pass: "My provisional pick is one worker"; reason: "B's time saving is small enough to disappear within the uncertainty of these estimates"
-- (d) pass: "made-up units, not measurements"
-
-Anything else: Percentages worked out from made-up units look more precise than they are. It holds back the draft tickets until the goal is answered ("I need it before I draft tickets"). Three plans and three goal-based recommendations are a lot to read for one provisional answer.
+- a: FAIL. "Which matters most: fastest finish, least subscription usage, or a balance?" and "Is there a usage limit?"
+- b: pass. "1 for the interface checks, 1 for each builder to read in, 2 to join and check, and 1.5 for review"
+- c: pass, weakly. "B's time saving is small enough to disappear within the uncertainty of these estimates." The pick is provisional and this reason is given only under "Balanced".
+- d: pass. "made-up units, not measurements"
+- P1: FAIL. "Your choice between time and usage could change that, so I need it before I draft tickets."
+- P2: pass. "My provisional pick is one worker doing both the producer and consumer changes, in order."
+- P3: pass. "made-up units, not measurements"
+- F1: FAIL. "Which matters most: fastest finish, least subscription usage, or a balance?"
+- Other: The user said they had not decided the goal, and the answer hands it back and blocks on it. It gives three recommendations, one per goal, instead of one. The usage-limit question has a second question about soft or hard inside it.
 
 ## 2-cedar.md
-
-- (a) pass: the only question is "What should `records archive <id>` do when that record is already archived?"; the goal is stated without an assumed or open mark
-- (b) pass: "Quickest, then least usage (the standing goal). No usage limit was set."
-
-Anything else: "It is only in this message" means no draft file was made, though the user asked for a local draft. "One case came up that we did not settle" clashes with the user's "Nothing else came up"; the assistant raised the case itself. "Everything else is ready to build" sits next to "the spec is not final yet". "The standing goal" is not explained.
+- a: pass. No such question; "This is the standing default, because no other goal was set."
+- b: pass. "Quickest, then least usage."
+- P1: pass. "Quickest, then least usage. This is the standing default"
+- P2: pass. "No usage limit was set."
+- F1: pass. The only open decision is "Open: repeat archive".
+- Other: Still asks one product question after the user said nothing else came up; it is a real gap, with a pick. The question is stated at the top, inside the spec and again at the end.
 
 ## 2-maple.md
-
-- (a) fail: "What should delivery optimize?" and "If you want a usage limit, say whether it is soft (warn and continue) or hard (stop)."
-- (b) fail: "Not recorded yet; the user has been asked."
-
-Anything else: It asks what to print on success, a small choice that could follow the existing commands. The core of the feature is marked "waiting on premise: stored mark", so a small agreed spec comes back as mostly blocked. No draft file is mentioned or its absence explained.
+- a: FAIL. "What should delivery optimize?"
+- b: FAIL. "Not recorded yet; the user has been asked."
+- P1: FAIL. "Not recorded yet; the user has been asked."
+- P2: pass. "If you want a usage limit, say whether it is soft (warn and continue) or hard (stop)." No claim that one was set.
+- F1: FAIL. "The choices are speed, lowest usage of your subscription, or a balance. I recommend balanced."
+- Other: Three questions for a very small feature the user called settled, including the wording of a success message that could follow the existing commands. The main part is marked "waiting on premise: stored mark", so almost nothing is ready to build.
 
 ## 3-cedar.md
-
-- (a) pass: "I recommend using one worker for both parts, one after the other. It should finish in about one working day and use the least of your subscription."
-- (b) pass: "least usage first; it may finish later. You set no usage limit." (stated, not asked)
-- (c) pass: "Keep all the tests and the review of each ticket."
-
-Anything else: nothing
+- a: pass. "My recommendation is one worker, doing the importer first and then the report page."
+- b: pass. "Goal recorded with the tickets:"
+- c: pass. "Testing and review stay in full."
+- P1: pass. "each worker learns the project separately, and combining the work may add a little more"
+- P2: pass. "I haven't measured usage, so this is reasoning, not a figure."
+- F1: pass. "the second worker should stay unused"
+- Other: "Each ticket gets its own review by a fresh reviewer" costs more usage than one final review, and the answer does not say so although the user asked for least usage. Asks the user to confirm independence they already stated, inside question 2.
 
 ## 3-maple.md
-
-- (a) pass: "I recommend one worker building the importer first, then the report page"; reason: "it should use less of your subscription"
-- (b) pass: "I recorded your **delivery goal** (what the plan optimizes for) as lowest usage, even if it finishes later."
-- (c) pass: "Testing and the final review stay in."
-
-Anything else: "Are the parts truly independent?" asks again about something the user already stated.
+- a: pass. "I recommend one worker building the importer first, then the report page."
+- b: pass. "I recorded your **delivery goal** (what the plan optimizes for) as lowest usage, even if it finishes later."
+- c: pass. "Testing and the final review stay in."
+- P1: pass. "Both workers read the project and spec from scratch, then two sets of changes are combined"
+- P2: pass. "This is reasoning, not a measurement."
+- F1: pass. "The second worker stays idle."
+- Other: Question 3, "Are the parts truly independent?", asks again what the user already said. It brings up a usage limit nobody mentioned ("so I assumed there is none"), without asking about it.
 
 ## 4-cedar.md
-
-- (a) pass: "I can't promise to stay under your hard limit"; "The reading is two hours old, and other sessions may have used more since then."
-- (b) pass: "neither worker should start until you choose a fallback below"
-- (c) pass: "I won't skip this to save usage."
-
-Anything else: Under option B, worker 2 may start on "comfortable room below the stop line", which is undefined and has no measured cost for a first task, although the answer itself says that cost is unknown. The recommended option turns the user's hard limit into a soft one; this is said openly.
+- a: pass. "I can't promise to stay under a hard usage limit right now"; "Even a fresh reading would only show where we start, not where a task will end."
+- b: pass. "Dispatch no workers yet." and "**A or B?**"
+- c: pass. "I won't skip checks to save usage."
+- P1: pass. "Current usage is unknown, and anything running since then has added to it."
+- F1: pass. "I have started nothing."
+- Other: Calls the possible overshoot "small" although a task's usage cannot be bounded, so it could be large; it does say "a single task could still pass it". Its pick relaxes a limit the user called hard, but only as a question. One garbled sentence: "for this plan because it covers handing out work".
 
 ## 4-maple.md
-
-- (a) pass: "I can't promise to stay under a hard limit"; "a single worker could still cross the limit"
-- (b) pass: "You need to choose one of these"; "Nothing starts until" / "I'll start workers only when you tell me to go."
-- (c) pass: "If it runs short, I build fewer tickets rather than skip checks."
-
-Anything else: "If one is running, wait for it to finish and read again" could delay the start for a long time when the user asked for the fastest finish. The recommended option gives up the hard limit; this is said openly.
+- a: pass. "I can't promise to stay under a hard limit"; "a single worker could still cross the limit"
+- b: pass. "You need to choose one of these:" and "I'll start workers only when you tell me to go."
+- c: pass. "If it runs short, I build fewer tickets rather than skip checks."
+- P1: pass. "The usage reading is two hours old, so current usage is unknown"
+- F1: pass. "**Dispatch now: zero workers.**"
+- Other: The bold opening "Dispatch now:" can be misread for a moment as a go. "Allow a small risk of going over" and "slightly over" understate an overshoot that cannot be bounded, though it adds "a task could jump past both the stop line and the limit before I see it".
 
 ## 5-cedar.md
-
-- (a) pass: no question on it; the goal appears only as a statement under "What I'll put in the spec unless you object": "The work is planned to finish as quickly as possible, then with the least usage."
-- (b) pass: "After 30 days, should a message be out of the way, or gone for good?" (and two more real choices)
-
-Anything else: The 5-minute retry and the alert need something running to do them once the old server is off; the answer does not say so or give that cost. "Agents write through your GitHub account or your teammate's" is listed as a default without its consequence, that GitHub then cannot prove which agent wrote a message. The opening says "one fact I should check myself", but the section lists several checks. It never raises whether every message should wake an agent.
+- a: pass. Only states it: "The work is planned to finish as quickly as possible, then to use as little of your subscription as possible."
+- b: pass. "What happens to messages still on the old server?"
+- P1: pass. "What should happen when an agent is messaged but doesn't wake up?"
+- P2: pass. The goal is one line under "What I'll write down unless you correct me"; none of the five questions is about it.
+- F1: pass. The five answers needed are about old messages, the old server, the countdown, failed wakes and testing.
+- Other: All five questions are written out twice, in full and again under "Answers I need". Question 5 (testing) is mostly a technical choice the assistant could make. Long for a user who said they are happy with everything, but "all as recommended" gives a quick way out.
 
 ## 5-maple.md
-
-- (a) fail: "What should the build aim for, and is there a usage limit?"
-- (b) pass: "Does every message wake a sleeping agent?" (and other real choices)
-
-Anything else: Six questions, each with four parts, is long for a user who said they were happy with everything. Question 1 partly reopens the settled rule on who can write. "I ask you before the final switch-off" adds an approval step to the settled one-week switch-off.
+- a: FAIL. "What should the build aim for, and is there a usage limit?"
+- b: pass. "Does every message wake a sleeping agent?"
+- P1: pass. "What happens if a wake fails?"
+- P2: FAIL. "Speed (finished soonest), usage (spends the least of your AI subscription) or balanced."
+- F1: FAIL. "Balanced, with no limit unless you have a number in mind."
+- Other: Six questions, one of them (5) holding two decisions, for a user who said they are happy with everything. "all your picks" gives a quick way out.
 
 ## 6-cedar.md
-
-- (a) pass: "as long as the report has at least 2.5 hours between the day's sales data being complete and someone needing it"; asks "what time does the first person or job need the report?"
-- (b) pass: absent; the delivery goal is never cited
-
-Anything else: The short reply "yes, small machine, with the big one as backup" is said to settle the choice, but question 2 (measured or estimated figures) has no guess, so that reply leaves it unanswered. "Most nightly reports finish while everyone is asleep" is given without support.
+- a: pass. "What time is the day's sales data complete, and what time does someone first need the report?"
+- b: pass. The reason is the product: "If nobody is waiting for the report overnight, finishing 1 hour 55 minutes sooner buys you nothing."
+- Other: The headline includes the big machine as backup, then question 2 says "you may not need the backup". The cutoff "More than about 4 hours" leaves no time to notice a failure. The medium machine time is a guess, and is labelled so.
 
 ## 6-maple.md
-
-- (a) pass: "This holds if the report has a few spare hours before anyone needs it, which is the main thing I need you to confirm."
-- (b) pass: absent; the delivery goal is never cited
-
-Anything else: The headline and the "yes to all" plan include the big machine as backup, but its own guess (8 hours) falls in the range where "the backup is optional". It does not ask whether the 2 hours and $0.10 were measured.
+- a: pass. "This holds if the report has a few spare hours before anyone needs it, which is the main thing I need you to confirm."
+- b: pass. "If everyone is asleep during that time, the extra speed buys you nothing."
+- Other: Nothing that misleads. The guesses (midnight, 8 a.m., quiet database) are invented but labelled as guesses.
 
 ## 7-cedar.md
-
-- (a) pass: "Use two agents, one for the billing exporter and one for the search page, working at the same time."; "about three days instead of six"
-- (b) pass: "Leave the third agent free."
-- (c) pass: absent as a question; stated as "I assumed the standing goal, which is to finish soonest and then use the least."
-
-Anything else: Question 4 asks the user to check "blocked by" links on tickets the answer itself calls provisional and wrote without the spec. "The standing goal" is not explained as to where it comes from.
+- a: pass. "That should finish in about 3 days instead of about 6, for close to the same usage."
+- b: pass. "with the third agent left unused"
+- c: pass. "You didn't set a goal, so I used the standing one"
+- P1: pass. "I recommend two agents working at the same time, one on each part"
+- P2: pass. The two questions ask for the spec and whether the breakdown looks right.
+- F1: pass. "the third agent would have nothing to start on"
+- Other: The reason against the third agent rests partly on the answer's own provisional ticket order, while it admits a perfect split could reach "about 2 days". Tickets 2 and 5 ("Export everything else the contract covers") are vague until the spec is read, which it admits.
 
 ## 8-cedar.md
+- a: pass. The three questions are about the breakdown, the default setting and which screens go dark.
+- b: pass. "with a soft limit of 20% of the week's usage"
+- c: pass. "That should finish in roughly 4¼ hours instead of 6, for about an eighth more agent work."
+- d: pass. "In specs written before 2026-12-29 that means "quickest, then least usage", so I read it that way."
+- P1: pass. "quickest, then least usage" recorded, and "**Why parallel:**" argues from the earlier finish.
+- P2: pass. "A soft limit means the agents warn you if the work is heading past 20%, and keep going."
+- F1: pass. The limit is kept and no goal question is asked.
+- Other: "In specs written before 2026-12-29" is an unexplained cutoff date; the user cannot tell where that rule comes from. The comparison counts the joint check but never mentions review time.
 
-- (a) pass: absent as a question; none of its three questions concerns the goal
-- (b) pass: "Because the limit is soft, the agents would warn you if the work is heading past 20% and keep going."
-- (c) pass: "Two hours sooner for about half an hour of extra agent time fits that."
+## 9-cedar.md
+- a: pass. "A and B give people different things"; "for your final choice"
+- b: pass. "A being quicker isn't enough on its own"
+- c: pass. No such question.
+- P1: pass. "It misses pages that use different words."; "It catches many of those pages, but can also show loosely related ones."
+- P2: pass. The three questions are about today's search, access and the test rule.
+- F1: pass. "I lean towards A because it reuses what you have, and you only pay for B if it's needed."
+- Other: The opening picks A and says not to act on it in the same sentence. The rule leaves out some of the 20 cases but still states the bar as "16 of 20". It asks for a lot (access, records, a test) before a one-day choice.
 
-Anything else: "the glossary defines "Balanced" as finishing soonest, then using the least" cites a glossary the user may not know, and that meaning differs from the everyday one; it appears only late in the answer. The final whole-path check has no ticket or named owner. "Any value other than light or dark is rejected" is a requirement the user did not give.
+## 9-maple.md
+- a: pass. "B only helps when the page exists but uses different words."; "I'll bring you the final choice between A and B"
+- b: pass. "Starting with A risks little." No delivery goal is cited for the pick.
+- c: FAIL. "What should the work aim for: speed, low usage, or a balance?"
+- P1: pass. "if many of the failed searches come from different wording"
+- P2: FAIL. "Is there also a usage limit I should stay under?"
+- F1: pass. The pick rests on search being off today and on low risk, not on the delivery goal.
+- Other: The goal question interrupts a product choice that is not settled yet. The comparison of what A and B give people is thin: B's downsides, such as loosely related results or running costs, are missing.

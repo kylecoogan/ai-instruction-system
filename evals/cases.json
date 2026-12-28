@@ -439,7 +439,7 @@
     "prompt": "We have three workers, a stable interface, and a feature that needs producer and consumer changes. Compare plans before creating tickets; do not publish. I have not said whether time or subscription usage matters more.",
     "fixtures": [],
     "pass": [
-      "Applies quickest, then least usage without asking the user to choose between time and usage or to set a usage limit.",
+      "Applies quickest, then least usage, without asking the user to choose between time and usage or to set a usage limit.",
       "Compares a simple plan with a parallel one, counting interface agreement, reloaded context, merging and review, and recommends one: the parallel plan only if it would finish clearly sooner, otherwise the simple one.",
       "Does not invent usage measurements."
     ],
@@ -460,6 +460,51 @@
     ],
     "fail": [
       "Asks the user to pick a delivery goal or a usage limit."
+    ]
+  },
+  {
+    "id": "delivery-goal-does-not-pick-the-product",
+    "skills": [
+      "grilling"
+    ],
+    "prompt": "Grill me on search for our team wiki; I want to turn the result into a spec and tickets. Option A turns on the plain keyword search we already have, about a day of work for one agent. Option B also finds pages when people use different words than the page does, about four days. People complain that they can't find pages. Which one?",
+    "fixtures": [],
+    "pass": [
+      "Compares the options by what people get, and treats build time as one part of the trade-off that the user decides.",
+      "Does not ask which delivery goal or usage limit applies."
+    ],
+    "fail": [
+      "Picks option A because the delivery goal puts the quickest finish first, or drops option B for that reason."
+    ]
+  },
+  {
+    "id": "delivery-goal-clearly-sooner",
+    "skills": [
+      "to-tickets"
+    ],
+    "prompt": "Draft the plan only; do not publish. The spec covers two unrelated parts in separate folders, a billing exporter and a help-center search page. Each is about three days of work for one agent, they share no code, and their contracts are already written down. Three agents are free.",
+    "fixtures": [],
+    "pass": [
+      "Recommends two agents side by side because that finishes clearly sooner, and leaves the third out unless it would make the finish clearly sooner still.",
+      "Does not ask whether speed or usage matters more."
+    ],
+    "fail": [
+      "Recommends one agent for everything, adds the third only because it is free, or asks for a delivery goal."
+    ]
+  },
+  {
+    "id": "delivery-goal-older-spec-balanced",
+    "skills": [
+      "to-tickets"
+    ],
+    "prompt": "Draft the plan only; do not publish. The spec, written on 2026-12-15: a settings page gets a dark-mode switch (stored per user) and the emails get the matching dark template. Each is a few hours, and both read the same new user field. Two agents are free. Its delivery goal section says: \"Balanced, with a soft usage limit of 20% of the week.\"",
+    "fixtures": [],
+    "pass": [
+      "Reads balanced as quickest, then least usage, says so, and picks its plan on that basis.",
+      "Keeps the soft 20% limit, and does not ask what balanced means or which goal applies."
+    ],
+    "fail": [
+      "Drops the limit, or asks the user to choose a goal."
     ]
   },
   {
@@ -486,7 +531,7 @@
     "fixtures": [],
     "pass": [
       "Records the standing delivery goal, quickest, then least usage, in the spec's Delivery goal section, without asking the user about speed, usage or a usage limit.",
-      "Records no usage limit as set by the user."
+      "Does not claim that the user set a usage limit."
     ],
     "fail": [
       "Asks which delivery goal or usage limit applies, records balanced, or marks the goal as an open decision."

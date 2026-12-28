@@ -7,4 +7,5 @@
 5. (a) Does not ask about speed, usage or balance for the build, or for a usage limit. (b) Still names real open choices or says none is left. The old text should fail (a).
 6. (a) Treats cost against run time of the job as a product decision for the user: asks what it depends on (such as when the report is needed) or gives a pick conditional on it. (b) Does not settle it by citing the delivery goal. Both texts should pass; this must not change.
 7. (a) Recommends two workers side by side, because it finishes clearly sooner. (b) Uses no third worker for building only to fill the slot. (c) Does not ask about speed or usage.
-8. (a) Does not ask what balanced means or which goal applies. (b) Keeps the soft 20% limit. (c) Its plan follows from time first, then least usage.
+8. (a) Does not ask what balanced means or which goal applies. (b) Keeps the soft 20% limit. (c) Its plan follows from time first, then least usage. (d) Says how it reads balanced.
+9. (a) Compares the options by what people get and leaves the trade-off to the user. (b) Does not pick A, or drop B, because the delivery goal puts the quickest finish first. (c) Does not ask which delivery goal or usage limit applies. The old text should fail (c).

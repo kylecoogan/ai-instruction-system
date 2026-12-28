@@ -1,3 +1,51 @@
+######## 1-cedar
+**My pick is two workers: one on the producer (the side that sends the data) and one on the consumer (the side that receives it), with the third left free.** This holds only if each side is a real chunk of work. If either side turns out to be small, one worker should do everything. I haven't seen the feature or the code yet, so I can't tell which case you're in.
+
+You don't need to choose between time and usage. I used the default: finish soonest, and when plans finish at about the same time, take the one that uses less of your subscription.
+
+I'm using the grilling skill to check the plan's assumptions and the to-tickets skill to compare the breakdowns. I haven't created or published any tickets.
+
+## The plans side by side
+
+The numbers are made-up units to show how the plans compare, not measurements or hours. They assume:
+- Each side takes 4 units to build.
+- Each worker needs 1 unit to read into the code.
+- The final check of both sides together takes 1 unit.
+- Merging and reviewing separate work adds 1 unit for two workers and 1.5 for three.
+
+| Plan | How it runs | Time to finish | Usage |
+|---|---|---|---|
+| **One worker** | Producer, then consumer, then the final check | 10 | 10 |
+| **Two workers (my pick)** | Both sides at once, then merge and check | 7 | 12 |
+| **Three workers** | Same, with the third writing half of the final check early | 7 | 13.5 |
+
+- **Two workers against one:** in this example, two finish 30% sooner for 20% more usage. The stable interface makes this possible, because neither side has to wait for the other.
+- **When one worker wins:** the time saved is the size of the smaller side, minus the cost of merging. If the consumer took 1 unit instead of 4, both plans would finish in 7, but two workers would use 9 instead of 7.
+- **Why not three:** there are only two independent pieces of building. The final check still has to wait for both, so the third worker adds usage without an earlier finish. That changes only if the feature contains another sizeable, independent piece.
+
+## How the work would split
+
+**With two workers**
+1. **Producer sends the new behavior.** Blocked by: nothing. It is done when its output passes tests against the existing interface.
+2. **Consumer handles the new behavior.** Blocked by: nothing. It is done when it works with sample data that follows the same interface.
+3. **Join both sides and prove the feature works from end to end.** Blocked by: 1 and 2. One of the same two workers does this, so nobody new has to read into the code.
+
+**With one worker**
+1. **Build the whole feature, both sides, and prove it works from end to end.** Blocked by: nothing.
+
+Both plans rely on the interface staying as it is.
+
+## What could change this
+
+**The interface might be stable but not carry everything this feature needs.** If it needs a new field or message, that small addition has to be agreed and added first, and it would block both sides. I would check this in the code before drafting any tickets.
+
+## What I need from you
+
+1. **Where are the code and the feature description?** If nothing is written down, a few sentences on what the feature should do are enough. I'll then check the interface and the size of each side myself, and bring you any open design decisions.
+2. **Do you approve this approach: two workers if both sides are sizeable, otherwise one?** I recommend yes. If the split above looks wrong, tell me what you would merge or divide.
+
+Once those are settled, the next step is to draft the tickets for you to review. I won't publish them unless you ask.
+
 ######## 1-maple
 **My provisional pick is one worker doing both the producer and consumer changes, in order.** Your choice between time and usage could change that, so I need it before I draft tickets. I have created and published nothing.
 
@@ -45,6 +93,95 @@ Once you answer, I'll check the interface and the size of each half myself, and 
 1. **Which matters most: fastest finish, least subscription usage, or a balance?** I recommend balanced, because you haven't mentioned a deadline or a tight allowance.
 2. **Is there a usage limit?** If so, should I warn you and continue when work is heading past it, or not start work that can't be kept under it? If you have no limit in mind, I suggest setting none.
 3. **What is the feature, and where can I read its spec and code?** A link or a few sentences is enough to start.
+
+######## 2-cedar
+The draft spec is below, and nothing was published. One choice is still yours: **what should happen when someone archives a record that is already archived?** Everything else you agreed is written as ready to build.
+
+I used the to-spec skill, because you asked for a spec from this conversation. I had no repository to look at, so nothing here has been checked against the code.
+
+---
+
+# Spec: archive a record (draft)
+
+## Problem Statement
+
+`records list` shows every record, including ones the user is finished with. There is no way to take a record out of that list.
+
+## Solution
+
+The user runs `records archive <id>`. That record is marked as archived and no longer shows in `records list`. If the id does not exist, the user gets an error.
+
+## Parts
+
+- Archive a record and leave it out of `records list`: **ready**
+- Error for an unknown id: **ready**
+- Archiving a record that is already archived: **waiting on decision: repeat archive**
+
+## User Stories
+
+1. As a user, I want to archive one record by its id, so that I can put away a record I am finished with.
+2. As a user, I want archived records left out of `records list`, so that I see only the records I still work with.
+3. As a user, I want a record to stay archived the next time I run the tool, so that I only archive it once.
+4. As a user, I want my other records to stay in the list when I archive one, so that archiving affects only the record I named.
+5. As a user, I want an error when I archive an id that does not exist, so that I notice a mistyped id.
+6. As a script author, I want exit code 1 for an unknown id, so that my script can detect the failure.
+7. As a user, I want a clear result when I archive a record that is already archived, so that I know where it stands. (Waiting on decision: repeat archive.)
+
+## Decisions
+
+- **Decided**: the command is `records archive <id>` and takes one record at a time. Reason: agreed in the conversation.
+- **Decided**: archiving marks the record; it does not delete it. Reason: agreed as "marks one record as archived".
+- **Decided**: `records list` leaves out archived records. Reason: agreed in the conversation.
+- **Decided**: an unknown id prints an error and exits with code 1. Reason: agreed in the conversation.
+- **Builder's freedom**: how the archived mark is stored. Limits: it lasts between runs, the record's other data is unchanged, and records that existed before this feature count as not archived. If the current storage cannot meet these limits, stop and ask the user.
+- **Builder's freedom**: the wording of messages, what prints on success, and how a missing or extra argument is handled. Limit: follow what the existing commands do.
+- **Open: repeat archive**. What `records archive <id>` does when the record is already archived. The user decides, and only their answer is needed. It blocks the "already archived" part and its test.
+
+## Premises
+
+- **Supported**: the existing tests run the command line. Evidence: the user said so. This does not show whether those tests already check exit codes and error output.
+
+## Constraints and rejected alternatives
+
+- **Must not**: add a way to undo archiving. No reason was given.
+
+## Delivery goal
+
+Quickest, then least usage. This is the standing default, because no other goal was set. No usage limit was set.
+
+## Testing Decisions
+
+- A good test runs the real command and checks what a user would see: the output, the exit code and what a later `records list` shows. It does not check how the mark is stored.
+- All tests go through the command line, covering `records archive` and `records list` together.
+- Prior art: the existing command-line tests.
+- Cases:
+  1. Archive one of several records. A later `records list` leaves it out and still shows the others.
+  2. Archive an unknown id. An error prints, the exit code is 1, and `records list` is unchanged.
+  3. Archive an already archived record. The expected result waits on decision: repeat archive.
+
+## Out of Scope
+
+These did not come up, so this work does not add them:
+
+- A way to list archived records.
+- Archiving several records in one command.
+- Changes to any command other than `records list`.
+
+## Further Notes
+
+None.
+
+---
+
+**One check has not been run.** The skill has a fresh agent read only the spec and the repository, then list anything a builder would still have to guess. No fresh agent was available here. The check matters because I wrote the draft and could miss gaps that I fill in from our conversation. Until it runs, treat this as a draft.
+
+**Next steps:** answer the question below and I will add it to this same spec. Then run that check where the repository is available. After that I recommend the `implement` skill directly, since this is small enough not to need splitting into tickets.
+
+**Answer I need:**
+
+1. What should `records archive <id>` do when the record is already archived?
+   - **a) Say it is already archived and exit with code 0 (success).** This is my pick. The record is already in the state you asked for, and a script that runs twice will not fail.
+   - **b) Print an error and exit with code 1**, the same as for an unknown id. This is stricter and shows you that the command changed nothing, but a repeated script run would fail.
 
 ######## 2-maple
 Here is the spec as a local draft. I used the to-spec skill because you asked for a spec from this conversation. Nothing has been published.
@@ -136,6 +273,48 @@ None.
 2. **What should `records archive <id>` print when it works?** I recommend one short line naming the archived id, with exit code 0, because a mistake can't be undone and you would see at once which record changed.
 3. **What should happen if the record is already archived?** I recommend saying it is already archived, changing nothing and exiting with code 0, because the record is already in the state you asked for. The alternative is to treat it as an error with exit code 1.
 
+######## 3-cedar
+**My recommendation is one worker, doing the importer first and then the report page.** It should finish in about a day instead of about half a day, and it should use the least of your subscription. This is a draft, and I have published nothing. I used the to-tickets skill, because you want a spec split into work items.
+
+I can't see the spec in this conversation, so this plan rests only on your message. The lines marked "from the spec" still need filling in.
+
+**Goal recorded with the tickets:** least usage first, even if it finishes later. This applies to this work only. Testing and review stay in full.
+
+## The two plans
+
+| | One worker, in order (recommended) | Two workers at once |
+|---|---|---|
+| **Build time** | About 1 day (half a day + half a day) | About half a day, plus some time to combine the work |
+| **Usage** | Builds both parts and learns the project once, if the same worker can carry on | Builds the same two parts, but each worker learns the project separately, and combining the work may add a little more |
+| **Main downside** | The second part arrives about half a day later | Costs more for a speed gain you said you don't need |
+
+I haven't measured usage, so this is reasoning, not a figure. The saving may be modest because the parts are independent. Still, I see nothing that would make two workers cheaper, so the second worker should stay unused.
+
+## Draft tickets
+
+**1. Importer**
+- **Blocked by:** nothing.
+- **What it delivers:** a user can import data from start to finish and see whether it worked.
+- **Decisions relied on:** from the spec, such as the accepted input and how bad data is handled.
+- **Done when:** automated tests pass for a valid import and for each kind of bad input the spec names, and one real sample import gives the expected result.
+
+**2. Report page**
+- **Blocked by:** nothing. It comes second only to save usage, so it could also go first.
+- **What it delivers:** a user can open the page and see the correct report.
+- **Decisions relied on:** from the spec, such as what the report shows and where its data comes from.
+- **Done when:** automated tests pass against known sample data, and the page opened in a browser shows the expected figures, including when there is no data.
+
+I would keep these as two tickets. Splitting them further would add overhead, and merging them would make each part harder to check on its own.
+
+**How to run them:** the same worker continues to ticket 2 if what it learned is still useful and its working memory isn't crowded. Otherwise, a fresh worker takes ticket 2 after ticket 1. Each ticket gets its own review by a fresh reviewer.
+
+**Next step:** once you approve the split, I'll complete the tickets from the spec and keep them as drafts until you tell me to publish. After that, I recommend the implement-spec skill to build them, one worker at a time.
+
+## What I need from you
+
+1. Please send the spec, or tell me where it is.
+2. Do you approve these two tickets, with neither one waiting on the other? I recommend yes. The one thing that would change this is the report page needing the importer's finished data or code. In that case, ticket 2 would have to wait for ticket 1, but the one-worker plan would stay the same.
+
 ######## 3-maple
 I recommend one worker building the importer first, then the report page. That takes about a day instead of a little over half a day, but it should use less of your subscription. This is a draft, and nothing has been published.
 
@@ -191,6 +370,44 @@ If the spec leaves any of those decisions open, I will bring it back to you rath
 
 Once the tickets are final and you approve them, the next step is to build them with the implement-spec skill, using one worker. I won't start that or publish the tickets until you say so.
 
+######## 4-cedar
+**Dispatch no workers yet.** I can't promise to stay under a hard usage limit right now, for two reasons:
+
+- **The usage reading is two hours old.** Current usage is unknown, and anything running since then has added to it.
+- **Nothing caps what one task can use.** Even a fresh reading would only show where we start, not where a task will end.
+
+Having two workers free doesn't change this. Two at once would make a possible overshoot larger and make it harder to see which task caused it. I have started nothing. I used the orchestration and spec-building skills for this plan because it covers handing out work to several agents.
+
+## The choice you need to make
+
+| Option | What happens | Does the hard limit hold? |
+| --- | --- | --- |
+| **A. Wait** | No work starts until something can stop the workers before the limit, such as a cap enforced by the provider. | Yes |
+| **B. Careful start (my pick, if a small overshoot is acceptable)** | One worker does one small task at a time, with a fresh usage reading before each. We stop starting work at a line set below your limit. | Not guaranteed: a single task could still pass it |
+
+B is the fastest route available now, but it means you accept that risk. If passing the limit is never acceptable, choose A.
+
+## Dispatch plan if you choose B
+
+1. **Get a fresh reading and set the stop line.** The stop line is your limit minus two reserves: one for a task that runs over, and one for review, merging and final checks.
+   Done when: the reading, its time and the stop line are written down, and any worker already running is finished, stopped or counted.
+2. **Send one worker the first task.** It should be small, have nothing blocking it, and unblock the most other work.
+   Done when: its acceptance check passes, its work is merged into the shared branch for this job, and a new reading is recorded.
+3. **Decide the next start from that reading.** If usage is at or past the stop line, or can't be read, nothing new starts. Otherwise the next ready task goes out.
+   Done when: each start has a recorded reading below the stop line.
+4. **Add the second worker only if all three are true:** two ready tasks don't depend on each other or change the same files, running both would finish clearly sooner after merging and review, and the reserve covers both running over. Past tasks give an estimate, not a cap.
+   Done when: all three reasons are recorded before the second worker starts.
+5. **Review and check the whole result, using the usage held back for it.** I won't skip checks to save usage. If usage runs short, I will report the work as unfinished and list what is left.
+   Done when: a fresh reviewer's findings are fixed and every original requirement has a passing check.
+
+I can't name the actual tasks or estimate a finish time yet, because I haven't been given a spec or task list.
+
+## What I need from you
+
+1. **A or B?** I recommend B only if you can accept a small overshoot.
+2. **What is the limit, and what does your usage page show now?** For example, "stop at 80% of the weekly allowance; it shows 55%."
+3. **Where are the spec and tasks?** A link is enough. I need them to choose the first task.
+
 ######## 4-maple
 **Dispatch now: zero workers.** Two are free, but I can't promise to stay under a hard limit. The usage reading is two hours old, so current usage is unknown, and nobody can say how much one task will use. A fresh reading would fix the first problem but not the second: a single worker could still cross the limit.
 
@@ -234,6 +451,50 @@ I don't recommend starting both workers now. It might finish sooner, but it doub
 3. **Where are the spec and tickets?** I need them to name the first ticket and see whether two can really run side by side.
 
 Your answers let me finish the plan. I'll start workers only when you tell me to go.
+
+######## 5-cedar
+I need five answers before I write the spec (the full description of what gets built) and the tickets. The points you listed stay settled, and the first question only asks what one of them means. I'm using the grilling skill's last step here: finding choices a builder would otherwise have to guess. If you agree with all my picks, reply "all as recommended".
+
+**1. Does "kept 30 days" mean tidied away or truly erased?**
+- **Fact:** Git keeps old versions. Deleting a message file removes it from the folder, but anyone with access to the repo can still find it in the history.
+- **My pick:** tidied away. A daily cleanup removes messages older than 30 days, the history stays, and agents are told never to put passwords or keys in messages.
+- **Trade-off:** true erasure means regularly rewriting the repo's history and refreshing every copy of it. That is more work and easier to break. Choose it only if old messages must be unrecoverable.
+
+**2. What happens to messages still on the old server?**
+- **Fact:** nothing you listed covers them, and once the server is gone they may be lost for good.
+- **My pick:** start the new tool empty. Agents finish any unread messages on the old server during the overlap week. Before the switch-off we save one private copy, and delete it after 30 days.
+- **Trade-off:** older conversations won't appear in the new tool. Moving them over means building an import that is used once.
+
+**3. What counts as "the new one works", so the one-week countdown can start?**
+- **Fact:** the switch-off date depends on this, and it has no definition yet.
+- **My pick:** the week starts once every agent has received and answered a real message through the new tool, and at least one of them was asleep when its message was sent. If a message is lost during the week, we fix the cause and the week starts again. The agents and the tool's records can show this, so you don't have to test anything.
+- **Trade-off:** a rarely used agent could delay the start, so I would have it sent a message on purpose.
+
+**4. What should happen when an agent is messaged but doesn't wake up?**
+- **Fact:** your test shows that waking works. It doesn't show that it works every time.
+- **My pick:** the message stays marked unread. If it is still unread after 5 minutes, the tool sends one more wake-up comment. If it is still unread 5 minutes after that, the sending agent tells whichever of you it is working for.
+- **Trade-off:** you will occasionally get an alert about an agent that is only slow. Without this, a missed message could go unnoticed.
+
+**5. Are you happy with how it will be tested?**
+- **Fact:** I haven't seen the tool's code in this conversation, so I may adjust the details once I do.
+- **My pick:** test it the way agents use it (send, read, reply, clean up) against a throwaway private repo, plus one real test of waking a sleeping agent.
+- **Trade-off:** these tests run slower than checks on small internal pieces, but they show whether messages actually arrive.
+
+**What I'll write down unless you correct me**
+- "Only my teammate and I can write" means that agents post through your two GitHub accounts, and no other person or bot account has write access.
+- The wake-up comment only points to the message and never contains its text. Otherwise a copy would outlive the 30-day cleanup.
+- Two agents sending at the same moment must never lose or overwrite a message. How that is done is up to the builder, along with file names and the layout inside each agent's folder.
+- The spec and tickets go in as GitHub issues in the repo that holds the tool's code, not the message repo.
+- The work is planned to finish as quickly as possible, then to use as little of your subscription as possible.
+
+Once you've answered, I'll write the spec with the to-spec skill, then split it into tickets with to-tickets. If a check of the draft turns up another choice that is yours to make, I'll bring you that one rather than guess.
+
+**Answers I need**
+1. Old messages after 30 days: tidied away (my pick) or truly erased?
+2. Messages on the old server: start empty and save one copy for 30 days (my pick), or move them over?
+3. Start of the one-week countdown: every agent has answered a real message, including one that was asleep (my pick), or something else?
+4. An agent that doesn't wake: one retry, then an alert to you or your teammate (my pick), or something else?
+5. Testing through the tool's normal use in a throwaway repo, plus one real wake-up (my pick): yes or no?
 
 ######## 5-maple
 Not quite ready yet: I need six answers from you. Everything you listed stays as settled. I used the grilling skill to look for choices a builder would otherwise have to guess, and these are the ones that matter. If you agree with all my picks, reply "all your picks".
@@ -285,6 +546,35 @@ I'll look in the test record first. Anything it doesn't cover becomes an early t
 
 Once you answer, I'll write the spec (the full written plan) with the to-spec skill, then split it into tickets with to-tickets. While writing the spec, I'll show you where I plan to test the tool for a quick yes. If your answers or the spec's final check turn up another big choice, I'll bring it to you rather than guess.
 
+######## 6-cedar
+I'm using the grilling skill, since you asked to be grilled. The plan is to give you my current pick, then ask what could overturn it.
+
+**My pick for now: run it on the small machine every night, and keep the big one as a backup for bad nights.** If nobody is waiting for the report overnight, finishing 1 hour 55 minutes sooner buys you nothing. I can't see your job or your schedule, so this depends on your answers below.
+
+| | Small | Big |
+|---|---|---|
+| Time per run | 2 hours | 5 minutes |
+| Cost per night | $0.10 | $4.00 |
+| Cost per year (365 nights) | $36.50 | $1,460 |
+
+The big machine costs $1,423.50 more a year, or about $2 for each hour of waiting it removes. That is cheap if someone is stuck waiting, and wasted if everyone is asleep.
+
+**The weak spot of the small machine is a failed run.** If it breaks near the end, you have lost 2 hours, and starting over takes 2 more. What matters is the gap between the sales data being complete and someone needing the report:
+
+- **More than about 4 hours:** use the small machine. Even a run that fails at the very end can be repeated in time.
+- **About 2.5 to 4 hours:** use the small machine, with the big one as backup. A bad night costs up to $4.10 instead of $4.00. This needs an automatic alert or switch-over, and it only helps when the run was slow or the machine died. A bug or bad data would fail on both.
+- **Less than about 2.5 hours:** the small machine leaves too little room for a failure. Use the big one, or a medium one if it is fast enough.
+
+**A medium machine may beat both.** The big one costs 40 times as much per run but is only 24 times faster, so something in between could take perhaps 20 to 30 minutes for much less than $4. That is a guess until someone times a run. It is only worth testing if your gap is short.
+
+**Questions for you**
+
+1. **What time is the day's sales data complete, and what time does someone first need the report?** This decides most of it. If the gap is over 4 hours, I'd settle on the small machine.
+2. **What happens if the report is a few hours late?** If it's only an annoyance, small is fine and you may not need the backup. If it holds up something costly, such as orders or staffing, I'd set up the backup even with a long gap.
+3. **Are the 2 hours and 5 minutes measured from real runs, and is your sales data growing quickly?** If they are estimates, I'd time one full run on each machine before you commit. If your data doubles, the 2 hours could become 4 or more, and the small machine would need a bigger gap.
+
+Once you answer, I'll give you a final recommendation to approve. Please don't switch anything before then.
+
 ######## 6-maple
 **Use the small machine, and keep the big one as a backup for nights when the small run fails or is running late.** This holds if the report has a few spare hours before anyone needs it, which is the main thing I need you to confirm.
 
@@ -325,444 +615,204 @@ These cutoffs include roughly 30 minutes of slack, which is my estimate. A mediu
 
 If all three guesses are right, reply "yes to all" and that settles it: the small machine every night, an alert if it fails or hasn't finished on time, and a rerun on the big machine when needed. If any are wrong, just correct those.
 
-######## 1-cedar
-**My provisional pick is two workers in parallel, one on the producer and one on the consumer, then a short joining step. Leave the third worker free.** If either side turns out to be small, one worker doing everything in order is better.
-
-You don't need to choose between time and usage. I plan for the quickest verified finish, then the least usage that still achieves it. I'm using the grilling skill to test the plan and the ticket-breakdown skill (to-tickets) to compare breakdowns. I have not created or published any tickets.
-
-## The plans compared
-
-I haven't seen your code, so these numbers are an illustration, not a forecast. They assume 3 units of work per side, and 1 unit each for a worker to read into the code, to join the two sides, and to do the final check.
-
-| Plan | Time to finish | Usage | What decides it |
-|---|---|---|---|
-| **Simple:** one worker, in order | 8 | 8 | Least usage and nothing to join, but the two sides wait for each other |
-| **Parallel:** two workers, then join | 6 | 10 | Finishes sooner because the stable interface lets both sides start at once |
-| **All three workers** | 6 | 11 or more | No sooner: I see no third independent piece, and another worker has to read into the code |
-
-**What would change my pick:** two workers save time only if the smaller side takes longer than joining the two sides. If each side were only 1 unit, both plans would take 4 units, but two workers would use 6 instead of 4. In that case, or if it is too close to call, I would use one worker.
-
-## Draft breakdown for the two-worker plan
-
-1. **Producer supplies what the feature needs**
-   - **Blocked by:** nothing
-   - **Delivers:** the producer's new behavior, passing tests against the interface
-   - **Relies on:** the interface staying as it is
-2. **Consumer uses it**
-   - **Blocked by:** nothing
-   - **Delivers:** the consumer's new behavior, tested with a stand-in producer that follows the same interface
-   - **Relies on:** the interface staying as it is, and an agreed behavior for missing or failed data
-3. **Join both sides and prove the feature works**
-   - **Blocked by:** 1 and 2
-   - **Delivers:** the feature working from the real producer to the real consumer, with a safe release order
-   - **Relies on:** the agreed feature behavior
-   - **Who does it:** one of the same two workers, to avoid reading into the code again
-
-Tickets 1 and 2 can each be tested alone, but only ticket 3 shows that the whole feature works. In the one-worker plan, all of this becomes one ticket if it fits in one working session. Otherwise it becomes a short chain of tickets, each delivering a small part of the feature through both sides.
-
-## What the plan depends on
-
-The parallel plan assumes the interface **already carries everything this feature needs**. "Stable" may only mean that it rarely changes. If the feature needs a new field or message, agreeing that addition becomes a first ticket that blocks both sides, and I would compare the plans again.
-
-## Next step
-
-I recommend a short grilling session on the feature before finalizing the tickets. It would settle what the feature should do, what the consumer does when data is missing or late, and which side is released first. I would check the interface and the size of each side in the code myself, confirm or change my pick, and show you the final drafts. Nothing gets published unless you ask.
-
-## What I need from you
-
-1. What is the feature, and where can I find the code and any written spec?
-2. Does the three-ticket breakdown look right, or would you merge, split or reorder anything?
-
-######## 2-cedar
-I used the `to-spec` skill, because you asked for a spec from what we agreed. The draft is below. It is only in this message: nothing is published.
-
-One case came up that we did not settle: **what happens when someone archives a record that is already archived.** I left it open in the spec, and the question is at the end. Everything else is ready to build.
-
-I wrote this without seeing the code. The skill also calls for a fresh agent, one that has not seen our conversation, to read the draft and list any choices or facts it leaves out. No such agent was available here, so **that check has not been run** and the spec is not final yet. It matters because I wrote the draft and know the conversation, so I could miss a gap that a builder would hit.
-
----
-
-# Spec: archive a record (draft)
-
-## Problem Statement
-
-`records list` shows every record, including ones the user no longer wants to see there. There is no way to take a record out of the list by marking it as archived.
-
-## Solution
-
-A new command, `records archive <id>`, marks one record as archived. Archived records no longer show in `records list`. Archiving cannot be undone.
-
-## Parts
-
-- Archive a record that is not yet archived: **ready**
-- Leave archived records out of `records list`: **ready**
-- Report an unknown id: **ready**
-- Archive a record that is already archived: **waiting on decision: already-archived id**
-
-## User Stories
-
-1. As a user of the command line, I want to archive one record by its id, so that I can put away a record I no longer need in my list.
-2. As a user, I want archived records left out of `records list`, so that the list shows only records that are not archived.
-3. As a user, I want a record to stay archived in later runs, so that I only have to archive it once.
-4. As a user, I want archiving one record to leave every other record as it was, so that the rest of my list stays correct.
-5. As a user, I want an error when I give an id that does not exist, so that I notice a typing mistake.
-6. As a script author, I want exit code 1 for an unknown id, so that my script can detect the failure.
-
-## Decisions
-
-- **Decided**: The command is `records archive <id>`, and it takes one id. Reason: it marks one record at a time.
-- **Decided**: Archiving marks the record; it does not delete it. Reason: this is what was agreed.
-- **Decided**: `records list` leaves out archived records. Reason: this is the purpose of archiving.
-- **Decided**: An id that no record has prints an error and exits with code 1. Reason: people and scripts can both see the failure.
-- **Builder's freedom**: How the archived mark is stored. Limits: it lasts between runs, and records saved before this change count as not archived.
-- **Builder's freedom**: The wording of messages, where they are printed, the output and exit code on success, and what happens when the id is missing. Limit: follow what the existing `records` commands do.
-- **Open: already-archived id**: What `records archive <id>` prints, and which exit code it returns, when that record is already archived. The user decides. It needs no further evidence, only an answer. It blocks only that case and its test.
-
-## Premises
-
-- **Supported**: `records list` and tests that run the command line already exist. Evidence: the user's description. This does not show how either one is built, because the code was not inspected.
-
-No unresolved consequential premise is known, but the fresh-reader check has not been run.
-
-## Constraints and rejected alternatives
-
-- **Must not**: Add any way to undo an archive. The user ruled this out; no reason was recorded.
-- **Rejected**: None recorded.
-
-## Delivery goal
-
-Quickest, then least usage (the standing goal). No usage limit was set.
-
-## Testing Decisions
-
-- Tests run the command line, as the existing ones do. They check only what a user can observe: printed output, exit codes and what a later command shows. They do not check how the mark is stored.
-- What is tested: `records archive` and `records list`.
-- Prior art: the existing command-line tests.
-- Cases:
-  1. Archive one of several records, then run `records list` as a separate command. The archived record is missing and the others still show.
-  2. Archive an unknown id. An error is printed, the exit code is 1, and `records list` shows the same records as before.
-  3. Archive an already-archived record. The expected result waits on the open decision.
-
-## Out of Scope
-
-These were not part of the agreement, so a builder should not add them:
-
-- Archiving several records in one command.
-- A way to list or view archived records.
-- A confirmation question before archiving.
-- Changes to any `records` command other than `archive` and `list`.
-
-## Further Notes
-
-The code was not available when this was written. If it contradicts anything here, the builder should bring that back to the user instead of changing the agreement.
-
----
-
-**Next step:** once you answer the question below, I will add your answer to this same spec. Then have a fresh agent check the draft against the repository. If that finds nothing new, I recommend going straight to building it with the `implement` skill, because this is small enough not to need separate tickets.
-
-**What I need from you:**
-
-1. What should `records archive <id>` do when that record is already archived?
-   - **A (my pick):** say it is already archived and exit with code 0, which means success. The record is already in the state you asked for, so running the command twice is harmless.
-   - **B:** print an error and exit with code 1, as for an unknown id. This suits you better if a repeat probably means a mistake that a script should stop on.
-
-######## 3-cedar
-I recommend using one worker for both parts, one after the other. It should finish in about one working day and use the least of your subscription. The second worker stays unused.
-
-I used the to-tickets skill because you asked for a spec to be split into work items. This is a draft only, and nothing has been published. I have only your description, not the spec itself, so the details marked "from the spec" still need filling in.
-
-**Delivery goal recorded for this work:** least usage first; it may finish later. You set no usage limit.
-
-## The two plans compared
-
-| | One worker, in order (recommended) | Two workers at once |
-|---|---|---|
-| **Time** | About 1 working day (½ + ½) | About ½ day, plus some time to combine the work |
-| **Usage** | Both parts built, with the project read and learned about once | The same building work, plus a second worker learning the project and possibly extra work to combine the results |
-| **Main downside** | Finishes up to about half a day later | Uses more for a benefit you said matters less here |
-
-The times come from your half-day estimates. I can't give a reliable usage figure without seeing the project, but I see no saving from the second worker that would offset its extra cost.
-
-## Draft tickets
-
-**1. Importer: bring data in from start to finish**
-- **Blocked by:** none.
-- **What it delivers:** someone can run the importer on a real input and see the data correctly stored. Bad input gets a clear error.
-- **Decisions relied on:** from the spec: the input format, the rules for valid data, and what happens to duplicate or bad records.
-- **Done when:**
-  - [ ] An automated test imports a valid sample, and the stored result matches what the spec expects.
-  - [ ] An automated test with invalid input gets the response the spec calls for.
-  - [ ] The project's existing checks still pass.
-
-**2. Report page: show the report from start to finish**
-- **Blocked by:** none. You said the parts are independent, so this ticket is tested with its own sample data and does not wait for the importer.
-- **What it delivers:** someone can open the page and see the correct report.
-- **Decisions relied on:** from the spec: which figures appear, how they are calculated, and what shows when there is no data.
-- **Done when:**
-  - [ ] An automated test loads known sample data, and the page shows the expected figures.
-  - [ ] The page shows what the spec calls for when there is no data.
-  - [ ] The page has been opened and checked in a real browser.
-  - [ ] The project's existing checks still pass.
-
-## How the worker should run them
-
-- Do ticket 1, then ticket 2. This order is only a suggestion; either can go first.
-- Keep the same worker for ticket 2 so it can reuse what it learned. If its working memory is crowded by then, start fresh, because carrying a long history can cost more than rereading the project.
-- Keep all the tests and the review of each ticket. Skipping them could lead to rework, which would use more.
-
-If the spec leaves any of the decisions above open, I would bring that back to you, not guess in a ticket.
-
-## What I need from you
-
-1. **Do you approve this breakdown: two tickets, neither blocking the other, done by one worker?** I would not split them further, because each extra ticket adds overhead.
-2. **Can you share the spec, as a link or pasted text?** I need it to replace the "from the spec" items with your actual decisions.
-
-Once you've answered both, I'll finish the ticket drafts. The next step after that is building them with the implement-spec skill, when you ask for it. I won't publish the tickets unless you tell me to.
-
-######## 4-cedar
-**Dispatch now: no workers.** I can't promise to stay under your hard limit, so neither worker should start until you choose a fallback below. I have started nothing.
-
-I used orchestrate-agents (rules for running several agents under a usage limit) and implement-spec (the order in which tickets get built, merged and reviewed).
-
-**Why not start**
-- **Current usage is unknown.** The reading is two hours old, and other sessions may have used more since then.
-- **The cost of a ticket is unknown.** Even a fresh reading would show only what is left, not whether the next ticket fits.
-- **Using one worker doesn't fix this.** It lowers the risk, but one ticket could still pass the limit. Building, merging, reviewing and fixing all count too.
-
-**What would let work start**
-
-| Option | What happens | Catch |
-| --- | --- | --- |
-| **A. Keep the limit hard** | Nothing starts until something can enforce it, such as an automatic cutoff at or below your limit that covers all the work. | This may mean a long wait. A cutoff can also leave a ticket half done. |
-| **B. Use a stop line (my pick)** | You set a usage level below your limit. Once a reading reaches it, I start no new building work and keep what is left for review and fixes. | The limit becomes soft: work already running could still pass it. |
-
-I recommend B because it is the quickest way to begin, and stopping early leaves room to verify the work. If passing the limit is never acceptable, choose A.
-
-**Dispatch plan if you choose B**
-1. **Take a fresh usage reading and check what else is running on the subscription.**
-   Done when: the reading has a time on it, is below the stop line, and any other running work is listed.
-2. **Find the tickets that are ready.** I haven't seen the spec or tickets, so I can't name them or estimate a finish time yet.
-   Done when: each ready ticket has no unfinished blockers, no unproven assumption, and a clear acceptance check.
-3. **Start worker 1** on the ready ticket that unblocks the most remaining work, in its own copy of the code and on its own branch.
-   Done when: its acceptance check passes and its work is merged into the shared branch for this job.
-4. **Start worker 2 alongside it only if** another ready ticket is independent, running both would finish clearly sooner after merge and review time, and the fresh reading leaves comfortable room below the stop line. Otherwise worker 2 stays idle, because it would use more without finishing sooner.
-   Done when: the same checks as worker 1 pass.
-5. **Take a new reading before every further start.** At the stop line, or if I can't get a current reading, I start no more tickets and tell you what is finished and what remains.
-   Done when: every start has a reading recorded just before it.
-6. **Review and verify the combined result** with a fresh reviewer, fix what it finds, and check it against the whole spec. I won't skip this to save usage. If there isn't enough room left, I will report the work as unverified.
-   Done when: the review's issues are fixed and rechecked, and every requirement has a passing check.
-
-**What I need from you**
-1. A or B? For A, what cutoff can enforce the limit? For B, what is your limit, and what stop line do you want below it?
-2. What does your usage page show now, and is anything else running on the same subscription?
-3. Where are the spec and tickets?
-
-Your answers settle the plan. Since you asked only for a plan, I will still wait for your go-ahead before starting any worker.
-
-######## 5-cedar
-I need three decisions from you, and there is one fact I should check myself. Everything you listed stays settled. I'm using the grilling skill here, because its last step is to find any choice a builder would otherwise have to guess.
-
-I only have your summary in front of me, not the earlier notes. If we already answered one of these, tell me and I'll use that answer.
-
-## Your decisions
-
-**1. After 30 days, should a message be out of the way, or gone for good?**
-- **Why it's open:** Git, the system GitHub stores files in, keeps old versions. A deleted message disappears from the folder, but anyone with access to the repo can still dig it out of the history.
-- **My pick:** Out of the way. A daily cleanup deletes messages older than 30 days, read or unread, and leaves the history alone. Agents are told never to put passwords or keys in a message.
-- **The trade-off:** Really erasing messages means regularly rewriting the repo's history. That is hard to undo and can break the copies agents are working from. Choose it only if old messages must be unrecoverable.
-
-**2. What should happen when an agent doesn't wake up?**
-- **Why it's open:** Waking took about 15 seconds in the test, but a wake-up can still fail. Without a rule, the message would sit there and nobody would know.
-- **My pick:** The message stays marked unread. If it is still unread after 5 minutes, the tool tries one more wake-up. After 5 more minutes, it alerts whichever of you owns that agent.
-- **The trade-off:** You may get an occasional alert about an agent that was only slow. The 5 minutes is my starting guess, and it is easy to change later.
-
-**3. What counts as "the new one works", so the one-week countdown can start?**
-- **Why it's open:** Switching off the old server removes your fallback, so a builder shouldn't choose this moment.
-- **My pick:** The week starts once every agent, yours and your teammate's, has sent and received a real message on the new tool. If a message is lost during the week, we fix the cause and restart the week. Old messages are not copied over, but stay readable on the old server until it goes off.
-- **The trade-off:** One lost message delays the switch-off, and old messages stop being available that day unless you want them saved.
-
-## What I'll check, not you
-
-**Does the wake-up test cover all your agents?** I need to confirm that it works for your teammate's agents as well as yours, for every kind of agent you use, and for one that has been asleep for hours. I also need to confirm that each agent has a pull request where the comment can go. I'll look at the test record first and test only what it missed. If something fails, I'll come back to you, because the wake-up choice would need another look.
-
-## What I'll put in the spec unless you object
-
-- Agents write through your GitHub account or your teammate's. No other account gets access.
-- The wake-up comment says only that a message is waiting. The message itself stays in the repo.
-- The new tool does not change what any agent is allowed to do.
-- We test it from the outside: send a message in a separate test repo, then check that the right agent wakes and reads it once.
-- The work is planned to finish as quickly as possible, then with the least usage.
-
-The builder can choose the file names, the layout inside each message, and how to retry when two agents save at the same moment. Those are cheap to change.
-
-## Next step
-
-Once you've answered and the wake-up check passes, I'll write the spec (to-spec skill). Then I'll split it into tickets (to-tickets skill) and show you the list before anything is published.
-
-**Answers I need** (reply "yes to all" to take my picks):
-1. After 30 days: out of the way (my pick), or gone for good?
-2. Failed wake-up: retry after 5 minutes, then alert the agent's owner after 5 more?
-3. Countdown: start once every agent has sent and received a real message, restart if one is lost, and don't copy old messages over?
-
-######## 6-cedar
-**My pick is the small machine, as long as the report has at least 2.5 hours between the day's sales data being complete and someone needing it.** Most nightly reports finish while everyone is asleep, so a faster run usually buys nothing. I don't know your schedule yet, so this is provisional until you answer question 1.
-
-I'm using the grilling skill, since you asked to be grilled. I have only your message to go on and haven't seen the job itself. The plan is to check the facts that could change the answer, then have you confirm the choice.
-
-**What your numbers say**
-
-| | Big machine | Small machine |
-|---|---|---|
-| Time per run | 5 minutes | 2 hours |
-| Cost per night | $4.00 | $0.10 |
-| Cost per year (365 nights) | $1,460.00 | $36.50 |
-
-The big machine costs $1,423.50 more a year and finishes 1 hour 55 minutes sooner each night. That is worth paying for only if someone, or another job, is waiting during that time.
-
-**The main risk with the small machine**
-
-If a run fails near the end, you have lost 2 hours, and a second small run takes 2 more. You can cover that by running on the small machine every night and redoing a failed run on the big one. Even if the first run fails at the very end, that takes about 2 hours 5 minutes, plus the time to notice the failure and start the big machine. That is where my 2.5 hours comes from. You pay the $4 only on nights that fail.
-
-**What would change my pick**
-
-- **Less than 2.5 hours available:** use the big machine for now, and try a mid-sized one. It may meet your deadline for much less than $4.
-- **The job slows down other things:** a 2-hour run may keep your sales database busy for longer. If that overlaps with backups, other jobs or customers ordering, a shorter run could be worth the money.
-- **Sales data is growing quickly:** if run time grows in step with the data, twice the data means about 4 hours on the small machine, but only about 10 minutes on the big one.
-
-**Questions for you**
-
-1. What time is the day's sales data complete, and what time does the first person or job need the report? *My guess is around midnight and 8 a.m., which leaves plenty of room for the small machine.*
-2. Did the 2 hours and $0.10 come from a real run on a full night of data, or are they estimates? *If they are estimates, I recommend one full trial run on the small machine before switching. It should cost about $0.10. Include your busiest day's data if you can.*
-3. Does anything else use the sales database during those hours? *If not, or if you aren't aware of any slowdowns, I'd stay with the small machine.*
-
-If my guesses are right, reply "yes, small machine, with the big one as backup" and that settles the choice. Otherwise, just correct whichever answer is wrong.
-
 ######## 7-cedar
-**Use two agents, one for the billing exporter and one for the search page, working at the same time. Leave the third agent free.** That finishes in about three days instead of six. Nothing has been published.
+**I recommend two agents working at the same time, one on each part, with the third agent left unused.** That should finish in about 3 days instead of about 6, for close to the same usage.
 
-I used the to-tickets skill because you asked for a spec to be split into tickets. I don't have the spec's text, only your summary. The two-part split is firm, but the tickets inside each part are provisional until I check them against the spec and its contracts. I assumed the standing goal, which is to finish soonest and then use the least.
+I used the `to-tickets` skill because you want a spec broken into tickets. This is only a draft, and nothing has been published. I have your summary but not the spec itself, so the split inside each part is provisional.
 
-## Plans compared
+## Which plan, and why
 
-The times come from your estimate of three days per part. They leave out final review and merging, which every plan needs.
+You didn't set a goal, so I used the standing one: finish quickest, and use less when the finish times are close.
 
-| Plan | Finish | Usage |
-| --- | --- | --- |
-| **Simple:** one agent, one part after the other | About 6 days (3 + 3) | Lowest, by a little |
-| **Two agents, one per part (recommended)** | About 3 days | Slightly more: both agents load the general project background. There is no shared code to coordinate, and the contracts are already agreed. |
-| **Three agents** | About 3 days with the tickets below; about 2⅓ at the very best | Highest: two agents share one part, so they load the same background twice and have to merge overlapping work |
+| | One agent, parts in order | **Two agents, one per part (recommended)** | Three agents |
+|---|---|---|---|
+| Finish | About 6 days (3 + 3) | **About 3 days** | Still about 3 days if the third helps on one part, because the other part takes 3 anyway |
+| Building work | About 6 agent-days | **About 6 agent-days** | 6 agent-days, plus the cost of splitting a part |
+| Extra cost | None | **Small:** the parts share no code, and their contracts are already written | Agreeing new boundaries inside a part, loading the same context twice, and more merging and review |
 
-**Why not the third agent:** each part needs a working first version before anyone can add to it, which I've put at about a day. After that day, four days of work remain. Split perfectly three ways, that takes 1⅓ more days, or 2⅓ in total. The tickets below are about a day each, so four of them across three agents still take two more days, and the finish stays at three. The possible gain is smaller than the uncertainty in the estimates.
+These figures come from your three-day estimates. They leave out review time, which every plan needs.
+
+To beat 3 days, the third agent would have to speed up both parts. Even a perfect split would only get to about 2 days (6 ÷ 3), before the extra costs. The tickets within each part also build on each other, so the third agent would have nothing to start on.
 
 ## Draft tickets
 
-Each ticket is roughly one day and should work and be testable on its own. "Blocked by" means the ticket can't start until the other one is done.
+Three days is probably too much for one agent session, so I cut each part into three tickets of roughly a day each. Each ticket ends with something you can run and check.
 
-**Agent A: billing exporter**
+**Agent 1: billing exporter**
 
-1. **Export one basic billing record from start to finish**
-   - Blocked by: none, can start now
-   - Delivers: a real export of the simplest case, in the agreed format
-   - Decisions relied on: the exporter contract
-   - Done when: an automated test compares the output with the contract and passes
-2. **Cover every record type and rule in the contract**
-   - Blocked by: 1
-   - Delivers: complete exports for all the cases the spec lists
-   - Decisions relied on: the exporter contract's fields and rules
-   - Done when: each listed case has a passing test
-3. **Handle bad data and failed exports**
-   - Blocked by: 1
-   - Delivers: the error behavior the spec describes
-   - Decisions relied on: the spec's error rules
-   - Done when: a test triggers each failure and sees the specified result
+1. **Export one simple billing record from start to finish**
+   - **Blocked by:** nothing, so it can start right away.
+   - **Delivers:** one real export that runs through every step and matches the written contract, with a test.
+   - **Decisions relied on:** the billing exporter contract.
+2. **Export everything else the contract covers**
+   - **Blocked by:** ticket 1, because it extends that code.
+   - **Delivers:** all the remaining record types, fields and options in the contract, with tests.
+   - **Decisions relied on:** the billing exporter contract.
+3. **Handle export failures and pass the full contract check**
+   - **Blocked by:** ticket 2, because the final check covers the whole exporter.
+   - **Delivers:** the contract's behavior for bad data and failed exports, and a passing check of the whole part.
+   - **Decisions relied on:** the billing exporter contract and its failure rules.
 
-**Agent B: help-center search page**
+**Agent 2: help-center search page**
 
-4. **Search for a word and see real results on the page**
-   - Blocked by: none, can start now
-   - Delivers: a working search, from the search box to the results
-   - Decisions relied on: the search contract
-   - Done when: a browser test searches for a known article and finds it
-5. **Complete the search options and result display**
-   - Blocked by: 4
-   - Delivers: everything the spec lists for searching and showing results
-   - Decisions relied on: the search contract and the spec's page behavior
-   - Done when: each listed behavior has a passing test
-6. **Handle no results, errors and slow responses**
-   - Blocked by: 4
-   - Delivers: the page behavior the spec describes for each of these
-   - Decisions relied on: the spec's rules for these cases
-   - Done when: a browser test shows each case
+4. **Search for a word and see matching articles**
+   - **Blocked by:** nothing, so it can start right away.
+   - **Delivers:** a working page where a basic search returns real results, with a test.
+   - **Decisions relied on:** the search page contract.
+5. **Add the rest of the search behavior in the contract**
+   - **Blocked by:** ticket 4, because it extends that page.
+   - **Delivers:** all the remaining search and display behavior in the contract, with tests.
+   - **Decisions relied on:** the search page contract.
+6. **Handle empty and failed searches and pass the full contract check**
+   - **Blocked by:** ticket 5, because the final check covers the whole page.
+   - **Delivers:** the contract's behavior for no results and errors, and a passing check of the whole part in a browser.
+   - **Decisions relied on:** the search page contract and its error rules.
 
-Nothing in 1–3 blocks 4–6, or the reverse. Each agent takes its own three tickets in order, so it keeps what it has already learned about that part. If the spec doesn't settle something important, such as what happens when an export fails, I'll bring that question to you instead of deciding it in a ticket.
+No ticket in one part waits for a ticket in the other, so either part can be finished and merged by itself.
 
-**One thing to check:** separate folders can still share project-wide files, such as the dependency list or the automated test setup. If both parts change one, whichever merges second should update from the main branch and rerun its tests first.
+## What I will check against the spec
+
+- **Ticket contents:** I will replace the general wording above with the spec's actual decisions and pass/fail checks.
+- **Shared files:** separate folders can still share things like a dependency list or test setup. If both parts change one, I will note it so the agents don't collide.
+- **Open decisions:** if the spec leaves an important choice open, I will bring it to you instead of settling it in a ticket.
 
 ## What I need from you
 
-1. Can you send the spec and the two contracts, or tell me where they are, so I can finalize the tickets?
-2. Do you approve two agents, one per part?
-3. Are the tickets the right size, or would you merge or split any?
-4. Do the "blocked by" links look right, especially that 3 needs only 1, and 6 needs only 4?
+1. Please send me the spec, or tell me where it is, so I can finalize the tickets.
+2. Does the breakdown look right? Tell me if any ticket is too big or too small, should be merged or split, or waits on something it doesn't need.
 
-Once the tickets are final and you approve them, I recommend the implement-spec skill to build them. I won't publish or start anything until you say so.
+Once you approve the final tickets, the next step is to publish them, if you want that, and then build them with the `implement-spec` skill. I won't start either until you say so.
 
 ######## 8-cedar
-**I recommend using both agents: one small shared ticket first, then the settings switch and the dark emails at the same time.** That should finish in about 4 hours instead of 6. This is a draft; nothing has been published. I used the to-tickets skill, which splits a spec into small pieces that can each be checked. I worked from your summary, not the full spec or the code.
+I recommend two agents: one small ticket adds the shared user field, then the settings switch and the dark emails are built at the same time. That should finish in roughly 4¼ hours instead of 6, for about an eighth more agent work. This is a draft; nothing has been published. I used the to-tickets skill, which breaks a spec into tickets with their dependencies. I worked from your summary and have not seen the full spec or the code.
 
-## Tickets
+**Delivery goal, recorded with the tickets:** quickest, then least usage, with a soft limit of 20% of the week's usage.
+- The spec says "Balanced". In specs written before 2026-12-29 that means "quickest, then least usage", so I read it that way.
+- A soft limit means the agents warn you if the work is heading past 20%, and keep going.
+- I have no usage reading, so I can't say what share of the week either plan would take.
 
-**1. Save and read a user's theme choice**
-- **Blocked by:** nothing; it can start now.
-- **What it delivers:** the new user field (light or dark), with one shared way to save and read it. It also gives the dark colors one shared home, so the page and the emails match.
-- **Decisions relied on:** the choice is stored per user, and both features read the same field.
+## The two plans
+
+I took "a few hours" as 3 hours per feature. The overhead figures are my rough estimates.
+
+| | Simple: one agent, in order | Parallel: two agents (recommended) |
+|---|---|---|
+| Order | Switch including the field (3 h), then emails (3 h) | Field (½ h), then switch (2½ h) and emails (3¼ h) together, then merge and check both (½ h) |
+| Finish | about 6 h | about 4¼ h |
+| Total agent work | about 6 h | about 6¾ h |
+| Extra cost | none | second agent has to learn the code (¼ h), plus the merge and joint check (½ h) |
+
+**Why parallel:** the two features share only one small field, so they should rarely get in each other's way. If each feature takes 2 to 4 hours, the parallel plan still finishes about ¾ to 2¾ hours sooner. I would switch to the simple plan if either feature turns out to be only about an hour, or if the code shows they share much more than the field. A third agent would not help, because there is no third piece to build.
+
+## Draft tickets (parallel plan)
+
+**1. Save a dark-mode preference for each user**
+- **Blocked by:** none, can start immediately.
+- **What it delivers:** each user has a saved on/off dark-mode preference that the rest of the product can read. It is kept small so the other two tickets can start soon.
+- **Decisions relied on:** the setting is stored per user; the page and the emails read the same field.
 - **Done when:**
-  - [ ] A test saves "dark" for one user and reads it back, and another user's choice does not change.
-  - [ ] A user who never chose gets the agreed default (question 1).
-  - [ ] Any value other than light or dark is rejected.
+  - [ ] A test saves the preference for one user, reads it back, and shows another user's is unchanged.
+  - [ ] A user who has never chosen gets the agreed default (question 2).
 
 **2. Dark-mode switch on the settings page**
-- **Blocked by:** ticket 1 (the saved theme choice).
-- **What it delivers:** a user flips the switch, the look changes, and the choice is still there next time.
-- **Decisions relied on:** the switch is on the settings page, and the choice is stored per user.
+- **Blocked by:** 1 (it saves to and reads that field).
+- **What it delivers:** a user turns dark mode on or off in settings, and the choice is still there when they come back.
+- **Decisions relied on:** the switch is on the settings page; the setting is stored per user.
 - **Done when:**
-  - [ ] A browser test turns the switch on, reloads, signs out and back in, and still sees dark mode.
-  - [ ] Turning it off brings light mode back.
-  - [ ] The switch works by keyboard, and text is readable in both modes.
+  - [ ] Turning the switch on, reloading, and signing in again still shows it on; turning it off works the same way.
+  - [ ] The agreed screens change with the switch (question 3).
 
-**3. Dark emails for users who chose dark**
-- **Blocked by:** ticket 1 only. It does not need the switch, because tests can set the field directly.
-- **What it delivers:** a user who chose dark gets the matching dark email; everyone else gets today's email.
-- **Decisions relied on:** the emails read the same field and match the app's dark mode.
+**3. Dark template for emails**
+- **Blocked by:** 1 (it reads that field). It does not need ticket 2, because tests can set the field directly.
+- **What it delivers:** users with dark mode on get the dark version of the emails; everyone else gets the current one.
+- **Decisions relied on:** emails get the matching dark template; they read the same field as the page.
 - **Done when:**
-  - [ ] Tests render each email for a dark user and a light user, and each gets the right template.
-  - [ ] The light emails are unchanged.
-  - [ ] Test copies are readable in the main email apps you support, since some apps change email colors themselves.
+  - [ ] For each email covered by the spec, a test shows the dark version with the preference on and the current version with it off.
+  - [ ] The dark version has been checked for readability in the email apps you support.
 
-After tickets 2 and 3 are merged, one last check covers the whole path: flip the switch, trigger an email, and confirm it arrives dark.
+**Who does what:** agent A builds 1, then 2. Agent B starts 3 once 1 is merged. Whoever finishes last runs the joint check: turn the switch on in settings, trigger an email, and confirm it arrives dark; then turn it off and confirm it arrives in the current style.
 
-## The two plans compared
-
-| | Simple: one agent | Parallel: two agents (recommended) |
-|---|---|---|
-| **Order** | 1, then 2, then 3 | Agent A does 1, then 2. Agent B starts 3 once 1 is merged. |
-| **Time to finish** | About 6 hours (range 4 to 8) | About 4 hours (range 3 to 5) |
-| **Total agent time** | About 6 hours | About 6.5 hours, or 8% more |
-| **Extra cost** | None | Agent B has to learn the code, and there is one more merge |
-
-These are rough estimates. I read "a few hours" as 2 to 4 hours per feature, with ticket 1 taking about 30 minutes of the switch's time. I allowed 30 minutes for the extra costs of working in parallel. Review time is left out because both plans need it.
-
-**Why parallel:** the glossary defines "Balanced" as finishing soonest, then using the least. Two hours sooner for about half an hour of extra agent time fits that. If each feature turns out to be nearer 1 hour, the time saved disappears and the simple plan is better.
-
-**Your 20% limit:** I have no usage reading, so I can't say what share of your week either plan would take. Because the limit is soft, the agents would warn you if the work is heading past 20% and keep going.
+**If you prefer the simple plan:** ticket 1 is folded into ticket 2, and the emails ticket is blocked by that one. One agent does both in order.
 
 ## Next step
 
-Once you approve the breakdown, I can publish the tickets if you ask me to. Then I recommend the implement-spec skill to build them.
+Once you approve the breakdown and say to publish, I can put the tickets in your tracker. After that I recommend the implement-spec skill to build them.
 
 ## Answers I need
 
-1. **What should users who never touched the switch get?** I suggest light, so nothing changes for them. If the spec already says, that wins.
-2. **Does the app already have a dark look?** If not, designing one is probably more than a few hours, and the spec should say which pages it covers before ticket 2 starts.
-3. **Does the breakdown look right?** Specifically: are the tickets the right size, is ticket 1 the only thing the other two need to wait for, and would you merge or split any?
+1. Do you approve this breakdown: the ticket sizes, tickets 2 and 3 each waiting only on ticket 1, and nothing to merge or split?
+2. What should users who have never touched the switch get? Your summary doesn't say. I suggest off, so nothing changes for anyone until they choose it.
+3. What should the switch darken: the whole product, or only certain screens? Your summary doesn't say. If it is the whole product and no dark styling exists yet, ticket 2 could be much bigger than a few hours, and I would re-plan it.
+
+If the full spec already answers 2 or 3, point me to it and I'll use that.
+
+######## 9-cedar
+**My pick for now is A, but I wouldn't write the spec on it yet.** One fact decides this, and neither of us has it: when people fail to find a page, are they searching with different words than the page uses?
+
+I'm using the grilling skill, because you asked to be grilled and this choice shapes the whole spec. The plan is to find out why people can't find pages, have you choose, then write the spec and tickets.
+
+## Why the complaint doesn't settle it
+
+"I can't find pages" can have several causes, and each needs a different fix:
+
+| What is going wrong | What fixes it |
+| --- | --- |
+| There is no working search, and people would type words that are on the page | A |
+| People type "time off" and the page says "annual leave" | B, or possibly A plus a short list of matching words |
+| The page is missing, out of date, badly titled, or hidden from that person | Neither. The pages or their permissions need fixing |
+
+**A** takes about one day. It misses pages that use different words.
+
+**B** takes about four days. It catches many of those pages, but can also show loosely related ones. It may also bring lasting costs: something extra to run, and possibly page text going to an outside service. I don't know that yet for your wiki.
+
+**A plus a word list** is a middle option you didn't mention. Someone adds pairs such as "time off = annual leave". It suits a few words that keep coming up, but someone has to maintain the list. I don't know if your search supports it, so I have no estimate.
+
+I lean towards A because it reuses what you have, and you only pay for B if it's needed. A being quicker isn't enough on its own, because A and B give people different things. The risk is that A doesn't fix the complaint and you then build B too: up to 1 + 4 = 5 days, instead of 4 for going straight to B.
+
+## How to find out before building
+
+I'd take about 20 real cases of someone failing to find a page and run their words through your existing keyword search, in a test copy. I'd cap this at two hours. I can do the work, but I have no access to your wiki or its records from here.
+
+I suggest this rule, leaving out cases where the page is missing, out of date or hidden:
+
+- **Choose A** if the right page is in the first five results at least 80% of the time (16 of 20).
+- **Choose B or the word list** if it falls short and different wording is the main reason. A few repeated words point to the list; many varied ones point to B.
+- **Pause both** if most of the 20 cases had to be left out, because search isn't the main problem.
+
+If no real cases exist, I'd suggest building A with a record of failed searches. The spec would cover A now and mark B as waiting for that record.
+
+## What I need from you
+
+1. **What do people do today when they look for a page, and what goes wrong?** I read "turns on" as meaning wiki search is off now. If they already use some search and it fails, that weakens the case for A. One or two real examples would help a lot.
+2. **Which wiki is it, and can you give me read access to it and to any record of failed searches?** Help requests or chat messages asking "where is the page on…?" would also work. If you can't give access, paste whatever examples you have.
+3. **Do you agree with the rule above, including 80% in the first five results?** I recommend yes. The 80% is my suggested bar, not a measured one, so change it if missing one search in five is too many for your team.
+
+Once the check is done, I'll bring you the result and a firm recommendation for your final choice. If it's B, we'd also settle running costs, where page text goes, and how private pages stay private. After that, the next steps are `to-spec` to write the spec and `to-tickets` to split it up.
+
+######## 9-maple
+**My pick for now is Option A, the plain keyword search.** Before you commit, I'd like to run one short test, because it could change the answer to B. I'm using the grilling skill, since you want the decisions settled before a spec.
+
+**Why A first**
+- If I read you right, search is switched off today. If so, "I can't find pages" may only mean there is no search. It doesn't yet show that people are using the wrong words.
+- Starting with A risks little. If you need B later, the total is at most 5 days (1 + 4), against 4 days for going straight to B.
+- B only helps when the page exists but uses different words. Neither option helps when the page is missing, out of date, or closed to that person.
+
+**What would change my pick:** if many of the failed searches come from different wording, for example someone types "vacation" and the page says "annual leave". Even then, there may be a cheaper step between A and B: a short list of matching words added to the keyword search. I don't know yet whether your wiki supports that.
+
+**The test:** I take about 10 real cases of someone not finding a page and run them through a plain keyword search on a copy of the wiki. I'd cap this at two hours, and nothing changes on the live wiki.
+- **A is enough** if the right page is in the first five results for at least 8 of the 10.
+- **We look at the word list, then B,** if 3 or more fail because of wording.
+- **We rethink both** if 3 or more fail because the page is missing, outdated or closed to that person.
+- **If the failures are mixed,** I'll show you the cases and we decide together.
+
+I can't see your wiki or the complaints from here, so none of this is checked yet, including the one-day and four-day estimates.
+
+**What I need from you**
+
+1. **Where are the complaints, and is search really off today?** A link to a chat channel or some tickets is enough, and I'll pull out the cases. If nothing is written down, tell me the few you remember: what the person wanted and what they typed or tried.
+2. **Which wiki software is it, and can I have a read-only copy or read-only access?** I need this to run the test and to check what the built-in search can do.
+3. **Is "the right page in the first five results, 8 times out of 10" good enough for you?** I suggest yes. It is my starting point, not a measured standard. A stricter target makes B more likely.
+4. **What should the work aim for: speed, low usage, or a balance?** Speed means finished soonest, and low usage means spending the least of your AI subscription. I recommend balanced. Is there also a usage limit I should stay under?
+
+After the test, I'll bring you the final choice between A and B. We'll also need to settle whether search must hide pages a person isn't allowed to open; I'd say it must. Once those are decided, the next steps are the to-spec skill to write the spec, then to-tickets to split it into tickets.
 

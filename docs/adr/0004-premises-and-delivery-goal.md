@@ -19,19 +19,27 @@ ADR 0003 made specs settle decisions, but a decision can rest on a fact nobody c
 
 ## Consequences
 
-Grills ask one more question and may run small technical prototypes. Reopen if specs still ship with premises that turn out false, if the goal question gets asked more than once per project, or if paired runs show the simple-versus-parallel comparison does not change plans.
+Grills ask one more question (no longer: amended below) and may run small technical prototypes. Reopen if specs still ship with premises that turn out false, if the goal question gets asked more than once per project (settled below), or if paired runs show the simple-versus-parallel comparison does not change plans.
 
 ## Amended 2026-12-28: a standing goal instead of a question
 
 This record assumed that the user's preference changes from project to project, so each one should ask. When an agent asked whether a build should aim for balance, speed or least usage, Kyle answered: "i dont like these questions, this needs to be fixed, the goal is usually quickest but lowest usage as possible". The preference is stable, so the question cost attention and settled nothing.
 
-The standing delivery goal is now **quickest, then least usage**, defined in the [glossary](../../GLOSSARY.md). Agents apply it without asking, and do not ask about a usage limit either. Kyle's "usually" is kept: the user can set another goal or a limit for one piece of work.
+The standing delivery goal is now **quickest, then least usage**, defined in the [glossary](../../GLOSSARY.md). grilling, to-spec and to-tickets apply it without asking. Kyle's "usually" is kept: a goal or limit that the user sets applies.
 
-The two halves can conflict, so the order settles it: time decides, and usage decides between plans that would finish about equally soon. This is a reading of Kyle's sentence. "Least usage" means no waste, not less useful work.
+The rest is the implementing agent's design, for Kyle to accept with the pull request:
 
-- **Keep "balanced" as a silent default.** Rejected: it never said how to weigh time against usage, so two agents could pick opposite plans.
-- **One score for time and usage together.** Rejected: it needs an exchange rate that nobody has measured.
-- **A rule in the standing policy.** Rejected: every session would pay for it, and only the spec skills asked the question.
-- **Drop the delivery goal.** Rejected: to-tickets and implement-spec need it to choose how many workers to run.
+- Time decides only when a plan is clearly sooner: by more than the uncertainty, and by enough to matter. Then usage decides. This replaces "with reasonable usage" in the old speed goal.
+- Agents do not ask for a usage limit either, and read one of unstated kind as soft unless the user's words rule that out.
+- The goal does not choose between products. A better result that takes longer to build is still the user's trade-off.
+- Specs that already say "balanced" or "speed" follow the standing goal, so one that would have had a single worker may now get two. The agent says so. Their limits stay.
+- A worker whose context is still relevant and not crowded may take a related ticket when that does not delay the finish.
 
-A worker may now take a related ticket whenever that does not delay the finish, or under least usage first. Reopen this if agents spend much more usage for little time, or if Kyle often sets another goal.
+Considered and rejected:
+
+- **Keep "balanced" as a silent default.** It never said how to weigh time against usage, so two agents could pick opposite plans.
+- **One score for time and usage together.** It needs an exchange rate that nobody has measured.
+- **A rule in the standing policy.** Every session would pay for it, and only the planning skills asked the question.
+- **Drop the delivery goal.** to-tickets and implement-spec need it to choose how many workers to run.
+
+Reopen this if agents spend much more usage for little time, if they differ on what "clearly sooner" means, or if Kyle often sets another goal. [The trial](../../evals/results/delivery-goal-default/README.md) records what was tested.

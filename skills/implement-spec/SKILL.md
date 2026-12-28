@@ -27,7 +27,7 @@ Run **implementer subagents** in the background. Run as many at once as the deli
 
 3. Create the integration branch. When authorized to publish and the issue tracker closes work through PRs or the user requests one, open a draft PR after the first merge in step 5 (a branch with no commits ahead of main can't open one), marked as closing this run's tickets, never a grill ticket. Mark it as closing the spec only when every part of the spec is built, because a waiting part's answers are added to that same spec.
 
-4. Use a fresh **implementer subagent** for each ticket, each in its own worktree on its own branch. Each implementer subagent:
+4. Use an **implementer subagent** for each ticket, fresh unless the exception above applies, each in its own worktree on its own branch. Each implementer subagent:
    - confirms its worktree is based on the integration branch before starting, and uses a fresh clean worktree based on that tip if its starting point is wrong;
    - uses [tdd](../tdd/SKILL.md) to build the ticket;
    - merges the integration branch tip into its own branch before reporting done
