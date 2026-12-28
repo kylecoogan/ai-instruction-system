@@ -18,7 +18,7 @@ For the coordinator of a Claude project: the Claude in the project's main conver
 
 Use the first route that works, unless the user chose another:
 
-1. **The computer is on:** one Claude thread there runs Codex in the project folder, answers it with `codex exec resume`, and makes the fixes itself. Three rounds worked (observed). Codex could not run Python there in the read-only sandbox, so Claude runs the tests.
+1. **The computer is on:** one Claude thread there runs Codex in the project folder, answers it with `codex exec resume`, and makes the fixes itself. Three rounds on a small practice file worked (observed). Codex could not run Python there in the read-only sandbox, so Claude runs the tests.
 2. **The computer is off:** you talk to Codex from your own machine, set up as below. For code in a private repository, use Codex Cloud, which reads only repositories the user connected to Codex. Cloud threads that need Codex ask you.
 3. **Codex does not work on your machine:** one relayer thread on a small model such as Haiku, signed in once and reused for every job. It passes messages on word for word. It uses the same environment, so it cannot help when the user declined the network change. Not tested.
 4. **Last resort:** a `@codex review` comment on the pull request. The repository must be connected to Codex, and [its documentation](https://learn.chatgpt.com/docs/third-party/github) names no choice of model or effort. Not tested.
@@ -32,7 +32,7 @@ Every Codex sign-in needs the user, so sign in one machine and reuse it, never o
 Do this when route 2 is first needed, and check it again after a restart, which may lose the installation and the sign-in.
 
 1. **Check:** if `codex` is installed, run `codex login status`. If you are signed in, go to step 5.
-2. **Network:** the project's cloud environment also sets your network rules (observed, although the documentation mentions only threads). Read the allowed hosts with `get_environment`. Codex needs `auth.openai.com`, `chatgpt.com` and `api.openai.com`, plus `codex-cloud-backend.chatgpt.com` for Codex Cloud. Propose only the missing ones with `update_environment`: the user gets an approval card, and the change worked within about 20 seconds without a restart (observed).
+2. **Network:** the project's cloud environment also sets your network rules (observed, although the documentation mentions only threads). Read the allowed hosts with `get_environment`. Codex needs `auth.openai.com`, `chatgpt.com` and `api.openai.com`, plus `codex-cloud-backend.chatgpt.com` for Codex Cloud. Tell the user that every session in that environment gets the access and that Codex sends the code it reads to OpenAI. Then propose only the missing hosts with `update_environment`: the user gets an approval card, and the change worked within about 20 seconds without a restart (observed).
 3. **Install:** `npm i -g @openai/codex`.
 4. **Sign in:** run `codex login --device-auth` in the background with its output in a file. Give the user the link and the one-time code, and say when it expires. If OpenAI refuses the code, the user may have to [allow device code login](https://learn.chatgpt.com/docs/auth) in their ChatGPT security settings. You are signed in when `codex login status` says so. Never show the saved sign-in.
 5. **Run:** `codex exec` and `codex exec resume` worked (observed). A new message from the user can cut off your running command (observed), so start long runs detached, for example with `nohup`, write their events to a file, and read it later.
