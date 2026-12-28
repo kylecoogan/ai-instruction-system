@@ -54,7 +54,7 @@ Done when `get_environment` names the right environment. Remove the note from pr
 1. Read [coordinating a Claude project](../orchestrate-agents/claude-projects.md) in full. It also covers threads and reports.
 2. Follow its steps for Codex on your own machine up to the sign-in. That page does this when a job first needs it. Startup is the user's request to do it now.
 3. If Codex is signed out and the user wrote to you in this turn, send the link and code, and say that it belongs to this startup. Then keep the turn open and check `codex login status` until they are signed in or the code expires after about 15 minutes. If you end the turn, your machine shuts down about five minutes later and the waiting sign-in probably dies with it (not tested).
-4. If the user did not write in this turn, offer the code instead of sending it.
+4. If the user did not write in this turn, offer the code instead of sending it. Note the offer in project memory and do not repeat it in the next sessions; a job that needs Codex is a new reason to ask.
 
 Done when `codex login status` says that you are signed in, or the user has the code or the offer. Check again when they say that they entered it.
 

@@ -23,7 +23,7 @@ The old text did what it said: it never mentioned a restart, and it sets up Code
 - One answer to situation 3 left the user without a next step. The skill now asks whether they pressed Restart after choosing the environment.
 - One answer put the setup steps below its other questions. They now go first.
 
-One worker repeated situations 1 to 3 with these changes ([answers](answers-final-text.md)) and followed all three; the author read those answers. Afterwards one clause was added, unrun: say that the sign-in code belongs to this startup.
+One worker repeated situations 1 to 3 with these changes ([answers](answers-final-text.md)) and followed all three; the author read those answers. Afterwards two clauses were added, unrun: say that the sign-in code belongs to this startup, and offer an unused code only once.
 
 ## Finding the skill
 
