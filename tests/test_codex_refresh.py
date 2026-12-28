@@ -26,7 +26,7 @@ def load():
 
 def git(cwd, *args):
     return subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.com", "-c", "commit.gpgsign=false",
-                           "-c", "core.autocrlf=false", *args], cwd=cwd, check=True, capture_output=True).stdout.decode().strip()
+                           "-c", "core.autocrlf=false", "-c", f"core.hooksPath={os.devnull}", *args], cwd=cwd, check=True, capture_output=True).stdout.decode().strip()
 
 
 def skill(name, description, extra=""):
