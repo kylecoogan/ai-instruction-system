@@ -2,7 +2,7 @@
 
 **Disposition: accept.** The old setting refused a request inside a sentence and the new wording started the skill. No skill started unasked.
 
-Host: Claude Code 2.1.358 in a Claude project thread, Opus 5.6, 2026-12-27. For the new wording, the thirteen changed skill folders were copied into the personal skills folder, so the host listed them, and removed afterwards. The old wording is the installed plugin copy from main at 672ad64. Each row went to a fresh worker, and the author graded the answers.
+Host: Claude Code 2.1.358 in a Claude project thread, Opus 5.6, 2026-12-27. For the new wording, the thirteen changed skill folders were copied into the personal skills folder, so the host listed them, and removed afterwards. The old wording is the installed plugin copy from main at 672ad64. Each row went to a fresh worker, except the follow-up, and the author graded the answers.
 
 ## Final wording
 
