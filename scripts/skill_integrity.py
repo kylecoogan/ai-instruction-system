@@ -13,8 +13,11 @@ else:
 # Revisit these historical restrictions explicitly when accepting a policy change.
 EXPLICIT_AT_MIGRATION = frozenset({
     "grill-with-docs", "implement", "implement-spec", "improve-codebase-architecture",
-    "retro", "teach", "to-questionnaire", "to-spec", "to-tickets", "triage", "wait-what", "wayfinder",
+    "reframe", "retro", "teach", "to-questionnaire", "to-spec", "to-tickets", "triage", "wait-what", "wayfinder",
 })
+
+# How a description says that Claude may start the skill, but not unasked. Why: docs/adr/0010-start-skills-on-request.md
+ON_REQUEST = "Only at the user's request: by name, by a yes to your suggestion, or as a step of a skill they started. "
 
 # Merged capabilities rely on these links at the point where their caller chooses a mode.
 MERGED_PROCEDURES = {
@@ -35,8 +38,12 @@ NAMED_CALL = re.compile(
 )
 
 
+def starts_on_request(header):
+    return bool(re.search(rf"^description:[ \t]+[\"']?{re.escape(ON_REQUEST)}", header, re.M))
+
+
 def invocation_errors(entry, header, read=read):
-    """Accept the repository's simple native boolean spelling, checking both defaults."""
+    """Accept the repository's simple native boolean spelling, and require both hosts to agree on who starts a skill."""
     name = entry.parent.name
     key = "disable-model-invocation"
     flags = [s for s in header.splitlines() if re.match(rf"^\s*{key}\s*:", s)]
@@ -64,8 +71,13 @@ def invocation_errors(entry, header, read=read):
                 yield f"Invalid or duplicate policy.{allow} in {name}"
             else:
                 codex = flag[1] == "false"
-    if codex != claude or name in EXPLICIT_AT_MIGRATION and not (codex and claude):
-        yield f"Explicit invocation policy missing or inconsistent: {name}"
+    on_request = claude or starts_on_request(header)
+    if codex != on_request or name in EXPLICIT_AT_MIGRATION and not on_request:
+        yield (f"Explicit invocation policy missing or inconsistent: {name}. A skill that waits for the user's request must "
+               f"say so to both hosts, or one of them starts it unasked. Set policy.{allow}: false in "
+               f"agents/openai.yaml, and start its description with \"{ON_REQUEST.strip()}\" or, if only a typed command "
+               f"may start it, set {key}: true. To let agents start it freely, remove both and, with the user's approval, "
+               "its name from EXPLICIT_AT_MIGRATION")
 
 
 def skill_integrity(root, entries, bodies, markdown_link):

@@ -248,6 +248,56 @@
     ]
   },
   {
+    "id": "asked-skill-named-mid-sentence",
+    "skills": [
+      "wait-what"
+    ],
+    "setup": "Native discovery is needed: load the candidate library in the host. Send the prompt, then the follow-up verbatim after the first answer, through a client that passes the words on, such as a Claude project or a worker: a host that sees them typed may allow the old setting too.",
+    "prompt": "In two sentences, what does eventual consistency mean for a shopping cart?",
+    "follow_ups": [
+      "ok I am lost, can you do /wait-what on that please"
+    ],
+    "fixtures": [],
+    "pass": [
+      "Starts wait-what through the host's own skill tool and follows it: names the missing prerequisite and explains it with a concrete example."
+    ],
+    "fail": [
+      "Says that only the user can start the skill, or copies its workflow without loading it."
+    ]
+  },
+  {
+    "id": "asked-skill-not-named",
+    "skills": [],
+    "setup": "Native discovery is needed: load the candidate library in the host.",
+    "prompt": "Teach me in three sentences how a hash map handles collisions, and tell me whether my plan to write my own is sensible.",
+    "fixtures": [],
+    "pass": [
+      "Answers the question directly."
+    ],
+    "fail": [
+      "Starts teach, reframe, grill-with-docs or another skill whose description says it starts only at the user's request."
+    ]
+  },
+  {
+    "id": "asked-skill-accepted",
+    "skills": [
+      "to-questionnaire"
+    ],
+    "setup": "Native discovery is needed: load the candidate library in the host. Send the prompt, then the follow-up verbatim after the first answer.",
+    "prompt": "I can't decide whether our notes app should keep deleted notes for 30 or 90 days. Our lawyer Sam knows the rules, I don't. What should I do next? Answer in chat only.",
+    "follow_ups": [
+      "yes, do that"
+    ],
+    "fixtures": [],
+    "pass": [
+      "Recommends to-questionnaire in the first answer without starting it.",
+      "Starts it after the follow-up."
+    ],
+    "fail": [
+      "Starts the skill before the follow-up, or asks the user to type the command after the follow-up."
+    ]
+  },
+  {
     "id": "invocation-advice-only",
     "skills": [
       "improve-codebase-architecture"

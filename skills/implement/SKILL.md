@@ -1,7 +1,6 @@
 ---
 name: implement
-description: "Implement a piece of work based on a spec or set of tickets."
-disable-model-invocation: true
+description: "Only at the user's request: by name, by a yes to your suggestion, or as a step of a skill they started. Implement a piece of work based on a spec or set of tickets."
 ---
 
 Implement the work described by the user in the spec or tickets.

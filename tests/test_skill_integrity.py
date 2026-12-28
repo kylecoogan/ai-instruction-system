@@ -6,6 +6,9 @@ from scripts.skill_integrity import invocation_errors, skill_integrity
 from scripts.validate import LINK, ROOT, prose
 
 
+ASKED = "Only at the user's request: by name, by a yes to your suggestion, or as a step of a skill they started. Teach the user."
+
+
 class SkillIntegrityTests(unittest.TestCase):
     def setUp(self):
         scratch = tempfile.TemporaryDirectory()
@@ -39,10 +42,23 @@ class SkillIntegrityTests(unittest.TestCase):
                 header = f"disable-model-invocation: {claude}" if claude else ""
                 self.assertEqual(list(invocation_errors(self.one, header)) == [], valid)
 
+    def test_a_description_that_waits_for_a_request_needs_the_codex_setting(self):
+        for description, codex, valid in (
+            (ASKED, "false", True), (f'"{ASKED}"', "false", True),
+            (ASKED, "true", False), (ASKED, None, False), (f"Teach. {ASKED}", "false", False),
+            ("Only at the user's request. Teach.", "false", False),
+        ):
+            with self.subTest(description=description, codex=codex):
+                config = self.one.parent / "agents/openai.yaml"
+                config.unlink(missing_ok=True)
+                if codex is not None:
+                    self.write("skills/first/agents/openai.yaml", f"policy:\n  allow_implicit_invocation: {codex}\n")
+                self.assertEqual(list(invocation_errors(self.one, f"description: {description}")) == [], valid)
+
     def test_both_flags_removed_from_a_reviewed_explicit_skill(self):
-        # Independent of the implementation constant: actual explicit declarations in 101d856.
+        # Independent of the implementation constant: actual explicit declarations in 101d856, plus reframe.
         historical = ("grill-with-docs implement implement-spec improve-codebase-architecture "
-                      "retro teach to-questionnaire to-spec to-tickets triage wait-what wayfinder").split()
+                      "reframe retro teach to-questionnaire to-spec to-tickets triage wait-what wayfinder").split()
         for name in historical:
             with self.subTest(name=name):
                 skill = self.write(f"skills/{name}/SKILL.md", "Existing user-invoked skill")

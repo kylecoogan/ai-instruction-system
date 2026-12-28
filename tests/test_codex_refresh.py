@@ -11,6 +11,7 @@ import unittest
 from unittest import mock
 
 from evals.throwaway_git import environment, git
+from scripts.skill_integrity import ON_REQUEST
 
 ROOT = Path(__file__).resolve().parents[1]
 LINUX = sys.platform.startswith("linux")
@@ -81,6 +82,11 @@ class CodexRefresh(unittest.TestCase):
         library = self.libraries / self.first
         self.assertIn(f"`{library}/skills/<name>/SKILL.md`", block)
         self.assertEqual((library / "skills/alpha/references/more.md").read_bytes(), b"more\n")
+
+    def test_a_skill_that_waits_for_a_request_is_marked(self):
+        waits = ON_REQUEST + "Third."
+        self.publish({"skills/gamma/SKILL.md": skill("gamma", f'"{waits}"')})
+        self.assertIn(f"- gamma (user only): {waits}", self.block()[0])
 
     def test_an_old_and_edited_checkout_does_not_change_the_skills(self):
         latest = self.publish({"skills/gamma/SKILL.md": skill("gamma", "Third.")})

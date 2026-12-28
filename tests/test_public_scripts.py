@@ -8,6 +8,7 @@ import unittest
 from pathlib import Path
 
 from evals.throwaway_library import copy_library
+from scripts.skill_integrity import invocation_errors
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -80,7 +81,8 @@ class PublicScripts(unittest.TestCase):
         self.assert_fails("skill_integrity.py", unreachable)
         settings = self.root / "skills/implement/agents/openai.yaml"
         settings.write_text("policy:\n  allow_implicit_invocation: true\n", encoding="utf-8")
-        inconsistent = "Explicit invocation policy missing or inconsistent: implement"
+        inconsistent = next(iter(invocation_errors(self.root / "skills/implement/SKILL.md", "")))
+        self.assertIn("Explicit invocation policy missing or inconsistent: implement.", inconsistent)
         self.assert_fails("skill_integrity.py", unreachable, inconsistent)
         resource.unlink()
         self.assert_fails("skill_integrity.py", inconsistent)

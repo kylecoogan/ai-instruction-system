@@ -1,6 +1,6 @@
 # Advise on the next workflow
 
-Use this guide on an explicit request for workflow advice. Identify the current decision and constraints. Before describing a skill or suggesting a step can be skipped, open its entry point. If availability is uncertain, check the host's native inventory and explicit invocation support. Recommend the next step, where the user needs to decide, and any context transition. A request for advice ends with the recommendation.
+Use this guide on an explicit request for workflow advice. Identify the current decision and constraints. Before describing a skill or suggesting a step can be skipped, open its entry point. If availability is uncertain, check the host's native inventory and explicit invocation support. Recommend the next step, where the user needs to decide, and any context transition. A request for advice ends with the recommendation: the table names skills to recommend, and naming one here starts nothing.
 
 | Situation | Next move |
 | --- | --- |
