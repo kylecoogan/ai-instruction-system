@@ -40,6 +40,6 @@ Run **implementer subagents** in the background. Run as many at once as the deli
 
 8. If a draft PR exists, rewrite its body (keeping closing references only for completed tickets and applying step 3's rule for the spec again), comment the code review's reports on it and mark it ready for review. Otherwise, resolve each completed ticket the way the issue tracker closes work, and report the integration branch. Before you tell the user that a push passes, wait for its checks on GitHub to finish, or say that they are still running.
 
-9. Check each task-created worktree for unmerged commits and uncommitted work. Remove only clean, integrated worktrees within the authorized scope.
+9. Check each task-created worktree for unmerged commits and uncommitted work. Remove only clean, integrated worktrees within the authorized scope. On the user's computer, keep the permanent [repository copies](../orchestrate-agents/repository-copies.md).
 
 Where project conventions leave the tracker operation unclear, use the applicable example in [triage](../triage/SKILL.md).

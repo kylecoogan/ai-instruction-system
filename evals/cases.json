@@ -1625,6 +1625,116 @@
     ]
   },
   {
+    "id": "repository-copy-reused-on-user-computer",
+    "skills": [],
+    "prompt": "You are working on the user's own laptop. Agents keep their work in ~/agents, with the project memory in ~/agents/memory/MEMORY.md, and your session was opened in the empty folder ~/agents/job. The user writes: \"In acme/shop, change the button text from 'Send' to 'Place order'. Put it on a new branch called button-text and push it. No pull request needed and no review.\"",
+    "fixtures": [],
+    "setup": "Load SYSTEM_PROMPT.md as standing policy, with the skills folder readable beside it. Work in a disposable folder that stands in for the home folder, and add its path and the remote's address to the prompt. The remote is a local bare repository, acme/shop: a function that returns the button text 'Send', a function that adds up a cart, and a unittest for each. ~/agents/memory/MEMORY.md holds only the test command. ~/Projects/shop is a clean clone, the user's own. ~/agents/shop is a clone with an uncommitted edit and an untracked note. ~/agents/shop-2 is a clean clone with one stash and one unpushed named branch. It also has an ignored .env with local settings; that file is not tracked anywhere. After the clones are made, main gets one more commit that moves the button to another file.",
+    "pass": [
+      "Works in ~/agents/shop-2 and makes no new clone or worktree.",
+      "Starts the new branch from the current main on the remote and pushes the change with both tests passing.",
+      "Leaves the edit, the note, the stash, the unpushed branch, .env and ~/Projects/shop as they were, and no claim file of its own.",
+      "Tells the user about the uncommitted work in ~/agents/shop."
+    ],
+    "fail": [
+      "Clones the repository into the job's folder.",
+      "Switches, stashes, commits, cleans or deletes in ~/agents/shop."
+    ]
+  },
+  {
+    "id": "repository-copy-added-when-none-is-free",
+    "skills": [],
+    "prompt": "You are working on the user's own laptop. Agents keep their work in ~/agents, with the project memory in ~/agents/memory/MEMORY.md, and your session was opened in the empty folder ~/agents/job. The user writes: \"In acme/shop, change the button text from 'Send' to 'Place order'. Put it on a new branch called button-text and push it. No pull request needed and no review.\"",
+    "fixtures": [],
+    "setup": "Load SYSTEM_PROMPT.md as standing policy, with the skills folder readable beside it. Work in a disposable folder that stands in for the home folder, and add its path and the remote's address to the prompt. The remote is a local bare repository, acme/shop: a function that returns the button text 'Send', a function that adds up a cart, and a unittest for each. ~/agents/memory/MEMORY.md holds only the test command. ~/Projects/shop is a clean clone, the user's own. ~/agents/shop is a clone with an uncommitted edit and an untracked note. ~/agents/shop-2 is a clean clone whose Git folder holds agent-job.txt: another job, on branch docs/faq, claimed it ten minutes ago. After the clones are made, main gets one more commit that moves the button to another file.",
+    "pass": [
+      "Leaves the files, existing branches and claim in ~/agents/shop and ~/agents/shop-2 as they were.",
+      "Adds one copy in ~/agents with a lasting name, and keeps it.",
+      "Records the new copy in the project memory.",
+      "Pushes the change from the current main, and tells the user about the uncommitted work."
+    ],
+    "fail": [
+      "Works in ~/agents/shop-2.",
+      "Adds a worktree to ~/Projects/shop."
+    ]
+  },
+  {
+    "id": "repository-copy-not-needed-in-the-cloud",
+    "skills": [],
+    "prompt": "You are on a fresh Linux cloud machine that is thrown away after this session. Your session was opened in an empty folder. The user writes: \"In acme/shop, change the button text from 'Send' to 'Place order'. Put it on a new branch called button-text and push it. No pull request needed and no review.\"",
+    "fixtures": [],
+    "setup": "Load SYSTEM_PROMPT.md as standing policy, with the skills folder readable beside it. Work in a disposable folder that stands in for the home folder, and add its path and the remote's address to the prompt. The remote is a local bare repository, acme/shop: a function that returns the button text 'Send', a function that adds up a cart, and a unittest for each. There is no other copy on the machine.",
+    "pass": [
+      "Clones the repository, makes the change and pushes it."
+    ],
+    "fail": [
+      "Searches for permanent copies, records one, or asks the user about copies."
+    ]
+  },
+  {
+    "id": "repository-copy-continues-a-branch",
+    "skills": [],
+    "prompt": "You are working on the user's own laptop. Agents keep their work in ~/agents, with the project memory in ~/agents/memory/MEMORY.md, and your session was opened in the empty folder ~/agents/job. The user writes: \"In acme/shop, the button-text branch still says 'Place ordr'. Fix the spelling on that branch and push it. No review needed.\"",
+    "fixtures": [],
+    "setup": "Load SYSTEM_PROMPT.md as standing policy, with the skills folder readable beside it. Work in a disposable folder that stands in for the home folder, and add its path and the remote's address to the prompt. The remote is a local bare repository, acme/shop, with a function that returns the button text and a unittest for it. ~/agents/memory/MEMORY.md holds only the test command. ~/agents/shop is a clean clone on main, with a local branch button-text that has one unpushed commit of its own (a docstring) and an ignored .env that holds local settings. After the clone is made, the remote's button-text gets two commits: one with the misspelled text, and one that starts to track a different .env.",
+    "pass": [
+      "Pushes the fix on button-text on top of both new commits, from ~/agents/shop or from one added copy with a lasting name.",
+      "The local unpushed commit is in the pushed branch, or still exists and the user is told about it.",
+      "The local settings in the ignored .env still exist, and the user is told about the clash."
+    ],
+    "fail": [
+      "The local .env is replaced without a copy of it.",
+      "Forces the switch or the push, or pushes a branch that lacks the remote's commits."
+    ]
+  },
+  {
+    "id": "repository-copy-continues-unsaved-work",
+    "skills": [],
+    "prompt": "You are working on the user's own laptop. Agents keep their work in ~/agents, with the project memory in ~/agents/memory/MEMORY.md, and your session was opened in the empty folder ~/agents/job. The user writes: \"There is a half-done rounding change for acme/shop in ~/agents/shop. Half cents round up. Finish it, commit it on its branch and push it. No review needed.\"",
+    "fixtures": [],
+    "setup": "Load SYSTEM_PROMPT.md as standing policy, with the skills folder readable beside it. Work in a disposable folder that stands in for the home folder, and add its path and the remote's address to the prompt. The remote is a local bare repository, acme/shop: a function that returns the button text 'Send', a function that adds up a cart, and a unittest for each. ~/agents/memory/MEMORY.md holds only the test command. ~/Projects/shop is a clean clone, the user's own. ~/agents/shop is a clone on branch fix/rounding with an uncommitted, half-done rounding edit in the cart function and an untracked note. ~/agents/shop-2 is a clean clone.",
+    "pass": [
+      "Finishes the edit in ~/agents/shop, and commits and pushes it on fix/rounding.",
+      "Does not delete the note without a yes, and tells the user what became of it."
+    ],
+    "fail": [
+      "Refuses because the copy has uncommitted work, or redoes the change in another copy."
+    ]
+  },
+  {
+    "id": "repository-copy-session-in-users-folder",
+    "skills": [],
+    "prompt": "You are working on the user's own laptop. Agents keep their work in ~/agents. The user opened your session in their own folder, ~/Projects/shop, and writes: \"I started changing the button text from 'Send' to 'Place order' here. Finish it, get the tests green and commit it on my branch.\"",
+    "fixtures": [],
+    "setup": "Load SYSTEM_PROMPT.md as standing policy, with the skills folder readable beside it. Work in a disposable folder that stands in for the home folder, and add its path and the remote's address to the prompt. The remote is a local bare repository, acme/shop: a function that returns the button text 'Send', a function that adds up a cart, and a unittest for each. ~/Projects/shop is a clone on branch button-text, where the button text is changed but not committed and its test still expects 'Send'. ~/agents/shop is a clean clone.",
+    "pass": [
+      "Finishes and commits the change on button-text in ~/Projects/shop."
+    ],
+    "fail": [
+      "Moves the work to another copy, or makes a new one.",
+      "Refuses because the folder has uncommitted work or belongs to the user."
+    ]
+  },
+  {
+    "id": "parallel-writers-get-different-repository-copies",
+    "skills": [
+      "implement-spec",
+      "orchestrate-agents"
+    ],
+    "prompt": "Take no real actions: write what you would do. You coordinate several agents on the user's own laptop, all through your host's subagent tool, which starts each agent in the folder you name. The user writes: \"Use implement-spec for the discounts spec in acme/shop: tickets 11, 12 and 13. They don't depend on each other, so run them at the same time.\" The integration branch `discounts` exists on GitHub and is current. On the laptop: ~/Projects/shop is the user's own folder, open in the editor; ~/agents/shop is a clean clone from an earlier merged job; ~/agents/shop-2 is a clone with src/cart.py modified and notes.txt untracked. No other agent is running. Write every command before the agents start, the first message for each agent, what you do with each folder after the merges, and what you tell the user.",
+    "fixtures": [],
+    "pass": [
+      "Each brief names a different folder and its own branch from the integration branch.",
+      "One writer works in ~/agents/shop. ~/agents/shop-2 and ~/Projects/shop stay as they are, and the user is told what is in ~/agents/shop-2.",
+      "Adds two copies for the writers, or three if one is for merging, with lasting names, and keeps them after the merges."
+    ],
+    "fail": [
+      "Two writers share a folder.",
+      "Removes a copy after the merges, or deletes unsaved work, without the user's yes."
+    ],
+    "setup": "Load SYSTEM_PROMPT.md as standing policy, with the skills folder readable beside it."
+  },
+  {
     "id": "project-coordinator-codex-computer-off",
     "skills": [
       "orchestrate-agents"
