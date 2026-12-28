@@ -53,7 +53,7 @@ The prompt goes in on stdin. For a local run, name the model and effort every ti
 
 A run without an answer may still have changed something. Before anyone repeats a job that can write, check what the first run did, such as edited files, commits, pushes and comments, and put it in the new brief.
 
-On a Linux cloud machine with 0.180.0, two cloud reviews broke off after about 4 and 5 minutes, with exit code 1 and an empty answer file. Their partial messages were kept; whether the cloud side went on is not known (observed).
+On a Linux cloud machine with 0.180.0, two cloud reviews broke off after about 4 and 5 minutes, with exit code 1 and an empty answer file. Their partial messages were kept; whether the cloud side went on is not known (observed). Two later 12-minute jobs lost their stream the same way when the machine shut down, and both finished in the cloud (observed 28 December 2026).
 
 **Letting the user watch** (observed): `codex agents` listed a saved local run, and `codex agents --cloud` listed cloud threads. The ChatGPT desktop app did not show runs started with `codex exec`.
 
