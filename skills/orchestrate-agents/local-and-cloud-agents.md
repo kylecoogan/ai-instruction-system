@@ -44,7 +44,7 @@ The prompt goes in on stdin. For a local run, name the model and effort every ti
 
 **Reading either one:** `thread.started` gives the `thread_id`; save it. The answer is the last `agent_message`, and it counts only after `turn.completed`. `turn.failed` is a failure. After an `error` event keep reading: Codex may retry and still succeed. If the stream ends with neither `turn.completed` nor `turn.failed`, the outcome is unknown. Keep its partial messages: they can hold real findings to check, but they are not the finished answer. A stopped local run left an empty answer file.
 
-**When the outcome is unknown,** find out what the existing run did before you start another. For a local run, check its process. For a cloud run, ask for its finished answer with a resume, as [Claude project coordinators](claude-projects.md#a-longer-run-while-the-computer-is-off-codex-cloud) do, and look at the branch if it could push.
+**When the outcome is unknown,** find out what the existing run did before you start another. For a local run, check its process. For a cloud run, ask once for its finished answer with a resume that forbids changes and posts. If you did that already or it fails, have the user open the run. Look at the branch if it could push.
 
 - **Finished:** use its full answer. If you cannot read it, ask the user to open it.
 - **Still running:** wait for it, or have the user stop it. Do not start the same job beside it.
