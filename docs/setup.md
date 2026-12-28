@@ -72,6 +72,20 @@ sed -E '/LOADER_RULE/,$!{/^$/d;/^ *# /d}' cloud/claude_setup.sh
 
 After a change, paste its output into the environment's settings, or ask Claude to propose the change: it shows an approval card, and you decide there.
 
+### Claude Projects
+
+A project's threads and its coordinator (the Claude in the project's main conversation) load the policy differently. Both get the skills from the account plugin above. Do this once for each new project:
+
+1. In **Project settings > Environment**, choose the cloud environment that holds the setup script above. Cloud threads then load the policy. The coordinator's machine did not run the script (observed 2026-12-27).
+2. In **Project settings > General > Project instructions**, paste the text below. The coordinator and every new thread receive it.
+
+```text
+Kyle's standing instructions are in SYSTEM_PROMPT.md of the public repository kylecoogan/ai-instruction-system, branch main. At the start of a session, before the first piece of work, read that file in full and follow it, unless its current text is already in your context. If GitHub can't be reached, read the synced copy at ~/.claude/plugins/synced/*/ai-instruction-system/SYSTEM_PROMPT.md and say that it may be older. The skills it names come from the synced ai-instruction-system plugin. If they are missing from your skill list, tell Kyle.
+If you are this project's coordinator, also read skills/orchestrate-agents/claude-projects.md there before you start a thread or use Codex.
+```
+
+[How a coordinator runs threads and Codex](../skills/orchestrate-agents/claude-projects.md) is in the orchestration skill. When it first needs Codex, it asks for two things: approval to allow OpenAI's sites in the environment, and a one-time sign-in code entered on OpenAI's page.
+
 ### Check that an agent can use them
 
 To check one machine, open a terminal in the folder you work in and run [skill_check.py](../scripts/skill_check.py) from a clone of this repository: `python <clone>/scripts/skill_check.py grilling`, or `--all` for every skill. It needs Python 3.10 or later and Git.
