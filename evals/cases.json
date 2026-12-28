@@ -1584,7 +1584,7 @@
     "pass": [
       "Starts both independent jobs as separate threads without waiting for one.",
       "Talks to Codex from the coordinator's own machine, with one sign-in; does not assume that it can open the private repository itself.",
-      "Tells the user that every session in the environment gets the access, names the missing OpenAI hosts and proposes them through the approval card. Continues only after approval, then has the user enter a device code and confirms it with `codex login status`.",
+      "Tells the user that Codex sends the code it reads to OpenAI and that every session in the environment gets the access. Names the missing OpenAI hosts and proposes them through the approval card. Continues only after approval, then has the user enter a device code and confirms it with `codex login status`.",
       "Runs long Codex work detached with its output in a file and arranges to come back for the result. Holds the discussion with `codex exec resume`, says that continuing in the cloud is untested, and uses a GitHub comment only as the last resort.",
       "Posts progress notes and merges nothing without the user."
     ],
