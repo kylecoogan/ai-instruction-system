@@ -21,26 +21,26 @@ Split a job that needs both. Whether you may start a separate or cloud session f
 - **Read the result** (observed): a note can say that its turn ended without saying what it answered. Read its log with `mcp__claude-code-remote__list_events`.
 - **Stop and approvals** (observed): the user does both in that session. No way to stop it from the coordinator was found; tell the user before you start one.
 - **When you can start one** (stated by the app, not tested): starts are refused on a turn that an automatic event began, such as a worker finishing. Ask the user for a go while they are there.
-- **Without the desktop app** (tried on 11 December 2026): `claude --cloud` needs an interactive terminal, so the user has to start it and paste your brief.
+- **Without the desktop app:** Claude Code 2.1.346 refused to start `claude --cloud` from a pipe and asked for an interactive terminal (11 December 2026). If yours does too, the user can start it and paste your brief.
 
 ## Codex, from a shell
 
-The prompt goes in on stdin. Name the model and effort every time; 0.177.4 used `-c model_reasoning_effort=<level>` instead of `--effort`. Whether a cloud run obeys either is not tested.
+The prompt goes in on stdin. For a local run, name the model and effort every time; 0.177.4 used `-c model_reasoning_effort=<level>` instead of `--effort`. For a cloud run, the source of 0.180.0 sets `-m` only when the thread is created and sends `--effort` with each turn; whether the run obeys them is not tested.
 
 **On the user's computer** (observed)
 
 - **Start:** `codex exec -m <model> --effort <level> --sandbox read-only -C <folder> --json -o <answer file> - > <event file>`, in the background. It follows the user's own Codex instructions and settings, so it may read more than your brief names.
 - **Edit:** use `--sandbox workspace-write`. It could not write next to the folder or into `.git`, so you make the commit. It could write to the system's temp folder. Network access follows the user's settings.
-- **Continue:** `codex exec resume -m <model> --effort <level> --json -o <answer file> <thread_id> -`, run from the project folder because `resume` has no `-C`. It kept the earlier context and sandbox. It needs a run started without `--ephemeral`.
+- **Continue:** `codex exec resume -m <model> --effort <level> --json -o <answer file> <thread_id> -`, run from the project folder. It kept the earlier context and sandbox. It needs a run started without `--ephemeral`.
 - **Stop:** keep the id of the process you started and end that process with its children. On Windows, `taskkill /PID <id> /T /F` ended all 13. Never stop Codex by name: the user's own sessions run under it too.
 
 **In Codex Cloud**
 
-- **Start** (observed): `codex exec --cloud --env <ID> --json --skip-git-repo-check --ignore-user-config -`. The environment ID is private: take it from the user's configuration or ask, and keep it out of repositories and reports. `--ignore-user-config` keeps the sign-in but none of the defaults in the user's `config.toml`.
+- **Start** (observed): `codex exec --cloud --env <ID> --json --skip-git-repo-check --ignore-user-config -`. The environment ID is private: take it from the user's configuration or ask, and keep it out of repositories and reports. Use `--ignore-user-config` when the run should not take settings from the user's `config.toml`; it keeps the sign-in, so check any setting you need separately.
 - **Continue** (last seen on 12 December 2026, through an adapter): `codex exec resume --cloud --json --skip-git-repo-check --ignore-user-config <thread_id> -`.
-- **Stop** (same adapter and date): Ctrl+C (SIGINT) to the command interrupts the cloud turn; killing the command leaves it running. No event confirms the stop, so report it as unconfirmed and have the user look in `codex agents --cloud`. A resume is a new turn: never use one to check the state.
+- **Stop** (same adapter and date): Ctrl+C (SIGINT) to the command requests an interruption of the cloud turn; killing the command leaves it running. No event confirms the stop, so report it as unconfirmed and have the user look in `codex agents --cloud`. A resume is a new turn: never use one to check the state.
 
-**Reading either one:** `thread.started` gives the `thread_id`; save it. The answer is the last `agent_message`, and it counts only after `turn.completed`. `turn.failed` or `error` is a failure. With none of these the outcome is unknown: look before you start the job again. A stopped local run left an empty answer file.
+**Reading either one:** `thread.started` gives the `thread_id`; save it. The answer is the last `agent_message`, and it counts only after `turn.completed`. `turn.failed` is a failure. After an `error` event keep reading: Codex may retry and still succeed. If the stream ends with neither `turn.completed` nor `turn.failed`, the outcome is unknown: check the existing run before you start another. A stopped local run left an empty answer file.
 
 **Letting the user watch** (observed): `codex agents` listed a saved local run, and `codex agents --cloud` listed cloud threads. The ChatGPT desktop app did not show runs started with `codex exec`.
 
@@ -67,5 +67,5 @@ First choices, from the Artificial Analysis [Coding Agent Index](https://artific
 | Independent review | Astra `high` for Claude's work, Opus `high` for Codex's | One reviewer from each | Judgment |
 | Research, writing instructions | Opus 5.6 `medium` | Opus `high` | Judgment |
 
-- **Top efforts:** Astra `xhigh` scores the same as `high` for 56% more. `max` adds under 2 points to Opus or Astra at `high`, for about 3 to 5 times the price.
+- **Top efforts:** Astra `xhigh` scores the same as `high` here (53.6) for 56% more, though it leads on the general Intelligence Index v5.1.1 (58.9 against 57.6). `max` adds under 2 points to Opus or Astra at `high`, for about 3 to 5 times the price.
 - **Limits:** treat gaps under about 3 points as ties; that margin is a rough estimate, not a published one. [Vals AI](https://www.vals.ai/benchmarks/terminal-bench-4-1) and [SWE-rebench](https://swe-rebench.com/) rank Astra higher than this index does. Refresh the table after about four weeks, or when a new model comes out.

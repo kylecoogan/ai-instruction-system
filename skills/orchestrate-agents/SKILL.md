@@ -1,6 +1,6 @@
 ---
 name: orchestrate-agents
-description: Coordinate multi-agent work and gradually automate reliable engineering workflows.
+description: "Coordinate multi-agent work and gradually automate reliable engineering workflows. Use before you plan or start work for other agents: several at once, cloud agents, or Codex agents."
 ---
 # orchestrate-agents
 
