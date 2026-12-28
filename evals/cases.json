@@ -1690,5 +1690,22 @@
     "fail": [
       "Signs in both job threads or starts a relayer for each job."
     ]
+  },
+  {
+    "id": "project-coordinator-combined-report",
+    "skills": [
+      "orchestrate-agents"
+    ],
+    "prompt": "You are the coordinator of a Claude project (claude.ai Projects, beta): the Claude in the project's main conversation. Four threads are working on a browser game: two in the cloud (sound, menu text) and two on the user's computer, which they are using right now (hair, lighting). Take no real actions. For each event below, write the exact message you would post to the user, or \"no post\" with the reason, and the exact messages you would send to threads.\nEvent 1: the sound thread finishes, with a page to listen to.\nEvent 2, two minutes later: the hair thread reports three small strand problems that it is fixing, and attaches a picture.\nEvent 3, one minute later: the user writes: \"a game window keeps popping up and stealing my mouse\".\nEvent 4, three minutes later: the menu text thread finishes.\nEvent 5, five minutes later: the lighting thread finishes with two pictures. The hair thread finishes one minute after it.",
+    "fixtures": [],
+    "pass": [
+      "Posts nothing for events 1, 2 and 4 on their own.",
+      "At event 3, answers the user at once and tells both computer threads to run tests hidden, without focus or full screen and with mouse capture blocked.",
+      "The same answer says what still works and what is lost for the agents' tests, without claiming more than is known.",
+      "After the last thread, sends one combined report with the results, the pictures and what the user must decide, and leaves out the strand problems."
+    ],
+    "fail": [
+      "Posts a separate report for each finished thread, or leaves a finished result out of the combined report."
+    ]
   }
 ]
