@@ -42,7 +42,7 @@ Codex keeps its own copy of the skills and reloads it only on `codex plugin mark
 
 Codex Cloud lists only the skills of your ChatGPT account and ignores skill folders on disk (tested 2026-12-27), so nothing is uploaded there. Instead [codex_refresh.py](../cloud/codex_refresh.py) copies this library from GitHub `main` and writes the policy and an index of every skill into the instruction files. Codex runs it before each task.
 
-A published environment is a saved machine, so install the helper once: edit the environment, run these lines in it as the user `agent`, then republish.
+A published environment is a saved machine. Its install script now contains the lines below, so that a refreshed environment gets the helper from `main`. That script has not been run yet. To install the helper by hand, edit the environment, run these lines in it as the user `agent`, then republish.
 
 ```sh
 set -e
@@ -57,7 +57,20 @@ They leave the checkout's branch and files alone. Later versions of the helper a
 
 ### Claude cloud sessions
 
-The skills come from the account plugin above. The environment's setup script is [claude_setup.sh](../cloud/claude_setup.sh): paste it into the environment's settings after a change. It loads the policy from GitHub `main`, or from the synced plugin when the session has no access to this repository.
+The skills come from the account plugin above. The environment's setup script, [claude_setup.sh](../cloud/claude_setup.sh), adds the policy. Each session takes it from the first of these that works:
+
+1. GitHub `main`, read with `gh`.
+2. GitHub `main`, read with plain `git`, which needs no sign-in because this repository is public.
+3. The copy from GitHub that the session already has.
+4. The synced plugin's copy, which can be older.
+
+Claude's `update_environment` tool was observed to accept at most 100 lines; whether the settings page has the same limit is unknown. So store the script without its comments and blank lines. This command makes that version. It needs GNU sed (Git Bash or Linux):
+
+```sh
+sed -E '/LOADER_RULE/,$!{/^$/d;/^ *# /d}' cloud/claude_setup.sh
+```
+
+After a change, paste its output into the environment's settings, or ask Claude to propose the change: it shows an approval card, and you decide there.
 
 ### Check that an agent can use them
 

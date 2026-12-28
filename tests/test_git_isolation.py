@@ -29,6 +29,7 @@ SELECTION = (
     "tests.test_git_tools.GitTools.test_commit_during_the_check_never_yields_a_scope",
     "tests.test_skill_check.SkillCheck.test_current_copy_is_ok_and_says_how_to_load_it",
     "tests.test_codex_refresh.CodexRefresh.test_an_old_and_edited_checkout_does_not_change_the_skills",
+    "tests.test_claude_setup.ClaudeSetup.test_git_reads_main_when_gh_cannot",
 )
 
 
