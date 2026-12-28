@@ -1,0 +1,50 @@
+# Coordinating a Claude project
+
+For the coordinator of a Claude project: the Claude in the project's main conversation, whose workers are threads. This page covers what differs in a project. [Local and cloud agents](local-and-cloud-agents.md) has the Codex commands, how to read their output, safe handover and model choice.
+
+**Observed** means seen in one project on 27 December 2026, with codex-cli 0.180.0. **Documented** means stated in the [Projects documentation](https://code.claude.com/docs/en/claude-projects). Projects are in beta, so check your own tool list first.
+
+## Give work to threads
+
+- **Place.** Start a cloud thread by default. Start a thread on the user's computer when the work needs its hardware, files or apps, or when Claude and Codex should work on it together.
+- **Side by side.** Start every job that is ready, authorized and independent, instead of waiting for one to finish. When jobs share something only one can use, such as an app window on the computer, say in each brief how they take turns.
+- **Model.** Set the model and effort for each thread where your tools allow it (observed).
+- **Brief.** A thread sees the project's instructions, not this conversation. Cloud threads also read project memory; a thread on the user's computer starts without it (documented), so put the facts it needs in its brief.
+- **One message per thread.** Give each new thread its own starting message. Two computer threads started in one turn from the same user message ended up in one thread (observed).
+- **Branch.** The host may assign a cloud thread its branch and refuse pushes to others. If your brief names another branch, settle on one with the thread before its first push.
+- **Private repositories.** Threads could open them and the coordinator could not (observed). Ask a thread, or Codex Cloud, to read the code.
+
+## Let Claude and Codex talk
+
+In your first message about using Codex on a project's code, tell the user that Codex sends the code it reads to OpenAI. A request to use Codex on that code is enough to go ahead. An existing sign-in is not.
+
+Use the first route that works, unless the user chose another:
+
+1. **A thread on the user's computer.** It needs the computer awake, connected through Remote Control and with the folder allowed, and Codex signed in there. One Claude thread runs Codex in the project folder and answers it with `codex exec resume`. Three rounds on a small practice file worked (observed). That Claude also makes the fixes when the user asked for fixes; for a review alone it reports the findings. Codex could not run Python there in the read-only sandbox, so Claude runs the tests.
+2. **You, from your own machine,** when route 1 is not available. Set it up as below. Cloud threads that need Codex send you their questions. If you cannot open a private repository, use Codex Cloud for its code.
+3. **One Haiku relayer thread,** when Codex does not work on your machine. It signs in once and serves every job: it runs Codex, passes messages on word for word, and keeps one Codex conversation per job. It has the same network rules as you, so it cannot help when those are the problem. Not tested.
+4. **A `@codex review` comment on the pull request,** as the last resort. The repository must be connected to Codex. Have the thread that posts it wait for Codex's review and report it, or report that none came. It is a review, not a conversation: it flags only the most serious problems, and [its documentation](https://learn.chatgpt.com/docs/third-party/github) names no choice of model or effort. Not tested.
+
+If the user declines the network change or the sign-in, do not switch routes on your own: they may not want Codex there at all. Ask whether to wait for the computer or use route 4, and let the other work go on.
+
+Every new Codex sign-in needs the user, so reuse a machine that is signed in, never one per thread.
+
+## Set up Codex on your own machine
+
+Do this when route 2 is first needed. Check again after a restart, which may lose the installation and the sign-in.
+
+1. **Install** only if there is no `codex` command: `npm i -g @openai/codex`. If one is there but fails, find out why first.
+2. **Network:** the project's cloud environment also sets your network rules (observed, although the documentation mentions only threads). Read the allowed hosts with `get_environment`. This set worked: `auth.openai.com`, `chatgpt.com` and `api.openai.com`, plus `codex-cloud-backend.chatgpt.com`, without which Codex Cloud failed (observed). Whether each of the first three is needed was not tested. If a request is refused, tell the user that every session in that environment gets the access, then propose the missing hosts with `update_environment`. Continue after the user approves the card. The change worked within about 20 seconds without a restart (observed).
+3. **Sign in** only if `codex login status` says you are not, and only for work where the user wants Codex. Nothing is signed in until the user enters the code, so tell them what it does before they decide. Run `codex login --device-auth` in the background with its output in a file. Give the user OpenAI's link and the one-time code in this private conversation, and nowhere else. If other people can read the conversation, use another route. Say when the code expires, that it signs your cloud machine in to their Codex account, and that they should enter only a code they asked for. If OpenAI refuses it, they may have to [allow device code login](https://learn.chatgpt.com/docs/auth) in their ChatGPT security settings. Go on only when `codex login status` says you are signed in, then delete the output file. If the code expires unused, offer a new one instead of sending it unasked. Never show the saved sign-in.
+4. **Run:** `codex exec` and `codex exec resume` worked (observed). A new message from the user can cut off your running command (observed), so start long runs detached, for example with `nohup`, and write their events to a file.
+5. **Collect:** nothing wakes you when Codex finishes. When you start a detached run, schedule a message to yourself, for example with `send_later`, and read the file when it arrives. Without such a tool, wait for the run before you end your turn. If the turn has not ended, check that the process is still running and schedule another message. If the process is gone and the turn never ended, the outcome is unknown: look at the existing run before you start another, as [local and cloud agents](local-and-cloud-agents.md) says. After three checks with no new events, tell the user instead of checking on.
+
+**Codex Cloud:** follow the start, stop and reading steps in [local and cloud agents](local-and-cloud-agents.md). From a coordinator, `codex exec --cloud --json --skip-git-repo-check -` worked without `--env` and read a private repository through Codex's own GitHub connection (observed). Have it name the repository and commit it read. Continuing a cloud conversation from your machine is not tested: try the resume command there. If Codex refuses it before a turn starts, start a new run that contains the exchange so far. If it breaks off later, treat the outcome as unknown. Whether the cloud obeys the model and effort is not tested either, so tell the user when they asked for specific ones.
+
+## Keep the user informed
+
+- Post a short overview when a thread or a Codex run starts, reaches a new step, finishes or gets stuck: what is done, what comes next and what the user must decide. Leave out small problems that the agents are fixing themselves. A thread's reply wakes you (observed).
+- Attach the pictures that agents capture, such as screenshots of the work. Ask for them in the thread's brief, and look at each one first: leave out or crop any that show sign-in codes, credentials or unrelated private windows.
+- A thread that waits for an approval gets it only inside that thread (documented), so link the user to it.
+- The label "interrupted by user" also appeared when the user had stopped nothing (observed). Do not tell them they did.
+- Save routes that work, approvals and their limits in project memory, so that a restarted coordinator does not ask again.
