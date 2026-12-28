@@ -1,0 +1,96 @@
+"""The setup script of the Claude cloud environment, run in a temporary home folder with a stand-in for gh."""
+import base64
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+
+SCRIPT = Path(__file__).resolve().parents[1] / "cloud" / "claude_setup.sh"
+POLICY = "Rule A\n" * 3000  # Longer than a hook may add to the context.
+
+
+@unittest.skipUnless(sys.platform.startswith("linux") and shutil.which("jq"), "the script runs on Linux cloud machines with jq")
+class ClaudeSetup(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.home = Path(temp.name)
+        self.profile = self.home / ".claude"
+        self.rule = self.profile / "rules/ai-instruction-system/SYSTEM_PROMPT.md"
+        self.bin = self.home / "bin"
+        self.bin.mkdir()
+        self.github(None)
+        self.setup_twice()
+
+    def run_script(self, path):
+        env = {"HOME": str(self.home), "PATH": f"{self.bin}{os.pathsep}{os.environ['PATH']}"}
+        return subprocess.run(["bash", str(path)], env=env, capture_output=True, text=True, timeout=60)
+
+    def setup_twice(self):
+        for _ in range(2):
+            done = self.run_script(SCRIPT)
+            self.assertEqual((done.returncode, done.stderr), (0, ""))
+
+    def github(self, text, blob=None):
+        gh = self.bin / "gh"
+        if text is None:
+            gh.write_text("#!/bin/sh\nexit 1\n")
+        else:
+            blob = blob or subprocess.run(["git", "hash-object", "--stdin"], input=text.encode(), capture_output=True,
+                                          check=True).stdout.decode().strip()
+            (self.home / "answer").write_text(f"{blob}\t{base64.b64encode(text.encode()).decode()}\n")
+            gh.write_text(f"#!/bin/sh\ncat '{self.home}/answer'\n")
+        gh.chmod(0o755)
+
+    def plugin(self, text):
+        copy = self.profile / "plugins/synced/account/ai-instruction-system/SYSTEM_PROMPT.md"
+        copy.parent.mkdir(parents=True)
+        copy.write_text(text)
+
+    def start(self):
+        done = self.run_script(self.profile / "ai-instruction-system/session-start")
+        self.assertEqual((done.returncode, done.stderr), (0, ""))
+        return json.loads(done.stdout)["hookSpecificOutput"]["additionalContext"] if done.stdout else ""
+
+    def test_a_second_setup_adds_no_second_hook_and_no_claude_md(self):
+        hooks = json.loads((self.profile / "settings.json").read_text())["hooks"]["SessionStart"]
+        self.assertEqual(len(hooks), 1)
+        self.assertFalse((self.profile / "CLAUDE.md").exists())
+
+    def test_github_wins_and_the_hook_points_to_the_whole_file(self):
+        self.github(POLICY)
+        self.plugin("Old\n")
+        text = self.start()
+        self.assertIn("source=github-main", text)
+        self.assertIn(str(self.rule), text)
+        self.assertLess(len(text), 1000)
+        self.assertEqual(self.rule.read_text(), POLICY)
+        self.assertEqual(self.start(), "")
+
+    def test_without_github_access_the_plugin_copy_is_used(self):
+        self.plugin(POLICY)
+        self.assertIn("source=synced-plugin", self.start())
+        self.assertEqual(self.rule.read_text(), POLICY)
+
+    def test_a_damaged_answer_from_github_is_not_used(self):
+        self.github("Damaged\n", blob="0" * 40)
+        self.plugin(POLICY)
+        self.assertIn("source=synced-plugin", self.start())
+
+    def test_no_source_at_all_is_said_out_loud(self):
+        self.assertIn("NOT refreshed", self.start())
+        self.assertFalse(self.rule.exists())
+
+    def test_a_file_someone_else_wrote_is_kept(self):
+        self.rule.write_text("Mine\n")
+        self.github(POLICY)
+        self.assertIn("existing-unmanaged-file", self.start())
+        self.assertEqual(self.rule.read_text(), "Mine\n")
+
+
+if __name__ == "__main__":
+    unittest.main()
