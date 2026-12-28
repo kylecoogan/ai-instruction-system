@@ -68,14 +68,13 @@ class CodexRefresh(unittest.TestCase):
         return git(self.author, "rev-parse", "HEAD")
 
     def block(self):
-        output = io.StringIO()
-        with redirect_stdout(output):
-            block = self.module.verified_block(self.libraries).decode()
-        return block, output.getvalue()
+        with redirect_stdout(io.StringIO()):
+            block, _, problems = self.module.verified_block(self.libraries)
+        return block.decode(), problems
 
     def test_the_index_names_every_skill_and_its_file_opens(self):
-        block, output = self.block()
-        self.assertEqual(output, "")
+        block, problems = self.block()
+        self.assertEqual(problems, [])
         self.assertIn("Rule A", block)
         self.assertIn('- alpha: Use it: "first".', block)
         self.assertIn("- beta (user only): Second.", block)
@@ -96,30 +95,57 @@ class CodexRefresh(unittest.TestCase):
         with mock.patch.object(self.module, "SOURCE", self.workspace / "missing"):
             self.assertIn("- alpha:", self.block()[0])
 
-    def test_a_removed_skill_leaves_and_only_two_copies_stay(self):
+    def test_a_damaged_copy_is_repaired_on_the_next_run(self):
         self.block()
-        for number in range(3):
-            git(self.author, "rm", "-rq", "--ignore-unmatch", "skills/beta")
-            latest = self.publish({"SYSTEM_PROMPT.md": f"Rule {number}\n"})
-            block, _ = self.block()
-        self.assertNotIn("- beta", block)
-        copies = {path.name for path in self.libraries.iterdir()}
-        self.assertEqual(len(copies), 2)
-        self.assertIn(latest, copies)
+        library = self.libraries / self.first
+        original = (library / "skills/alpha/SKILL.md").read_bytes()
+        (library / "skills/alpha/SKILL.md").write_text(skill("alpha", "Edited."))
+        (library / "skills/alpha/references/more.md").unlink()
+        (library / "skills/planted").mkdir()
+        (library / "skills/planted/SKILL.md").write_text(skill("planted", "Extra."))
+        block, _ = self.block()
+        self.assertEqual((library / "skills/alpha/SKILL.md").read_bytes(), original)
+        self.assertTrue((library / "skills/alpha/references/more.md").is_file())
+        self.assertNotIn("planted", block)
+        self.assertNotIn("Edited.", block)
 
-    def test_a_broken_skill_is_reported_and_the_policy_still_updates(self):
+    def test_only_the_broken_skill_is_left_out_and_it_is_named(self):
         for name, text in (("no header", "# alpha\n"), ("other name", skill("other", "x")),
                            ("no description", "---\nname: alpha\n---\n")):
             with self.subTest(name):
                 latest = self.publish({"SYSTEM_PROMPT.md": f"Rule {name}\n", "skills/alpha/SKILL.md": text})
-                block, output = self.block()
-                self.assertIn("SKILLS NOT SYNCED", output)
+                block, problems = self.block()
+                self.assertEqual(len(problems), 1)
+                self.assertIn("alpha", problems[0])
                 self.assertIn(f"Rule {name}", block)
-                self.assertIn(f"The skill sync failed for commit {latest}", block)
-                self.assertFalse((self.libraries / latest).exists())
+                self.assertIn("- beta (user only): Second.", block)
+                self.assertNotIn("- alpha:", block)
+                self.assertIn(f"Not synced at commit {latest}: alpha", block)
+
+    def test_a_copy_that_cannot_be_written_is_reported_and_the_policy_still_updates(self):
+        with mock.patch.object(self.module, "write_atomic", side_effect=OSError("disk full")):
+            block, problems = self.block()
+        self.assertIn("all skills (OSError: disk full)", problems[0])
+        self.assertIn("Rule A", block)
+        self.assertIn("Tell the user", block)
+
+    def test_the_helper_takes_a_new_version_and_refuses_a_broken_one(self):
+        installed, latest = self.profile / "refresh", self.profile / "latest"
+        with redirect_stdout(io.StringIO()):
+            self.module.update_helper(installed, latest)  # Not installed there: nothing appears.
+            self.assertFalse(installed.exists())
+            installed.write_text("old = 1\n")
+            latest.write_text("new = 1\n")
+            self.module.update_helper(installed, latest)
+            self.assertEqual(installed.read_text(), "new = 1\n")
+            latest.write_text("def broken(\n")
+            with self.assertRaises(SyntaxError):
+                self.module.update_helper(installed, latest)
+        self.assertEqual(installed.read_text(), "new = 1\n")
 
     def test_this_library_can_be_indexed_within_the_documented_instruction_limit(self):
-        index = self.module.skill_index(ROOT)
+        index, problems = self.module.skill_index(ROOT)
+        self.assertEqual(problems, [])
         self.assertEqual(index.count("\n- "), len(list((ROOT / "skills").glob("*/SKILL.md"))))
         size = len(index.encode()) + len(self.module.POINTER) + (ROOT / "SYSTEM_PROMPT.md").stat().st_size
         self.assertLess(size, 32 * 1024, "Codex stops reading instruction files at 32 KiB (project_doc_max_bytes). Shorten "
@@ -142,8 +168,32 @@ class CodexRefresh(unittest.TestCase):
         (self.workspace / "AGENTS.md").write_text("Mine\n")
         with mock.patch.object(self.module, "URL", str(self.origin) + "-gone"), self.assertRaises(SystemExit):
             self.module.refresh(self.profile, self.workspace)
-        self.assertEqual(os.listdir(self.profile), [])
+        self.assertFalse((self.profile / "AGENTS.md").exists())
         self.assertEqual((self.workspace / "AGENTS.md").read_text(), "Mine\n")
+
+    @unittest.skipUnless(LINUX, "refresh() uses Linux file locks")
+    def test_old_copies_stay_until_the_instructions_stop_naming_them(self):
+        with redirect_stdout(io.StringIO()):
+            self.module.refresh(self.profile, self.workspace)
+            good = (self.workspace / "AGENTS.md").read_text()
+            (self.workspace / "AGENTS.md").write_text(good + good)  # Doubled markers: the files cannot be updated.
+            for number in range(2):
+                self.publish({"SYSTEM_PROMPT.md": f"Rule {number}\n"})
+                with self.assertRaises(ValueError):
+                    self.module.refresh(self.profile, self.workspace)
+            self.assertTrue((self.libraries / self.first).is_dir())
+            (self.workspace / "AGENTS.md").write_text(good)
+            second = self.publish({"SYSTEM_PROMPT.md": "Rule 2\n"})
+            self.module.refresh(self.profile, self.workspace)
+        self.assertEqual({path.name for path in self.libraries.iterdir()}, {self.first, second})
+
+    @unittest.skipUnless(LINUX, "refresh() uses Linux file locks")
+    def test_refresh_returns_the_skill_problem_after_updating_the_policy(self):
+        self.publish({"SYSTEM_PROMPT.md": "Rule B\n", "skills/alpha/SKILL.md": "# alpha\n"})
+        with redirect_stdout(io.StringIO()):
+            problems = self.module.refresh(self.profile, self.workspace)
+        self.assertIn("alpha", problems[0])
+        self.assertIn("Rule B", (self.workspace / "AGENTS.md").read_text())
 
 
 if __name__ == "__main__":

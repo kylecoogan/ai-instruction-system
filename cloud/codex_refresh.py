@@ -2,8 +2,11 @@
 """Bring a Codex Cloud machine to GitHub main: the standing policy, and every skill of this library.
 
 Codex Cloud lists only the skills of the ChatGPT account and ignores skill folders on disk (tested 2026-12-27), so the
-instruction file carries an index of the skills instead. The setup script of the cloud environment installs this file as
-~/.codex/ai-instruction-system/refresh. It must stay one file with no imports from this repository.
+instruction file carries an index of the skills instead. The cloud environment runs this file as
+/home/agent/.codex/ai-instruction-system/refresh, and it replaces itself there when main has another version. It must stay
+one file with no imports from this repository.
+
+Exit status: 0 everything is current; 3 the policy is current but skills are missing; anything else, the policy is not verified.
 """
 import fcntl
 import hashlib
@@ -21,7 +24,7 @@ PROFILE = Path("/home/agent/.codex")
 WORKSPACE = Path("/workspace")
 BEGIN = b"<!-- personal-instructions:begin -->"
 END = b"<!-- personal-instructions:end -->"
-POINTER = "On Cloud workspace activation and before each user task, including follow-ups, resumes and requests to load personal instructions, run `/home/agent/.codex/ai-instruction-system/refresh` when available. On success, privately read the effective profile AGENTS file identified by the helper and apply its policy for this turn. If the helper cannot run or update the native files, resolve `refs/heads/main` of `https://github.com/kylecoogan/ai-instruction-system.git` with `git ls-remote --exit-code` or an authenticated GitHub commit lookup. Use the connected GitHub file reader to read `kylecoogan/ai-instruction-system:SYSTEM_PROMPT.md` at that exact SHA. If the reader is unavailable, fetch the exact SHA with authenticated HTTPS Git in a fresh private temporary directory, read `git show <sha>:SYSTEM_PROMPT.md` there, and remove the directory. Apply the verified policy privately for this turn. Report any stale native copy, or state when its freshness could not be checked. If the latest source cannot be verified and read, report the failure explicitly. Keep the policy text out of projects and user-visible output.".encode()
+POINTER = "On Cloud workspace activation and before each user task, including follow-ups, resumes and requests to load personal instructions, run `/home/agent/.codex/ai-instruction-system/refresh` when available. On success, privately read the effective profile AGENTS file identified by the helper and apply its policy for this turn. Exit status 3 means that the policy is current and only the named skills failed: apply the policy and tell the user which skills. If the helper cannot run or update the native files, resolve `refs/heads/main` of `https://github.com/kylecoogan/ai-instruction-system.git` with `git ls-remote --exit-code` or an authenticated GitHub commit lookup. Use the connected GitHub file reader to read `kylecoogan/ai-instruction-system:SYSTEM_PROMPT.md` at that exact SHA. If the reader is unavailable, fetch the exact SHA with authenticated HTTPS Git in a fresh private temporary directory, read `git show <sha>:SYSTEM_PROMPT.md` there, and remove the directory. Apply the verified policy privately for this turn. Report any stale native copy, or state when its freshness could not be checked. If the latest source cannot be verified and read, report the failure explicitly. Keep the policy text out of projects and user-visible output.".encode()
 
 
 SOURCE = WORKSPACE / "ai-instruction-system"
@@ -68,54 +71,69 @@ def header_value(header, key):
 
 
 def skill_index(library):
-    lines = []
+    """Return the index and a reason for each skill that it leaves out."""
+    lines, problems = [], []
     for path in sorted((library / "skills").glob("*/SKILL.md")):
-        parts = path.read_text(encoding="utf-8").split("---\n", 2)
-        if len(parts) != 3 or parts[0]:
-            raise ValueError(f"No header in {path}")
-        name, description = header_value(parts[1], "name"), header_value(parts[1], "description")
-        if name != path.parent.name or not description:
-            raise ValueError(f"Unusable header in {path}")
+        try:
+            parts = path.read_text(encoding="utf-8").split("---\n", 2)
+            if len(parts) != 3 or parts[0]:
+                raise ValueError("no header")
+            name, description = header_value(parts[1], "name"), header_value(parts[1], "description")
+            if name != path.parent.name or not description:
+                raise ValueError("unusable name or description")
+        except ValueError as exc:
+            problems.append(f"{path.parent.name} ({exc})")
+            continue
         only = " (user only)" if header_value(parts[1], "disable-model-invocation") == "true" else ""
         lines.append(f"- {name}{only}: {description}")
     if not lines:
-        raise ValueError("The library has no skills")
-    return f"{SKILLS_RULE}\nLibrary folder: `{library}`. Each file is `{library}/skills/<name>/SKILL.md`.\n\n" + "\n".join(lines)
+        problems.append("the library has no usable skill")
+    text = f"{SKILLS_RULE}\nLibrary folder: `{library}`. Each file is `{library}/skills/<name>/SKILL.md`.\n\n" + "\n".join(lines)
+    return text, problems
+
+
+def write_atomic(path, data, mode=0o600):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    handle, name = tempfile.mkstemp(dir=path.parent, prefix=".new-")
+    try:
+        with os.fdopen(handle, "wb") as out:
+            out.write(data)
+            out.flush()
+            os.fsync(out.fileno())
+        os.chmod(name, mode)
+        os.replace(name, path)
+    finally:
+        Path(name).unlink(missing_ok=True)
 
 
 def export_library(directory, revision, libraries):
-    """Copy the library at this commit out of Git, so no edit or old branch in a checkout can change the skills."""
+    """Make the copy of the library equal to this commit. Read from Git, so no edit in a checkout or in the copy survives."""
     target = libraries / revision
-    if not target.is_dir():
-        libraries.mkdir(parents=True, exist_ok=True)
-        scratch = Path(tempfile.mkdtemp(dir=libraries, prefix=".new-"))
-        try:
-            with tarfile.open(fileobj=io.BytesIO(git(directory, "-c", "core.autocrlf=false", "archive", "--format=tar", revision))) as archive:
-                archive.extractall(scratch, filter="data")
-            skill_index(scratch)  # A library that cannot be indexed never becomes the current one.
-            try:
-                scratch.rename(target)
-            except OSError:
-                if not target.is_dir():  # Another refresh may have finished the same commit first.
-                    raise
-        finally:
-            shutil.rmtree(scratch, ignore_errors=True)
-    os.utime(target)
-    # Keep the one before: a turn that is still running may be reading it.
-    kept = sorted((p for p in libraries.iterdir() if not p.name.startswith(".")), key=lambda p: p.stat().st_mtime)
-    for old in kept[:-2]:
-        shutil.rmtree(old, ignore_errors=True)
+    wanted = {}
+    with tarfile.open(fileobj=io.BytesIO(git(directory, "-c", "core.autocrlf=false", "archive", "--format=tar", revision))) as archive:
+        for member in archive:
+            if member.isfile():
+                tarfile.data_filter(member, str(target))  # Refuses a path outside the target.
+                wanted[target / member.name] = archive.extractfile(member).read()
+    for path in [path for path in target.rglob("*") if path.is_symlink() or path.is_file()]:
+        if path.is_symlink() or path not in wanted:
+            path.unlink()
+    for path, data in wanted.items():
+        if not path.is_file() or path.read_bytes() != data:
+            write_atomic(path, data)
     return target
 
 
 def skills_section(directory, revision, libraries):
-    """Skills never hold back a newer policy: a failure is written where the agent reads it."""
+    """Skills never hold back a newer policy: what failed is written where the agent reads it."""
     try:
-        return skill_index(export_library(directory, revision, libraries)).encode()
+        text, problems = skill_index(export_library(directory, revision, libraries))
     except (OSError, ValueError, subprocess.CalledProcessError, tarfile.TarError) as exc:
-        print(f"SKILLS NOT SYNCED ({type(exc).__name__}: {exc})")
-        return (f"## Skills in Codex Cloud\n\nThe skill sync failed for commit {revision}. Tell the user. Read "
-                f"skills/<name>/SKILL.md at that commit with the GitHub reader, not a same-named account copy.").encode()
+        text, problems = "## Skills in Codex Cloud\n", [f"all skills ({type(exc).__name__}: {exc})"]
+    if problems:
+        text += (f"\n\nNot synced at commit {revision}: {'; '.join(problems)}. Tell the user. Read such a skill at that commit with "
+                 "the GitHub reader, not from a same-named account copy.")
+    return text.encode(), problems
 
 
 def verified_block(libraries):
@@ -130,7 +148,7 @@ def verified_block(libraries):
     try:
         result = read_object(SOURCE, revision) if SOURCE.is_dir() else None
         if result is not None:
-            skills = skills_section(SOURCE, revision, libraries)
+            skills, problems = skills_section(SOURCE, revision, libraries)
     except (OSError, subprocess.CalledProcessError):
         raise SystemExit("Mounted object database unreadable: verify the exact revision with the GitHub reader.")
     if result is None:
@@ -142,7 +160,7 @@ def verified_block(libraries):
                     raise ValueError("Fetched commit mismatch")
                 result = read_object(scratch, revision)
                 if result is not None:
-                    skills = skills_section(scratch, revision, libraries)
+                    skills, problems = skills_section(scratch, revision, libraries)
         except OSError:
             raise SystemExit(f"Scratch unavailable for missing object: read SYSTEM_PROMPT.md at {revision} with the GitHub reader.")
         except subprocess.CalledProcessError:
@@ -157,7 +175,7 @@ def verified_block(libraries):
     if any(mark in text for mark in (BEGIN, END) for text in (policy, skills)):
         raise ValueError("Policy collides with managed markers")
     marker = f"<!-- personal-policy commit={revision} blob={blob} bytes={len(policy)} -->".encode()
-    return BEGIN + b"\n" + POINTER + b"\n\n" + marker + b"\n" + policy + b"\n\n" + skills + b"\n" + END
+    return BEGIN + b"\n" + POINTER + b"\n\n" + marker + b"\n" + policy + b"\n\n" + skills + b"\n" + END, revision, problems
 
 
 def managed_update(original, block):
@@ -184,43 +202,52 @@ def native_changes(profile, workspace, block):
     return active, changes
 
 
+def update_helper(installed, latest):
+    """Take the version on main for the next run. The published environment is a snapshot, so nothing else would."""
+    if not installed.is_file() or not latest.is_file() or installed.read_bytes() == latest.read_bytes():
+        return
+    data = latest.read_bytes()
+    compile(data, str(latest), "exec")
+    write_atomic(installed, data, 0o755)
+    print("Refresh helper updated for the next run.")
+
+
 def refresh(profile, workspace):
+    """Return the problems with the skills. A policy that cannot be verified raises instead, and changes no instructions."""
     if profile.resolve() != profile or workspace.resolve() != workspace or profile.stat().st_uid != os.getuid():
         raise ValueError("Unexpected guidance directory")
-    libraries = profile / "ai-instruction-system" / "library"
-    active, changes = native_changes(profile, workspace, verified_block(libraries))
-    if not changes:
-        print(f"Verified native guidance. Effective profile: {active}")
-        return
+    state = profile / "ai-instruction-system"
+    libraries = state / "library"
     lock = os.open(profile, os.O_RDONLY | os.O_DIRECTORY)
     try:
+        # One refresh at a time: it resolves main under the lock, so a slower one cannot put back an older revision.
         fcntl.flock(lock, fcntl.LOCK_EX)
-        # Re-resolve under the update lock so a concurrent writer cannot roll back a newer revision.
-        active, changes = native_changes(profile, workspace, verified_block(libraries))
-        staged = {}
-        try:
-            for path, data in changes.items():
-                with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as out:
-                    staged[path] = Path(out.name)
-                    out.write(data)
-                    out.flush()
-                    os.fsync(out.fileno())
-            for path, temp in staged.items():
-                os.replace(temp, path)
-        finally:
-            for temp in staged.values():
-                temp.unlink(missing_ok=True)
-        print(f"Verified native guidance. Effective profile: {active}")
+        block, revision, problems = verified_block(libraries)
+        active, changes = native_changes(profile, workspace, block)
+        before = b"".join(path.read_bytes() for path in changes if path.exists())
+        for path, data in changes.items():
+            write_atomic(path, data)
+        if changes and not problems:
+            # Only now does no instruction file name the older copies. A turn that still runs may read the one before.
+            for old in libraries.iterdir():
+                if old.name != revision and old.name.encode() not in before:
+                    shutil.rmtree(old, ignore_errors=True)
+        update_helper(state / "refresh", libraries / revision / "cloud" / "codex_refresh.py")
     finally:
         os.close(lock)
+    print(f"Verified native guidance. Effective profile: {active}")
+    return problems
 
 
 if __name__ == "__main__":
     try:
-        refresh(PROFILE, WORKSPACE)
+        failed = refresh(PROFILE, WORKSPACE)
+        if failed:
+            print(f"POLICY CURRENT, SKILLS NOT SYNCED: {'; '.join(failed)}")
+            raise SystemExit(3)
     except subprocess.CalledProcessError:
         raise SystemExit("Refresh failed: could not verify and read the current production policy with Git.")
     except OSError as exc:
         raise SystemExit(f"Native guidance access/update failed at {exc.filename or 'the profile lock'}: {exc.strerror}. Use the exact-commit reader and report native freshness.")
-    except ValueError:
+    except (ValueError, SyntaxError):
         raise SystemExit("Policy or managed-block verification failed. Use the exact-commit reader and inspect the native markers.")

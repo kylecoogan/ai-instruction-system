@@ -11,7 +11,8 @@ mkdir -p "$state" "$profile/rules/ai-instruction-system"
 
 cat > "$state/refresh" <<'REFRESH_SCRIPT'
 #!/usr/bin/env bash
-# Put the policy of GitHub main in the rules folder. Without access to that repository, use the synced plugin's copy.
+# Put the policy of GitHub main in the rules folder. Without access to that repository, keep an earlier copy from GitHub,
+# or else use the synced plugin's copy, which can be older.
 set -eu
 umask 077
 profile="${CLAUDE_CONFIG_DIR:-$HOME/.claude}"
@@ -34,19 +35,22 @@ from_github() {
   [[ -s "$tmp/prompt" && "$(git hash-object --no-filters "$tmp/prompt")" == "$blob" ]]
 }
 from_plugin() {
-  local copy
+  local copy newest=''
   for copy in "$profile"/plugins/synced/*/ai-instruction-system/SYSTEM_PROMPT.md; do
-    [[ -s "$copy" ]] && cp -- "$copy" "$tmp/prompt" && return 0
+    if [[ -s "$copy" && ( -z "$newest" || "$copy" -nt "$newest" ) ]]; then newest="$copy"; fi
   done
-  return 1
+  [[ -n "$newest" ]] && cp -- "$newest" "$tmp/prompt"
 }
 if from_github; then source=github-main
-elif from_plugin; then source=synced-plugin
+elif [[ -s "$target" ]] && grep -q 'source=github-main' "$owned"; then
+  echo 'refresh=kept source=github-main reason=github-unavailable, so newer changes may be missing'
+  exit 0
+elif from_plugin; then source='synced-plugin, which may be behind GitHub main'
 else
   echo 'refresh=failed reason=no-github-access-and-no-synced-plugin'
   exit 1
 fi
-echo 'Managed by cloud/claude_setup.sh' > "$owned"
+echo "Managed by cloud/claude_setup.sh source=$source" > "$owned"
 mv -f -- "$tmp/prompt" "$target"
 echo "refresh=ok source=$source git_blob=$(git hash-object --no-filters "$target")"
 REFRESH_SCRIPT
@@ -62,9 +66,15 @@ if ! result=$("$profile/ai-instruction-system/refresh" 2>&1); then
   text="Personal instructions NOT refreshed ($result). Tell the user. Read $file if it exists."
 elif [[ "$(git hash-object --no-filters "$file")" != "$before" ]]; then
   text="Personal instructions updated ($result). Before you do anything else, read $file in full and follow it, unless its full current text is already in your context."
+elif [[ "$result" == refresh=kept* ]]; then
+  text="Personal instructions kept from earlier in this session ($result)."
 else
-  exit 0
+  text=''
 fi
+if ! compgen -G "$profile/plugins/synced/*/ai-instruction-system/skills/*/SKILL.md" > /dev/null; then
+  text+=" The ai-instruction-system plugin was not on disk at session start. If its skills are missing from your skill list, tell the user."
+fi
+[[ -n "$text" ]] || exit 0
 jq -n --arg c "$text" '{hookSpecificOutput: {hookEventName: "SessionStart", additionalContext: $c}}'
 HOOK_SCRIPT
 chmod 700 "$state/refresh" "$state/session-start"

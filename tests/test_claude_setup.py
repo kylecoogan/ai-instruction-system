@@ -37,20 +37,27 @@ class ClaudeSetup(unittest.TestCase):
             self.assertEqual((done.returncode, done.stderr), (0, ""))
 
     def github(self, text, blob=None):
+        """Answer only the right request, in GitHub's own form, through the script's own filter."""
         gh = self.bin / "gh"
         if text is None:
             gh.write_text("#!/bin/sh\nexit 1\n")
         else:
             data = text.encode()
             blob = blob or hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest()
-            (self.home / "answer").write_text(f"{blob}\t{base64.b64encode(text.encode()).decode()}\n")
-            gh.write_text(f"#!/bin/sh\ncat '{self.home}/answer'\n")
+            (self.home / "answer").write_text(json.dumps({"sha": blob, "content": base64.encodebytes(data).decode()}))
+            gh.write_text(f"""#!/bin/bash
+case " $* " in *" repos/kylecoogan/ai-instruction-system/contents/SYSTEM_PROMPT.md?ref=main "*) ;; *) exit 1 ;; esac
+while [ "$1" != --jq ]; do shift || exit 1; done
+jq -r "$2" '{self.home}/answer'
+""")
         gh.chmod(0o755)
 
-    def plugin(self, text):
-        copy = self.profile / "plugins/synced/account/ai-instruction-system/SYSTEM_PROMPT.md"
-        copy.parent.mkdir(parents=True)
-        copy.write_text(text)
+    def plugin(self, text, account="account", age=0):
+        folder = self.profile / "plugins/synced" / account / "ai-instruction-system"
+        (folder / "skills/alpha").mkdir(parents=True)
+        (folder / "skills/alpha/SKILL.md").write_text("x")
+        (folder / "SYSTEM_PROMPT.md").write_text(text)
+        os.utime(folder / "SYSTEM_PROMPT.md", (1_700_000_000 - age,) * 2)
 
     def start(self):
         done = self.run_script(self.profile / "ai-instruction-system/session-start")
@@ -76,6 +83,24 @@ class ClaudeSetup(unittest.TestCase):
         self.plugin(POLICY)
         self.assertIn("source=synced-plugin", self.start())
         self.assertEqual(self.rule.read_text(), POLICY)
+
+    def test_a_github_failure_never_puts_back_an_older_policy(self):
+        self.github(POLICY)
+        self.plugin("Old\n")
+        self.start()
+        self.github(None)
+        self.assertIn("kept from earlier", self.start())
+        self.assertEqual(self.rule.read_text(), POLICY)
+
+    def test_the_newest_plugin_copy_is_used(self):
+        self.plugin("Old\n", "a", age=1000)
+        self.plugin(POLICY, "b")
+        self.start()
+        self.assertEqual(self.rule.read_text(), POLICY)
+
+    def test_a_missing_plugin_is_mentioned(self):
+        self.github(POLICY)
+        self.assertIn("plugin was not on disk", self.start())
 
     def test_a_damaged_answer_from_github_is_not_used(self):
         self.github("Damaged\n", blob="0" * 40)
