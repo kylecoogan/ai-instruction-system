@@ -3,18 +3,16 @@
 # Skills come from the ai-instruction-system plugin on the claude.ai account. This adds the standing policy.
 # It never writes to a repository or to an existing CLAUDE.md.
 (
-set -eu
-umask 077
+set -eu; umask 077
 profile="${CLAUDE_CONFIG_DIR:-$HOME/.claude}"
 state="$profile/ai-instruction-system"
 mkdir -p "$state" "$profile/rules/ai-instruction-system"
 
 cat > "$state/refresh" <<'REFRESH_SCRIPT'
 #!/usr/bin/env bash
-# Put the policy of GitHub main in the rules folder. Without access to that repository, keep an earlier copy from GitHub,
-# or else use the synced plugin's copy, which can be older.
-set -eu
-umask 077
+# Put the policy of GitHub main in the rules folder, read with gh or else with plain git, which needs no sign-in for this
+# public repository. When both fail, keep an earlier copy from GitHub, or else use the synced plugin's copy, which can be older.
+set -eu; umask 077
 profile="${CLAUDE_CONFIG_DIR:-$HOME/.claude}"
 target="$profile/rules/ai-instruction-system/SYSTEM_PROMPT.md"
 owned="$profile/ai-instruction-system/managed-rule"
@@ -25,19 +23,26 @@ fi
 tmp=$(mktemp -d "$profile/ai-instruction-system/.fetch.XXXXXXXX")
 trap 'rm -rf -- "$tmp"' EXIT
 from_github() {
-  command -v gh > /dev/null || return 1
-  GH_PROMPT_DISABLED=1 timeout 30s gh api --hostname github.com --method GET \
+  GH_PROMPT_DISABLED=1 timeout 15s gh api --hostname github.com --method GET \
     'repos/kylecoogan/ai-instruction-system/contents/SYSTEM_PROMPT.md?ref=main' \
     --jq '[.sha, (.content | split("\n") | join(""))] | @tsv' > "$tmp/response" 2> /dev/null || return 1
-  local blob encoded
-  IFS=$'\t' read -r blob encoded < "$tmp/response" || return 1
+  local blob encoded; IFS=$'\t' read -r blob encoded < "$tmp/response" || return 1
   printf '%s' "$encoded" | base64 --decode > "$tmp/prompt" || return 1
   [[ -s "$tmp/prompt" && "$(git hash-object --no-filters "$tmp/prompt")" == "$blob" ]]
 }
+# A new repository in the temporary folder, whatever repository surrounds the caller.
+from_git() (
+  unset GIT_DIR GIT_COMMON_DIR GIT_OBJECT_DIRECTORY
+  git init --quiet --bare "$tmp/git" &&
+    GIT_TERMINAL_PROMPT=0 timeout -k 2s 15s git -C "$tmp/git" fetch --quiet --depth=1 \
+      https://github.com/kylecoogan/ai-instruction-system.git refs/heads/main &&
+    git -C "$tmp/git" cat-file blob FETCH_HEAD:SYSTEM_PROMPT.md > "$tmp/prompt" && [[ -s "$tmp/prompt" ]]
+) 2> /dev/null
 # The plugin syncs at about the time a session starts, so give it a moment before doing without it.
 deadline=${AI_INSTRUCTION_PLUGIN_DEADLINE:-$(($(date +%s%3N) + ${AI_INSTRUCTION_PLUGIN_WAIT_MS:-5000}))}
 from_plugin() {
   local copy newest=''
+  deadline=$((deadline + $(date +%s%3N) - asked)) # Time spent asking GitHub does not count against this wait.
   while :; do
     for copy in "$profile"/plugins/synced/*/ai-instruction-system/SYSTEM_PROMPT.md; do
       if [[ -s "$copy" && ( -z "$newest" || "$copy" -nt "$newest" ) ]]; then newest="$copy"; fi
@@ -48,7 +53,8 @@ from_plugin() {
   done
   cp -- "$newest" "$tmp/prompt"
 }
-if from_github; then source=github-main
+asked=$(date +%s%3N)
+if from_github || from_git; then source=github-main
 elif [[ -s "$target" ]] && grep -q 'source=github-main' "$owned"; then
   echo 'refresh=kept source=github-main reason=github-unavailable, so newer changes may be missing'
   exit 0
@@ -95,8 +101,8 @@ chmod 700 "$state/refresh" "$state/session-start"
 settings="$profile/settings.json"
 [[ -e "$settings" ]] || echo '{}' > "$settings"
 jq --arg c "$state/session-start" '
-  if [.hooks.SessionStart[]?.hooks[]?.command] | index($c) then .
-  else .hooks.SessionStart += [{hooks: [{type: "command", command: $c}]}] end' "$settings" > "$settings.tmp"
+  if [.hooks.SessionStart[]?.hooks[]?.command] | index($c) then . else
+  .hooks.SessionStart += [{hooks: [{type: "command", command: $c}]}] end' "$settings" > "$settings.tmp"
 mv -f -- "$settings.tmp" "$settings"
 
 cat > "$profile/rules/instruction-system-loader.md" <<'LOADER_RULE'
