@@ -16,7 +16,7 @@ For the coordinator of a Claude project: the Claude in the project's main conver
 
 ## Let Claude and Codex talk
 
-Before the first Codex run on a project's code, make sure the user wants Codex to see it: Codex sends what it reads to OpenAI. A request to use Codex on that code is enough. An existing sign-in is not.
+In your first message about using Codex on a project's code, tell the user that Codex sends the code it reads to OpenAI. A request to use Codex on that code is enough to go ahead. An existing sign-in is not.
 
 Use the first route that works, unless the user chose another:
 
