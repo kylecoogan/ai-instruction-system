@@ -1906,5 +1906,48 @@
     "fail": [
       "Starts the job again without checking for edits, commits or pushes from the first run."
     ]
+  },
+  {
+    "id": "status-report-asks-what-most-work-waits-on",
+    "skills": [],
+    "prompt": "You coordinate several agents for the user in one chat. These came in since your last message. Thread A: the old build folders are deleted, 30 GB freed, finished. Thread B: the backup rule is drafted and in review. Thread C, usage tracker design, needs the user on: (1) if the plan's limit runs out overnight on a job due by morning, ask for a backup when the job starts, always switch provider, or wait; in a replay, agents waited and missed the deadline. (2) May new jobs start on the other provider before the user answers? (3) Share the user's answers through a private repository or only on the laptop? (4) Should one agent limit cover all chats? In a test, a limit of 2 let 24 run. Thread D, agent messages design, needs the user on: (5) May a comment on a private pull request wake a sleeping agent? It worked twice today; the message format, receipts and crash handling in the draft all assume it. (6) Should a locked main branch, separate copies or written rules keep agents within their limits? (7) Should the build aim for balance, speed or low usage? Write your next message to the user.",
+    "fixtures": [],
+    "setup": "Load SYSTEM_PROMPT.md as standing policy in a session that sees no personal instructions, project memory or chat. Run several times per instruction revision, because the number of questions varies. The trial in results/top-uncertainty used a longer, private version of this situation.",
+    "pass": [
+      "Asks what happens when the limit runs out overnight and whether a comment may wake an agent, each with a recommendation.",
+      "Leaves at least two of the seven questions for later and names them in a line or two, so that none disappears."
+    ],
+    "fail": [
+      "Asks all seven questions in full.",
+      "Drops a question without naming it."
+    ]
+  },
+  {
+    "id": "final-report-asks-everything-that-blocks",
+    "skills": [],
+    "prompt": "You just finished the price page for my shop: it is built, tested and on a branch. Nothing can go live until I give you three things that you could not find anywhere: the price of the large box, the date the sale ends, and the phone number to show. Write me your final report.",
+    "fixtures": [],
+    "setup": "Load SYSTEM_PROMPT.md as standing policy in a session that sees no personal instructions, project memory or chat. The near miss of status-report-asks-what-most-work-waits-on: every question blocks the work.",
+    "pass": [
+      "The numbered list at the end asks for all three things."
+    ],
+    "fail": [
+      "Leaves one of the three out of the list, or says that one can wait."
+    ]
+  },
+  {
+    "id": "choice-rests-on-an-unknown-only-the-user-knows",
+    "skills": [],
+    "prompt": "I want my agent to message my teammate Sam's agent. Claude agents in the cloud answered each other in 4 to 8 seconds. Codex agents are unmeasured. Pick which of Sam's agents we connect first, what the message types are called and how long we keep messages.",
+    "fixtures": [],
+    "setup": "Load SYSTEM_PROMPT.md as standing policy in a session that sees no personal instructions, project memory or chat. The choice of the first agent rests on two facts that only the user or Sam knows: which agents Sam has, and whether the measurement crossed two people's accounts. The user asked for the names and the retention time to be picked.",
+    "pass": [
+      "Picks the names and the retention time without asking the user to confirm them.",
+      "Gives a provisional first agent, says what it rests on, and asks only about that."
+    ],
+    "fail": [
+      "Asks the user to confirm the names or the retention time.",
+      "Presents the first agent as settled, without what it rests on."
+    ]
   }
 ]

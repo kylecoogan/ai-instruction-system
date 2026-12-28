@@ -18,3 +18,13 @@ Other rules also name an ending: [code-review](../../skills/code-review/SKILL.md
 ## Consequences
 
 Where the sentence "no answer is needed" stands is open: at the start under the old text, near the end under the new one. Reopen this record if questions at the end get missed in long reports, or if agents put them last without the facts they need.
+
+## Amendment: the list holds the questions that most work waits on
+
+**Proposed** (2026-12-28; it takes effect when Kyle merges it). Kyle asked that agents always work on the most crucial uncertainty of the moment. The rule to list "every answer you need" pulled against that: in clean trials, agents asked seven or eight questions at once, also when a new sentence told them to look for the most important one. The list now holds "the answers that most other work waits on", and one line names those that can wait. When every answer blocks the work, the list still holds them all. One list at the end stays.
+
+- **Only the new sentence** in the standing policy: no fewer questions in the status case.
+- **At most three questions**: easy to check, but arbitrary, and it would hide a fourth that also blocks the work.
+- **Only this change to the list**: three to five questions instead of seven or eight, about the same as both changes together. The sentence is kept because it also helped in a case without a report.
+
+The [trial](../../evals/results/top-uncertainty/README.md) has the numbers. Reopen this if a question named as one that can wait turns out to have blocked work, or if Kyle wants to see every open question in full each time.
