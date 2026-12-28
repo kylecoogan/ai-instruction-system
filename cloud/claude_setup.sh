@@ -32,17 +32,15 @@ from_github() {
 }
 # A new repository in the temporary folder, whatever repository surrounds the caller.
 from_git() (
-  unset GIT_DIR GIT_COMMON_DIR GIT_OBJECT_DIRECTORY
-  git init --quiet --bare "$tmp/git" &&
-    GIT_TERMINAL_PROMPT=0 timeout -k 2s 15s git -C "$tmp/git" fetch --quiet --depth=1 \
+  unset GIT_DIR GIT_WORK_TREE GIT_COMMON_DIR GIT_OBJECT_DIRECTORY GIT_DEFAULT_HASH
+  git --git-dir="$tmp/git" init --quiet --bare --object-format=sha1 &&
+    GIT_TERMINAL_PROMPT=0 timeout -k 2s 15s git --git-dir="$tmp/git" fetch --quiet --depth=1 \
       https://github.com/kylecoogan/ai-instruction-system.git refs/heads/main &&
-    git -C "$tmp/git" cat-file blob FETCH_HEAD:SYSTEM_PROMPT.md > "$tmp/prompt" && [[ -s "$tmp/prompt" ]]
+    git --git-dir="$tmp/git" cat-file blob FETCH_HEAD:SYSTEM_PROMPT.md > "$tmp/prompt" && [[ -s "$tmp/prompt" ]]
 ) 2> /dev/null
 # The plugin syncs at about the time a session starts, so give it a moment before doing without it.
-deadline=${AI_INSTRUCTION_PLUGIN_DEADLINE:-$(($(date +%s%3N) + ${AI_INSTRUCTION_PLUGIN_WAIT_MS:-5000}))}
 from_plugin() {
-  local copy newest=''
-  deadline=$((deadline + $(date +%s%3N) - asked)) # Time spent asking GitHub does not count against this wait.
+  local copy newest='' deadline=$(($(date +%s%3N) + ${AI_INSTRUCTION_PLUGIN_WAIT_MS:-5000}))
   while :; do
     for copy in "$profile"/plugins/synced/*/ai-instruction-system/SYSTEM_PROMPT.md; do
       if [[ -s "$copy" && ( -z "$newest" || "$copy" -nt "$newest" ) ]]; then newest="$copy"; fi
@@ -53,7 +51,6 @@ from_plugin() {
   done
   cp -- "$newest" "$tmp/prompt"
 }
-asked=$(date +%s%3N)
 if from_github || from_git; then source=github-main
 elif [[ -s "$target" ]] && grep -q 'source=github-main' "$owned"; then
   echo 'refresh=kept source=github-main reason=github-unavailable, so newer changes may be missing'
@@ -75,8 +72,6 @@ cat > "$state/session-start" <<'HOOK_SCRIPT'
 profile="${CLAUDE_CONFIG_DIR:-$HOME/.claude}"
 file="$profile/rules/ai-instruction-system/SYSTEM_PROMPT.md"
 before=$(git hash-object --no-filters "$file" 2> /dev/null || echo none)
-# All waiting for the plugin in this run, here and in refresh, ends at one deadline.
-export AI_INSTRUCTION_PLUGIN_DEADLINE=$(($(date +%s%3N) + ${AI_INSTRUCTION_PLUGIN_WAIT_MS:-5000}))
 if ! result=$("$profile/ai-instruction-system/refresh" 2>&1); then
   text="Personal instructions NOT refreshed ($result). Tell the user. Read $file if it exists."
 elif [[ "$(git hash-object --no-filters "$file")" != "$before" ]]; then
@@ -86,8 +81,11 @@ elif [[ "$result" == refresh=kept* ]]; then
 else
   text=''
 fi
+# The skills can land after the policy, so this wait starts once refresh is done. It is skipped when refresh has just
+# waited for the plugin in vain.
+deadline=$(($(date +%s%3N) + ${AI_INSTRUCTION_PLUGIN_WAIT_MS:-5000}))
 until compgen -G "$profile/plugins/synced/*/ai-instruction-system/skills/*/SKILL.md" > /dev/null; do
-  if (($(date +%s%3N) >= AI_INSTRUCTION_PLUGIN_DEADLINE)); then
+  if [[ "$result" == *no-synced-plugin* ]] || (($(date +%s%3N) >= deadline)); then
     text+=" The ai-instruction-system plugin was not on disk at session start. If its skills are missing from your skill list, tell the user."
     break
   fi

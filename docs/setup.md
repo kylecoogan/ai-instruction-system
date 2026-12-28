@@ -64,7 +64,7 @@ The skills come from the account plugin above. The environment's setup script, [
 3. The copy from GitHub that the session already has.
 4. The synced plugin's copy, which can be older.
 
-The environment's settings accept at most 100 lines, so store the script without its comments and blank lines. This command makes that version:
+Claude's `update_environment` tool was observed to accept at most 100 lines; whether the settings page has the same limit is unknown. So store the script without its comments and blank lines. This command makes that version. It needs GNU sed (Git Bash or Linux):
 
 ```sh
 sed -E '/LOADER_RULE/,$!{/^$/d;/^ *# /d}' cloud/claude_setup.sh

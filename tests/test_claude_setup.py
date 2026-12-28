@@ -80,19 +80,28 @@ jq -r "$2" '{self.home}/answer'
         git(author, "commit", "-qm", "Policy")
         git(self.home, "clone", "-q", "--bare", author, self.origin)
 
-    def plugin(self, text, account="account", age=0):
+    def skills(self, account="account"):
         folder = self.profile / "plugins/synced" / account / "ai-instruction-system"
         (folder / "skills/alpha").mkdir(parents=True)
         (folder / "skills/alpha/SKILL.md").write_text("x")
+
+    def plugin(self, text, account="account", age=0, skills=True):
+        folder = self.profile / "plugins/synced" / account / "ai-instruction-system"
+        folder.mkdir(parents=True, exist_ok=True)
+        if skills:
+            self.skills(account)
         (folder / "prompt.part").write_text(text)
         os.utime(folder / "prompt.part", (1_700_000_000 - age,) * 2)
         (folder / "prompt.part").rename(folder / "SYSTEM_PROMPT.md")  # A running hook never sees half a file.
 
-    def plugin_arrives_late(self, text, seconds=1):
-        self.wait_ms = None
-        timer = threading.Timer(seconds, self.plugin, (text,))
+    def later(self, seconds, action, *args):
+        timer = threading.Timer(seconds, action, args)
         self.addCleanup(timer.join)
         timer.start()
+
+    def plugin_arrives_late(self, text):
+        self.wait_ms = None
+        self.later(1, self.plugin, text)
 
     def start(self):
         done = self.run_script(self.profile / "ai-instruction-system/session-start")
@@ -124,15 +133,34 @@ jq -r "$2" '{self.home}/answer'
         self.assertIn("kept from earlier", self.start())
         self.assertEqual(self.rule.read_text(), POLICY)
 
-    def test_git_leaves_a_surrounding_repository_alone(self):
+    def test_git_is_not_misled_by_its_surroundings(self):
         self.github_main({"SYSTEM_PROMPT.md": POLICY})
         other = self.home / "other"
         other.mkdir()
         git(other, "init", "-q")
+        with self.config.open("a") as config:
+            config.write("[safe]\n\tbareRepository = explicit\n")
+        folder = str(other / ".git")
+        cases = {"GIT_DIR": folder, "GIT_WORK_TREE": str(other), "GIT_COMMON_DIR": folder,
+                 "GIT_OBJECT_DIRECTORY": str(other / ".git/objects"), "GIT_DEFAULT_HASH": "sha256"}
         before = sorted(path.relative_to(other) for path in other.rglob("*"))
-        self.surroundings = {"GIT_DIR": str(other / ".git"), "GIT_OBJECT_DIRECTORY": str(other / ".git/objects")}
-        self.assertIn("source=github-main", self.start())
-        self.assertEqual(sorted(path.relative_to(other) for path in other.rglob("*")), before)
+        for name, value in cases.items():
+            with self.subTest(name):
+                self.surroundings = {name: value}
+                self.rule.unlink(missing_ok=True)
+                self.assertIn("source=github-main", self.start())
+                self.assertEqual(sorted(path.relative_to(other) for path in other.rglob("*")), before)
+
+    def test_both_github_attempts_run_under_a_time_limit(self):
+        limits = self.home / "limits"
+        stand_in = self.bin / "timeout"
+        stand_in.write_text(f"#!/bin/sh\necho \"$@\" >> '{limits}'\nexit 124\n")
+        stand_in.chmod(0o755)
+        self.assertIn("NOT refreshed", self.start())
+        api, fetch = limits.read_text().splitlines()
+        self.assertTrue(api.startswith("15s gh api "), api)
+        self.assertTrue(fetch.startswith("-k 2s 15s git "), fetch)
+        self.assertIn(" fetch ", fetch)
 
     def test_an_empty_or_missing_policy_on_main_is_not_used(self):
         for files in ({"SYSTEM_PROMPT.md": ""}, {"README.md": "No policy\n"}):
@@ -143,17 +171,21 @@ jq -r "$2" '{self.home}/answer'
                 self.assertIn("NOT refreshed", self.start())
                 self.assertFalse(self.rule.exists())
 
-    def test_a_plugin_that_arrives_after_slow_github_attempts_is_still_used(self):
+    def test_a_plugin_that_arrives_after_slow_github_attempts_is_used_and_not_reported_missing(self):
         (self.bin / "gh").write_text("#!/bin/sh\nsleep 5\nexit 1\n")
-        self.plugin_arrives_late(POLICY, seconds=7)  # After the hook's own five seconds.
-        self.assertIn("source=synced-plugin", self.start())
+        self.wait_ms = None
+        self.later(7, lambda: self.plugin(POLICY, skills=False))  # After the five seconds a wait lasts.
+        self.later(8, self.skills)  # The rest of the plugin lands after the policy.
+        text = self.start()
+        self.assertIn("source=synced-plugin", text)
+        self.assertNotIn("plugin was not on disk", text)
         self.assertEqual(self.rule.read_text(), POLICY)
 
     def test_the_version_to_store_fits_the_limit_and_works(self):
         documented = re.search(r"^sed -E '([^']+)' cloud/claude_setup\.sh$", (ROOT / "docs/setup.md").read_text(), re.MULTILINE)
         self.assertIsNotNone(documented, "docs/setup.md must give the command that makes the version to store")
         made = subprocess.run(["sed", "-E", documented[1], str(SCRIPT)], capture_output=True, text=True, check=True)
-        lines = len(made.stdout.splitlines())
+        lines = len(made.stdout.split("\n"))  # The strictest count: the final newline begins one more line.
         self.assertLessEqual(lines, 100, f"The version of cloud/claude_setup.sh to store has {lines} lines, but Claude's "
                                          "environment tool accepts at most 100. Shorten the script.")
         stored = self.home / "stored.sh"
