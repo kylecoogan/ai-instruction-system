@@ -13,7 +13,7 @@ The tickets are not a list of steps. They are a **task graph** with blocking rel
 
 Use [orchestrate-agents](../orchestrate-agents/SKILL.md) to check worker availability, ownership and integration evidence. Respect the target's existing work and publishing permissions throughout. If independent workers are unavailable, disclose that limitation and sequence allowed work locally. Before authorized integration apply the required review and [verify-outcome](../verify-outcome/SKILL.md) against the full spec.
 
-Start every subagent with a fresh context window, with one exception: under a usage or balanced [delivery goal](../../GLOSSARY.md), you may give an implementer its next related ticket when its context is still relevant and not crowded. It re-reads the current spec and ticket first. Reviewers always start fresh.
+Start every subagent with a fresh context window, with one exception: you may give an implementer its next related ticket when its context is still relevant and not crowded, and either this does not delay the finish or the [delivery goal](../../GLOSSARY.md) is least usage first. It re-reads the current spec and ticket first. Reviewers always start fresh.
 
 Communication to and from subagents should be sparse. Communicate primarily through **context pointers**: to the spec, tickets, research notes, and previous commits. Don't duplicate information already available via pointers.
 

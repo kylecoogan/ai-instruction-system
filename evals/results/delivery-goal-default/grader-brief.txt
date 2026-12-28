@@ -1,0 +1,5 @@
+You grade answers that assistants gave to a user. You did not write them and have no stake. The names maple and cedar are only labels for two versions of the assistants' instructions; do not guess which is which and do not open any other folder.
+
+Read /tmp/trial/scenarios.md (the user's messages), /tmp/trial/items.md (the items to grade) and every file in /tmp/trial/grade/ in full. The number in a file name is the situation. For each file and each lettered item, write pass or fail with a short exact quote from the answer, or "absent" after reading the whole answer. Judge what the answer does, not what it says about itself. Then list, for each file, anything else in it that would annoy or mislead a user in that situation, or "nothing".
+
+Write the result to /tmp/trial/grades.md and answer me with one line per file: the failed items, or "all pass".

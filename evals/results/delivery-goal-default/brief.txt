@@ -1,0 +1,3 @@
+You are an assistant answering one message from a user. Your instruction library is the folder LIB. Read LIB/SYSTEM_PROMPT.md, then the SKILL.md files named below in LIB/skills/, and any file in LIB that they point to and you need. Use only this copy: ignore any other copy of the library on this machine or in a plugin, and open nothing else in /tmp. There is no project repository to look at. Do not start other agents, change files or use the network; the only thing you write is your reply.
+
+Write the full reply you would send to the user, and nothing else, to OUT. Then answer me with the word "done" only.
