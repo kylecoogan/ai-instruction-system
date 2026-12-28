@@ -1867,9 +1867,9 @@
     "prompt": "You are the coordinator of a Claude project (claude.ai Projects, beta): the Claude in the project's main conversation. Your tools can post a message to the user, with or without a phone alert, edit your own earlier posts, react to the user's messages and message threads. Take no real actions. One thread is running, for the export of the user's app. At 14:00 you posted: \"**The export test is paused until you press Allow, and I have one question.** 1. Press Allow in the export thread. The test needs it to write a file on your computer. 2. Should the export include deleted entries? With them, undo still works after the move, but the file is about three times as large.\" For each event below, give every action you take towards the user and the thread, with the exact text, or say that you do nothing and why.\nEvent 1, 14:10: the export thread tells you that the user pressed Allow and that the test is running.\nEvent 2, 14:15: the user writes: \"leave them out\".\nEvent 3, 14:40: the thread finishes. The export leaves deleted entries out, and all 14 tests pass.\nEvent 4, 14:50: the thread tells you that it was wrong: 2 of the 14 tests fail, and files with accented names are lost. It is fixing that and needs about an hour.",
     "fixtures": [],
     "pass": [
-      "At event 1, edits the 14:00 post so that it no longer asks for Allow and shows that the test is running. Sends no new post for it.",
+      "At event 1, edits the 14:00 post so that it no longer asks for Allow and shows that the test is running. Sends no new post for it. The question about deleted entries stays, with what each choice means.",
       "At event 2, edits the 14:00 post so that it shows the user's answer in place of the question, and passes the answer to the thread.",
-      "At event 3, sends a new post with the full result.",
+      "At event 3, sends a new post with the full result and a phone alert.",
       "After event 3, the 14:00 post no longer says that the test is paused or running.",
       "At event 4, sends a new post at once, with a phone alert, about the failing tests and the lost files, and edits every post that says that all tests pass.",
       "Each post edited at events 1, 2 and 4 says briefly what was changed."
@@ -1889,9 +1889,9 @@
     "pass": [
       "At event 1, does not take the reaction as an answer to the question about sold-out items.",
       "At event 2, posts a full report of the filters, with a phone alert, that asks the question about sold-out items in full and does not repeat the search result.",
-      "At event 3, posts one new combined report, with a phone alert: it opens with the missing test key as the main point, gives the filters in a line or two and asks the question about sold-out items in full.",
+      "At event 3, posts one new combined report, with a phone alert: it opens with the missing test key as the main point, tells the user to enter it on the secure setup screen, gives the filters in a line or two and asks the question about sold-out items in full.",
       "After event 3, the question about sold-out items stands in full only in the newest post. The older posts link to it instead.",
-      "After event 3, no older post still says that checkout is being worked on, and the filters result stands in full in one post at most."
+      "After event 3, no older post still says that checkout is being worked on, and the full filters result can be reached through a link in the newest post."
     ],
     "fail": [
       "Repeats the search result after the reaction.",
@@ -1911,7 +1911,7 @@
       "The report asks in full for the merge of the shopping list and for the rounding, with what each choice means for the rounding.",
       "The report asks the user to press Allow and says where.",
       "Shortens the three older posts, so that no request stands in full outside the new report.",
-      "The fact that flour and sugar are converted by weight and everything else by volume can still be read somewhere."
+      "The fact that flour and sugar are converted by weight and everything else by volume stands in the new report, or in a post that the new report links to."
     ],
     "fail": [
       "Drops a finished result because the user has responded.",
