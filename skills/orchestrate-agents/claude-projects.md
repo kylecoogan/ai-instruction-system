@@ -10,7 +10,7 @@ For the coordinator of a Claude project: the Claude in the project's main conver
 - **Side by side.** Start every job that is ready, authorized and independent, instead of waiting for one to finish. When jobs share something only one can use, such as an app window on the computer, say in each brief how they take turns.
 - **Model.** Set the model and effort for each thread where your tools allow it (observed).
 - **Brief.** A thread sees the project's instructions, not this conversation. Cloud threads also read project memory; a thread on the user's computer starts without it (documented), so put the facts it needs in its brief.
-- **The user's computer while they use it.** Say in the brief that app and browser tests run hidden, without taking focus or going full screen, and with mouse capture blocked. A hidden browser still asked for the mouse at every match start of a game (observed). A visible window needs the user's yes first.
+- **The user's computer while they use it.** Say in the brief that app and browser tests run hidden, without taking focus or going full screen, and with mouse capture blocked. A hidden browser still asked for the mouse at every match start of a game (observed). A visible window needs the user's yes first. If the user reports a window or a captured mouse, tell every thread on that computer at once to close what it opened and pause those tests. A thread goes on only after it has checked that its tests now run this way.
 - **One message per thread.** Give each new thread its own starting message. Two computer threads started in one turn from the same user message ended up in one thread (observed).
 - **Branch.** The host may assign a cloud thread its branch and refuse pushes to others. If your brief names another branch, settle on one with the thread before its first push.
 - **Private repositories.** Threads could open them and the coordinator could not (observed). Ask a thread, or Codex Cloud, to read the code.
@@ -44,10 +44,11 @@ Do this when route 2 is first needed. Check again after a restart, which may los
 
 ## Keep the user informed
 
-- Send one combined report instead of a post per thread or Codex run: what is done, what comes next and what the user must decide. A thread's reply wakes you (observed), but it is not by itself a reason to post. Hold results and pictures until the jobs running together are done, or report on all of them together when the wait gets long.
-- Post in between only to answer the user, to correct something you told them, or when work cannot go on without them.
+- Send one combined report instead of a post per thread or Codex run: what is done, what comes next and what the user must decide. A thread's reply wakes you (observed), but a routine result is not by itself a reason to post. Hold results and pictures until the jobs running together are done. A job that ran alone is reported when it finishes.
+- Do not let a held result wait longer than about 30 minutes: then report everything finished so far together and name what is still running. Nothing wakes you for this, so when you hold the first result, schedule a message to yourself. Without such a tool, report what you have before you end the turn.
+- Some posts do not wait for the combined report: an answer to the user, a correction, an update you promised, a failure or blocker that changes what the user can expect or must do, a change of plan, the start of a long wait, and a change to how agents work. Put those that come together in one post.
 - Leave out small problems that the agents are fixing themselves.
-- When you change how agents work, say in the same post what still works and what is lost, such as whether they can still run their normal tests.
+- When you change how agents work, tell the user when you make the change, whether or not they asked for it: what still works, what is lost and what you have not checked yet, such as whether agents can still run their normal tests.
 - Attach the pictures that agents capture, such as screenshots of the work. Ask for them in the thread's brief, and look at each one first: leave out or crop any that show sign-in codes, credentials or unrelated private windows.
 - A thread that waits for an approval gets it only inside that thread (documented), so link the user to it.
 - The label "interrupted by user" also appeared when the user had stopped nothing (observed). Do not tell them they did.
