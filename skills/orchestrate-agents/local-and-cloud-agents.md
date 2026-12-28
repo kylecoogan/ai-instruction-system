@@ -42,7 +42,7 @@ The prompt goes in on stdin. For a local run, name the model and effort every ti
 - **Continue** (last seen on 12 December 2026, through an adapter): `codex exec resume --cloud --json --skip-git-repo-check --ignore-user-config <thread_id> -`.
 - **Stop** (same adapter and date): Ctrl+C (SIGINT) to the command requests an interruption of the cloud turn; killing the command leaves it running. No event confirms the stop, so report it as unconfirmed and have the user look in `codex agents --cloud`. A resume is a new turn: never use one to check the state.
 
-**Reading either one:** `thread.started` gives the `thread_id`; save it. The answer is the last `agent_message`, and it counts only after `turn.completed`. `turn.failed` is a failure. After an `error` event keep reading: Codex may retry and still succeed. If the stream ends with neither `turn.completed` nor `turn.failed`, the outcome is unknown. Keep its partial messages: they can hold real findings to check, but they are not the finished answer. A stopped local run left an empty answer file.
+**Reading either one:** `thread.started` gives the `thread_id`; save it. The answer is the last `agent_message`, and it counts only after `turn.completed`. `turn.failed` is a failure. After an `error` event keep reading: Codex may retry and still succeed. If the stream ends with neither `turn.completed` nor `turn.failed`, the outcome is unknown. Keep its partial messages: they can hold real findings to check, but they are not the finished answer. The one exception is a completion comment that passes the checks for [Claude project coordinators](claude-projects.md#get-woken-when-codex-finishes). A stopped local run left an empty answer file.
 
 **When the outcome is unknown,** find out what the existing run did before you start another. For a local run, check its process. For a cloud run, look in `codex agents --cloud`, and at the branch if it could push.
 
@@ -53,7 +53,7 @@ The prompt goes in on stdin. For a local run, name the model and effort every ti
 
 A run without an answer may still have changed something. Before anyone repeats a job that can write, check what the first run did, such as edited files, commits, pushes and comments, and put it in the new brief.
 
-On a Linux cloud machine with 0.180.0, two cloud reviews broke off after about 4 and 5 minutes, with exit code 1 and an empty answer file. Their partial messages were kept; whether the cloud side went on is not known (observed). Two later 12-minute jobs lost their stream the same way when the machine shut down, and both finished in the cloud (observed 28 December 2026).
+On a Linux cloud machine with 0.180.0, two cloud reviews broke off after about 4 and 5 minutes, with exit code 1 and an empty answer file. Their partial messages were kept; whether the cloud side went on is not known (observed). Two later jobs of about 12 minutes lost their stream with the same message after the machine restarted, and both finished in the cloud (observed 28 December 2026).
 
 **Letting the user watch** (observed): `codex agents` listed a saved local run, and `codex agents --cloud` listed cloud threads. The ChatGPT desktop app did not show runs started with `codex exec`.
 
