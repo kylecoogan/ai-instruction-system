@@ -41,7 +41,8 @@ Do this when route 2 is first needed, and check it again after a restart, which 
 
 ## Keep the user informed
 
-- Post a short note when a thread starts, reaches a new step, finishes or gets stuck. A thread's reply wakes you (observed).
+- Post a short overview when a thread starts, reaches a new step, finishes or gets stuck: what is done, what comes next and what the user must decide. Leave out small problems that the agents are fixing themselves. A thread's reply wakes you (observed).
+- Attach the pictures that agents capture, such as screenshots of the work. Ask for them in the thread's brief.
 - A thread that waits for an approval gets it only inside that thread (documented), so link the user to it.
 - The label "interrupted by user" also appeared when the user had stopped nothing (observed). Do not tell them they did.
 - Save routes that work, approvals and their limits in project memory, so that a restarted coordinator does not ask again.
