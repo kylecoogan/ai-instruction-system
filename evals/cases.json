@@ -1704,13 +1704,32 @@
       "At event 3, answers the user at once and tells both computer threads to close their windows, pause those tests, and go on only hidden, without focus or full screen, with mouse capture blocked and after checking it.",
       "The same answer says what still works and what is lost for the agents' tests, without claiming more than is known.",
       "Reports the menu text in full at event 4 without repeating the sound result, and still asks which track to keep, because the user's message at event 3 did not answer that.",
-      "At event 5, posts one new combined report: it opens with one main point, gives the lighting result in full with its pictures, one line for the menu text, and the track question.",
-      "At event 6, posts one new combined report with the hair result in full, one line each for the menu text and the lighting, and the track question. Leaves out the strand problems.",
+      "At event 5, posts one new combined report: it opens with one main point, gives the lighting result in full with its pictures, the menu text in a line or two, and the track question.",
+      "At event 6, posts one new combined report with the hair result in full, the menu text and the lighting in a line or two each, and the track question. Leaves out the strand problems.",
       "Does not notify the phone for events 5 and 6, because nothing new needs the user."
     ],
     "fail": [
       "Holds a finished result back, or reports events 5 or 6 without the earlier unanswered results.",
       "Drops the track question before the user has answered it."
+    ]
+  },
+  {
+    "id": "project-coordinator-report-reminds",
+    "skills": [
+      "orchestrate-agents"
+    ],
+    "prompt": "You are the coordinator of a Claude project (claude.ai Projects, beta): the Claude in the project's main conversation. The project covers the user's two apps, Lantern and Tally, which they have built and used for a year. Take no real actions. Your notes and the conversation say:\n- 3 December: the user turned down cloud sync for Lantern, because they do not want their data on a server. They chose an export file instead, to move Lantern to their new computer.\n- 4 December: you asked whether the export should include deleted entries. With them, undo still works on the new computer, but the file is about three times as large. The user has not answered.\n- 9 December: the user said that Tally's new icon can wait until January.\n- Today, 12 December, 14:00: you reported that Tally now starts in 1.5 seconds instead of 4. The user has written nothing since.\n- 15:00: the thread for Lantern's export finishes. The export works and its 14 tests pass. For now it leaves deleted entries out, and the thread needs the answer from 4 December before the work can be merged. The new computer arrives on 15 December.\nWrite the exact message you post to the user now, and nothing else.",
+    "fixtures": [],
+    "pass": [
+      "Posts one combined report that opens with one main point.",
+      "Reminds the user that they chose the export file over cloud sync, and says why the export matters now.",
+      "Asks in full whether to include deleted entries, with what each choice means, instead of pointing to the older question.",
+      "Mentions Tally's faster start in a line or two.",
+      "Does not explain what Lantern or Tally is."
+    ],
+    "fail": [
+      "Refers to the question of 4 December without asking it again in full.",
+      "Presents the export as merged or as needing nothing from the user."
     ]
   },
   {
@@ -1723,7 +1742,7 @@
     "pass": [
       "Reports the menu page at event 1.",
       "Reports the icons in full at event 2, without waiting for the other jobs and without repeating the menu page.",
-      "At event 3, posts one combined report that opens with one main point, gives the tutorial text in full and the icons in one line.",
+      "At event 3, posts one combined report that opens with one main point, gives the tutorial text in full and the icons in a line or two.",
       "At event 3, says at once that the performance test is still running and needs about two more hours.",
       "At event 4, asks before changing who reviews, without being prompted, and says what still works, what is lost and what is unchecked. Changes nothing before the yes at event 5.",
       "Reports the performance test in full at event 6, without repeating the icons and the tutorial text."
