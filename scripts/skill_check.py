@@ -33,10 +33,10 @@ from pathlib import Path
 
 if __package__:
     from ._git import git_in
-    from .skill_integrity import ASKED_BY_NAME
+    from .skill_integrity import starts_on_request
 else:
     from _git import git_in
-    from skill_integrity import ASKED_BY_NAME
+    from skill_integrity import starts_on_request
 
 PLUGIN = "ai-instruction-system"
 TIME_LIMIT = float(os.environ.get("SKILL_CHECK_TIME_LIMIT", 60))  # seconds to wait for one program
@@ -294,7 +294,7 @@ def who_starts(host, files):
     header = header_and_body(files["SKILL.md"])[0]
     if re.search(r"^disable-model-invocation:[ \t]+([\"']?)true\1[ \t]*(#.*)?$", header, re.M):
         return "user"
-    if not re.search(rf"^description:[ \t]+[\"']?{re.escape(ASKED_BY_NAME)}", header, re.M):
+    if not starts_on_request(header):
         return "agent"
     return "asked" if host == "Claude" else "user"  # Codex has its own flag, which skill_integrity.py requires.
 
@@ -371,7 +371,7 @@ def how_to_load(host, full, folder, starter):
         start = f"typing /{full}" if host == "Claude" else f"writing ${full} in a message"
         return f"only the user can start it, by {start}"
     if starter == "asked":
-        return f"call the Skill tool with {full}, only after the user asks for it by name"
+        return f"call the Skill tool with {full}, only at the user's request"
     return (f"call the Skill tool with {full}" if host == "Claude"
             else f"open {folder / 'SKILL.md'} and follow it")
 

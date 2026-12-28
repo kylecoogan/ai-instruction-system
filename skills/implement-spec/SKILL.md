@@ -1,6 +1,6 @@
 ---
 name: implement-spec
-description: "Only when the user asks for this skill by name. Implement the result of /to-spec and /to-tickets in code."
+description: "Only at the user's request: by name, by a yes to your suggestion, or as a step of a skill they started. Implement the result of /to-spec and /to-tickets in code."
 ---
 
 You have been provided a spec. This spec should have tickets associated with it, describing how to implement the spec.

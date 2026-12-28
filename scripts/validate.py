@@ -421,7 +421,7 @@ def garbled_text(library):
 
 
 def skill_pointers(library):
-    """Hosts can hide user-only skills from the agent, and the maintainer wants every skill named in the standing policy."""
+    """Hosts can hide skills that wait for the user's request, and the maintainer wants every skill named in the standing policy."""
     if library.system_prompt is None:
         return
     root = library.root

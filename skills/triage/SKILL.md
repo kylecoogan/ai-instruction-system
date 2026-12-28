@@ -1,6 +1,6 @@
 ---
 name: triage
-description: "Only when the user asks for this skill by name. Move issues and external PRs through a state machine of triage roles, categorise, verify, grill if needed, and write agent-ready briefs."
+description: "Only at the user's request: by name, by a yes to your suggestion, or as a step of a skill they started. Move issues and external PRs through a state machine of triage roles, categorise, verify, grill if needed, and write agent-ready briefs."
 ---
 
 # Triage

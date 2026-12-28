@@ -1,6 +1,6 @@
 ---
 name: improve-codebase-architecture
-description: "Only when the user asks for this skill by name. Scan a codebase for deepening opportunities, present them as a visual HTML report, then grill through whichever one you pick."
+description: "Only at the user's request: by name, by a yes to your suggestion, or as a step of a skill they started. Scan a codebase for deepening opportunities, present them as a visual HTML report, then grill through whichever one you pick."
 ---
 
 # Improve Codebase Architecture

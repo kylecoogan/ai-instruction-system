@@ -1,6 +1,6 @@
 ---
 name: retro
-description: "Only when the user asks for this skill by name. Run a Retro: look back at a chat or batch of work, pick fixes, hand them off, check them and share general lessons. Includes a review of the chat for changes to your system prompt and skills; /retro prompts runs only that."
+description: "Only at the user's request: by name, by a yes to your suggestion, or as a step of a skill they started. Run a Retro: look back at a chat or batch of work, pick fixes, hand them off, check them and share general lessons. Includes a review of the chat for changes to your system prompt and skills; /retro prompts runs only that."
 ---
 
 The user has asked for a **Retro**: the whole process of looking back at real work and making future runs better. A Retro finds problems and picks fixes. It does not build them, except for a really small change or prompt edits the user confirms. Use "Retro" only for the whole process; each step below has its own name.

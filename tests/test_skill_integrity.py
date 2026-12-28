@@ -6,7 +6,7 @@ from scripts.skill_integrity import invocation_errors, skill_integrity
 from scripts.validate import LINK, ROOT, prose
 
 
-ASKED = "Only when the user asks for this skill by name. Teach the user."
+ASKED = "Only at the user's request: by name, by a yes to your suggestion, or as a step of a skill they started. Teach the user."
 
 
 class SkillIntegrityTests(unittest.TestCase):
@@ -46,7 +46,7 @@ class SkillIntegrityTests(unittest.TestCase):
         for description, codex, valid in (
             (ASKED, "false", True), (f'"{ASKED}"', "false", True),
             (ASKED, "true", False), (ASKED, None, False), (f"Teach. {ASKED}", "false", False),
-            ("Only when the user asks. Teach.", "false", False),
+            ("Only at the user's request. Teach.", "false", False),
         ):
             with self.subTest(description=description, codex=codex):
                 config = self.one.parent / "agents/openai.yaml"
@@ -56,9 +56,9 @@ class SkillIntegrityTests(unittest.TestCase):
                 self.assertEqual(list(invocation_errors(self.one, f"description: {description}")) == [], valid)
 
     def test_both_flags_removed_from_a_reviewed_explicit_skill(self):
-        # Independent of the implementation constant: actual explicit declarations in 101d856.
+        # Independent of the implementation constant: actual explicit declarations in 101d856, plus reframe.
         historical = ("grill-with-docs implement implement-spec improve-codebase-architecture "
-                      "retro teach to-questionnaire to-spec to-tickets triage wait-what wayfinder").split()
+                      "reframe retro teach to-questionnaire to-spec to-tickets triage wait-what wayfinder").split()
         for name in historical:
             with self.subTest(name=name):
                 skill = self.write(f"skills/{name}/SKILL.md", "Existing user-invoked skill")

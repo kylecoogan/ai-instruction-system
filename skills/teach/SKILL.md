@@ -1,6 +1,6 @@
 ---
 name: teach
-description: "Only when the user asks for this skill by name. Teach the user a new skill or concept, within this workspace."
+description: "Only at the user's request: by name, by a yes to your suggestion, or as a step of a skill they started. Teach the user a new skill or concept, within this workspace."
 argument-hint: "What would you like to learn about?"
 ---
 

@@ -34,7 +34,7 @@ SKILLS_RULE = """## Skills in Codex Cloud
 
 The skills of this library are the files below, copied from GitHub main. Use them as your native skills: when a task fits a description, or the user or another skill names one, read its SKILL.md in full before you act. Resolve a skill's own links from its folder, and other links of the policy from the library folder.
 Each one replaces a skill of the same name without a plugin prefix in the host's catalog, which is an old account copy. Do not open that copy.
-Start a skill marked (user only) only when the user, or a skill the user started, names it.
+Start a skill marked (user only) only when the user names it or accepts your suggestion of it, or a skill the user started names it.
 """
 
 
@@ -85,7 +85,7 @@ def skill_index(library):
             problems.append(f"{path.parent.name} ({exc})")
             continue
         waits = (header_value(parts[1], "disable-model-invocation") == "true"
-                 or description.startswith("Only when the user asks for this skill by name. "))
+                 or description.startswith("Only at the user's request: by name, by a yes to your suggestion, or as a step of a skill they started. "))
         only = " (user only)" if waits else ""
         lines.append(f"- {name}{only}: {description}")
     if not lines:

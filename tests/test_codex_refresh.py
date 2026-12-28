@@ -11,6 +11,7 @@ import unittest
 from unittest import mock
 
 from evals.throwaway_git import environment, git
+from scripts.skill_integrity import ON_REQUEST
 
 ROOT = Path(__file__).resolve().parents[1]
 LINUX = sys.platform.startswith("linux")
@@ -83,7 +84,7 @@ class CodexRefresh(unittest.TestCase):
         self.assertEqual((library / "skills/alpha/references/more.md").read_bytes(), b"more\n")
 
     def test_a_skill_that_waits_for_a_request_is_marked(self):
-        waits = "Only when the user asks for this skill by name. Third."
+        waits = ON_REQUEST + "Third."
         self.publish({"skills/gamma/SKILL.md": skill("gamma", f'"{waits}"')})
         self.assertIn(f"- gamma (user only): {waits}", self.block()[0])
 
