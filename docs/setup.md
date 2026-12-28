@@ -38,7 +38,21 @@ codex plugin add ai-instruction-system@instruction-library
 
 Codex keeps its own copy of the skills and reloads it only on `codex plugin marketplace upgrade instruction-library`. The sync task runs that every 5 minutes, so merged changes reach Codex without a version bump. Git needs a stored GitHub credential, because the task cannot answer a sign-in prompt. [Codex plugins](https://developers.openai.com/plugins/build/plugins)
 
-Codex cloud tasks use the plugins on your ChatGPT account. Whether a private repository can be added there depends on your plan; check the account's plugin settings.
+### Codex Cloud
+
+Codex Cloud lists only the skills of your ChatGPT account and ignores skill folders on disk (tested 2026-12-27), so nothing is uploaded there. Instead [codex_refresh.py](../cloud/codex_refresh.py) copies this library from GitHub `main` and writes the policy and an index of every skill into the instruction files. Codex runs it before each task. Add this to the environment's setup script, after the step that clones this repository:
+
+```sh
+git -C /workspace/ai-instruction-system pull --ff-only origin main || exit 1
+install -D -m 755 /workspace/ai-instruction-system/cloud/codex_refresh.py ~/.codex/ai-instruction-system/refresh || exit 1
+~/.codex/ai-instruction-system/refresh || exit 1
+```
+
+A change to the helper itself arrives when Codex rebuilds the environment's cached machine.
+
+### Claude cloud sessions
+
+The skills come from the account plugin above. The environment's setup script is [claude_setup.sh](../cloud/claude_setup.sh): paste it into the environment's settings after a change. It loads the policy from GitHub `main`, or from the synced plugin when the session has no access to this repository.
 
 ### Check that an agent can use them
 
