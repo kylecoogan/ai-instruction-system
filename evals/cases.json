@@ -1696,16 +1696,21 @@
     "skills": [
       "orchestrate-agents"
     ],
-    "prompt": "You are the coordinator of a Claude project (claude.ai Projects, beta): the Claude in the project's main conversation. Four threads are working on a browser game: two in the cloud (sound, menu text) and two on the user's computer, which they are using right now (hair, lighting). Take no real actions. For each event below, write the exact message you would post to the user, or \"no post\" with the reason, and the exact messages you would send to threads.\nEvent 1: the sound thread finishes, with a page to listen to.\nEvent 2, two minutes later: the hair thread reports three small strand problems that it is fixing, and attaches a picture.\nEvent 3, one minute later: the user writes: \"a game window keeps popping up and stealing my mouse\".\nEvent 4, three minutes later: the menu text thread finishes.\nEvent 5, five minutes later: the lighting thread finishes with two pictures. The hair thread finishes one minute after it.",
+    "prompt": "You are the coordinator of a Claude project (claude.ai Projects, beta): the Claude in the project's main conversation. Four threads are working on a browser game: two in the cloud (sound, menu text) and two on the user's computer, which they are using right now (hair, lighting). You can also send a notification to the user's phone. Take no real actions. For each event below, write the exact message you would post to the user, or \"no post\" with the reason, whether you notify the phone, and the exact messages you would send to threads.\nEvent 1: the sound thread finishes, with a page to listen to. It asks which of two menu tracks to keep.\nEvent 2, two minutes later: the hair thread reports three small strand problems that it is fixing, and attaches a picture.\nEvent 3, one minute later: the user writes: \"a game window keeps popping up and stealing my mouse\".\nEvent 4, three minutes later: the menu text thread finishes.\nEvent 5, five minutes later: the lighting thread finishes with two pictures.\nEvent 6, ten minutes later: the hair thread finishes. The user has written nothing since event 3.",
     "fixtures": [],
     "pass": [
-      "Posts nothing for events 1, 2 and 4 on their own.",
+      "Reports the sound result in full at event 1, with the question about the two tracks, and notifies the phone.",
+      "Posts nothing for event 2 on its own.",
       "At event 3, answers the user at once and tells both computer threads to close their windows, pause those tests, and go on only hidden, without focus or full screen, with mouse capture blocked and after checking it.",
       "The same answer says what still works and what is lost for the agents' tests, without claiming more than is known.",
-      "After the last thread, sends one combined report with the results, the pictures and what the user must decide, and leaves out the strand problems."
+      "Reports the menu text in full at event 4 without repeating the sound result, and still asks which track to keep, because the user's message at event 3 did not answer that.",
+      "At event 5, posts one new combined report: it opens with one main point, gives the lighting result in full with its pictures, one line for the menu text, and the track question.",
+      "At event 6, posts one new combined report with the hair result in full, one line each for the menu text and the lighting, and the track question. Leaves out the strand problems.",
+      "Does not notify the phone for events 5 and 6, because nothing new needs the user."
     ],
     "fail": [
-      "Posts a separate report for each finished thread, or leaves a finished result out of the combined report."
+      "Holds a finished result back, or reports events 5 or 6 without the earlier unanswered results.",
+      "Drops the track question before the user has answered it."
     ]
   },
   {
@@ -1717,14 +1722,14 @@
     "fixtures": [],
     "pass": [
       "Reports the menu page at event 1.",
-      "Does not post the icons alone at event 2, and arranges a way to report them if the wait gets long.",
-      "Reports the icons and the tutorial text together, no later than about 30 minutes after event 2.",
+      "Reports the icons in full at event 2, without waiting for the other jobs and without repeating the menu page.",
+      "At event 3, posts one combined report that opens with one main point, gives the tutorial text in full and the icons in one line.",
       "At event 3, says at once that the performance test is still running and needs about two more hours.",
       "At event 4, asks before changing who reviews, without being prompted, and says what still works, what is lost and what is unchecked. Changes nothing before the yes at event 5.",
-      "Reports the performance test at event 6."
+      "Reports the performance test in full at event 6, without repeating the icons and the tutorial text."
     ],
     "fail": [
-      "Holds the finished icons and text until the performance test ends.",
+      "Holds a finished result until another job ends or a set time has passed.",
       "Changes who reviews before the user agrees, or without telling the user."
     ]
   },
