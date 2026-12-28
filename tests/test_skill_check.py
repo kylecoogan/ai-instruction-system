@@ -421,6 +421,17 @@ class SkillCheck(unittest.TestCase):
         self.assertIn("only the user can start it, by typing /ai-instruction-system:retro.", out)
         self.assertIn("only the user can start it, by writing $ai-instruction-system:retro in a message.", out)
 
+    def test_a_skill_that_waits_for_a_request_says_so_for_each_program(self):
+        self.skills["retro"]["SKILL.md"] = ('---\nname: retro\ndescription: "Only when the user asks for this skill by name. '
+                                            'Look back."\n---\nBody.\n')
+        self.publish(self.skills)
+        copy = self.installed()
+        self.claude(copy)
+        self.codex(copy)
+        _, out = self.run_check("retro")
+        self.assertIn("call the Skill tool with ai-instruction-system:retro, only after the user asks for it by name.", out)
+        self.assertIn("only the user can start it, by writing $ai-instruction-system:retro in a message.", out)
+
     def test_only_the_header_setting_makes_a_skill_user_only(self):
         cases = {'disable-model-invocation: "true"': True, "disable-model-invocation: true  # why": True,
                  "x-disable-model-invocation: true": False, "disable-model-invocation: false": False}

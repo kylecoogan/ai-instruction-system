@@ -33,8 +33,10 @@ from pathlib import Path
 
 if __package__:
     from ._git import git_in
+    from .skill_integrity import ASKED_BY_NAME
 else:
     from _git import git_in
+    from skill_integrity import ASKED_BY_NAME
 
 PLUGIN = "ai-instruction-system"
 TIME_LIMIT = float(os.environ.get("SKILL_CHECK_TIME_LIMIT", 60))  # seconds to wait for one program
@@ -287,9 +289,14 @@ def first_line(skill_md):
     return line if len(line) <= 160 else line[:160].rstrip() + " ..."
 
 
-def user_only(skill_md):
-    return bool(re.search(r"^disable-model-invocation:[ \t]+([\"']?)true\1[ \t]*(#.*)?$",
-                          header_and_body(skill_md)[0], re.M))
+def who_starts(host, files):
+    """"user" when only the user can start the skill, "asked" when the agent can once the user asks, else "agent"."""
+    header = header_and_body(files["SKILL.md"])[0]
+    if re.search(r"^disable-model-invocation:[ \t]+([\"']?)true\1[ \t]*(#.*)?$", header, re.M):
+        return "user"
+    if not re.search(rf"^description:[ \t]+[\"']?{re.escape(ASKED_BY_NAME)}", header, re.M):
+        return "agent"
+    return "asked" if host == "Claude" else "user"  # Codex has its own flag, which skill_integrity.py requires.
 
 
 def check(host, skills, name, files):
@@ -325,7 +332,7 @@ def check(host, skills, name, files):
         problems.append(f"out of date: {', '.join(changed[:5])}{' and more' * (len(changed) > 5)}")
         steps.append(refresh(host, mine["source"]))
     else:
-        result["load"] = how_to_load(host, full, mine["folder"], user_only(files["SKILL.md"]))
+        result["load"] = how_to_load(host, full, mine["folder"], who_starts(host, files))
     if same_name:
         verdict = "not ok"
         problems.append(f"another skill or command has this name: {', '.join(same_name)}")
@@ -359,10 +366,12 @@ def refresh(host, source):
             f"run git pull in that folder, then codex plugin add {source}.")
 
 
-def how_to_load(host, full, folder, only_user):
-    if only_user:
+def how_to_load(host, full, folder, starter):
+    if starter == "user":
         start = f"typing /{full}" if host == "Claude" else f"writing ${full} in a message"
         return f"only the user can start it, by {start}"
+    if starter == "asked":
+        return f"call the Skill tool with {full}, only after the user asks for it by name"
     return (f"call the Skill tool with {full}" if host == "Claude"
             else f"open {folder / 'SKILL.md'} and follow it")
 

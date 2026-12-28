@@ -418,7 +418,7 @@ class InstructionTests(unittest.TestCase):
             garbled = "".join(bytes([b]).decode("cp1252", errors="ignore") or chr(b) for b in char.encode("utf-8"))
             with self.subTest(char=char):
                 file.write_text(original + garbled + "\n", encoding="utf-8")
-                self.errors_include("Garbled characters in skills/wait-what/SKILL.md:8", "garbled text")
+                self.errors_include("Garbled characters in skills/wait-what/SKILL.md:7", "garbled text")
         file.write_text(original + "caf\u00e9 \u2192 \u00c9t\u00e9 \u00a7 3 \u2013 \u201cna\u00efve\u201d\n", encoding="utf-8")
         self.assertEqual(validate(self.root), [])
 

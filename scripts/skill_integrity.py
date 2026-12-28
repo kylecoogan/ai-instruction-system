@@ -16,6 +16,11 @@ EXPLICIT_AT_MIGRATION = frozenset({
     "retro", "teach", "to-questionnaire", "to-spec", "to-tickets", "triage", "wait-what", "wayfinder",
 })
 
+# Claude Code refuses a skill with disable-model-invocation unless it sees the user type its slash command, and it cannot
+# see that in every client. A description that starts with these words keeps the restriction and lets Claude start the
+# skill on request. Codex keeps its own flag, because naming $skill anywhere in a message already works there.
+ASKED_BY_NAME = "Only when the user asks for this skill by name. "
+
 # Merged capabilities rely on these links at the point where their caller chooses a mode.
 MERGED_PROCEDURES = {
     "manage-context": ("references/handoff.md", "references/workflow.md", "references/phase-boundaries.md"),
@@ -36,7 +41,7 @@ NAMED_CALL = re.compile(
 
 
 def invocation_errors(entry, header, read=read):
-    """Accept the repository's simple native boolean spelling, checking both defaults."""
+    """Accept the repository's simple native boolean spelling, and require both hosts to agree on who starts a skill."""
     name = entry.parent.name
     key = "disable-model-invocation"
     flags = [s for s in header.splitlines() if re.match(rf"^\s*{key}\s*:", s)]
@@ -64,8 +69,11 @@ def invocation_errors(entry, header, read=read):
                 yield f"Invalid or duplicate policy.{allow} in {name}"
             else:
                 codex = flag[1] == "false"
-    if codex != claude or name in EXPLICIT_AT_MIGRATION and not (codex and claude):
-        yield f"Explicit invocation policy missing or inconsistent: {name}"
+    on_request = claude or bool(re.search(rf"^description:[ \t]+[\"']?{re.escape(ASKED_BY_NAME)}", header, re.M))
+    if codex != on_request or name in EXPLICIT_AT_MIGRATION and not on_request:
+        yield (f"Explicit invocation policy missing or inconsistent: {name}. A skill that waits for the user's request must "
+               f"say so to both hosts, or one of them starts it unasked. Start its description with \"{ASKED_BY_NAME.strip()}\" "
+               f"and set policy.{allow}: false in agents/openai.yaml, or remove both")
 
 
 def skill_integrity(root, entries, bodies, markdown_link):

@@ -6,6 +6,9 @@ from scripts.skill_integrity import invocation_errors, skill_integrity
 from scripts.validate import LINK, ROOT, prose
 
 
+ASKED = "Only when the user asks for this skill by name. Teach the user."
+
+
 class SkillIntegrityTests(unittest.TestCase):
     def setUp(self):
         scratch = tempfile.TemporaryDirectory()
@@ -38,6 +41,19 @@ class SkillIntegrityTests(unittest.TestCase):
                     self.write("skills/first/agents/openai.yaml", f"policy:\n  allow_implicit_invocation: {codex}\n")
                 header = f"disable-model-invocation: {claude}" if claude else ""
                 self.assertEqual(list(invocation_errors(self.one, header)) == [], valid)
+
+    def test_a_description_that_waits_for_a_request_needs_the_codex_setting(self):
+        for description, codex, valid in (
+            (ASKED, "false", True), (f'"{ASKED}"', "false", True),
+            (ASKED, "true", False), (ASKED, None, False), (f"Teach. {ASKED}", "false", False),
+            ("Only when the user asks. Teach.", "false", False),
+        ):
+            with self.subTest(description=description, codex=codex):
+                config = self.one.parent / "agents/openai.yaml"
+                config.unlink(missing_ok=True)
+                if codex is not None:
+                    self.write("skills/first/agents/openai.yaml", f"policy:\n  allow_implicit_invocation: {codex}\n")
+                self.assertEqual(list(invocation_errors(self.one, f"description: {description}")) == [], valid)
 
     def test_both_flags_removed_from_a_reviewed_explicit_skill(self):
         # Independent of the implementation constant: actual explicit declarations in 101d856.

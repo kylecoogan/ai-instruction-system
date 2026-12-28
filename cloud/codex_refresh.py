@@ -84,7 +84,9 @@ def skill_index(library):
         except ValueError as exc:
             problems.append(f"{path.parent.name} ({exc})")
             continue
-        only = " (user only)" if header_value(parts[1], "disable-model-invocation") == "true" else ""
+        waits = (header_value(parts[1], "disable-model-invocation") == "true"
+                 or description.startswith("Only when the user asks for this skill by name. "))
+        only = " (user only)" if waits else ""
         lines.append(f"- {name}{only}: {description}")
     if not lines:
         problems.append("the library has no usable skill")
