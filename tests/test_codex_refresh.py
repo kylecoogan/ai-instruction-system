@@ -4,12 +4,13 @@ import importlib.util
 import io
 import os
 from pathlib import Path
-import subprocess
 import sys
 import tempfile
 import types
 import unittest
 from unittest import mock
+
+from evals.throwaway_git import environment, git
 
 ROOT = Path(__file__).resolve().parents[1]
 LINUX = sys.platform.startswith("linux")
@@ -24,17 +25,16 @@ def load():
     return module
 
 
-def git(cwd, *args):
-    return subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.com", "-c", "commit.gpgsign=false",
-                           "-c", "core.autocrlf=false", "-c", f"core.hooksPath={os.devnull}", *args], cwd=cwd, check=True, capture_output=True).stdout.decode().strip()
-
-
 def skill(name, description, extra=""):
     return f"---\nname: {name}\ndescription: {description}\n{extra}---\n\n# {name}\n"
 
 
 class CodexRefresh(unittest.TestCase):
     def setUp(self):
+        # The helper starts Git with the surrounding variables: keep a Git hook's repository and settings out of it.
+        surroundings = mock.patch.dict(os.environ, environment(), clear=True)
+        surroundings.start()
+        self.addCleanup(surroundings.stop)
         temp = tempfile.TemporaryDirectory(ignore_cleanup_errors=True)
         self.addCleanup(temp.cleanup)
         root = Path(temp.name).resolve()
@@ -45,7 +45,8 @@ class CodexRefresh(unittest.TestCase):
         self.libraries = self.profile / "ai-instruction-system" / "library"
         git(root, "init", "-q", "--bare", "-b", "main", str(self.origin))
         git(root, "clone", "-q", str(self.origin), str(self.author))
-        self.first = self.publish({"SYSTEM_PROMPT.md": "Rule A\n", "skills/alpha/SKILL.md": skill("alpha", '"Use it: \\"first\\"."'),
+        self.first = self.publish({"SYSTEM_PROMPT.md": "Rule A\n",
+                                   "skills/alpha/SKILL.md": skill("alpha", '"Use it: \\"first\\"."'),
                                    "skills/alpha/references/more.md": "more\n",
                                    "skills/beta/SKILL.md": skill("beta", "Second.", "disable-model-invocation: true\n")})
         self.checkout = self.workspace / "ai-instruction-system"
@@ -107,7 +108,8 @@ class CodexRefresh(unittest.TestCase):
         self.assertIn(latest, copies)
 
     def test_a_broken_skill_is_reported_and_the_policy_still_updates(self):
-        for name, text in (("no header", "# alpha\n"), ("other name", skill("other", "x")), ("no description", "---\nname: alpha\n---\n")):
+        for name, text in (("no header", "# alpha\n"), ("other name", skill("other", "x")),
+                           ("no description", "---\nname: alpha\n---\n")):
             with self.subTest(name):
                 latest = self.publish({"SYSTEM_PROMPT.md": f"Rule {name}\n", "skills/alpha/SKILL.md": text})
                 block, output = self.block()

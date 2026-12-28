@@ -1,5 +1,6 @@
 """The setup script of the Claude cloud environment, run in a temporary home folder with a stand-in for gh."""
 import base64
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -40,8 +41,8 @@ class ClaudeSetup(unittest.TestCase):
         if text is None:
             gh.write_text("#!/bin/sh\nexit 1\n")
         else:
-            blob = blob or subprocess.run(["git", "hash-object", "--stdin"], input=text.encode(), capture_output=True,
-                                          check=True).stdout.decode().strip()
+            data = text.encode()
+            blob = blob or hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest()
             (self.home / "answer").write_text(f"{blob}\t{base64.b64encode(text.encode()).decode()}\n")
             gh.write_text(f"#!/bin/sh\ncat '{self.home}/answer'\n")
         gh.chmod(0o755)
