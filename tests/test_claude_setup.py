@@ -154,7 +154,7 @@ jq -r "$2" '{self.home}/answer'
     def test_both_github_attempts_run_under_a_time_limit(self):
         limits = self.home / "limits"
         stand_in = self.bin / "timeout"
-        stand_in.write_text(f"#!/bin/sh\necho \"$@\" >> '{limits}'\nexit 124\n")
+        stand_in.write_text(f"#!/bin/sh\nprintf '%s\\n' \"$*\" >> '{limits}'\nexit 124\n")  # echo would read the \\n of gh's filter.
         stand_in.chmod(0o755)
         self.assertIn("NOT refreshed", self.start())
         api, fetch = limits.read_text().splitlines()
