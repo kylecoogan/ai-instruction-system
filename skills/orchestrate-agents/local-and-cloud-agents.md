@@ -39,12 +39,12 @@ The prompt goes in on stdin. For a local run, name the model and effort every ti
 **In Codex Cloud**
 
 - **Start** (observed): `codex exec --cloud --env <ID> --json --skip-git-repo-check --ignore-user-config -`. With 0.180.0 on a Linux cloud machine it also worked without `--env` (observed). Leave it out only when the job needs no particular environment, and have Codex name the repository and commit it read. The environment ID is private: take it from the user's configuration or ask, and keep it out of repositories and reports. Use `--ignore-user-config` when the run should not take settings from the user's `config.toml`; it keeps the sign-in, so check any setting you need separately.
-- **Continue** (last seen on 12 December 2026, through an adapter): `codex exec resume --cloud --json --skip-git-repo-check --ignore-user-config <thread_id> -`.
-- **Stop** (same adapter and date): Ctrl+C (SIGINT) to the command requests an interruption of the cloud turn; killing the command leaves it running. No event confirms the stop, so report it as unconfirmed and have the user look in `codex agents --cloud`. A resume is a new turn: never use one to check the state.
+- **Continue** (observed 28 December 2026 with 0.180.0): `codex exec resume --cloud --json --skip-git-repo-check <thread_id> -`. Add `--ignore-user-config` as for the start. While a turn was still running, Codex refused it with "remote thread already has an active turn", and the turn went on undisturbed (observed once).
+- **Stop** (last seen on 12 December 2026, through an adapter): Ctrl+C (SIGINT) to the command requests an interruption of the cloud turn; killing the command leaves it running. No event confirms the stop, so report it as unconfirmed and have the user look at the run. A resume is a new turn when none is running: use one only to continue the work or to ask for the finished answer again, with an instruction to change nothing.
 
-**Reading either one:** `thread.started` gives the `thread_id`; save it. The answer is the last `agent_message`, and it counts only after `turn.completed`. `turn.failed` is a failure. After an `error` event keep reading: Codex may retry and still succeed. If the stream ends with neither `turn.completed` nor `turn.failed`, the outcome is unknown. Keep its partial messages: they can hold real findings to check, but they are not the finished answer. The one exception, for a stream that ended with neither, is a comment that Codex posted for a [Claude project coordinator](claude-projects.md#decide-how-the-run-ended). A stopped local run left an empty answer file.
+**Reading either one:** `thread.started` gives the `thread_id`; save it. The answer is the last `agent_message`, and it counts only after `turn.completed`. `turn.failed` is a failure. After an `error` event keep reading: Codex may retry and still succeed. If the stream ends with neither `turn.completed` nor `turn.failed`, the outcome is unknown. Keep its partial messages: they can hold real findings to check, but they are not the finished answer. A stopped local run left an empty answer file.
 
-**When the outcome is unknown,** find out what the existing run did before you start another. For a local run, check its process. For a cloud run, look in `codex agents --cloud`, and at the branch if it could push.
+**When the outcome is unknown,** find out what the existing run did before you start another. For a local run, check its process. For a cloud run, ask for its finished answer with a resume, as [Claude project coordinators](claude-projects.md#a-longer-run-while-the-computer-is-off-codex-cloud) do, and look at the branch if it could push.
 
 - **Finished:** use its full answer. If you cannot read it, ask the user to open it.
 - **Still running:** wait for it, or have the user stop it. Do not start the same job beside it.
@@ -53,9 +53,9 @@ The prompt goes in on stdin. For a local run, name the model and effort every ti
 
 A run without an answer may still have changed something. Before anyone repeats a job that can write, check what the first run did, such as edited files, commits, pushes and comments, and put it in the new brief.
 
-On a Linux cloud machine with 0.180.0, two cloud reviews broke off after about 4 and 5 minutes, with exit code 1 and an empty answer file. Their partial messages were kept; whether the cloud side went on is not known (observed). Two later jobs of about 12 minutes also lost their stream, with the same message. Both finished in the cloud (observed 28 December 2026).
+On a Linux cloud machine with 0.180.0, two cloud reviews broke off after about 4 and 5 minutes, with exit code 1 and an empty answer file. Their partial messages were kept; whether the cloud side went on is not known (observed). Two later jobs of about 12 minutes lost their stream with the same message, and both finished in the cloud (observed 28 December 2026).
 
-**Letting the user watch** (observed): `codex agents` listed a saved local run, and `codex agents --cloud` listed cloud threads. Both need a terminal: with 0.180.0 and no terminal, the command stopped with "stdin is not a terminal". The ChatGPT desktop app did not show runs started with `codex exec`.
+**Letting the user watch** (observed): `codex agents` listed a saved local run, and `codex agents --cloud` listed cloud threads. The cloud list needs a terminal, and it did not show a new run while it worked, so do not rely on it for the state. The ChatGPT desktop app did not show runs started with `codex exec`.
 
 ## Safe handover
 
