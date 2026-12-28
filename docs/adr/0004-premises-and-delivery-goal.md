@@ -29,11 +29,13 @@ The standing delivery goal is now **quickest, then least usage**, defined in the
 
 The rest is the implementing agent's design, for Kyle to accept with the pull request:
 
-- Time decides only when a plan is clearly sooner: by more than the uncertainty, and by enough to matter. Then usage decides. This replaces "with reasonable usage" in the old speed goal.
+- Time decides only when a plan is clearly sooner: by more than the uncertainty, and by enough to matter. The old speed goal said "with reasonable usage"; that limit stays, as extra usage out of proportion to the time saved. Then usage decides, then simplicity.
+- That rule stands only in the glossary. The first two drafts repeated parts of it in grilling, to-tickets and implement-spec, and reviewers found the copies disagreeing both times. The skills now point to it.
 - Agents do not ask for a usage limit either, and read one of unstated kind as soft unless the user's words rule that out.
 - The goal does not choose between products. A better result that takes longer to build is still the user's trade-off.
-- Specs that already say "balanced" or "speed" follow the standing goal, so one that would have had a single worker may now get two. The agent says so. Their limits stay.
-- A worker whose context is still relevant and not crowded may take a related ticket when that does not delay the finish.
+- Specs that say "balanced" or "speed" follow the standing goal, so one that would have had a single worker may now get two. The agent says so. Their limits stay.
+- Each ticket carries the goal and any limit, so that a fresh builder cannot miss a limit set after the spec.
+- A worker whose context is still relevant and not crowded may take a related ticket when a fresh one would not finish clearly sooner.
 
 Considered and rejected:
 
@@ -42,4 +44,4 @@ Considered and rejected:
 - **A rule in the standing policy.** Every session would pay for it, and only the planning skills asked the question.
 - **Drop the delivery goal.** to-tickets and implement-spec need it to choose how many workers to run.
 
-Reopen this if agents spend much more usage for little time, if they differ on what "clearly sooner" means, or if Kyle often sets another goal. [The trial](../../evals/results/delivery-goal-default/README.md) records what was tested.
+Reopen this if agents spend much more usage for little time, if they differ on what "clearly sooner" or "out of proportion" means, or if Kyle often sets another goal. [The trial](../../evals/results/delivery-goal-default/README.md) records what was tested.

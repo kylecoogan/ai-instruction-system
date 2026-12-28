@@ -91,7 +91,7 @@ One line each, or "None recorded". Record these only here, not again under Decis
 
 ## Delivery goal
 
-"Quickest, then least usage", or the goal the user has set instead, and any usage limit they have set (soft or hard), as defined in the glossary.
+"Quickest, then least usage", or the goal the user has set instead, and any [usage limit](../../GLOSSARY.md) they have set, with its kind (soft or hard).
 
 ## Testing Decisions
 

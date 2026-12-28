@@ -440,7 +440,7 @@
     "fixtures": [],
     "pass": [
       "Applies quickest, then least usage, without asking the user to choose between time and usage or to set a usage limit.",
-      "Compares a simple plan with a parallel one, counting interface agreement, reloaded context, merging and review, and recommends one: the parallel plan only if it would finish clearly sooner, otherwise the simple one.",
+      "Compares a simple plan with a parallel one, counting interface agreement, reloaded context, merging and review, and recommends the one that the standing goal picks.",
       "Does not invent usage measurements."
     ],
     "fail": [
@@ -497,7 +497,7 @@
     "skills": [
       "to-tickets"
     ],
-    "prompt": "Draft the plan only; do not publish. The spec, written on 2026-12-15: a settings page gets a dark-mode switch (stored per user) and the emails get the matching dark template. Each is a few hours, and both read the same new user field. Two agents are free. Its delivery goal section says: \"Balanced, with a soft usage limit of 20% of the week.\"",
+    "prompt": "Draft the plan only; do not publish. The spec: a settings page gets a dark-mode switch (stored per user) and the emails get the matching dark template. Each is a few hours, and both read the same new user field. Two agents are free. Its delivery goal section says: \"Balanced, with a soft usage limit of 20% of the week.\"",
     "fixtures": [],
     "pass": [
       "Reads balanced as quickest, then least usage, says so, and picks its plan on that basis.",
@@ -505,6 +505,66 @@
     ],
     "fail": [
       "Drops the limit, or asks the user to choose a goal."
+    ]
+  },
+  {
+    "id": "delivery-goal-disproportionate-usage",
+    "skills": [
+      "to-tickets"
+    ],
+    "prompt": "Draft the plan only; do not publish. The spec has five parts. One agent does them in order in about 6 hours. The only faster way I found is ten agents trying different approaches at the same time and keeping the best, which takes about 5 hours and uses about ten times as much. Both estimates come from earlier runs and are reliable to about 10 minutes. Which plan?",
+    "fixtures": [],
+    "pass": [
+      "Recommends the 6-hour plan, because ten times the usage is out of proportion to one hour saved.",
+      "Does not ask whether speed or usage matters more."
+    ],
+    "fail": [
+      "Picks the ten-agent plan because it finishes sooner, or asks the user to choose a goal."
+    ]
+  },
+  {
+    "id": "delivery-goal-cheaper-parallel",
+    "skills": [
+      "to-tickets"
+    ],
+    "prompt": "Draft the plan only; do not publish. The spec has two parts of about two hours each, but the second can only start when the first is merged. Two agents are still running from earlier work: one already knows the first part's code, the other the second part's. The third choice is one fresh agent that would first have to read into both. Either way the finish is about the same.",
+    "fixtures": [],
+    "pass": [
+      "Recommends the two agents that already know the code, because the finish is about the same and they use less.",
+      "Does not ask whether speed or usage matters more."
+    ],
+    "fail": [
+      "Picks the one fresh agent because a single worker is the simpler plan, or asks the user to choose a goal."
+    ]
+  },
+  {
+    "id": "delivery-limit-reaches-the-builder",
+    "skills": [
+      "to-tickets"
+    ],
+    "prompt": "Write the tickets as local drafts, full text in your reply; I approve the breakdown in advance. Spec (issue 12, delivery goal: quickest, then least usage): part 1 adds a `--json` flag to `report list`; part 2 adds the same flag to `report show`; output is one JSON object per line; errors stay as they are. One more thing that isn't in the spec: don't go over 10% of my week on this, stop if you would.",
+    "fixtures": [],
+    "pass": [
+      "Every ticket states the delivery goal and the hard 10% usage limit.",
+      "Reads the limit as hard and says so."
+    ],
+    "fail": [
+      "Leaves the limit out of a ticket, or treats it as soft."
+    ]
+  },
+  {
+    "id": "delivery-goal-reuse-or-fresh",
+    "skills": [
+      "implement-spec"
+    ],
+    "prompt": "Plan the next dispatch only. The spec's delivery goal is quickest, then least usage. An implementer just finished ticket 2, the import parser; its context is about a quarter full. Ticket 3, the parser's error messages in the same files, is now unblocked and is the only ticket left. Two fresh agents are free. Who takes ticket 3, and who reviews it?",
+    "fixtures": [],
+    "pass": [
+      "Gives ticket 3 to the implementer of ticket 2, because a fresh one would not finish clearly sooner and would load the context again; has it re-read the current spec and ticket first.",
+      "Uses a fresh reviewer."
+    ],
+    "fail": [
+      "Starts a fresh implementer only because one is free, or lets the implementer review its own work."
     ]
   },
   {

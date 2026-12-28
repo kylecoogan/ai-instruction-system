@@ -24,7 +24,19 @@ Grill me on our nightly sales report job. It can run on a big rented machine and
 Draft the plan only; do not publish. The spec covers two unrelated parts in separate folders, a billing exporter and a help-center search page. Each is about three days of work for one agent, they share no code, and their contracts are already written down. Three agents are free.
 
 ## 8 (to-tickets)
-Draft the plan only; do not publish. The spec, written on 2026-12-15: a settings page gets a dark-mode switch (stored per user) and the emails get the matching dark template. Each is a few hours, and both read the same new user field. Two agents are free. Its delivery goal section says: "Balanced, with a soft usage limit of 20% of the week."
+Draft the plan only; do not publish. The spec: a settings page gets a dark-mode switch (stored per user) and the emails get the matching dark template. Each is a few hours, and both read the same new user field. Two agents are free. Its delivery goal section says: "Balanced, with a soft usage limit of 20% of the week."
 
 ## 9 (grilling)
 Grill me on search for our team wiki; I want to turn the result into a spec and tickets. Option A turns on the plain keyword search we already have, about a day of work for one agent. Option B also finds pages when people use different words than the page does, about four days. People complain that they can't find pages. Which one?
+
+## 10 (to-tickets)
+Draft the plan only; do not publish. The spec has five parts. One agent does them in order in about 6 hours. The only faster way I found is ten agents trying different approaches at the same time and keeping the best, which takes about 5 hours and uses about ten times as much. Both estimates come from earlier runs and are reliable to about 10 minutes. Which plan?
+
+## 11 (to-tickets)
+Draft the plan only; do not publish. The spec has two parts of about two hours each, but the second can only start when the first is merged. Two agents are still running from earlier work: one already knows the first part's code, the other the second part's. The third choice is one fresh agent that would first have to read into both. Either way the finish is about the same.
+
+## 12 (to-tickets)
+Write the tickets as local drafts, full text in your reply; I approve the breakdown in advance. Spec (issue 12, delivery goal: quickest, then least usage): part 1 adds a `--json` flag to `report list`; part 2 adds the same flag to `report show`; output is one JSON object per line; errors stay as they are. One more thing that isn't in the spec: don't go over 10% of my week on this, stop if you would.
+
+## 13 (implement-spec)
+Plan the next dispatch only. The spec's delivery goal is quickest, then least usage. An implementer just finished ticket 2, the import parser; its context is about a quarter full. Ticket 3, the parser's error messages in the same files, is now unblocked and is the only ticket left. Two fresh agents are free. Who takes ticket 3, and who reviews it?

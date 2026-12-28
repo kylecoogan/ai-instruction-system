@@ -13,7 +13,7 @@ The tickets are not a list of steps. They are a **task graph** with blocking rel
 
 Use [orchestrate-agents](../orchestrate-agents/SKILL.md) to check worker availability, ownership and integration evidence. Respect the target's existing work and publishing permissions throughout. If independent workers are unavailable, disclose that limitation and sequence allowed work locally. Before authorized integration apply the required review and [verify-outcome](../verify-outcome/SKILL.md) against the full spec.
 
-Start every subagent with a fresh context window, with one exception: you may give an implementer its next related ticket when its context is still relevant and not crowded, and either this does not delay the finish or the [delivery goal](../../GLOSSARY.md) is least usage first. It re-reads the current spec and ticket first. Reviewers always start fresh.
+Start every subagent with a fresh context window, with one exception: you may give an implementer its next related ticket when its context is still relevant and not crowded, and the [delivery goal](../../GLOSSARY.md) favors that over starting a fresh one, as the standing goal does when both finish about equally soon. It re-reads the current spec and ticket first. Reviewers always start fresh.
 
 Communication to and from subagents should be sparse. Communicate primarily through **context pointers**: to the spec, tickets, research notes, and previous commits. Don't duplicate information already available via pointers.
 
@@ -21,7 +21,7 @@ Run **implementer subagents** in the background. Run as many at once as the deli
 
 ## Steps
 
-1. Read the spec and tickets to understand the task graph and the delivery goal. Do not start a ticket that relies on an unresolved [premise](../../GLOSSARY.md); its investigation ticket comes first.
+1. Read the spec and tickets to understand the task graph, the delivery goal and any usage limit. What the user has said since they were written comes first. Do not start a ticket that relies on an unresolved [premise](../../GLOSSARY.md); its investigation ticket comes first.
 
 2. (optional) Use an **exploration subagent** to conduct any exploration required by the tickets - relevant codebase files or external documentation. Ensure the exploration subagent can save files - it should save its markdown notes in a directory outside the repo, accessible by all future subagents. This lets **implementer subagents** focus on implementation rather than exploration.
 

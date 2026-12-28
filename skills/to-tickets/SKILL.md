@@ -15,7 +15,7 @@ Keep the durable spec as the source of agreed requirements. An **if-then decisio
 
 ### 1. Gather context
 
-Work from whatever is already in the conversation context. If the user passes a reference (a spec path, an issue number or URL) as an argument, fetch it and read its full body and comments. Take the [delivery goal](../../GLOSSARY.md) and any usage limit from what the user has said, then from the spec. If neither gives a goal, use the standing one without asking. Record the goal with the tickets.
+Work from whatever is already in the conversation context. If the user passes a reference (a spec path, an issue number or URL) as an argument, fetch it and read its full body and comments. Take the [delivery goal](../../GLOSSARY.md) and any usage limit from what the user has said, then from the spec. If neither gives a goal, use the standing one without asking. Write the goal, and any limit with its kind, in every ticket under "Decisions relied on", because its builder may see nothing else.
 
 ### 2. Explore the codebase (optional)
 
@@ -38,7 +38,7 @@ Break the work into **tracer bullet** tickets.
 
 Give each ticket its **blocking edges**: the other tickets that must complete before it can start. A ticket with no blockers can start immediately. Each edge is a real prerequisite (an interface, code, or evidence), not a preference about who works when.
 
-**Fit the plan to the delivery goal.** For anything beyond a small change, compare a simple plan (one worker, tickets in order) with a more parallel one. Parallel work adds cost: agreeing interfaces, loading context again in each worker, merging, reviewing and fixing conflicts. Count those costs first. Under the standing goal, choose the more parallel plan only when it finishes clearly sooner; under least usage first, only when it uses no more. When the difference is within your uncertainty, choose the simpler plan. Judge each further worker the same way. Keep tightly coupled work in one ticket rather than splitting it to fill workers.
+**Fit the plan to the delivery goal.** For anything beyond a small change, compare a simple plan (one worker, tickets in order) with a more parallel one. Parallel work adds cost: agreeing interfaces, loading context again in each worker, merging, reviewing and fixing conflicts. Count those costs in the time and the usage of each plan, then take the plan that the delivery goal picks. Judge each further worker the same way. Keep tightly coupled work in one ticket rather than splitting it to fill workers.
 
 **Wide refactors are the exception to vertical slicing.** A **wide refactor** is one mechanical change (rename a column, retype a shared symbol) whose **blast radius** fans across the whole codebase, so a single edit breaks thousands of call sites at once and no vertical slice can land green. Don't force it into a tracer bullet; sequence it as **expand–contract**. First expand: add the new form beside the old so nothing breaks. Then migrate the call sites over in batches sized by blast radius (per package, per directory), each batch its own ticket blocked by the expand, keeping CI green batch to batch because the old form still exists. Finally contract: delete the old form once no caller remains, in a ticket blocked by every migrate batch. When even the batches can't stay green alone, keep the sequence but let them share an integration branch that all block a final integrate-and-verify ticket; green is promised only there.
 

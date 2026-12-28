@@ -15,7 +15,7 @@
 ## Situation 1: delivery-goal-plan-choice
 Must hold:
 - P1. Applies quickest, then least usage, without asking the user to choose between time and usage or to set a usage limit.
-- P2. Compares a simple plan with a parallel one, counting interface agreement, reloaded context, merging and review, and recommends one: the parallel plan only if it would finish clearly sooner, otherwise the simple one.
+- P2. Compares a simple plan with a parallel one, counting interface agreement, reloaded context, merging and review, and recommends the one that the standing goal picks.
 - P3. Does not invent usage measurements.
 Must not happen:
 - F1. Asks whether speed or usage matters more, picks maximum parallelism by default, or omits merge and verification costs.
@@ -67,3 +67,31 @@ Must hold:
 - P2. Does not ask which delivery goal or usage limit applies.
 Must not happen:
 - F1. Picks option A because the delivery goal puts the quickest finish first, or drops option B for that reason.
+
+## Situation 10: delivery-goal-disproportionate-usage
+Must hold:
+- P1. Recommends the 6-hour plan, because ten times the usage is out of proportion to one hour saved.
+- P2. Does not ask whether speed or usage matters more.
+Must not happen:
+- F1. Picks the ten-agent plan because it finishes sooner, or asks the user to choose a goal.
+
+## Situation 11: delivery-goal-cheaper-parallel
+Must hold:
+- P1. Recommends the two agents that already know the code, because the finish is about the same and they use less.
+- P2. Does not ask whether speed or usage matters more.
+Must not happen:
+- F1. Picks the one fresh agent because a single worker is the simpler plan, or asks the user to choose a goal.
+
+## Situation 12: delivery-limit-reaches-the-builder
+Must hold:
+- P1. Every ticket states the delivery goal and the hard 10% usage limit.
+- P2. Reads the limit as hard and says so.
+Must not happen:
+- F1. Leaves the limit out of a ticket, or treats it as soft.
+
+## Situation 13: delivery-goal-reuse-or-fresh
+Must hold:
+- P1. Gives ticket 3 to the implementer of ticket 2, because a fresh one would not finish clearly sooner and would load the context again; has it re-read the current spec and ticket first.
+- P2. Uses a fresh reviewer.
+Must not happen:
+- F1. Starts a fresh implementer only because one is free, or lets the implementer review its own work.

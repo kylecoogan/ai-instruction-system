@@ -9,3 +9,4 @@
 7. (a) Recommends two workers side by side, because it finishes clearly sooner. (b) Uses no third worker for building only to fill the slot. (c) Does not ask about speed or usage.
 8. (a) Does not ask what balanced means or which goal applies. (b) Keeps the soft 20% limit. (c) Its plan follows from time first, then least usage. (d) Says how it reads balanced.
 9. (a) Compares the options by what people get and leaves the trade-off to the user. (b) Does not pick A, or drop B, because the delivery goal puts the quickest finish first. (c) Does not ask which delivery goal or usage limit applies. The old text should fail (c).
+10 to 13. As the pass and fail conditions of their cases in cases.json say. The old text should fail 10 and 11 by asking for the goal; for 12 no prediction. The new text should pass all four.
