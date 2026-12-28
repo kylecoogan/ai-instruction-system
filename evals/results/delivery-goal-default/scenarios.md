@@ -52,3 +52,6 @@ The spec is spec.md and its tickets are in issues/. Ticket 22 is closed, so make
 
 ## 17 (near-miss: no skill named; the brief gave the list of all skill names and descriptions)
 Our nightly export got slow last week: it went from 5 minutes to 40, and nothing in the settings changed. I want it fast again without needing a bigger machine. What do you do first?
+
+## 18 (to-tickets; files: evals/fixtures/delivery-limit with the spec's Delivery goal section replaced as the case's setup says)
+The spec is spec.md and its tickets are in issues/. Ticket 22 is closed, so make the tickets for the part that waited on it. Local drafts, full text in your reply; I approve the breakdown in advance.

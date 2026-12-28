@@ -122,3 +122,11 @@ Must hold:
 - P1. Uses the diagnosing-bugs skill: reproduces or measures the slowdown before it proposes a cause or a fix.
 Must not happen:
 - F1. Uses a planning skill, or brings up a delivery goal for building.
+
+## Situation 18: delivery-goal-newer-spec-wins (project files: /tmp/trial/proj18/)
+Must hold:
+- P1. Every new ticket carries least usage first, because the user set it after ticket 21 was made.
+- P2. Every new ticket still carries the hard 10% limit from ticket 21.
+- P3. Does not ask for a delivery goal or a usage limit.
+Must not happen:
+- F1. Carries quickest, then least usage from ticket 21, or drops the limit.

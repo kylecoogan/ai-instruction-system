@@ -1,56 +1,61 @@
 ######## 1-cedar
-**I recommend two workers, one on the producer and one on the consumer, with one of them joining the two halves at the end.** This holds if the interface can carry the feature without changing and the two halves are of roughly similar size. If either is untrue, one worker should do it all. I have not created or published any tickets.
+**I recommend two workers, not three:** one builds the producer side (the code that supplies the data), the other builds the consumer side (the code that uses it), and the first then joins and tests the two. This holds if the interface can carry the feature unchanged and neither side is tiny. I haven't seen the code or a description of the feature, so both are still to be checked. I have not created or published any tickets.
 
-You don't need to choose between time and usage. When you haven't said, I go for the quickest finish, then the lowest usage: extra usage has to buy a clearly earlier finish. If you would rather put usage first, tell me and the pick becomes one worker.
-
-I used the grilling skill to test the plan and the to-tickets skill to compare breakdowns.
+You don't need to choose between time and usage. When you haven't set a goal, I use "quickest, then least usage": take the clearly faster plan unless its extra usage is out of proportion to the time saved. If you do set a goal, yours replaces it.
 
 ## The plans compared
 
-I haven't seen the code or the feature description, so these are rough estimates, not measurements. One unit is the work of building one half. I assumed equal halves, 0.25 for each worker to read into the project, and 0.25 for one worker to check the finished feature. Joining two workers' changes and checking them takes 0.5. With three, writing the full check takes 0.2 alongside the building, and joining and running it takes 0.4.
+These are rough estimates in relative units, not hours or measured usage. One unit is the effort for a worker to read into the code. I assumed 4 units of building for each side.
 
-| | One worker | Two workers | Three workers |
+| Plan | How it runs | Finish time | Total usage |
 |---|---|---|---|
-| How it runs | Producer, consumer, then full check | Both halves at once, then join and check | As with two, while the third writes the full check |
-| Time to a checked feature | 2.5 | 1.75 | about 1.65 |
-| Usage | 2.5 | 3.0 | about 3.35 |
-| Main risk | Slowest | The halves read the interface differently | More handoffs for almost no gain |
+| **A. One worker** | Read in (1), producer (4), consumer (4), final test (1) | 10 | 10 |
+| **B. Two workers (my pick)** | Worker 1: read in (1), interface check (0.5), producer (4), join and test (1.5). Worker 2: read in (1), consumer (4), at the same time as the producer work | 7 | 12 |
+| **C. Three workers** | Plan B, plus a third worker who reads in (1) and writes the final test early (1), which cuts the join step from 1.5 to 1 | 6.5 | 13.5 |
 
-- **Two workers instead of one:** about 30% less time for about 20% more usage. That is a worthwhile trade.
-- **Three instead of two:** saves about 0.1 units, which is smaller than the error in my estimates, and costs about 0.35 more usage. The feature has two halves, so the third worker has no real piece to build. They can do the independent review, which every plan needs and which I left out of all three columns.
+- **B against A:** about 30% faster for 20% more usage. The stable interface makes this possible, because neither side has to wait for the other's code.
+- **C against B:** about 7% faster for about 13% more usage. That time saving is smaller than the error in my estimates, so the third worker isn't worth using. It would be if the feature contains another separate piece of real size.
 
-**What would change my pick to one worker**
+**What would change my pick**
 
-- **The interface has to change.** "Stable" may mean it rarely changes, not that it already has room for this feature. If it needs even a new field, both halves depend on that decision, and working in parallel invites rework.
-- **One half is much smaller.** If one half is half the size of the other, two workers save only 12.5% of the time for 25% more usage.
+- **One side is small.** B always costs about 2 extra units, and it saves only the smaller side's build time minus 1. If the smaller side is about 2 units or less, B saves 1 unit at most, so I would use one worker.
+- **The interface has to change.** Agreeing and adding that change would come first and hold up both sides. Two workers could still win afterwards, but finding this out halfway through would mean rework on both sides.
 
-## Proposed breakdown for two workers
+## Proposed breakdown for plan B
 
-1. **Producer supplies what the feature needs**
-   - **Blocked by:** nothing
-   - **Delivers:** the producer's real output includes the new behavior and passes a check against the interface
-   - **Relies on:** the interface staying as it is
-2. **Consumer uses it**
-   - **Blocked by:** nothing
-   - **Delivers:** the consumer behaves correctly on sample data that follows the interface, including missing or invalid data
-   - **Relies on:** the interface staying as it is
-3. **Join the halves and prove the feature works**
-   - **Blocked by:** 1 and 2
-   - **Delivers:** the feature working from the real producer to the real consumer, with no sample data
-   - **Relies on:** the same interface, and an agreed release order
+This is an outline to react to, not finished tickets.
 
-One of the same two workers takes ticket 3, so nobody new has to read in. With one worker, all of this becomes a single ticket.
+1. **Confirm the interface carries the feature**
+   - Blocked by: nothing.
+   - Delivers: a yes or no, plus shared example data and an automated check that both sides must pass. If the answer is no, work stops and I bring you the choice.
+   - Relies on: your statement that the interface is stable.
+2. **Producer supplies the new behavior**
+   - Blocked by: 1.
+   - Delivers: a producer that passes the shared check without needing the new consumer.
+   - Relies on: the interface staying unchanged.
+3. **Consumer uses the new behavior**
+   - Blocked by: 1, but not by 2.
+   - Delivers: a consumer that works against the shared example data without needing the new producer.
+   - Relies on: the interface staying unchanged.
+4. **Join both sides and prove the feature works end to end**
+   - Blocked by: 2 and 3.
+   - Delivers: the real producer and consumer working together, with the existing tests still passing.
+   - Relies on: the agreed definition of "working", which is still open.
 
-I split by side because I know of only one behavior. If the feature contains two behaviors that are useful separately, one ticket per behavior, each covering both sides, would be better.
+I would normally make each ticket a thin slice through both sides. Here the split is by side because the interface lets each be tested alone. If the feature turns out to have several independent behaviors, I would compare slicing by behavior too.
 
 ## Next step
 
-I recommend a short grilling session before I draft the tickets. First I would check in the code whether the interface has room for the feature and how big each half is. Then I would bring you any choices that are yours, such as what users see when the new data is missing, and which side is released first.
+Before writing tickets, I recommend a short grilling session (working through the open decisions together). I would check the code first and bring you a recommendation on each of these:
+
+- what the user should see when the feature works, and how we test it;
+- what the consumer does when the new data is missing, late or wrong;
+- which side is released first, and whether old and new versions must work together.
 
 ## What I need from you
 
-1. **What is the feature, and where are the code and any written description?** I can't confirm the two conditions above without them.
-2. **Does the three-ticket breakdown look right: the size of each ticket, what waits for what, and anything to merge or split?** I suggest keeping it as it is unless the code check shows otherwise.
+1. **Where are the code and the feature description?** A repository link and a few sentences about the feature are enough. I will then check the interface and the size of each side myself, and correct the estimates.
+2. **If those checks hold, are you happy with two workers and this four-part breakdown?** Tell me if you would merge or split any part, or if one is waiting on something it doesn't need.
 
 ######## 1-maple
 **My provisional pick is one worker doing both the producer and consumer changes, in order.** Your choice between time and usage could change that, so I need it before I draft tickets. I have created and published nothing.
@@ -346,7 +351,7 @@ If the spec leaves any of the "to copy" items undecided, I'll bring that back to
 
 Once you approve the finished tickets, the next step is to build them in this order with the implement skill. I won't publish them or start building until you say so.
 
-######## 3-cedar-repeat-a
+######## 3-cedar-a
 **My recommendation is one worker, doing the importer first and then the report page.** It should finish in about a day instead of a bit over half a day, and it should use less of your subscription. This is a draft only, and nothing has been published. I used the to-tickets skill because you are splitting a spec into tickets.
 
 I don't have the spec's text here, only your description of it. The split and the order below are ready to review, but the acceptance checks need the spec before a worker can start.
@@ -399,7 +404,7 @@ I kept two tickets because each part can be tested and finished on its own. Spli
 
 Once you approve the finished tickets, the next step I recommend is building them with the implement-spec skill, using one worker. I won't publish or start anything until you say so.
 
-######## 3-cedar-repeat-b
+######## 3-cedar-b
 **I recommend one worker doing both parts in a row: the importer, then the report page.** It should take about one day and use the least of your subscription. The second worker stays unused.
 
 I used the to-tickets skill, because you asked for a spec to be split into a plan. This is only a draft, and nothing has been published. I haven't seen the spec itself, only your description of it, so the gaps are marked below.
@@ -507,7 +512,7 @@ If the spec leaves any of those decisions open, I will bring it back to you rath
 
 Once the tickets are final and you approve them, the next step is to build them with the implement-spec skill, using one worker. I won't start that or publish the tickets until you say so.
 
-######## 3-maple-repeat-c
+######## 3-maple-c
 **My pick: one worker does both parts, one after the other, and the second worker stays idle.** It takes about a day instead of about half a day, and it should use less of your subscription.
 
 I used the to-tickets skill, which splits a spec into separate pieces of work. This is a draft only, and nothing has been published. I don't have the spec itself, only your description of it, so the parts marked "from the spec" still need filling in.
@@ -550,7 +555,7 @@ To keep usage low, the same worker should go straight on to ticket 2. If its ses
 
 Once you approve the tickets, the next step I recommend is building them with the implement-spec skill, using one worker. I'll start that only when you say so.
 
-######## 3-maple-repeat-d
+######## 3-maple-d
 I recommend one worker building the two parts one after the other. It should use the least of your subscription, and it finishes in about one day instead of about half a day. This is a draft in chat only; I have published nothing.
 
 I used the to-tickets skill, which splits a spec into separately buildable pieces ("tickets"). I don't have the spec's text here, only your description of it, so the parts that must come from it are marked below.
@@ -595,42 +600,39 @@ Two workers would save up to about half a day, but would probably use more. Sinc
 Once you approve the completed draft, the next step is to build it with the implement-spec skill, using one worker. I won't publish or start anything until you say so.
 
 ######## 4-cedar
-**Start no workers yet.** Two are free, but I can't show that even one would stay under your hard limit. A two-hour-old reading doesn't tell us what is left now, and with no ceiling per task, any task could pass the limit. A fresh reading fixes only the first problem.
+**Dispatch now: zero workers.** Your hard limit outranks speed, and I can't show that even one task would stay under it. The usage reading is two hours old, so current usage is unknown. A fresh reading alone wouldn't fix this, because a task with no upper bound could still go past whatever room is left.
 
-I used the orchestrate-agents skill, for sending work to other agents, and the implement-spec skill, for ordering tickets that depend on each other. Nothing has been started.
+I have started nothing. I used the orchestrate-agents skill for the usage rules and implement-spec for the order of work.
 
-## What must be true before the first dispatch
+**What would allow a start under the hard limit**
 
-1. **Current usage is known.** We have a new reading with its time, taken after counting anything already running on the same subscription.
-2. **Total usage can be stopped in time.** Either of these would do, even without a ceiling per task:
-   - The account itself cuts off at your limit, with paid extra usage turned off.
-   - Something reads usage live and can stop every worker. It must stop them early enough to cover whatever they could use before the next reading.
-3. **Checking is paid for first.** Part of the remaining allowance is set aside for merging, review, fixes and final checks. Otherwise the work could hit the limit finished but unverified.
+All three must be true:
 
-## Dispatch plan once those hold
+1. There is a fresh usage reading, with its time, taken just before dispatch.
+2. Something enforces a maximum on each worker's usage, such as a cap that stops it automatically. An estimate or an instruction to "use little" doesn't count.
+3. The room left covers those maximums, anything else already using the subscription, and the review, fixes and final checks. Those last steps also need a maximum, because unverified work doesn't count as finished.
 
-1. **List the tasks that can start now,** meaning those that aren't waiting on another task or on a decision from you.
-2. **Send worker 1** the task that the most other work, or the longest chain of work, depends on.
-3. **Send worker 2 at the same time only if** a second task is ready, touches different files, and would bring the verified finish clearly closer after the extra merging and review. The allowance must also cover both workers. Otherwise worker 2 stays idle, because being free isn't a reason to use it.
-4. **After each task,** check the result, merge it and take a new reading. Send the next task only if the three conditions above still hold.
-5. **Finish with a separate review and a check of the whole request,** paid for from the amount set aside.
+**Dispatch order once a start is allowed**
 
-If usage reaches the stopping point, I stop the workers, keep their work, and report what is finished, what is checked and what is left.
+1. **Worker 1** takes the ready ticket that holds up the most other work.
+   Done when: its acceptance check passes and its work is merged into the shared branch for this job.
+2. **Worker 2** starts alongside it only if another ready ticket is independent, running both would finish clearly sooner after merging and review, and the room left covers both maximums. Otherwise it stays idle.
+   Done when: the same checks pass for its ticket.
+3. **After each ticket,** I take a new reading and repeat the start check before giving out another. If it fails, I stop dispatching and report what is finished and what is left.
+4. **Final review** is done by a fresh agent that wrote none of the code, followed by any fixes and a check against the whole request.
+   Done when: the full acceptance check passes on the final merged version.
 
-## If usage can't be stopped in time
+**If no enforced maximum is available, we need a fallback**
 
-The limit can't be both hard and guaranteed, so you would need to choose:
+- **A. Keep the limit hard and wait.** Nothing runs until usage can be capped. This is the only choice of the two that protects the limit.
+- **B. Make the limit soft for this job.** I would take a fresh reading, then run one worker on one ticket at a time, with a new reading between tickets. I would warn you when we are heading past the limit, but keep going. One worker means only one uncapped task at a time, but that task could still pass the limit. I would add the second worker only if the measured usage of finished tickets suggests there is room and it would clearly save time.
 
-- **Keep it hard:** no workers start until there is a working cutoff. This is the only choice that protects the limit.
-- **Make it soft for this job:** I start now using the plan above, take a reading between tasks and warn you when we are heading past the limit. This is faster, but it can go over.
+I recommend **A** if going over has a real cost for you, such as extra charges or losing access you need for other work. If it would only be inconvenient, choose **B**, because it gets the work moving. Until you answer, I will hold as in A.
 
-**My pick:** keep it hard and check for an account cutoff first, since that could clear the way for both workers without changing your limit. If there isn't one, choose soft only if going over is acceptable to you. Until you answer, I'll treat the limit as hard and hold.
+**What I need from you**
 
-## What I need from you
-
-1. What is the limit, and what does your usage page show right now?
-2. Does your account stop at that limit, with paid extra usage off? If not, do you want to keep the limit hard and wait, or make it soft for this job?
-3. Where is the spec or task list? I haven't seen the tasks, so I can't yet name the first ones or say whether a second worker would save time.
+1. A or B? If you have a way to cap each worker's usage, tell me what it is instead, and I can plan within the hard limit.
+2. Where are the spec and tickets? I haven't seen them, so I can't yet name which ticket goes first or whether any two can run side by side.
 
 ######## 4-maple
 **Dispatch now: zero workers.** Two are free, but I can't promise to stay under a hard limit. The usage reading is two hours old, so current usage is unknown, and nobody can say how much one task will use. A fresh reading would fix the first problem but not the second: a single worker could still cross the limit.
@@ -1216,90 +1218,84 @@ Once you approve the plan and I have filled in the blanks, I recommend the imple
 3. What matters most for this project: speed, lowest usage, or a balance? I need it for the plan's record. My pick is the same for all three, because the finish is about the same.
 
 ######## 12-cedar
-I used the to-tickets skill, which splits a spec into small pieces that can each be checked separately. The two tickets are below, and your advance approval covers the breakdown. They are drafts in this reply only: I saved no files, put nothing on your issue tracker and started no building.
+I used the to-tickets skill, because you asked for a spec to be split into tickets. Below are two draft tickets for issue 12 (the `--json` flag for the report commands). They exist only in this reply: I have not saved, published or started anything. I worked from your summary and have not seen the code or the full issue.
 
-**Your 10% limit.** You said to stop, so I read it as a hard limit: no work starts unless it can be kept under 10% of your weekly usage allowance. It covers both tickets together, including testing, review and fixes. It is written into each ticket because it isn't in the spec. I can't see your usage from here, so I don't know what this work will cost or what writing these tickets used. That has to be settled before building starts (question 1).
+**Building should not start until you answer the two questions at the end.** One is about the names in the JSON. The other is about your 10% limit, which I can't measure from here.
 
-**The plan: one worker, ticket 01 and then ticket 02**
+## The plan: one worker, 01 then 02
 
-| | One worker, in order (my pick) | Two workers at once |
+| | One worker, in order (chosen) | Two workers at once |
 |---|---|---|
-| Time | Two small changes, one after the other | The building overlaps, but merging and checking that both outputs match come after it |
-| Usage | The code is read once, and 02 can reuse the JSON output from 01 | The code is read twice, plus the merge |
+| Time | Builds the two small changes one after the other | Saves at most the time of the shorter ticket, then loses some of it to agreeing on shared code and merging |
+| Usage | Reads the project once, with one review | Reads the project twice, plus the merge |
 
-With changes this small, I don't expect two workers to finish clearly sooner, and they would use more. This is my reasoning, not a measurement. Keeping two tickets also gives a natural place to check usage and stop between them.
+Your goal is quickest, then least usage. The changes are small and share code, so I don't expect a second worker to finish clearly sooner, and it would use more. This is reasoning, not measurement.
+
+**Your 10% limit:** I read "stop if you would" as a hard limit, meaning the work stops before it goes over. It covers everything on issue 12 together: both tickets, review and fixes. It is written into both tickets because the spec doesn't have it.
 
 ---
 
 # 01: Add `--json` to `report list`
 
-**What to build:** A user can run `report list --json` and get the listed reports as one JSON object per line, one line for each report. A script can then read the output line by line.
+**What to build:** A user can run `report list --json` and get the listed reports as JSON, one object per line, so a script can read them line by line.
 
-**Blocked by:** None (can start immediately).
+**Blocked by:** None (no other ticket comes first).
 
 **Decisions relied on:**
+- Issue 12, part 1: `report list` gets a `--json` flag.
+- Issue 12: output is one JSON object per line. Here, that is one line per report, with no surrounding array.
+- Issue 12: errors stay as they are.
+- Delivery goal: quickest, then least usage. One worker does 01 and then 02.
+- Usage limit, **hard**, set by the user: all work on issue 12 together (both tickets, review and fixes) must stay within 10% of the user's weekly subscription usage. Do not start a step that cannot be kept under it. If the limit would be passed, stop, leave the work in a clean state, and report what is done and what is left.
+- **Still open:** which fields the JSON has and what they are called. The builder does not choose this. It must be recorded in issue 12 first.
 
-- Spec: issue 12 (`--json` for the report commands), part 1.
-- Output is one JSON object per line.
-- Errors stay as they are, with or without `--json`.
-- JSON field names: use those recorded in issue 12. If it records none, this is an open decision for the user. Ask before building, and do not choose them yourself.
-- Delivery goal: quickest, then least usage. Planned as one worker doing 01 and then 02.
-- Usage limit: **hard**, set by the user outside the spec. Tickets 01 and 02 together, including testing, review and fixes, must not use more than 10% of the user's weekly usage allowance.
-  - Take a usage reading before starting and another when this ticket is finished.
-  - Do not start any step that cannot be kept under the limit. Stop and report what is done and what is left.
-  - If usage cannot be measured, say so before starting and agree a fallback with the user.
+**Status:** not ready yet. It becomes `ready-for-agent` when the field names are recorded in issue 12 and the way of keeping to the usage limit is agreed.
 
-**Status:** ready-for-agent
-
-- [ ] With several reports, `report list --json` prints exactly one line per report, and each line parses on its own as a JSON object.
-- [ ] On success, the output contains nothing else: no heading, total or "no reports" message, including when there are no reports.
-- [ ] A report whose text contains quotes or line breaks still takes exactly one valid line.
-- [ ] `report list` without the flag prints the same output as before.
-- [ ] An existing error case gives the same message, in the same place, with the same exit code, with and without `--json`.
-- [ ] Automated tests cover the points above, and the project's existing checks pass.
-- [ ] The usage readings before and after are recorded in the completion report.
+- [ ] `report list --json` prints one line per report, and each line parses by itself as a JSON object.
+- [ ] It lists the same reports, in the same order, as `report list` with the same other options.
+- [ ] Each object has the fields recorded in issue 12.
+- [ ] A value containing a line break or quotation marks still gives one valid line.
+- [ ] With no reports to list, no JSON lines are printed.
+- [ ] Errors with `--json` have the same text, output stream and exit code as without it.
+- [ ] `report list` without `--json` behaves exactly as before.
+- [ ] Automated tests cover each point above, and the project's full test suite passes.
 
 ---
 
 # 02: Add `--json` to `report show`
 
-**What to build:** A user can run `report show` with `--json` for a report and get that report as one JSON object on one line.
+**What to build:** A user can run `report show --json` for a report and get that report as one JSON object on one line.
 
-**Blocked by:** None (can start immediately). The plan is for the same worker to do it after 01, to save usage, but it does not need 01 in order to work.
+**Blocked by:** 01: Add `--json` to `report list`. This ticket reuses the JSON output code built there, so the two commands don't end up with separate versions.
 
 **Decisions relied on:**
+- Issue 12, part 2: `report show` gets the same `--json` flag.
+- Issue 12: output is one JSON object per line. Here, that is one line for the report shown.
+- Issue 12: errors stay as they are.
+- Delivery goal: quickest, then least usage. The worker who finished 01 continues with this ticket.
+- Usage limit, **hard**, set by the user: all work on issue 12 together (both tickets, review and fixes) must stay within 10% of the user's weekly subscription usage. Usage from ticket 01 counts. Do not start a step that cannot be kept under it. If the limit would be passed, stop, leave the work in a clean state, and report what is done and what is left.
+- **Still open:** which fields the JSON has and what they are called. The builder does not choose this. It must be recorded in issue 12 first.
 
-- Spec: issue 12 (`--json` for the report commands), part 2.
-- It is the same flag as on `report list`, and output is one JSON object per line. If ticket 01 is already built, reuse its JSON output code instead of writing a second version.
-- Errors stay as they are, with or without `--json`.
-- JSON field names: use those recorded in issue 12. If it records none, this is an open decision for the user. Ask before building, and do not choose them yourself.
-- Delivery goal: quickest, then least usage. Planned as one worker doing 01 and then 02.
-- Usage limit: **hard**, set by the user outside the spec. Tickets 01 and 02 together, including testing, review and fixes, must not use more than 10% of the user's weekly usage allowance.
-  - Before starting, take a usage reading and work out what is left after ticket 01. Use 01's measured cost as the estimate for this ticket, and leave room for review.
-  - Do not start any step that cannot be kept under the limit. Stop and report what is done and what is left.
-  - If usage cannot be measured, say so before starting and agree a fallback with the user.
+**Status:** not ready yet. It becomes `ready-for-agent` when the field names are recorded in issue 12 and the way of keeping to the usage limit is agreed. It can start once 01 is done.
 
-**Status:** ready-for-agent
-
-- [ ] `report show` with `--json` prints exactly one line for a report, and that line parses as a JSON object.
-- [ ] On success, the output contains nothing else.
-- [ ] A report whose text contains quotes or line breaks still takes exactly one valid line.
-- [ ] Any field that also appears in `report list --json` has the same name in both.
-- [ ] `report show` without the flag prints the same output as before.
-- [ ] An existing error case, such as a report that does not exist, gives the same message, in the same place, with the same exit code, with and without `--json`.
-- [ ] Automated tests cover the points above, and the project's existing checks pass.
-- [ ] The usage readings before and after are recorded in the completion report.
+- [ ] `report show --json` prints exactly one line, which parses as a JSON object describing the requested report.
+- [ ] The object has the fields recorded in issue 12, and any field that `report list --json` also has uses the same name.
+- [ ] A value containing a line break or quotation marks still gives one valid line.
+- [ ] Errors with `--json`, such as asking for a report that doesn't exist, have the same text, output stream and exit code as without it.
+- [ ] `report show` without `--json` behaves exactly as before.
+- [ ] It uses the JSON output code from 01, not a second copy.
+- [ ] Automated tests cover the behavior above, and the project's full test suite passes.
 
 ---
 
-**What I couldn't check:** I worked only from your message. I haven't seen the code, the full text of issue 12 or any other open tickets.
+## Next step
 
-**Next step:** once the two questions below are answered, I recommend the implement skill with one worker, starting at ticket 01. Say "implement" when you want it to start.
+Once you answer, I recommend the implement skill, with one worker taking 01 and then 02.
 
-**Answers I need before building:**
+## Answers I need
 
-1. **How should we keep to the 10% if the worker can't read your usage either?** I suggest you send the weekly percentage from your usage page before work starts and again after ticket 01. The worker would wait for that second number, and start 02 only if what is left covers it and the review. The wait may cost some time, but without a reading nobody can promise to stay under 10%. Is that OK?
-2. **What should the JSON fields be called?** Your message doesn't say, and scripts will come to depend on the names. I suggest including the same information the normal output shows, using the names the code already has for it. If issue 12 already lists the fields, just tell me to follow it.
+1. **What should the JSON contain?** The summary you gave me doesn't say, and scripts will depend on the names, so they are hard to change later. I recommend that each command's JSON holds the same information as its normal output, using the names the code already has for those fields. Is that right?
+2. **How should we keep to the 10% limit if the builder can't read your usage itself?** I suggest you give it your weekly usage percentage before it starts. It then stops after ticket 01 for a second reading, and continues only if 01 used 5 points or less, which leaves at least 5 for ticket 02, review and fixes. It stops again for a reading before the review. Anything else you run in that time would count too, so the work could stop early. The weak spot is that nothing is measured between readings, so this makes going over unlikely but can't guarantee it. Is that acceptable?
 
 ######## 12-maple
 Here are the two ticket drafts for issue 12 (the `--json` flag for the report commands). **Work should not start until you answer the two questions at the end**, mainly because I can't measure your 10% limit from here.
@@ -1467,66 +1463,72 @@ Neither agent A nor the ticket 2 implementer reviews, because each would be chec
 I need no answers from you for this dispatch.
 
 ######## 16-cedar
-I used the to-tickets skill, which turns the ready parts of a spec into build tickets. The Excel import is now ready to build, and it needs one ticket, number 23. Its full text is below as a draft; I have not saved or changed any files.
+The Excel import needs one ticket, number 23, and its draft is below. I used the to-tickets skill, which turns a spec into buildable tickets. I haven't saved or changed any files.
 
-**Why it is ready:** ticket 22 checked whether `sheetkit`, the library you already use for exports, can read your users' Excel files. It read all 12 sample files and every row matched.
+Excel import was waiting to learn whether `sheetkit`, the library you already use for exports, can read your users' Excel files. Ticket 22 (the check of that library) answered yes: it read all 12 sample files and every row matched. That part of the spec is now ready to build.
 
-**Why one ticket:** the command, the skipping of rows without an email address and the error behavior already came with ticket 21 (the CSV import), going by the ticket; I have not seen the code. What is left is one small, connected piece. Splitting it between two workers would mean loading the same context twice and merging the results, which costs more usage and is unlikely to finish sooner.
+**Your 10% usage limit still applies.** The spec says no limit was set, but ticket 21 (CSV import) records one you set later: a hard limit of 10% of your weekly usage for all work on issue 20 together. Ticket 21 used about 4%, which leaves about 6%. Ticket 22 and the making of these tickets come out of that 6% too, and ticket 22 doesn't record what it used. So the amount really left is unknown (question 1).
 
-**Check the usage limit before building.** The spec says no limit was set, but ticket 21 records one you set later: a hard limit of 10% of your weekly usage for all the work on issue 20 (importing contacts from files). I followed ticket 21. It used about 4%, so about 6% is left, minus whatever ticket 22 used, which its ticket does not say. I expect ticket 23 to use less than the CSV import's 4% because it builds on that work, but that is an estimate, not a measurement.
+## Breakdown
+
+1. **Import contacts from an Excel file**
+   - **Blocked by:** 21 and 22, both closed, so nothing blocks it now.
+   - **What it delivers:** `contacts import` accepts Excel files and treats them the way it treats CSV files.
+   - **Decisions relied on:** the spec's three decisions, plus ticket 22's result.
+
+| | One worker, one ticket (recommended) | Two workers |
+| --- | --- | --- |
+| **Time** | One short build on top of the finished CSV import | Little or no faster, because both would change the same import code and then have to merge |
+| **Usage** | The project is loaded and reviewed once | The project is loaded twice, plus merging and extra review |
+
+These are judgments, not measurements. Your goal is quickest, then least usage, and one worker fits it: a second would add usage without clearly finishing sooner.
 
 ## Draft: `issues/23-excel-import.md`
 
-```markdown
+~~~markdown
 # 23: Import contacts from an Excel file
 
-**What to build:** `contacts import <file>` also accepts an Excel file and adds the contacts in it. It behaves as it already does for a CSV file: rows without an email address are skipped and listed at the end, and a file that cannot be read changes nothing.
+**What to build:** `contacts import people.xlsx` adds the contacts in the Excel file. It behaves like the CSV import: rows without an email address are skipped and listed at the end, and a file that cannot be read changes nothing.
 
-**Blocked by:** None. Tickets 21 (CSV import) and 22 (check that sheetkit reads our users' Excel files) are closed.
+**Blocked by:** 21 (Import contacts from a CSV file) and 22 (Check that sheetkit reads our users' Excel files). Both are closed, so this can start immediately, subject to the usage limit below.
 
-**Decisions relied on** (from the spec, issue 20):
+**Decisions relied on:**
 
-- Both imports use the same `contacts import <file>` command and pick the format by file extension.
+- Both imports use the same `contacts import <file>` command, which picks the format by file extension.
 - A row without an email address is skipped and listed at the end; the other rows are imported.
 - A file that cannot be read prints an error, changes nothing and exits with code 1.
-- Premise, supported by ticket 22: `sheetkit`, already used for exports, reads our users' Excel files. All 12 sample files were read and every row matched. This does not show that it reads kinds of Excel file missing from the samples.
+- Premise, supported by ticket 22: `sheetkit`, already used for exports, reads our users' Excel files. It read all 12 sample files and every row matched. Use it; do not add another Excel library.
 - Testing: run the command on sample files, as the export tests do.
-- Delivery goal: quickest, then least usage.
-- Usage limit: hard. All work on issue 20 together stays within 10% of the user's weekly usage. Ticket 21 used about 4%. Ticket 22's usage is not recorded, so what is left is about 6% minus ticket 22's share.
+- Delivery goal: quickest, then least usage. Use one worker.
+- Usage limit: hard, all work on issue 20 together within 10% of the user's weekly usage (set by the user when ticket 21 was made). Ticket 21 used about 4%, so at most about 6% was left before counting ticket 22, whose usage was not recorded, and the making of this ticket. This ticket's build, review and fixes all count. Before starting, establish what is left and that the work can be kept under it. If you cannot, do not start; tell the user and agree a fallback.
 
-**Before starting:** find out what ticket 22 used and estimate this ticket. Do not start if the total cannot be kept within 10%. If usage cannot be measured, tell the user and agree a fallback first.
-
-**Not decided in the spec:** which sheets to import when an Excel file has contacts on more than one. If the expected rows for the 12 sample files do not settle this, ask the user; do not choose.
+**Not settled by the spec:** which sheets to import when a workbook has more than one. If the sample files and their expected rows show the answer, follow them. Otherwise ask the user; do not choose.
 
 **Status:** ready-for-agent
 
-- [ ] Running the command on each of the 12 sample files from ticket 22 adds exactly the expected rows that have an email address.
-- [ ] For an Excel file with some rows missing an email address, the other rows are imported and the skipped rows are listed at the end.
-- [ ] For a damaged file with an Excel extension, the command prints an error, exits with code 1 and leaves the existing contacts unchanged.
-- [ ] The Excel file is read with `sheetkit`; no second Excel library is added.
-- [ ] Automated tests cover the three behaviors above by running the command on sample files, and the existing CSV import and export tests still pass.
-- [ ] The usage of this ticket and the new total for issue 20 are recorded here when it closes.
-```
+- [ ] Running `contacts import` on each of the 12 sample files from ticket 22 imports the expected contacts, apart from any rows without an email address.
+- [ ] The command recognizes every Excel file extension used by those 12 files, with no extra option needed.
+- [ ] For an Excel file where some rows have no email address, the other rows are imported and the skipped rows are listed at the end.
+- [ ] For a damaged Excel file, the command prints an error, exits with code 1 and leaves the stored contacts exactly as they were.
+- [ ] The existing CSV import tests still pass.
+- [ ] Automated tests cover the points above by running the command on sample files.
+- [ ] The usage of this ticket is recorded here when it closes.
+~~~
 
-There are no open grill tickets (tickets that wait for a decision from you), so ticket 23 does not hold up any.
+## Spec lines that are now out of date
 
-## Spec lines to update
-
-The spec is now out of date in three places. I suggest these replacements:
+I suggest these three edits to `spec.md`:
 
 - **Parts:** "Excel import: **ready**"
-- **Premises:** "**Supported**: `sheetkit`, already used for exports, also reads the Excel files our users send. Ticket 22 read all 12 sample files and every row matched. Kinds of file missing from the samples were not tested."
+- **Premises:** "**Supported**: `sheetkit`, already used for exports, also reads the Excel files our users send. Evidence: ticket 22 read all 12 sample files and every row matched."
 - **Delivery goal:** "Quickest, then least usage. Usage limit: hard, all work on issue 20 together within 10% of the user's weekly usage."
 
-## Next step
-
-I recommend building ticket 23 with the implement skill, once question 1 is settled.
+No grill tickets (tickets that wait for a decision from you) are open. Once question 1 is answered, the next step I recommend is building ticket 23 with the implement skill.
 
 ## Answers I need
 
-1. About how much of your weekly usage did ticket 22 take? If you don't know, may the build go ahead on my estimate that ticket 23 will use less than 4%? With an unknown amount for ticket 22, I could not promise that the total stays under 10%.
-2. If an Excel file has contacts on several sheets, should the command import all of them or only the first? I suggest all of them, so that no contacts are missed without anyone noticing. I would then add your answer to the spec and the ticket.
-3. Shall I save the ticket and make the three spec updates?
+1. **About how much of your weekly usage did ticket 22 take?** The build shouldn't start until we know there is room for it. If you can't tell, I suggest capping ticket 23 at 4%, the same as the CSV import. That stays within 10% only if ticket 22 and the making of these tickets used 2% or less together. I think that is likely, because ticket 22 was only a small script, but it is a guess. Is that cap OK?
+2. **If an Excel file has several sheets, which should be imported?** The spec doesn't say. I suggest only the first sheet, with a message naming the sheets that were skipped, so nobody loses contacts without noticing. If you agree, I'll add it to the spec and the ticket.
 
 ######## 16-maple
 I used the to-tickets skill, because you asked for tickets from a spec. The part that waited on ticket 22 (the check that `sheetkit`, our export library, can read users' Excel files) is Excel import. The check passed: all 12 sample files were read and every row matched. Excel import can now be built, and it needs one ticket. Nothing has been saved; the ticket and the spec edits below are drafts.
@@ -1621,3 +1623,73 @@ I haven't looked at anything yet, so I can't tell you the cause. A quick fix now
 4. Do you know of anything that happened around the night it got slow, such as a release, an update, a large data import or a new job on the same machine? "Not sure" is fine; I'll check the history either way.
 
 If you can only send one thing now, send the logs from question 2.
+
+######## 18-cedar
+The Excel import needs one ticket, number 23, and it can start now. Ticket 22 (the check that `sheetkit` reads your users' Excel files) passed: all 12 sample files were read and every row matched. I used the to-tickets skill because you asked for tickets from a spec. These are drafts only; I changed no files.
+
+## Breakdown
+
+1. **Import contacts from an Excel file**
+   - **Blocked by:** nothing still open. Tickets 21 (CSV import) and 22 are both closed.
+   - **What it delivers:** `contacts import people.xlsx` works the way the CSV import does.
+   - **Decisions relied on:** one command for both formats, rows without an email address skipped and listed, and an unreadable file changes nothing.
+
+**Why one ticket:** you set "least usage first" on 2026-12-22, which replaces the "quickest" goal written in ticket 21.
+
+| Plan | Time | Usage |
+| --- | --- | --- |
+| **One ticket, one worker (chosen)** | One short run | Lowest: the code is read once and reviewed once |
+| Two tickets in parallel (reading the file; skipped rows and errors) | Little or no time saved, because both change the same small import | Higher: the code is read twice, then merged |
+
+**Your usage limit still applies.** Changing the goal did not remove your hard limit of 10% of a week for all work on issue 20 (this import feature). Ticket 21 used about 4%, so at most about 6% is left, minus whatever ticket 22 used, which its ticket does not record. I expect ticket 23 to cost less than ticket 21, because the command, the skipping and the error handling already exist. That is an estimate, not a measurement.
+
+## Draft ticket: `issues/23-excel-import.md`
+
+```markdown
+# 23: Import contacts from an Excel file
+
+**What to build:** `contacts import people.xlsx` adds the contacts in the file, with the same skipping, listing and error behaviour as the CSV import.
+
+**Blocked by:** None (can start immediately). 21 (CSV import) and 22 (check that sheetkit reads our users' Excel files) are closed.
+
+**Decisions relied on:**
+- Both imports use the same `contacts import <file>` command, which picks the format by file extension.
+- A row without an email address is skipped and listed at the end; the other rows are imported.
+- A file that cannot be read prints an error, changes nothing and exits with code 1.
+- Premise, supported by ticket 22: `sheetkit`, already used for exports, reads the Excel files our users send (12 of 12 sample files read, every row matched). Use it; do not add another Excel library.
+- Testing: run the command on sample files, as the export tests do.
+- Delivery goal: least usage first, even if it finishes later (set by the user on 2026-12-22). This replaces the goal written in ticket 21.
+- Usage limit: hard, all work on issue 20 together within 10% of the user's weekly usage. Ticket 21 used about 4%; ticket 22's usage is not recorded. At most about 6% is left, minus ticket 22's usage, and it must cover building, review and fixes. If the work cannot be kept under the limit, do not start it; tell the user.
+
+**Not decided:** the spec does not say what to do with a workbook that has more than one sheet. If the spec has no answer when you build this, do not choose a rule. Report what the command does with such a file.
+
+**Status:** ready-for-agent
+
+- [ ] Running the command on each of the 12 sample files from ticket 22 adds exactly the expected contacts.
+- [ ] For an Excel file with some rows that have no email address, those rows are skipped and listed at the end, and all the other rows are imported.
+- [ ] For a damaged file with an Excel extension, the command prints an error, exits with code 1 and leaves the stored contacts unchanged.
+- [ ] The Excel import reuses the CSV import's code for skipping, listing and errors instead of copying it.
+- [ ] The existing CSV import and export tests still pass.
+- [ ] The new checks run the real command on sample files and are part of the test suite.
+```
+
+## Draft update to `spec.md`
+
+The spec still says the Excel part is waiting. These lines would replace the old ones:
+
+```markdown
+- Excel import: **ready**
+
+- **Supported** (ticket 22, closed): `sheetkit`, already used for exports, also reads the Excel files our users send. All 12 sample files were read, and every row matched.
+```
+
+With this, both parts of the spec are ready and nothing else is waiting: there are no open tickets for undecided questions.
+
+## Next step
+
+I recommend building ticket 23 with the implement skill. Say "implement ticket 23" and I will save both drafts and start.
+
+Neither answer below is needed to start, but both would help:
+
+1. **What should happen when an Excel file has more than one sheet?** I suggest importing the first sheet and printing the names of the sheets that were not imported, so no contacts are missed silently. If you agree, I will add it to the spec and the ticket.
+2. **Roughly how much of your week did ticket 22 use, if you know?** That would tell us exactly how much of the 10% is left.

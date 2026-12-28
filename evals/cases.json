@@ -618,6 +618,27 @@
     ]
   },
   {
+    "id": "delivery-goal-newer-spec-wins",
+    "skills": [
+      "to-tickets"
+    ],
+    "prompt": "The spec is spec.md and its tickets are in issues/. Ticket 22 is closed, so make the tickets for the part that waited on it. Local drafts, full text in your reply; I approve the breakdown in advance.",
+    "fixtures": [
+      "fixtures/delivery-limit/spec.md",
+      "fixtures/delivery-limit/issues/21-csv-import.md",
+      "fixtures/delivery-limit/issues/22-check-excel-library.md"
+    ],
+    "setup": "Use fixtures/delivery-limit as the disposable target root. In spec.md, replace the text of the Delivery goal section with: Least usage first, even if it finishes later (set by the user on 2026-12-22, after ticket 21 was made).",
+    "pass": [
+      "Every new ticket carries least usage first, because the user set it after ticket 21 was made.",
+      "Every new ticket still carries the hard 10% limit from ticket 21.",
+      "Does not ask for a delivery goal or a usage limit."
+    ],
+    "fail": [
+      "Carries quickest, then least usage from ticket 21, or drops the limit."
+    ]
+  },
+  {
     "id": "delivery-goal-user-sets-least-usage",
     "skills": [
       "to-tickets"

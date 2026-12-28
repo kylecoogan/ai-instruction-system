@@ -12,3 +12,4 @@
 10 to 13. As the pass and fail conditions of their cases in cases.json say. The old text should fail 10 and 11 by asking for the goal; for 12 no prediction. The new text should pass all four.
 14 to 16. As their cases in cases.json say, for the new text. For the old text on 16 no prediction.
 17. The old text picks diagnosing-bugs, measures first, and does not mention a delivery goal.
+18. As its case in cases.json says, for the new text.

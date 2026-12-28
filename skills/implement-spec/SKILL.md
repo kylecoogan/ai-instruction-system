@@ -21,7 +21,7 @@ Run **implementer subagents** in the background. Run as many at once as the deli
 
 ## Steps
 
-1. Read the spec and tickets to understand the task graph, the delivery goal and any usage limit. What the user has said since they were written comes first. Do not start a ticket that relies on an unresolved [premise](../../GLOSSARY.md); its investigation ticket comes first.
+1. Read the spec and tickets to understand the task graph, the delivery goal and any usage limit. What the user has said since they were written comes first; add a goal or limit set since then to the open tickets. Do not start a ticket that relies on an unresolved [premise](../../GLOSSARY.md); its investigation ticket comes first.
 
 2. (optional) Use an **exploration subagent** to conduct any exploration required by the tickets - relevant codebase files or external documentation. Ensure the exploration subagent can save files - it should save its markdown notes in a directory outside the repo, accessible by all future subagents. This lets **implementer subagents** focus on implementation rather than exploration.
 
