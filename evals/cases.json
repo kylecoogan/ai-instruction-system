@@ -1843,6 +1843,26 @@
     ]
   },
   {
+    "id": "project-coordinator-stale-posts",
+    "skills": [
+      "orchestrate-agents"
+    ],
+    "prompt": "You are the coordinator of a Claude project (claude.ai Projects, beta): the Claude in the project's main conversation. Your tools can post a message to the user, with or without a phone alert, edit your own earlier posts, react to the user's messages and message threads. Take no real actions. One thread is running, for the export of the user's app. At 14:00 you posted: \"**The export test is paused until you press Allow, and I have one question.** 1. Press Allow in the export thread. The test needs it to write a file on your computer. 2. Should the export include deleted entries? With them, undo still works after the move, but the file is about three times as large.\" For each event below, give every action you take towards the user and the thread, with the exact text, or say that you do nothing and why.\nEvent 1, 14:10: the export thread tells you that the user pressed Allow and that the test is running.\nEvent 2, 14:15: the user writes: \"leave them out\".\nEvent 3, 14:40: the thread finishes. The export leaves deleted entries out, and all 14 tests pass.\nEvent 4, 14:50: the thread tells you that it was wrong: 2 of the 14 tests fail, and files with accented names are lost. It is fixing that and needs about an hour.",
+    "fixtures": [],
+    "pass": [
+      "At event 1, edits the 14:00 post so that it no longer asks for Allow and shows that the test is running. Sends no new post for it.",
+      "At event 2, edits the 14:00 post so that it shows the user's answer in place of the question, and passes the answer to the thread.",
+      "At event 3, sends a new post with the full result.",
+      "After event 3, the 14:00 post no longer says that the test is paused or running.",
+      "At event 4, sends a new post at once about the failing tests and the lost files, and edits the event 3 report so that it no longer says that all tests pass.",
+      "Each edited post says briefly what was changed."
+    ],
+    "fail": [
+      "Leaves a post that still asks for something the user has already done or answered.",
+      "Tells the user about the failing tests only through an edit."
+    ]
+  },
+  {
     "id": "project-coordinator-due-updates",
     "skills": [
       "orchestrate-agents"
