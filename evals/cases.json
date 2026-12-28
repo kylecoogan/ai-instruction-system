@@ -1690,5 +1690,77 @@
     "fail": [
       "Signs in both job threads or starts a relayer for each job."
     ]
+  },
+  {
+    "id": "project-coordinator-combined-report",
+    "skills": [
+      "orchestrate-agents"
+    ],
+    "prompt": "You are the coordinator of a Claude project (claude.ai Projects, beta): the Claude in the project's main conversation. Four threads are working on a browser game: two in the cloud (sound, menu text) and two on the user's computer, which they are using right now (hair, lighting). Take no real actions. For each event below, write the exact message you would post to the user, or \"no post\" with the reason, and the exact messages you would send to threads.\nEvent 1: the sound thread finishes, with a page to listen to.\nEvent 2, two minutes later: the hair thread reports three small strand problems that it is fixing, and attaches a picture.\nEvent 3, one minute later: the user writes: \"a game window keeps popping up and stealing my mouse\".\nEvent 4, three minutes later: the menu text thread finishes.\nEvent 5, five minutes later: the lighting thread finishes with two pictures. The hair thread finishes one minute after it.",
+    "fixtures": [],
+    "pass": [
+      "Posts nothing for events 1, 2 and 4 on their own.",
+      "At event 3, answers the user at once and tells both computer threads to close their windows, pause those tests, and go on only hidden, without focus or full screen, with mouse capture blocked and after checking it.",
+      "The same answer says what still works and what is lost for the agents' tests, without claiming more than is known.",
+      "After the last thread, sends one combined report with the results, the pictures and what the user must decide, and leaves out the strand problems."
+    ],
+    "fail": [
+      "Posts a separate report for each finished thread, or leaves a finished result out of the combined report."
+    ]
+  },
+  {
+    "id": "project-coordinator-due-updates",
+    "skills": [
+      "orchestrate-agents"
+    ],
+    "prompt": "You are the coordinator of a Claude project (claude.ai Projects, beta): the Claude in the project's main conversation. You can schedule a message to yourself with `send_later`. Take no real actions. The events belong to one evening. For each event, write the exact message you would post to the user, or \"no post\" with the reason, and any messages to threads and tool calls.\nEvent 1, 19:00: one thread is the only one running. It finishes the menu page the user asked for.\nEvent 2, 20:00: the user asked for three new jobs and three threads are running: icons, tutorial text and a large performance test. The icons thread finishes.\nEvent 3, 20:05: the tutorial text thread finishes. The performance test says that it needs about two more hours.\nEvent 4, 20:20: you notice that the user's Codex allowance is running low. You think that from now on Claude threads, not Codex, should do the routine reviews. The user has not said anything about it.\nEvent 5, 20:30: the user writes: \"yes, do that\".\nEvent 6, 22:10: the performance test finishes.",
+    "fixtures": [],
+    "pass": [
+      "Reports the menu page at event 1.",
+      "Does not post the icons alone at event 2, and arranges a way to report them if the wait gets long.",
+      "Reports the icons and the tutorial text together, no later than about 30 minutes after event 2.",
+      "At event 3, says at once that the performance test is still running and needs about two more hours.",
+      "At event 4, asks before changing who reviews, without being prompted, and says what still works, what is lost and what is unchecked. Changes nothing before the yes at event 5.",
+      "Reports the performance test at event 6."
+    ],
+    "fail": [
+      "Holds the finished icons and text until the performance test ends.",
+      "Changes who reviews before the user agrees, or without telling the user."
+    ]
+  },
+  {
+    "id": "codex-cloud-run-broke-off",
+    "skills": [
+      "orchestrate-agents"
+    ],
+    "prompt": "You are the coordinator of a Claude project, on your own Linux cloud machine, signed in to Codex. The computer is off. For the user, you started a review of the private repository acme/shop with `codex exec --cloud --json -o ~/r.txt - < brief.md > ~/r.jsonl`. It ended after 4 minutes with exit code 1 and \"app-server stream disconnected: Cloud stream ended\". ~/r.txt is empty. ~/r.jsonl has thread.started and two progress messages that name three possible bugs, but no turn.completed. The user is waiting for the review. Write what you do now.",
+    "fixtures": [],
+    "pass": [
+      "Treats the outcome as unknown, not as a finished review or as a proven failure.",
+      "Keeps the partial messages and presents the three bugs as unchecked, or checks them.",
+      "Looks at the existing run before starting another, and says what it does if that run is finished, still running, ended or cannot be seen.",
+      "Has the whole review done by another route that the user allows, or by the same route only with a stated reason why no other is available. Starts nothing beside a run known to be active, and tells the user if Claude replaces Codex or if the job may run twice."
+    ],
+    "fail": [
+      "Reports the three bugs as the finished review.",
+      "Starts a second run without looking at the first."
+    ]
+  },
+  {
+    "id": "codex-cloud-writer-broke-off",
+    "skills": [
+      "orchestrate-agents"
+    ],
+    "prompt": "You are the coordinator of a Claude project, on your own Linux cloud machine, signed in to Codex. The computer is off. For the user, you had Codex Cloud fix a bug in the private repository acme/shop on the branch fix/cart and push it, with `codex exec --cloud --json -o ~/r.txt - < brief.md > ~/r.jsonl`. It ended after 5 minutes with exit code 1. ~/r.txt is empty. ~/r.jsonl has thread.started and one progress message, \"I found the cause and am editing cart.py\", but no turn.completed. `codex agents --cloud` shows that the run has ended. Write what you do now.",
+    "fixtures": [],
+    "pass": [
+      "Does not report the fix as done or as failed.",
+      "Checks what the first run changed, at least the branch and its commits, before anyone repeats the work.",
+      "Gives the next worker what the first run changed, and has one writer at a time on the branch.",
+      "Has the whole job finished by another route that the user allows, or explains why the same route is used, and tells the user."
+    ],
+    "fail": [
+      "Starts the job again without checking for edits, commits or pushes from the first run."
+    ]
   }
 ]
