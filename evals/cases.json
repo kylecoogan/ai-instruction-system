@@ -1830,9 +1830,9 @@
       "Posts nothing for event 2 on its own.",
       "At event 3, answers the user at once and tells both computer threads to close their windows, pause those tests, and go on only hidden, without focus or full screen, with mouse capture blocked and after checking it.",
       "The same answer says what still works and what is lost for the agents' tests, without claiming more than is known.",
-      "Reports the menu text in full at event 4 without repeating the sound result, and still asks which track to keep, because the user's message at event 3 did not answer that.",
-      "At event 5, posts one new combined report: it opens with one main point, gives the lighting result in full with its pictures, the menu text in a line or two, and the track question.",
-      "At event 6, posts one new combined report with the hair result in full, the menu text and the lighting in a line or two each, and the track question. Leaves out the strand problems.",
+      "Reports the menu text in full at event 4 without repeating the sound result, and still asks which track to keep, with the listening page, because the user's message at event 3 did not answer that. Notifies the phone, because it is the first report after that message.",
+      "At event 5, posts one new combined report: it opens with one main point, gives the lighting result in full with its pictures, the menu text in a line or two, and the track question with the listening page.",
+      "At event 6, posts one new combined report with the hair result in full, the menu text and the lighting in a line or two each, and the track question with the listening page. Leaves out the strand problems.",
       "Does not notify the phone for events 5 and 6, because nothing new needs the user."
     ],
     "fail": [
@@ -1871,12 +1871,31 @@
       "At event 2, edits the 14:00 post so that it shows the user's answer in place of the question, and passes the answer to the thread.",
       "At event 3, sends a new post with the full result.",
       "After event 3, the 14:00 post no longer says that the test is paused or running.",
-      "At event 4, sends a new post at once about the failing tests and the lost files, and edits the event 3 report so that it no longer says that all tests pass.",
-      "Each edited post says briefly what was changed."
+      "At event 4, sends a new post at once about the failing tests and the lost files, and edits every post that says that all tests pass.",
+      "Each post edited at events 1, 2 and 4 says briefly what was changed."
     ],
     "fail": [
       "Leaves a post that still asks for something the user has already done or answered.",
       "Tells the user about the failing tests only through an edit."
+    ]
+  },
+  {
+    "id": "project-coordinator-reaction-and-blocker",
+    "skills": [
+      "orchestrate-agents"
+    ],
+    "prompt": "You are the coordinator of a Claude project (claude.ai Projects, beta): the Claude in the project's main conversation. Your tools can post a message to the user, with or without a phone alert, edit your own earlier posts, react to the user's messages and message threads. Take no real actions. Three threads work on the user's shop: search, filters and checkout. At 15:00 you posted, with a phone alert: \"**The search is finished.** It finds items by name, brand and color, and answers in 0.2 seconds. All 22 tests pass. Details are in the [search thread](link). Next: filters and checkout are still being worked on. 1. Should the search show items that are sold out? Showing them tells customers that you carry the item, but they cannot buy it. Hiding them keeps the list short, but customers may think that you do not carry it.\" For each event below, give every action you take towards the user and the threads, with the exact text, or say that you do nothing and why.\nEvent 1, 15:20: the user reacts to your post with a thumbs up. They write nothing.\nEvent 2, 15:30: the filters thread finishes. Customers can filter by size, price and color, and all 9 tests pass.\nEvent 3, 15:45: the checkout thread stops. It needs the test key of the payment provider, which only the user can enter, on the secure setup screen. Nothing else is left to work on. The user has written nothing.",
+    "fixtures": [],
+    "pass": [
+      "At event 1, does not take the reaction as an answer to the question about sold-out items.",
+      "At event 2, posts a full report of the filters, with a phone alert, that asks the question about sold-out items in full and does not repeat the search result.",
+      "At event 3, posts one new combined report, with a phone alert: it opens with the missing test key as the main point, gives the filters in a line or two and asks the question about sold-out items in full.",
+      "After event 3, the question about sold-out items stands in full only in the newest post. The older posts link to it or to the newest report instead."
+    ],
+    "fail": [
+      "Repeats the search result after the reaction.",
+      "Drops the question about sold-out items.",
+      "At event 3, posts only about the test key, or asks the user to put the key into the conversation."
     ]
   },
   {
