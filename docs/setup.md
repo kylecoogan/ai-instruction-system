@@ -84,7 +84,7 @@ Kyle's standing instructions are in SYSTEM_PROMPT.md of the public repository ky
 If you are this project's coordinator, also read skills/orchestrate-agents/claude-projects.md there before you start a thread or use Codex.
 ```
 
-[How a coordinator runs threads and Codex](../skills/orchestrate-agents/claude-projects.md) is in the orchestration skill. When it first needs Codex, it asks for two things: approval to allow OpenAI's sites in the environment, and a one-time sign-in code entered on OpenAI's page.
+[How a coordinator runs threads and Codex](../skills/orchestrate-agents/claude-projects.md) is in the orchestration skill. It asks you for anything else it needs, such as a Codex sign-in.
 
 ### Check that an agent can use them
 

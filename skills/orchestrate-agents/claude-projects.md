@@ -11,37 +11,39 @@ For the coordinator of a Claude project: the Claude in the project's main conver
 - **Model.** Set the model and effort for each thread where your tools allow it (observed).
 - **Brief.** A thread sees the project's instructions, not this conversation. Cloud threads also read project memory; a thread on the user's computer starts without it (documented), so put the facts it needs in its brief.
 - **One message per thread.** Give each new thread its own starting message. Two computer threads started in one turn from the same user message ended up in one thread (observed).
-- **Branch.** The host may assign a cloud thread its branch and refuse pushes to others. Have the thread report the branch it used.
+- **Branch.** The host may assign a cloud thread its branch and refuse pushes to others. Let the thread use that branch, and have it tell you the name before its first push.
 - **Private repositories.** Threads could open them and the coordinator could not (observed). Ask a thread, or Codex Cloud, to read the code.
 
 ## Let Claude and Codex talk
 
+Before the first Codex run on a project's code, make sure the user wants Codex to see it: Codex sends what it reads to OpenAI. A request to use Codex on that code is enough. An existing sign-in is not.
+
 Use the first route that works, unless the user chose another:
 
-1. **The computer is on:** one Claude thread there runs Codex in the project folder, answers it with `codex exec resume`, and makes the fixes itself. Three rounds on a small practice file worked (observed). Codex could not run Python there in the read-only sandbox, so Claude runs the tests.
-2. **The computer is off:** you talk to Codex from your own machine, set up as below. For code in a private repository, use Codex Cloud, which reads only repositories the user connected to Codex. Cloud threads that need Codex ask you.
-3. **Codex does not work on your machine:** one relayer thread on a small model such as Haiku, signed in once and reused for every job. It passes messages on word for word. It uses the same environment, so it cannot help when the user declined the network change. Not tested.
-4. **Last resort:** a `@codex review` comment on the pull request. The repository must be connected to Codex, and [its documentation](https://learn.chatgpt.com/docs/third-party/github) names no choice of model or effort. Not tested.
+1. **A thread on the user's computer.** It needs the computer awake, connected through Remote Control and with the folder allowed, and Codex signed in there. One Claude thread runs Codex in the project folder and answers it with `codex exec resume`. Three rounds on a small practice file worked (observed). That Claude also makes the fixes when the user asked for fixes; for a review alone it reports the findings. Codex could not run Python there in the read-only sandbox, so Claude runs the tests.
+2. **You, from your own machine,** when route 1 is not available. Set it up as below. Cloud threads that need Codex send you their questions. You cannot open a private repository, so use Codex Cloud for its code.
+3. **One Haiku relayer thread,** when Codex does not work on your machine. It signs in once and serves every job: it runs Codex, passes messages on word for word, and keeps one Codex conversation per job. It has the same network rules as you, so it cannot help when those are the problem. Not tested.
+4. **A `@codex review` comment on the pull request,** as the last resort. The repository must be connected to Codex. It is a review, not a conversation: it flags only the most serious problems, and [its documentation](https://learn.chatgpt.com/docs/third-party/github) names no choice of model or effort. Not tested.
 
 If the user declines the network change or the sign-in, do not switch routes on your own: they may not want Codex there at all. Ask whether to wait for the computer or use route 4, and let the other work go on.
 
-Every Codex sign-in needs the user, so sign in one machine and reuse it, never one per thread. Codex only answers: whoever ran the command collects the result, because nothing wakes you when it finishes.
+Every new Codex sign-in needs the user, so reuse a machine that is signed in, never one per thread.
 
 ## Set up Codex on your own machine
 
-Do this when route 2 is first needed, and check it again after a restart, which may lose the installation and the sign-in.
+Do this when route 2 is first needed. Check again after a restart, which may lose the installation and the sign-in.
 
-1. **Check:** if `codex` is installed, run `codex login status`. If you are signed in, go to step 5.
-2. **Network:** the project's cloud environment also sets your network rules (observed, although the documentation mentions only threads). Read the allowed hosts with `get_environment`. Codex needs `auth.openai.com`, `chatgpt.com` and `api.openai.com`, plus `codex-cloud-backend.chatgpt.com` for Codex Cloud. Tell the user that every session in that environment gets the access and that Codex sends the code it reads to OpenAI. Then propose only the missing hosts with `update_environment`: the user gets an approval card, and the change worked within about 20 seconds without a restart (observed).
-3. **Install:** `npm i -g @openai/codex`.
-4. **Sign in:** run `codex login --device-auth` in the background with its output in a file. Give the user the link and the one-time code, and say when it expires. If OpenAI refuses the code, the user may have to [allow device code login](https://learn.chatgpt.com/docs/auth) in their ChatGPT security settings. You are signed in when `codex login status` says so. Never show the saved sign-in.
-5. **Run:** `codex exec` and `codex exec resume` worked (observed). A new message from the user can cut off your running command (observed), so start long runs detached, for example with `nohup`, write their events to a file, and read it later.
+1. **Install** only if `codex --version` fails: `npm i -g @openai/codex`.
+2. **Network:** the project's cloud environment also sets your network rules (observed, although the documentation mentions only threads). Read the allowed hosts with `get_environment`. This set worked: `auth.openai.com`, `chatgpt.com` and `api.openai.com`, plus `codex-cloud-backend.chatgpt.com`, without which Codex Cloud failed (observed). Whether each of the first three is needed was not tested. If a request is refused, tell the user that every session in that environment gets the access, then propose the missing hosts with `update_environment`. Continue after the user approves the card. The change worked within about 20 seconds without a restart (observed).
+3. **Sign in** only if `codex login status` says you are not, and only when the user asked for Codex here or agreed to the sign-in. Run `codex login --device-auth` in the background with its output in a file. Give the user OpenAI's link and the one-time code in this private conversation, and nowhere else. If other people can read the conversation, use another route. Say when the code expires, that it signs your cloud machine in to their Codex account, and that they should enter only a code they asked for. If OpenAI refuses it, they may have to [allow device code login](https://learn.chatgpt.com/docs/auth) in their ChatGPT security settings. Never show the saved sign-in.
+4. **Run:** `codex exec` and `codex exec resume` worked (observed). A new message from the user can cut off your running command (observed), so start long runs detached, for example with `nohup`, and write their events to a file.
+5. **Collect:** nothing wakes you when Codex finishes. When you start a detached run, schedule a message to yourself, for example with `send_later`, and repeat it until the file shows that the turn ended. Without such a tool, wait for the run before you end your turn. Then post the result.
 
-`codex exec --cloud --json --skip-git-repo-check -` worked without `--env` and read a private repository through Codex's own GitHub connection (observed). Not tested from your machine: continuing a cloud conversation, and whether the cloud obeys the model and effort. Use route 1 when those matter.
+**Codex Cloud:** `codex exec --cloud --json --skip-git-repo-check -` worked without `--env` and read a private repository through Codex's own GitHub connection (observed). Have it name the repository and commit it read. Continuing a cloud conversation from your machine is not tested: try the command in [local and cloud agents](local-and-cloud-agents.md), and if it fails, start a new run that contains the exchange so far. Whether the cloud obeys the model and effort is not tested either, so tell the user when they asked for specific ones.
 
 ## Keep the user informed
 
-- Post a short overview when a thread starts, reaches a new step, finishes or gets stuck: what is done, what comes next and what the user must decide. Leave out small problems that the agents are fixing themselves. A thread's reply wakes you (observed).
+- Post a short overview when a thread or a Codex run starts, reaches a new step, finishes or gets stuck: what is done, what comes next and what the user must decide. Leave out small problems that the agents are fixing themselves. A thread's reply wakes you (observed).
 - Attach the pictures that agents capture, such as screenshots of the work. Ask for them in the thread's brief.
 - A thread that waits for an approval gets it only inside that thread (documented), so link the user to it.
 - The label "interrupted by user" also appeared when the user had stopped nothing (observed). Do not tell them they did.

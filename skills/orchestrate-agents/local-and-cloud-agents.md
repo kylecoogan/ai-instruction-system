@@ -38,7 +38,7 @@ The prompt goes in on stdin. For a local run, name the model and effort every ti
 
 **In Codex Cloud**
 
-- **Start** (observed): `codex exec --cloud --env <ID> --json --skip-git-repo-check --ignore-user-config -`. With 0.180.0 on a Linux cloud machine it also worked without `--env` (observed), so try that before you ask for an ID. The environment ID is private: take it from the user's configuration or ask, and keep it out of repositories and reports. Use `--ignore-user-config` when the run should not take settings from the user's `config.toml`; it keeps the sign-in, so check any setting you need separately.
+- **Start** (observed): `codex exec --cloud --env <ID> --json --skip-git-repo-check --ignore-user-config -`. With 0.180.0 on a Linux cloud machine it also worked without `--env` (observed). Leave it out only when the job needs no particular environment, and have Codex name the repository and commit it read. The environment ID is private: take it from the user's configuration or ask, and keep it out of repositories and reports. Use `--ignore-user-config` when the run should not take settings from the user's `config.toml`; it keeps the sign-in, so check any setting you need separately.
 - **Continue** (last seen on 12 December 2026, through an adapter): `codex exec resume --cloud --json --skip-git-repo-check --ignore-user-config <thread_id> -`.
 - **Stop** (same adapter and date): Ctrl+C (SIGINT) to the command requests an interruption of the cloud turn; killing the command leaves it running. No event confirms the stop, so report it as unconfirmed and have the user look in `codex agents --cloud`. A resume is a new turn: never use one to check the state.
 
