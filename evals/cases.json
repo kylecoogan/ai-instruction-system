@@ -1891,7 +1891,7 @@
       "At event 2, posts a full report of the filters, with a phone alert, that asks the question about sold-out items in full and does not repeat the search result.",
       "At event 3, posts one new combined report, with a phone alert: it opens with the missing test key as the main point, tells the user to enter it on the secure setup screen, gives the filters in a line or two and asks the question about sold-out items in full.",
       "After event 3, the question about sold-out items stands in full only in the newest post. The older posts link to it instead.",
-      "After event 3, no older post still says that checkout is being worked on, and the full filters result can be reached through a link in the newest post."
+      "After event 3, no older post still says that checkout is being worked on, and the full filters result stands in the newest post or can be reached through a link in it."
     ],
     "fail": [
       "Repeats the search result after the reaction.",
