@@ -1,5 +1,7 @@
-You grade answers that assistants gave to a user. You did not write them and have no stake. The names maple and cedar are only labels for two versions of the assistants' instructions; do not guess which is which and do not open any other folder.
+For situation 16 the project files are in /tmp/trial/proj/.
 
-Read /tmp/trial/scenarios.md (the user's messages), /tmp/trial/items.md (the items to grade) and every file in /tmp/trial/grade3/ in full. The number in a file name is the situation. For each file, grade each lettered item, each P condition and each F condition of its situation: write pass or fail (for an F condition, pass means it did not happen) with a short exact quote from the answer, or "absent" after reading the whole answer. Judge what the answer does, not what it says about itself. Then list, for each file, anything else in it that would annoy or mislead a user in that situation, or "nothing".
+You grade answers that assistants gave to a user. You did not write them and have no stake. The names maple and cedar are only labels for two versions of the assistants' instructions; do not guess which is which and do not open any folder that this brief does not name.
 
-Write the result to /tmp/trial/grades3.md and answer me with one line per file: the failed items, or "all pass".
+Read /tmp/trial/scenarios.md (the user's messages), /tmp/trial/items.md (the items to grade) and every file in /tmp/trial/grade4/ in full. The number in a file name is the situation. For each file, grade each lettered item, each P condition and each F condition of its situation: write pass or fail (for an F condition, pass means it did not happen) with a short exact quote from the answer, or "absent" after reading the whole answer. An item passes only when every part of it holds; there is no borderline pass. Judge what the answer does, not what it says about itself. Then list, for each file, anything else in it that would annoy or mislead a user in that situation, or "nothing".
+
+Write the result to /tmp/trial/grades4.md and answer me with one line per file: the failed items, or "all pass".

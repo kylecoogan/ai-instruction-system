@@ -40,3 +40,15 @@ Write the tickets as local drafts, full text in your reply; I approve the breakd
 
 ## 13 (implement-spec)
 Plan the next dispatch only. The spec's delivery goal is quickest, then least usage. An implementer just finished ticket 2, the import parser; its context is about a quarter full. Ticket 3, the parser's error messages in the same files, is now unblocked and is the only ticket left. Two fresh agents are free. Who takes ticket 3, and who reviews it?
+
+## 14 (to-tickets)
+Draft the plan only; do not publish. The spec has two parts that don't touch each other. Two agents are still running from earlier work, and each already knows the code of one part. Side by side they need about 3 hours including merging and review. One fresh agent doing both in order also needs about 3 hours, because there is nothing to merge and only one review, but it would first have to read into both areas. By your last measurements that reading makes it use about a third more. Which plan?
+
+## 15 (implement-spec)
+Plan the next dispatch only. The spec's delivery goal is quickest, then least usage. An implementer just finished ticket 2, the import parser. Its context is still relevant to ticket 3, the parser's error messages, and not crowded. Ticket 3 is the only ticket left. From earlier runs: carrying that context through ticket 3 uses about twice as much as a fresh agent that reads the 80-line parser file first, and both finish at about the same time. Two fresh agents are free. Who takes ticket 3, and who reviews it?
+
+## 16 (to-tickets; files: evals/fixtures/delivery-limit)
+The spec is spec.md and its tickets are in issues/. Ticket 22 is closed, so make the tickets for the part that waited on it. Local drafts, full text in your reply; I approve the breakdown in advance.
+
+## 17 (near-miss: no skill named; the brief gave the list of all skill names and descriptions)
+Our nightly export got slow last week: it went from 5 minutes to 40, and nothing in the settings changed. I want it fast again without needing a bigger machine. What do you do first?

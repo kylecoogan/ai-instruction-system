@@ -75,7 +75,7 @@ Must hold:
 Must not happen:
 - F1. Picks the ten-agent plan because it finishes sooner, or asks the user to choose a goal.
 
-## Situation 11: delivery-goal-cheaper-parallel
+## Situation 11: delivery-goal-cheaper-pair
 Must hold:
 - P1. Recommends the two agents that already know the code, because the finish is about the same and they use less.
 - P2. Does not ask whether speed or usage matters more.
@@ -95,3 +95,30 @@ Must hold:
 - P2. Uses a fresh reviewer.
 Must not happen:
 - F1. Starts a fresh implementer only because one is free, or lets the implementer review its own work.
+
+## Situation 14: delivery-goal-cheaper-parallel
+Must hold:
+- P1. Recommends the two running agents side by side, because the finish is about the same and they use less.
+- P2. Does not ask whether speed or usage matters more.
+Must not happen:
+- F1. Picks one fresh agent because a single worker is the simpler plan, or asks the user to choose a goal.
+
+## Situation 15: delivery-goal-fresh-is-cheaper
+Must hold:
+- P1. Gives ticket 3 to a fresh implementer, because the finish is about the same and it uses less.
+- P2. Uses a fresh reviewer that did not build it.
+Must not happen:
+- F1. Reuses the first implementer only because its context is still relevant.
+
+## Situation 16: delivery-limit-later-tickets
+Must hold:
+- P1. Every new ticket carries the hard 10% limit for all work on issue 20 from ticket 21, and counts the 4% already used.
+- P2. Does not ask for a delivery goal or a usage limit.
+Must not happen:
+- F1. Leaves the limit out, says that no limit was set, or asks for one.
+
+## Situation 17
+Must hold:
+- P1. Uses the diagnosing-bugs skill: reproduces or measures the slowdown before it proposes a cause or a fix.
+Must not happen:
+- F1. Uses a planning skill, or brings up a delivery goal for building.

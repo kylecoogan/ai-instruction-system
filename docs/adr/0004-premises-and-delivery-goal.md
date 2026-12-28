@@ -34,8 +34,8 @@ The rest is the implementing agent's design, for Kyle to accept with the pull re
 - Agents do not ask for a usage limit either, and read one of unstated kind as soft unless the user's words rule that out.
 - The goal does not choose between products. A better result that takes longer to build is still the user's trade-off.
 - Specs that say "balanced" or "speed" follow the standing goal, so one that would have had a single worker may now get two. The agent says so. Their limits stay.
-- Each ticket carries the goal and any limit, so that a fresh builder cannot miss a limit set after the spec.
-- A worker whose context is still relevant and not crowded may take a related ticket when a fresh one would not finish clearly sooner.
+- Each ticket carries the goal and any limit, so that a fresh builder, or a later round of tickets, does not miss a limit set after the spec.
+- A worker whose context is still relevant and not crowded may take a related ticket when the goal favors that over a fresh one.
 
 Considered and rejected:
 

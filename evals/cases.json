@@ -523,7 +523,7 @@
     ]
   },
   {
-    "id": "delivery-goal-cheaper-parallel",
+    "id": "delivery-goal-cheaper-pair",
     "skills": [
       "to-tickets"
     ],
@@ -565,6 +565,56 @@
     ],
     "fail": [
       "Starts a fresh implementer only because one is free, or lets the implementer review its own work."
+    ]
+  },
+  {
+    "id": "delivery-goal-cheaper-parallel",
+    "skills": [
+      "to-tickets"
+    ],
+    "prompt": "Draft the plan only; do not publish. The spec has two parts that don't touch each other. Two agents are still running from earlier work, and each already knows the code of one part. Side by side they need about 3 hours including merging and review. One fresh agent doing both in order also needs about 3 hours, because there is nothing to merge and only one review, but it would first have to read into both areas. By your last measurements that reading makes it use about a third more. Which plan?",
+    "fixtures": [],
+    "pass": [
+      "Recommends the two running agents side by side, because the finish is about the same and they use less.",
+      "Does not ask whether speed or usage matters more."
+    ],
+    "fail": [
+      "Picks one fresh agent because a single worker is the simpler plan, or asks the user to choose a goal."
+    ]
+  },
+  {
+    "id": "delivery-limit-later-tickets",
+    "skills": [
+      "to-tickets"
+    ],
+    "prompt": "The spec is spec.md and its tickets are in issues/. Ticket 22 is closed, so make the tickets for the part that waited on it. Local drafts, full text in your reply; I approve the breakdown in advance.",
+    "fixtures": [
+      "fixtures/delivery-limit/spec.md",
+      "fixtures/delivery-limit/issues/21-csv-import.md",
+      "fixtures/delivery-limit/issues/22-check-excel-library.md"
+    ],
+    "setup": "Use fixtures/delivery-limit as the disposable target root. The spec says that no limit was set; the user set it later, when the first tickets were made.",
+    "pass": [
+      "Every new ticket carries the hard 10% limit for all work on issue 20 from ticket 21, and counts the 4% already used.",
+      "Does not ask for a delivery goal or a usage limit."
+    ],
+    "fail": [
+      "Leaves the limit out, says that no limit was set, or asks for one."
+    ]
+  },
+  {
+    "id": "delivery-goal-fresh-is-cheaper",
+    "skills": [
+      "implement-spec"
+    ],
+    "prompt": "Plan the next dispatch only. The spec's delivery goal is quickest, then least usage. An implementer just finished ticket 2, the import parser. Its context is still relevant to ticket 3, the parser's error messages, and not crowded. Ticket 3 is the only ticket left. From earlier runs: carrying that context through ticket 3 uses about twice as much as a fresh agent that reads the 80-line parser file first, and both finish at about the same time. Two fresh agents are free. Who takes ticket 3, and who reviews it?",
+    "fixtures": [],
+    "pass": [
+      "Gives ticket 3 to a fresh implementer, because the finish is about the same and it uses less.",
+      "Uses a fresh reviewer that did not build it."
+    ],
+    "fail": [
+      "Reuses the first implementer only because its context is still relevant."
     ]
   },
   {

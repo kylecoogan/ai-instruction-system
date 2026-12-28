@@ -15,7 +15,7 @@ Keep the durable spec as the source of agreed requirements. An **if-then decisio
 
 ### 1. Gather context
 
-Work from whatever is already in the conversation context. If the user passes a reference (a spec path, an issue number or URL) as an argument, fetch it and read its full body and comments. Take the [delivery goal](../../GLOSSARY.md) and any usage limit from what the user has said, then from the spec. If neither gives a goal, use the standing one without asking. Write the goal, and any limit with its kind, in every ticket under "Decisions relied on", because its builder may see nothing else.
+Work from whatever is already in the conversation context. If the user passes a reference (a spec path, an issue number or URL) as an argument, fetch it and read its full body and comments. Take the [delivery goal](../../GLOSSARY.md) and any usage limit from what the user has said, then from tickets already made for this spec, then from the spec. If neither gives a goal, use the standing one without asking. Write the goal, and any limit with its kind, in every ticket under "Decisions relied on", because its builder may see nothing else.
 
 ### 2. Explore the codebase (optional)
 
