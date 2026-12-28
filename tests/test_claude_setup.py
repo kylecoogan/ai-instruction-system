@@ -8,6 +8,8 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import threading
+import time
 import unittest
 
 SCRIPT = Path(__file__).resolve().parents[1] / "cloud" / "claude_setup.sh"
@@ -24,11 +26,14 @@ class ClaudeSetup(unittest.TestCase):
         self.rule = self.profile / "rules/ai-instruction-system/SYSTEM_PROMPT.md"
         self.bin = self.home / "bin"
         self.bin.mkdir()
+        self.wait_ms = "0"  # How long the hook waits for the plugin. None leaves the script's own value.
         self.github(None)
         self.setup_twice()
 
     def run_script(self, path):
         env = {"HOME": str(self.home), "PATH": f"{self.bin}{os.pathsep}{os.environ['PATH']}"}
+        if self.wait_ms is not None:
+            env["AI_INSTRUCTION_PLUGIN_WAIT_MS"] = self.wait_ms
         return subprocess.run(["bash", str(path)], env=env, capture_output=True, text=True, timeout=60)
 
     def setup_twice(self):
@@ -56,8 +61,15 @@ jq -r "$2" '{self.home}/answer'
         folder = self.profile / "plugins/synced" / account / "ai-instruction-system"
         (folder / "skills/alpha").mkdir(parents=True)
         (folder / "skills/alpha/SKILL.md").write_text("x")
-        (folder / "SYSTEM_PROMPT.md").write_text(text)
-        os.utime(folder / "SYSTEM_PROMPT.md", (1_700_000_000 - age,) * 2)
+        (folder / "prompt.part").write_text(text)
+        os.utime(folder / "prompt.part", (1_700_000_000 - age,) * 2)
+        (folder / "prompt.part").rename(folder / "SYSTEM_PROMPT.md")  # A running hook never sees half a file.
+
+    def plugin_arrives_late(self, text):
+        self.wait_ms = None
+        timer = threading.Timer(1, self.plugin, (text,))
+        self.addCleanup(timer.join)
+        timer.start()
 
     def start(self):
         done = self.run_script(self.profile / "ai-instruction-system/session-start")
@@ -101,6 +113,28 @@ jq -r "$2" '{self.home}/answer'
     def test_a_missing_plugin_is_mentioned(self):
         self.github(POLICY)
         self.assertIn("plugin was not on disk", self.start())
+
+    def test_a_plugin_that_arrives_late_is_still_used_without_github(self):
+        self.plugin_arrives_late(POLICY)
+        text = self.start()
+        self.assertIn("source=synced-plugin", text)
+        self.assertNotIn("plugin was not on disk", text)
+        self.assertEqual(self.rule.read_text(), POLICY)
+
+    def test_a_plugin_that_arrives_late_is_not_reported_missing(self):
+        self.github(POLICY)
+        self.plugin_arrives_late("Old\n")
+        self.assertNotIn("plugin was not on disk", self.start())
+        self.assertEqual(self.rule.read_text(), POLICY)
+
+    def test_a_plugin_that_never_arrives_is_reported_after_one_bounded_wait(self):
+        self.wait_ms = None
+        begun = time.monotonic()
+        text = self.start()
+        waited = time.monotonic() - begun
+        self.assertIn("NOT refreshed", text)
+        self.assertIn("plugin was not on disk", text)
+        self.assertTrue(4.5 < waited < 9, waited)  # Two waits of five seconds would take ten.
 
     def test_a_damaged_answer_from_github_is_not_used(self):
         self.github("Damaged\n", blob="0" * 40)

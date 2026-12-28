@@ -34,12 +34,19 @@ from_github() {
   printf '%s' "$encoded" | base64 --decode > "$tmp/prompt" || return 1
   [[ -s "$tmp/prompt" && "$(git hash-object --no-filters "$tmp/prompt")" == "$blob" ]]
 }
+# The plugin syncs at about the time a session starts, so give it a moment before doing without it.
+deadline=${AI_INSTRUCTION_PLUGIN_DEADLINE:-$(($(date +%s%3N) + ${AI_INSTRUCTION_PLUGIN_WAIT_MS:-5000}))}
 from_plugin() {
   local copy newest=''
-  for copy in "$profile"/plugins/synced/*/ai-instruction-system/SYSTEM_PROMPT.md; do
-    if [[ -s "$copy" && ( -z "$newest" || "$copy" -nt "$newest" ) ]]; then newest="$copy"; fi
+  while :; do
+    for copy in "$profile"/plugins/synced/*/ai-instruction-system/SYSTEM_PROMPT.md; do
+      if [[ -s "$copy" && ( -z "$newest" || "$copy" -nt "$newest" ) ]]; then newest="$copy"; fi
+    done
+    [[ -z "$newest" ]] || break
+    (($(date +%s%3N) < deadline)) || return 1
+    sleep 0.2
   done
-  [[ -n "$newest" ]] && cp -- "$newest" "$tmp/prompt"
+  cp -- "$newest" "$tmp/prompt"
 }
 if from_github; then source=github-main
 elif [[ -s "$target" ]] && grep -q 'source=github-main' "$owned"; then
@@ -62,6 +69,8 @@ cat > "$state/session-start" <<'HOOK_SCRIPT'
 profile="${CLAUDE_CONFIG_DIR:-$HOME/.claude}"
 file="$profile/rules/ai-instruction-system/SYSTEM_PROMPT.md"
 before=$(git hash-object --no-filters "$file" 2> /dev/null || echo none)
+# All waiting for the plugin in this run, here and in refresh, ends at one deadline.
+export AI_INSTRUCTION_PLUGIN_DEADLINE=$(($(date +%s%3N) + ${AI_INSTRUCTION_PLUGIN_WAIT_MS:-5000}))
 if ! result=$("$profile/ai-instruction-system/refresh" 2>&1); then
   text="Personal instructions NOT refreshed ($result). Tell the user. Read $file if it exists."
 elif [[ "$(git hash-object --no-filters "$file")" != "$before" ]]; then
@@ -71,9 +80,13 @@ elif [[ "$result" == refresh=kept* ]]; then
 else
   text=''
 fi
-if ! compgen -G "$profile/plugins/synced/*/ai-instruction-system/skills/*/SKILL.md" > /dev/null; then
-  text+=" The ai-instruction-system plugin was not on disk at session start. If its skills are missing from your skill list, tell the user."
-fi
+until compgen -G "$profile/plugins/synced/*/ai-instruction-system/skills/*/SKILL.md" > /dev/null; do
+  if (($(date +%s%3N) >= AI_INSTRUCTION_PLUGIN_DEADLINE)); then
+    text+=" The ai-instruction-system plugin was not on disk at session start. If its skills are missing from your skill list, tell the user."
+    break
+  fi
+  sleep 0.2
+done
 [[ -n "$text" ]] || exit 0
 jq -n --arg c "$text" '{hookSpecificOutput: {hookEventName: "SessionStart", additionalContext: $c}}'
 HOOK_SCRIPT
