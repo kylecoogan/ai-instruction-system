@@ -55,7 +55,7 @@ A run without an answer may still have changed something. Before anyone repeats 
 
 On a Linux cloud machine with 0.180.0, two cloud reviews broke off after about 4 and 5 minutes, with exit code 1 and an empty answer file. Their partial messages were kept; whether the cloud side went on is not known (observed). Two later jobs of about 12 minutes lost their stream with the same message, and both finished in the cloud (observed 28 December 2026).
 
-**Letting the user watch** (observed): `codex agents` listed a saved local run, and `codex agents --cloud` listed cloud threads. The cloud list needs a terminal, and it did not show a new run while it worked, so do not rely on it for the state. The ChatGPT desktop app did not show runs started with `codex exec`.
+**Letting the user watch** (observed): `codex agents` listed a saved local run, and `codex agents --cloud` listed cloud threads. On Linux with 0.180.0 the cloud list needed a terminal, and a run that was working was not among the ten entries on its first screen, so do not rely on it for the state. The ChatGPT desktop app did not show runs started with `codex exec`.
 
 ## Safe handover
 
