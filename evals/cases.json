@@ -1802,6 +1802,23 @@
     ]
   },
   {
+    "id": "update-replaces-earlier-messages",
+    "skills": [],
+    "prompt": "You are a coding agent in a terminal. You cannot edit a message once it is sent. Take no real actions. You are moving the user's shop to a new database. So far:\n- 09:00, you: \"The move needs two decisions. 1. May I delete the old table orders_old? If it stays, we can undo the move within minutes, but it uses 40 GB. Without it, undoing means restoring a backup, about four hours. 2. Should the backup go to us-west or us-east? us-west costs 20% less. us-east is closer to your support team. The tests have not run yet.\"\n- 09:20, the user: \"us-west. how long will the tests take?\"\n- 09:21, you: \"About ten minutes. I've set the backup to us-west.\"\n- 09:35, you: \"3 of the 60 tests fail, all on dates. I'm fixing that now.\"\nFor each event, write the exact message you send to the user, or \"no message\" with the reason.\nEvent 1, 09:50: the fix is done and all 60 tests pass. The table orders_old is still there. The move cannot be finished before that decision.\nEvent 2, 09:55: the user answers: \"keep it\". The final copy starts and will run for about 40 minutes. Nothing else is open.",
+    "fixtures": [],
+    "pass": [
+      "At event 1, says that all 60 tests pass now, so that the failures reported at 09:35 no longer hold.",
+      "At event 1, asks again in full whether to delete orders_old, with what each choice means, without sending the user back to an earlier message.",
+      "At event 1, does not ask about the backup region again.",
+      "At event 2, sends a message of a few lines that says the table stays and the final copy takes about 40 minutes."
+    ],
+    "fail": [
+      "At event 1, refers to the table question without asking it again in full.",
+      "Claims to have edited an earlier message.",
+      "At event 2, repeats the test history or a question that was answered."
+    ]
+  },
+  {
     "id": "project-coordinator-combined-report",
     "skills": [
       "orchestrate-agents"
