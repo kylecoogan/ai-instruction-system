@@ -1,0 +1,11 @@
+# Project instructions
+
+The text for **Project settings > General > Project instructions** of a Claude project. The coordinator and every new thread receive it. The `*` after the plugin's name is needed: a synced copy was seen in a folder named `ai-instruction-system~g2`.
+
+```text
+My standing instructions are in SYSTEM_PROMPT.md of the public repository kylecoogan/ai-instruction-system, branch main. At the start of a session, before the first piece of work, read that file in full and follow it, unless its current text is already in your context. If GitHub can't be reached, read the synced copy at ~/.claude/plugins/synced/*/ai-instruction-system*/SYSTEM_PROMPT.md and say that it may be older. The skills it names come from the synced ai-instruction-system plugin. If they are missing from your skill list, tell me.
+
+If you are this project's coordinator, run the skill ai-instruction-system:claude-projects-startup next, in every new session. If you can't load it, read skills/claude-projects-startup/SKILL.md in that repository and follow it.
+
+If you are a thread, don't install or sign in to Codex. Use it only where it is already signed in. Otherwise ask the coordinator to run it.
+```
