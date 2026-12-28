@@ -7,7 +7,7 @@ For the coordinator of a Claude project: the Claude in the project's main conver
 ## Give work to threads
 
 - **Place.** Start a cloud thread by default. Start a thread on the user's computer when the work needs its hardware, files or apps, or when Claude and Codex should work on it together.
-- **Side by side.** Start every job that is ready, authorized and independent, instead of waiting for one to finish. When jobs share something only one can use, such as an app window on the computer, say in each brief how they take turns.
+- **Side by side.** Start every job that is ready, authorized and independent, instead of waiting for one to finish. When jobs share something only one can use, such as an app window or a [repository copy](repository-copies.md) on the computer, say in each brief how they take turns.
 - **Model.** Set the model and effort for each thread where your tools allow it (observed).
 - **Brief.** A thread sees the project's instructions, not this conversation. Cloud threads also read project memory; a thread on the user's computer starts without it (documented), so put the facts it needs in its brief.
 - **The user's computer while they use it.** Say in the brief that app and browser tests run hidden, without taking focus or going full screen, and with mouse capture blocked. A hidden browser still asked for the mouse at every match start of a game (observed). A visible window needs the user's yes first. If the user reports a window or a captured mouse, tell every thread on that computer at once to close what it opened and pause those tests. A thread goes on only after it has checked that its tests now run this way.

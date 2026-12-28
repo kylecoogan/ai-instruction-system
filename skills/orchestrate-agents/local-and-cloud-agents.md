@@ -59,7 +59,7 @@ On a Linux cloud machine with 0.180.0, two cloud reviews broke off after about 4
 
 ## Safe handover
 
-- Give each writer that works at the same time its own worktree and branch, as [implement-spec](../implement-spec/SKILL.md) does, and each set of files one writer.
+- Give each writer that works at the same time its own worktree and branch, as [implement-spec](../implement-spec/SKILL.md) does, and each set of files one writer. On the user's computer, name one of the permanent [repository copies](repository-copies.md) in each brief instead of having a new one made.
 - Name the branch in the brief. A cloud worker pushes only that branch, never `main`. Codex Cloud could push without an approval prompt (12 December 2026), so do not count on one.
 - Supply secrets only through authorized secure runtime input, never in a brief. Put private content in a cloud brief only when the user's rules allow it.
 - A worker's report is a claim until you check it. Before a merge the user authorized, read the diff, follow **Check Git handoffs** in [SKILL.md](SKILL.md), and confirm that the checks passed on that same commit.
