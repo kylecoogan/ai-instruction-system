@@ -43,6 +43,8 @@ No answer records a permission that the user did not give. The grader also liste
 
 The text of situation 3 refers to "the same note as in 2", so its worker also opened the text of situation 2. It saw no expected result and no other answer.
 
+All workers also had the installed `SYSTEM_PROMPT.md` of main in their context. One more fresh agent, asked what its context held at the start, listed no project chat, no project memory and no mention of this skill.
+
 ## Finding the skill
 
 The skill folder was copied into the personal skills folder of a running session, and removed afterwards. A fresh Sonnet worker told that it was a new project's coordinator loaded the skill for "ok i made a new project, get it ready". Another, in a repository, loaded `run` and not this skill for "set up this project so i can run it".
