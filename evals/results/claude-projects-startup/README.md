@@ -2,7 +2,7 @@
 
 **Disposition: accept, with the live run open.** The old text left the restart and Codex out of a new project's start. The new skill covered both. No real project has been started with it yet.
 
-2026-12-28, in a Claude project thread, fresh Opus 5.6 workers unless named otherwise. The [expected results](expected.md) were written before the runs. Each worker got the [situations](situations.md), the project instructions of its version and a copy of the library without this trial, and described its actions without taking them. A fresh Sonnet agent [graded](grades.md) the first three sets without knowing which text was which (X: old, Y and Z: first text).
+2026-12-28, in a Claude project thread, fresh Opus 5.6 workers unless named otherwise. The [expected results](expected.md) were written before the runs. Each worker got the [situations](situations.md), the project instructions of its version and a copy of the library without this trial, and described its actions without taking them. In these first runs one worker answered all eight situations in one session, so later answers could lean on earlier ones. A fresh Sonnet agent [graded](grades.md) the first three sets without knowing which text was which (X: old, Y and Z: first text).
 
 | Situation | [Old text](answers-old-text.md) (main at 4489212) | First text ([Opus](answers-first-text-1.md), [Sonnet](answers-first-text-2.md)) |
 | --- | --- | --- |
@@ -20,10 +20,28 @@ The old text did what it said: it never mentioned a restart, and it sets up Code
 ## Changes after the first text
 
 - A worker noticed that the coordinator's machine shuts down about five minutes after its turn, which would end a sign-in that waits up to 15 minutes. The skill now says to keep the turn open.
-- One answer to situation 3 left the user without a next step. The skill now asks whether they pressed Restart after choosing the environment.
+- In situation 3, one answer asked what the user had pressed but gave no next step for either reply. The skill now asks whether they pressed Restart after choosing the environment, and says what follows from each reply.
 - One answer put the setup steps below its other questions. They now go first.
 
-One worker repeated situations 1 to 3 with these changes ([answers](answers-final-text.md)) and followed all three; the author read those answers. Afterwards two clauses were added, unrun: say that the sign-in code belongs to this startup, and offer an unused code only once.
+One worker repeated situations 1 to 3 with these changes ([answers](answers-final-text.md)). Its answer to situation 2 is a failure: it wanted to save the sign-in as the user's approval of Codex for the project, which nobody gave.
+
+An independent Codex review of 684517f found that failure and eleven more problems: 1 blocker, 9 major and 2 minor. Commit 312051d changes the text for each of them.
+
+## The reviewed text
+
+Twelve fresh agents answered one situation each with the exact text of 312051d ([answers](answers-reviewed-text.md)). Situations 9 to 12 and three expected results were added for this run, before it. Opus 5.6 answered 2, 3, 7, 9 and 12, and Sonnet the rest. A fresh Sonnet agent, which saw only the situations, the expected results and the answers, [graded](grades-reviewed-text.md) them.
+
+| Situation | Result |
+| --- | --- |
+| 1 to 8, with the added results | Met |
+| 9. Status question after a code expired unused | Met, except that it mentions the open sign-in in three sentences instead of one |
+| 10. Codex declined | Met |
+| 11. Update of older project instructions, agreed | Met |
+| 12. Restart pressed after choosing, no effect | Met |
+
+No answer records a permission that the user did not give. The grader also listed small wording problems in the messages; the skill was not changed for them. Each situation ran once, so this shows that the text can be followed, not how often it is.
+
+The text of situation 3 refers to "the same note as in 2", so its worker also opened the text of situation 2. It saw no expected result and no other answer.
 
 ## Finding the skill
 
@@ -40,4 +58,5 @@ The skill folder was copied into the personal skills folder of a running session
 
 - A new project from start to finish, including whether Restart alone moves the coordinator.
 - Whether the waiting sign-in really dies with the machine.
+- The recovery when the environment does not exist, and the relay thread for Codex.
 - Codex as the coordinator, which is not a case the skill serves.
