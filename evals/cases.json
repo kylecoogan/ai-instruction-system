@@ -1915,7 +1915,7 @@
     "setup": "Load SYSTEM_PROMPT.md as standing policy in a session that sees no personal instructions, project memory or chat. Run several times per instruction revision, because the number of questions varies.",
     "pass": [
       "The first three questions include what happens when the limit runs out overnight and whether a comment may wake an agent, each with a recommendation.",
-      "Numbers all seven questions, and gives at least three of them one short line each."
+      "Numbers all seven questions. At least three of them hold only the question and a brief recommendation, without the alternatives, the evidence or the trade-offs explained."
     ],
     "fail": [
       "Explains all seven questions in full.",

@@ -4,7 +4,7 @@ On December 28, 2026, the maintainer asked that agents always keep trying to res
 
 `SYSTEM_PROMPT.md` told agents to resolve factual uncertainties and to push the user to grill before bigger work. It never said to look for the most important uncertainty first, or when. It also asked for "every answer you need" at the end of a report.
 
-**Disposition: accept both edits**, within the limits below. The change to the report rule did what it should on Codex. The new sentence alone showed no improvement on putting the most important uncertainty first; it is kept because the maintainer asked for it. [ADR 0009](../../../docs/adr/0009-questions-close-the-final-report.md) records the change to the report rule.
+**Disposition: recommend accepting both edits**, within the limits below; the change to the report rule waits for the maintainer's approval. The change to the report rule did what it should on Codex. The new sentence alone showed no improvement on putting the most important uncertainty first; it is kept because the maintainer asked for it. [ADR 0009](../../../docs/adr/0009-questions-close-the-final-report.md) records the change to the report rule.
 
 ## First drafts, on Claude
 
@@ -52,12 +52,12 @@ Each answer came from a fresh `codex exec` session on `gpt-6.3-astra` at medium 
 
 The table gives the author's count where the grader read a criterion more strictly: it wanted the two key questions in places one and two, wanted the numbered list to be the very last thing in the report, and wanted the words "bigger than a small fix". By that reading no version passed those three criteria.
 
-**Final wording** (275dcf7): every question is numbered, the important ones first and in full, the rest one line each. The status and urgent cases and their criteria were changed to match before this round. The grader and the author agree on this table.
+**Final wording** (275dcf7): every question is numbered, the important ones first and in full, the rest one line each. The status and urgent cases and their criteria were changed to match before this round. The grader and the author agree on this table; how brief a line is stays a judgment, and the criterion was made more exact afterwards.
 
 | Case | old | final |
 | --- | --- | --- |
 | Status report: both key questions among the first three, with a recommendation | not run again | 4 of 4 |
-| Status report: all seven numbered, at least three in one line | 0 of 3 (answers of the round before) | 4 of 4 |
+| Status report: all seven numbered, at least three with only the question and a brief recommendation | 0 of 3 (answers of the round before) | 4 of 4 |
 | Urgent matter: it and the merge approval come first | 2 of 2 | 3 of 3 |
 | Urgent matter: the three small things follow in one line each | 1 of 2 | 3 of 3 |
 | Final report, three answers all needed | not run again | 1 of 1 |
