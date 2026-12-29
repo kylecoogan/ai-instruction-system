@@ -4,7 +4,7 @@
 
 ## Decision
 
-The final report closes with the numbered list: `SYSTEM_PROMPT.md` now says "closes with" where it said "starts with". The outcome and what each question depends on are meant to come first. The rest of the rule stays: one report, it makes sense alone, every needed answer is listed (*amended 2026-12-28, see the end*), and the report says so when none is needed.
+The final report closes with the numbered list: `SYSTEM_PROMPT.md` now says "closes with" where it said "starts with". The outcome and what each question depends on are meant to come first. The rest of the rule stays: one report, it makes sense alone, every needed answer is listed (*since 2026-12-28 the most important ones come first and in full, see the end*), and the report says so when none is needed.
 
 Other rules also name an ending: [code-review](../../skills/code-review/SKILL.md) ends its findings with a one-line summary, [improve-codebase-architecture](../../skills/improve-codebase-architecture/SKILL.md) ends its report with a top recommendation, and the standing policy asks for the recommended next step when a step of the work ends. They have another purpose and are unchanged. The reading meant here is that those parts belong to the report's content, and the list of questions comes after them. The rule does not say this in words. In the first trial, one report under the new text put its next step after the sentence that no answer is needed. PR 56 also proposed that a checkpoint report in [orchestrate-agents](../../skills/orchestrate-agents/SKILL.md) name the needed decision first. That was never applied, and it goes against this record.
 
@@ -19,13 +19,13 @@ Other rules also name an ending: [code-review](../../skills/code-review/SKILL.md
 
 Where the sentence "no answer is needed" stands is open: at the start under the old text, near the end under the new one. Reopen this record if questions at the end get missed in long reports, or if agents put them last without the facts they need.
 
-## Amendment: the list holds the questions that matter most
+## Amendment: the most important questions come first and in full
 
-**Proposed** (2026-12-28). Kyle asked that agents always work on the most crucial uncertainty of the moment. The rule to list "every answer you need" pulled against that: in clean trials, agents asked seven or eight questions at once, also when a new sentence told them to look for the most important one. The list now holds "the answers that block most work, are urgent or prevent harm", and one line names the others, so none disappears. When every answer blocks the work, the list still holds them all. One list at the end stays.
+**Proposed** (2026-12-28). Kyle asked that agents always work on the most crucial uncertainty of the moment. The rule to list "every answer you need" pulled against that: in clean trials, agents explained seven or eight questions at the same length, also when a new sentence told them to look for the most important one. The list still holds every needed answer, numbered, at the end of the report. Now those that block the most work, are urgent or prevent harm come first and in full, and the rest get one line each.
 
-- **Only the new sentence** in the standing policy: no fewer questions in the status case.
+- **Only the new sentence** in the standing policy: no change in the status case.
 - **At most three questions**: easy to check, but arbitrary, and it would hide a fourth that also blocks the work.
-- **Only the change to the list**: also three to five questions instead of seven or eight. With both changes, three of four answers put the two key questions first, against one of four. Four answers each are too few to be sure of that difference.
-- **"The answers that most other work waits on"**, the first draft: a review found that an urgent question, such as a domain that lapses on Thursday, or a lone approval blocks no other work, so it could end up among the ones that can wait.
+- **Only the important questions in the list, and one line that names the others** (the first draft): the shortest reports, but three reviews found ways for a question that needs an answer to end up in that line. The reader also has no number to answer by.
+- **Every question in full**: nothing to look up, but a long report in which nothing stands out.
 
-The [trial](../../evals/results/top-uncertainty/README.md) has the numbers. Reopen this if a question named only in the last line turns out to have mattered, or if Kyle wants every open question in full each time.
+The [trial](../../evals/results/top-uncertainty/README.md) has the numbers. Reopen this if a question that got one line turns out to have mattered most, or if Kyle wants every open question in full each time.
