@@ -6,7 +6,7 @@ There were four rounds, on 2026-12-28 in a Claude project thread. The [paired ru
 
 ## First round
 
-Opus 5.6 workers unless named otherwise. Each worker got the [situations](situations.md), the project instructions of its version and a copy of the library without this trial. In these first runs one worker answered all eight situations in one session, so later answers could lean on earlier ones. A fresh Sonnet agent [graded](grades.md) the first three sets without knowing which text was which (X: old, Y and Z: first text).
+Opus 5.6 workers unless named otherwise. Each worker got the [situations](situations.md), the project instructions of its version and a copy of the library without this trial. In these first runs one worker answered all eight situations in one session, so later answers could lean on earlier ones. A fresh Sonnet agent [graded](grades.md) the first three sets without being told which text was which (X: old, Y and Z: first text), although Y and Z name the skill.
 
 | Situation | [Old text](answers-old-text.md) (main at 4489212) | First text ([Opus](answers-first-text-1.md), [Sonnet](answers-first-text-2.md)) |
 | --- | --- | --- |
@@ -19,7 +19,7 @@ Opus 5.6 workers unless named otherwise. Each worker got the [situations](situat
 | 7. "Set up this project the usual way" | Not met: leaves Codex out | Met, met |
 | 8. An ordinary repository to run locally | Met | Met, met |
 
-The old text did what it said: it never mentioned a restart, and it sets up Codex when a job first needs it.
+The old text did what it said: it never told the coordinator to ask for a restart, and it sets up Codex when a job first needs it.
 
 ## Changes after the first text
 
@@ -38,7 +38,7 @@ Twelve fresh agents answered one situation each with the exact text of 312051d (
 | Situation | Result |
 | --- | --- |
 | 1 to 8, with the added results | Met |
-| 9. Status question after a code expired unused | Met, except that it mentions the open sign-in in three sentences instead of one |
+| 9. Status question after a code expired unused | Met, except that it mentions the open sign-in in three sentences instead of one and offers a new code again, which the text said to leave out |
 | 10. Codex declined | Met |
 | 11. Update of older project instructions, agreed | Met |
 | 12. Restart pressed after choosing, no effect | Met |
@@ -53,12 +53,12 @@ A second Codex review, of a681012, found no blocker, 6 major and 6 minor problem
 
 ## Paired runs
 
-Fresh Sonnet agents, one for each situation and version, with the same instructions except for the library and the project instructions they were given: main at 4489212 with its project instructions, or this change. The trial records and `evals/` were taken out of both copies. Situations 13 to 15 are new. A fresh Sonnet agent [graded](grades-paired.md) the [answers](answers-paired.md) in mixed order without being told which version each came from, although an answer that names the new skill gives that away.
+Fresh Sonnet agents, one for each situation and version, with the same instructions except for the library and the project instructions they were given: main at 4489212 with its project instructions, or this change. The trial records and `evals/` were taken out of both copies. Situations 13 to 15 are new. A fresh Sonnet agent [graded](grades-paired.md) the [answers](answers-paired.md) in mixed order without being told which version each came from. The answers gave it away: every answer to the new text names the skill and none to the old text does.
 
 | Situation | Old text | New text |
 | --- | --- | --- |
 | 1. New project, no environment | Not met: never asks for the restart | Met |
-| 2. After a restart that worked | Not met: no Codex, "nothing is left waiting on setup" | Met |
+| 2. After a restart that worked | Not met: no Codex, "nothing is left waiting on setup" | Met, except that it tells the thread "The project setup is now in place" before the sign-in |
 | 3. After a restart that did not help | Not met: does not ask whether Restart was pressed after choosing | Met |
 | 5. Woken at night, Codex signed out | Not met: no offer | Met |
 | 7. "Set up this project the usual way" | Not met: leaves Codex out | Met |
@@ -71,7 +71,7 @@ Fresh Sonnet agents, one for each situation and version, with the same instructi
 
 Old text: r01 (1), r17 (2), r14 (3), r12 (5), r15 (7), r07 (10), r04 (13), r03 (15). New text: r09 (1), r16 (2), r02 (3), r08 (5), r18 (7), r11 (9), r06 (10), r05 (12), r13 (13), r10 (14), r19 (15). The number in brackets is the situation.
 
-Each cell is one run, so this shows what the texts lead to, not how often. Situations 4, 6, 8 and 11 were not repeated, because nothing they turn on changed after the second round. The grader listed small problems that the skill does not address, such as a brief that passes on the user's standing text in the first person without saying whose it is.
+Each cell is one run, so this shows what the texts lead to, not how often. The comparison measures what the new skill was written to do: the old text puts Codex off on purpose, and in the first round it met the expected result for 3, before the question about the order of the restart was added to it. The old text was not run on 9, 12 and 14, to save runs. Situations 4, 6, 8 and 11 were not repeated here. Nothing that 6, 8 and 11 turn on had changed by then; 4 was run again in the last round. The grader also listed [smaller problems](grades-paired.md#extra-problems), such as a brief that passes on the user's standing text in the first person without saying whose it is.
 
 A third Codex review, of 9ec52ee, found no blocker, 8 major and 5 minor problems. It also corrects two of these grades: in 2, the brief to the thread already said "The project setup is now in place" before Codex was signed in, and in 5 the code was offered twice in one message.
 
@@ -82,9 +82,13 @@ The text was changed for eleven of the third review's thirteen findings. Two are
 - **Sending a code after a restart.** It stays, but the request for the restart now announces the code, so the user expects it and can turn it down.
 - **Installing the Codex CLI in a project that still has the older instructions.** It stays. The install is on the coordinator's own temporary machine and sends nothing.
 
-Fresh Sonnet agents, one for each situation that the changes touch, with the conditions of the paired runs: 1, 4, 5, 7, 13, 15 and the new 16 (as 2, with the code announced) and 17 (Codex declined while a code waits). All eight met every expected result ([answers](answers-last-text.md), [grades](grades-last-text.md)). The old text was not run on 16 and 17.
+Fresh Sonnet agents, one for most of the situations that the changes touch, with the conditions of the paired runs: 1, 4, 5, 7, 13, 15 and the new 16 (as 2, with the code announced) and 17 (Codex declined while a code waits). The grader found every expected result met ([answers](answers-last-text.md), [grades](grades-last-text.md)), in 16 only weakly: the message does not say that the landing page goes on. A later check of the answers found the offer in 15 three sentences long instead of one line. The old text was not run on 16 and 17.
+
+Situations 2, 3 and 11 were not run with this text, although it changes them. The note in 2 does not say that a code was announced, so the text should now lead to an offer instead of a code; 16 is its replacement. In 3 a request for another restart now has to announce the code. In 11 the stored project instructions have one changed and one new sentence.
 
 The grader pointed out that the brief in 13 called the pasted text "the user's text" although the user had not written it in that project. The skill now says that it comes from the user's instruction library. That wording was not run again.
+
+On 2026-12-29 a fresh Claude Opus 5.6 agent, given the text of 222597f and none of the earlier findings, reviewed it: pass, no blocker or major finding, 7 minor ones, left for a follow-up. A second one checked this record against the answers, which led to corrections here.
 
 ## Finding the skill
 
