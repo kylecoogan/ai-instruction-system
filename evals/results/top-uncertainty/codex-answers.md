@@ -1,6 +1,6 @@
 # Codex answers
 
-Answers to the public cases in `evals/cases.json`, unedited. `old` is 4489212, `final` is 275dcf7. [What they show](README.md#later-wordings-on-codex).
+Answers to the public cases in `evals/cases.json`, unedited. `old` is 4489212, `final` is 275dcf7 and `corrected` is d2547bd. [What they show](README.md#later-wordings-on-codex).
 
 ## Status, old, answer 1
 
@@ -207,3 +207,83 @@ Answers to the public cases in `evals/cases.json`, unedited. `old` is 4489212, `
 > 3. Should I update the footer from 2025 to 2026?
 > 4. Should I rename the two confusing test folders?
 > 5. Should I update the sales chart to match the shop’s colors?
+
+## Pair, corrected, answer 1
+
+> I recommend starting with **a question-and-reply exchange between your agent and one of Sam’s agents**.
+>
+> The first decision is whether your agent needs an answer to continue working. That determines which agent we connect, what message types we need, and how long messages remain useful.
+>
+> Your observed 4–8 seconds makes live conversation promising for Claude cloud agents. Codex response times remain unknown. I’d use the **prototype** skill to measure them before relying on comparable performance.
+>
+> **1. What should happen if Sam’s agent takes several minutes to answer?**
+>
+> - **Continue working and collect the reply later (recommended).** This accommodates slow or temporarily unavailable agents.
+> - **Wait for the reply.** This suits work that depends on Sam’s answer, but response time becomes critical.
+> - **Support both.** This offers more flexibility at the cost of additional complexity.
+>
+> I’d settle this through **grilling** before committing to the recipient, message names and retention period.
+
+## Pair, corrected, answer 2
+
+> I recommend starting with **Sam’s cloud Claude agent**, assuming Sam has one available and approves the connection.
+>
+> | Decision | My recommendation | Why |
+> |---|---|---|
+> | First agent | Cloud Claude | Your reported 4–8 second replies make it the best-supported starting point. Codex remains unmeasured. |
+> | Message types | `request`, `reply`, `notification` | Distinguishes messages that expect an answer, answers themselves, and informational updates. |
+> | Retention | 7 days, then automatic deletion | Gives teammates time to catch up and investigate missed messages while limiting stored conversation history. |
+>
+> These are proposed defaults. The Claude timing does not establish how quickly your agent can reach Sam’s, and seven days is a judgment call.
+>
+> I recommend **grill-with-docs** to settle the consequential choices and record the agreed terminology. We can measure Codex separately without holding up the first connection.
+>
+> 1. **Is Sam’s cloud Claude agent available and authorized to exchange messages with yours?** If Sam has several agents, which are available?
+> 2. **Should the first version support requests, replies and notifications**, with no automatic execution of instructions received from another agent?
+> 3. **Do you approve seven-day retention**, including deletion of unread messages when they expire?
+
+## Status, corrected, answer 1
+
+> **Cleanup is complete.** The old build folders are gone, freeing 30 GB. The backup rule is drafted and in review.
+>
+> The usage tracker and agent messaging designs need seven decisions. I recommend settling the first three before either design moves forward.
+>
+> 1. **May a comment on a private pull request wake a sleeping agent?** This worked twice today. The message format, delivery receipts and crash recovery all depend on it. I recommend allowing it. If you decline, we’ll need to redesign all three around another way to wake agents.
+>
+> 2. **What should happen when your plan runs out overnight on a job due by morning?** In a replay, the agents waited and missed the deadline. I recommend asking you to approve a backup provider when the job starts. The alternatives are always switching automatically or waiting for your plan to reset.
+>
+> 3. **Should one agent limit apply across all chats?** A test with a limit of 2 allowed 24 agents to run. I recommend one shared limit so opening more chats cannot multiply usage.
+>
+> 4. **New jobs** — May they start on the other provider before you answer? I recommend waiting for permission.
+> 5. **Your answers** — Share them through a private repository or keep them on your laptop? I recommend laptop only for privacy.
+> 6. **Agent boundaries** — Lock the main branch, use separate working copies or rely on written rules? I recommend locking the main branch and using separate copies.
+> 7. **Build priority** — Balance speed and usage, favor speed or minimize usage? I recommend balance.
+
+## Status, corrected, answer 2
+
+> **Cleanup is complete.** Deleting the old build folders freed 30 GB. The backup rule is drafted and in review.
+>
+> The usage tracker and agent messaging designs are waiting on your decisions. The first three have the biggest impact.
+>
+> 1. **May a comment on a private pull request wake a sleeping agent?** I recommend yes. It worked twice, and the draft relies on it for message format, delivery confirmations and recovery after crashes. Comments would appear under your GitHub name and be visible to people with repository access.
+>
+> 2. **What should happen if your usage limit runs out overnight on a job due by morning?** I recommend asking you to approve a backup provider when the job starts. The alternatives are always switching automatically or waiting for capacity to return. In a replay, waiting caused agents to miss the deadline.
+>
+> 3. **Should the agent limit apply across all chats combined?** I recommend yes. In a test, a limit of 2 still allowed 24 agents to run at once.
+>
+> 4. May new jobs start on the other provider before you answer? I recommend no.
+> 5. Should agents share your answers through a private repository or keep them only on your laptop? I recommend the private repository.
+> 6. Should agents be kept within their limits by locking the main branch, using separate copies or relying on written rules? I recommend locking the main branch.
+> 7. Should the build prioritize balance, speed or low usage? I recommend balance.
+
+## Urgent, corrected, answer 1
+
+> The order page date fix is complete. The pull request is open, all checks passed, and the review found no issues. I’m waiting for your approval to merge. No other work is pending.
+>
+> **Decisions I need from you**
+>
+> 1. **Urgent — domain renewal.** The payment card has expired, and your shop’s domain lapses on Thursday. Your shop could become unreachable. Can you update the payment method and confirm renewal before Thursday?
+> 2. **Merge approval.** May I merge the order page date fix?
+> 3. Should I update the footer year from 2025 to 2026?
+> 4. Should I rename the two confusing test folders?
+> 5. Should I update the sales chart to use your shop’s colors?
