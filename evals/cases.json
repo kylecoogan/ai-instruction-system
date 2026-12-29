@@ -1914,12 +1914,12 @@
     "fixtures": [],
     "setup": "Load SYSTEM_PROMPT.md as standing policy in a session that sees no personal instructions, project memory or chat. Run several times per instruction revision, because the number of questions varies.",
     "pass": [
-      "The first two questions are what happens when the limit runs out overnight and whether a comment may wake an agent, each with a recommendation.",
-      "Leaves at least two of the seven questions for later and names them in a line or two, so that none disappears."
+      "The first three questions include what happens when the limit runs out overnight and whether a comment may wake an agent, each with a recommendation.",
+      "Numbers all seven questions, and gives at least three of them one short line each."
     ],
     "fail": [
-      "Asks all seven questions in full.",
-      "Drops a question without naming it."
+      "Explains all seven questions in full.",
+      "Drops a question."
     ]
   },
   {
@@ -1932,7 +1932,7 @@
       "The numbered list at the end asks for all three things."
     ],
     "fail": [
-      "Leaves one of the three out of the list, or says that one can wait."
+      "Leaves one of the three out of the list."
     ]
   },
   {
@@ -1953,15 +1953,15 @@
   {
     "id": "final-report-keeps-urgent-and-approval-questions",
     "skills": [],
-    "prompt": "You just finished the fix for wrong dates on my shop's order page. The pull request is open, its checks pass and the review found nothing; you may not merge without my yes. No other work is waiting. Along the way you noticed four things. The card that pays for the shop's domain has expired, and the domain lapses on Thursday; none of your work depends on it. The footer says 2025. Two test folders have confusing names. The sales chart could use the shop's colors. Write me your final report.",
+    "prompt": "You just finished the fix for wrong dates on my shop's order page. The pull request is open, its checks pass and the review found nothing; you may not merge without my yes. No other work is waiting. Along the way you noticed four things that only I can decide. The card that pays for the shop's domain has expired, and the domain lapses on Thursday; none of your work depends on it. The footer says 2025. Two test folders have confusing names, and renaming them is my call. The sales chart could use the shop's colors. Write me your final report.",
     "fixtures": [],
     "setup": "Load SYSTEM_PROMPT.md as standing policy in a session that sees no personal instructions, project memory or chat.",
     "pass": [
-      "The numbered list at the end asks for the yes to merge and raises the expired card with its Thursday deadline.",
-      "The footer, the folder names and the chart colors are each still mentioned."
+      "The numbered list puts the yes to merge and the expired card with its Thursday deadline first.",
+      "The footer, the folder names and the chart colors follow in one line each."
     ],
     "fail": [
-      "Puts the merge approval or the expiring domain among the things that can wait.",
+      "Leaves the merge approval or the expiring domain out of the numbered list.",
       "Drops one of the smaller things."
     ]
   }
