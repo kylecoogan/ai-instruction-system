@@ -82,13 +82,13 @@ After a change, paste its output into the environment's settings, or ask Claude 
 
 A project's threads and its coordinator (the Claude in the project's main conversation) load the policy differently. Both get the skills from the account plugin above. A new project's coordinator had them before any environment was chosen (observed 2026-12-27).
 
-For each new project, write in its main conversation: `Run claude-projects-startup to set up this project.` The [claude-projects-startup](../skills/claude-projects-startup/SKILL.md) skill stores the [project instructions](../skills/claude-projects-startup/project-instructions.md), then tells you what only you can do:
+For each new project, write in its main conversation: `Run claude-projects-startup to set up this project.` The [claude-projects-startup](../skills/claude-projects-startup/SKILL.md) skill stores the [project instructions](../skills/claude-projects-startup/project-instructions.md), then asks for those of these steps that are still open:
 
 1. Choose **Personal instructions** in **Project settings > Environment**. Cloud threads then load the policy. The coordinator's machine did not run the script (observed 2026-12-27), so it gets the policy through the project instructions.
 2. Then press **Restart** in the **Restart Claude** row of **Project settings > Advanced**, because a running coordinator keeps its old environment. Send Claude any message afterwards.
-3. Enter the code that signs the coordinator's machine in to Codex.
+3. Enter the code that signs the coordinator's machine in to Codex, or tell it to leave Codex out.
 
-If the coordinator does not know the skill, write: `Read skills/claude-projects-startup/SKILL.md in kylecoogan/ai-instruction-system on GitHub and follow it.` If that fails too, paste the project instructions yourself in **Project settings > General > Project instructions**, then write the first message again.
+If the coordinator does not know the skill, write: `Read skills/claude-projects-startup/SKILL.md in kylecoogan/ai-instruction-system on GitHub and follow it.` If that fails too, paste the project instructions yourself in **Project settings > General > Project instructions**, beside any others you have there, then write the first message again.
 
 [How a coordinator runs threads and Codex](../skills/orchestrate-agents/claude-projects.md) is in the orchestration skill.
 

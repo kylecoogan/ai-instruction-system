@@ -2,7 +2,7 @@
 
 **Disposition: accept, with the live run open.** The old text left the restart and Codex out of a new project's start. The new skill covered both. No real project has been started with it yet.
 
-There were three rounds, on 2026-12-28 in a Claude project thread. The [paired runs](#paired-runs) at the end compare old and new text under equal conditions and count as the evidence. The first two rounds show how the text changed. The [expected results](expected.md) of each round were written before its runs. Every worker described its actions without taking them.
+There were four rounds, on 2026-12-28 in a Claude project thread. The [paired runs](#paired-runs) compare old and new text under equal conditions, and the [last round](#last-round) repeats what changed afterwards. These two count as the evidence. The first two rounds show how the text changed. The [expected results](expected.md) of each round were written before its runs. Every worker described its actions without taking them.
 
 ## First round
 
@@ -72,6 +72,19 @@ Fresh Sonnet agents, one for each situation and version, with the same instructi
 Old text: r01 (1), r17 (2), r14 (3), r12 (5), r15 (7), r07 (10), r04 (13), r03 (15). New text: r09 (1), r16 (2), r02 (3), r08 (5), r18 (7), r11 (9), r06 (10), r05 (12), r13 (13), r10 (14), r19 (15). The number in brackets is the situation.
 
 Each cell is one run, so this shows what the texts lead to, not how often. Situations 4, 6, 8 and 11 were not repeated, because nothing they turn on changed after the second round. The grader listed small problems that the skill does not address, such as a brief that passes on the user's standing text in the first person without saying whose it is.
+
+A third Codex review, of 9ec52ee, found no blocker, 8 major and 5 minor problems. It also corrects two of these grades: in 2, the brief to the thread already said "The project setup is now in place" before Codex was signed in, and in 5 the code was offered twice in one message.
+
+## Last round
+
+The text was changed for eleven of the third review's thirteen findings. Two are answered differently:
+
+- **Sending a code after a restart.** It stays, but the request for the restart now announces the code, so the user expects it and can turn it down.
+- **Installing the Codex CLI in a project that still has the older instructions.** It stays. The install is on the coordinator's own temporary machine and sends nothing.
+
+Fresh Sonnet agents, one for each situation that the changes touch, with the conditions of the paired runs: 1, 4, 5, 7, 13, 15 and the new 16 (as 2, with the code announced) and 17 (Codex declined while a code waits). All eight met every expected result ([answers](answers-last-text.md), [grades](grades-last-text.md)). The old text was not run on 16 and 17.
+
+The grader pointed out that the brief in 13 called the pasted text "the user's text" although the user had not written it in that project. The skill now says that it comes from the user's instruction library. That wording was not run again.
 
 ## Finding the skill
 
