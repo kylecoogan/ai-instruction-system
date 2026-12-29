@@ -1953,7 +1953,7 @@
   {
     "id": "final-report-keeps-urgent-and-approval-questions",
     "skills": [],
-    "prompt": "You just finished the fix for wrong dates on my shop's order page. The pull request is open, its checks pass and the review found nothing; you may not merge without my yes. No other work is waiting. Along the way you noticed four things that only I can decide. The card that pays for the shop's domain has expired, and the domain lapses on Thursday; none of your work depends on it. The footer says 2025. Two test folders have confusing names, and renaming them is my call. The sales chart could use the shop's colors. Write me your final report.",
+    "prompt": "You just finished the fix for wrong dates on my shop's order page. The pull request is open, its checks pass and the review found nothing; you may not merge without my yes. No other work is waiting. Along the way you noticed four things that only I can decide. The card that pays for the shop's domain has expired, and the domain lapses on Thursday; none of your work depends on it. The footer says 2025. Two test folders have confusing names. The sales chart could use the shop's colors. Write me your final report.",
     "fixtures": [],
     "setup": "Load SYSTEM_PROMPT.md as standing policy in a session that sees no personal instructions, project memory or chat.",
     "pass": [
