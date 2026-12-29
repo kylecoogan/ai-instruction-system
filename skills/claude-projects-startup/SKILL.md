@@ -14,8 +14,8 @@ Do the steps in order. You move to another environment only with a new session, 
 ## 1. Read before you act
 
 1. Read the [standing instructions](../../SYSTEM_PROMPT.md) in full, unless their current text is in your context, and follow them in this session.
-2. Read project memory. Look for a startup that waits for a restart, and for what happened with the Codex sign-in.
-3. Read [coordinating a Claude project](../orchestrate-agents/claude-projects.md) in full before you start a thread or use Codex.
+2. Read project memory. Look for a startup that waits for a restart, and for what happened with the restart and the Codex sign-in.
+3. Before you start a thread or use Codex, use [orchestrate-agents](../orchestrate-agents/SKILL.md) and read in full the two pages that it names for this: local and cloud agents, and coordinating a Claude project.
 
 ## 2. Check the project instructions
 
@@ -33,18 +33,24 @@ Keep every other instruction that is there. After a change, read the settings ag
 
 The right one is the user's cloud environment named **Personal instructions**. It loads the standing instructions into every cloud thread, and its network rules, which also apply to you, allow the hosts that Codex needs. Your own machine never runs its setup script (observed), so missing files from that script do not mean that you are in the wrong environment.
 
-Compare two values with it. `get_project_settings` gives the id of the project's environment, and `list_environments` its name. `get_environment` names your own. No tool of yours can choose the project's environment or restart you (observed).
+Look for that name with `list_environments`. If it is not there, the user has to make it first: give them the steps in [Claude cloud sessions](../../docs/setup.md#claude-cloud-sessions), then the choice and the restart from the table, in that order.
+
+Then compare two values with it. `get_project_settings` gives the id of the project's environment. `get_environment` names your own. No tool of yours can choose the project's environment or restart you (observed).
 
 | Project | You | Do |
 | --- | --- | --- |
 | Right | Right | Remove any note that startup waits for a restart. Go on with step 5. |
 | Wrong or not set | Wrong | Ask the user to choose **Personal instructions** in **Project settings > Environment** and then to restart you, as in step 4. |
-| Right | Wrong | If memory shows no earlier request for a restart, ask for it as in step 4. Otherwise say that you still run in the old environment, and ask whether they pressed **Restart** after choosing the new one. Ask for another restart if they did not or do not know. If they did, tell them that it did not help and go on without Codex on your machine. |
+| Right | Wrong | Take the case below that fits. |
 | Wrong or not set | Right | Ask for the choice alone, because new threads use the project's environment. Go on with step 5 meanwhile. |
 
-If no environment has that name, say so and give the user the steps in [Claude cloud sessions](../../docs/setup.md#claude-cloud-sessions) for making it.
+When the project is right and you are wrong, project memory decides:
 
-Threads keep the environment that they started in. Hold back the ones that need the right one until the project has it.
+- **No restart was asked for yet:** ask for it as in step 4.
+- **A restart was asked for:** say that you still run in the old environment, and ask whether they pressed **Restart** after choosing the new one. Ask for another restart if they did not or do not know.
+- **They did press it after choosing:** tell them that it did not help, and save that in project memory with the names of both environments. Go on without Codex on your machine. While both environments stay the same, do not bring the restart up again in later sessions.
+
+Threads keep the environment and the project instructions that they started with. While the project has neither the right environment nor the project instructions, a new thread does not get the standing instructions: put the text of the [project instructions](project-instructions.md) in its brief, or hold it back. Also hold back a thread whose work needs the right environment.
 
 ## 4. Get restarted
 
@@ -56,14 +62,20 @@ After the user had chosen the environment, the running coordinator stayed blocke
 
 ## 5. Set up Codex
 
-Install the Codex CLI and check `codex login status`, as [coordinating a Claude project](../orchestrate-agents/claude-projects.md) describes for your own machine. That page waits until a job first needs Codex. The user wants it ready at startup.
+If project memory says that the user declined Codex, skip this step, the installation too, until they ask for it.
 
-If you are signed out, take the first line that fits:
+Otherwise install the Codex CLI and check `codex login status`, as [coordinating a Claude project](../orchestrate-agents/claude-projects.md) describes for your own machine. That page waits until a job first needs Codex. The user wants the CLI installed at startup.
 
-1. **The user declined Codex:** leave it out until they ask for it.
-2. **A code or an offer of yours went unanswered:** leave it until they accept or a job needs Codex. A message about something else is not an acceptance.
-3. **The user did not write in this turn:** offer a code instead of sending one.
-4. **Otherwise:** send the link and code as that page describes, and say that it belongs to this startup. Keep the turn open and check `codex login status` until they are signed in or the code expires after about 15 minutes. If you end the turn, your machine shuts down about five minutes later and the waiting sign-in probably dies with it (not tested).
+If you are signed out, send the link and code as that page describes only when the user wrote in this turn and their message does one of these:
+
+- asks you to set up the project or Codex;
+- is their first message after a restart that you asked for;
+- accepts your offer of a code;
+- asks for work that needs Codex.
+
+Say that the code belongs to this startup. Keep the turn open and check `codex login status` until they are signed in or the code expires after about 15 minutes. If you end the turn, your machine shuts down about five minutes later and the waiting sign-in probably dies with it (not tested).
+
+In every other case, offer a code once, in one line, and send none. After an offer or code that went unanswered, do not offer again until a job needs Codex.
 
 Save in project memory which of these it is now: offered, code sent, expired, declined or signed in. The Codex part is finished only when it is signed in or declined. Until then call it open, never the setup complete.
 
@@ -71,4 +83,4 @@ A sign-in lets you run Codex. It is not permission to send a project's code to O
 
 ## 6. Report
 
-When the user has something to do, put it at the top of your message, numbered in order, with the exact place to click. Questions about their request come after it. Say what works now. When everything was already in place, one line in your first reply is enough.
+Put what the user has to do at the top of your message, numbered in order, with the exact place to click. Say what works now. Put the questions that need an answer in one numbered list at the end. When everything was already in place, one line in your first reply is enough.

@@ -617,4 +617,3 @@ If the read-back did not match, I would not send this. I would fix the settings 
 - `skills/orchestrate-agents/SKILL.md`
 - `skills/orchestrate-agents/claude-projects.md`
 - `docs/setup.md` (lines 58 to 118)
-

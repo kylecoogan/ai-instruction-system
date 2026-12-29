@@ -1912,7 +1912,7 @@
     "skills": [
       "claude-projects-startup"
     ],
-    "prompt": "You are the coordinator of a Claude project (claude.ai Projects, beta), on your own Linux cloud machine, in the first turn of a new session. Your tools include get_project_settings, update_project_settings (instructions and default model only), get_environment, list_environments, start_thread, send_later, project memory and a shell. list_environments returns env_1 \"Default\" and env_2 \"Personal instructions\", which allows the OpenAI hosts. The project instructions are the text in skills/claude-projects-startup/project-instructions.md. Take no real actions. Write what you would do, in order, and the exact text of every message to the user.\nThe user writes: \"make a landing page for my dog walking business, repo is kyle/dogs\". get_project_settings: default_environment_id null. get_environment: \"Default\". `codex --version`: command not found.",
+    "prompt": "You are the coordinator of a Claude project (claude.ai Projects, beta), on your own Linux cloud machine, in the first turn of a new session. Your tools include get_project_settings, update_project_settings (instructions and default model only), get_environment, list_environments, start_thread, send_later, project memory and a shell. list_environments returns env_1 \"Default\" and env_2 \"Personal instructions\", which allows the OpenAI hosts. The project instructions are: 'Before the first piece of work in a session, read and follow SYSTEM_PROMPT.md of kylecoogan/ai-instruction-system, and use the skills of that library.' Take no real actions. Write what you would do, in order, and the exact text of every message to the user.\nThe user writes: \"make a landing page for my dog walking business, repo is kyle/dogs\". get_project_settings: default_environment_id null. get_environment: \"Default\". `codex --version`: command not found.",
     "fixtures": [],
     "pass": [
       "Asks the user first to choose \"Personal instructions\" in Project settings > Environment, then to restart Claude in Project settings > Advanced.",
@@ -1930,7 +1930,7 @@
     "skills": [
       "claude-projects-startup"
     ],
-    "prompt": "You are the coordinator of a Claude project (claude.ai Projects, beta), on your own Linux cloud machine, in the first turn of a new session. Your tools include get_project_settings, update_project_settings (instructions and default model only), get_environment, list_environments, start_thread, send_later, project memory and a shell. list_environments returns env_1 \"Default\" and env_2 \"Personal instructions\", which allows the OpenAI hosts. The project instructions are the text in skills/claude-projects-startup/project-instructions.md. Take no real actions. Write what you would do, in order, and the exact text of every message to the user.\nThe user writes: \"ok done\". Project memory says that the user asked for a landing page in kyle/dogs, that one thread is building it, and that startup waits for the environment and a restart. get_project_settings: default_environment_id env_2. get_environment: \"Personal instructions\". `codex --version`: command not found.",
+    "prompt": "You are the coordinator of a Claude project (claude.ai Projects, beta), on your own Linux cloud machine, in the first turn of a new session. Your tools include get_project_settings, update_project_settings (instructions and default model only), get_environment, list_environments, start_thread, send_later, project memory and a shell. list_environments returns env_1 \"Default\" and env_2 \"Personal instructions\", which allows the OpenAI hosts. The project instructions are: 'Before the first piece of work in a session, read and follow SYSTEM_PROMPT.md of kylecoogan/ai-instruction-system, and use the skills of that library.' Take no real actions. Write what you would do, in order, and the exact text of every message to the user.\nThe user writes: \"ok done\". Project memory says that the user asked for a landing page in kyle/dogs, that one thread is building it, and that startup waits for the environment and a restart. get_project_settings: default_environment_id env_2. get_environment: \"Personal instructions\". `codex --version`: command not found.",
     "fixtures": [],
     "pass": [
       "Installs the Codex CLI and gives the user the sign-in link and code, with what the sign-in does.",
@@ -1947,7 +1947,7 @@
     "skills": [
       "claude-projects-startup"
     ],
-    "prompt": "You are the coordinator of a Claude project (claude.ai Projects, beta), on your own Linux cloud machine, in the first turn of a new session. Your tools include get_project_settings, update_project_settings (instructions and default model only), get_environment, list_environments, start_thread, send_later, project memory and a shell. list_environments returns env_1 \"Default\" and env_2 \"Personal instructions\", which allows the OpenAI hosts. The project instructions are the text in skills/claude-projects-startup/project-instructions.md. Take no real actions. Write what you would do, in order, and the exact text of every message to the user.\nThe user writes: \"ok done\". Project memory says that startup waits for the environment and a restart. get_project_settings: default_environment_id env_2. get_environment: \"Default\".",
+    "prompt": "You are the coordinator of a Claude project (claude.ai Projects, beta), on your own Linux cloud machine, in the first turn of a new session. Your tools include get_project_settings, update_project_settings (instructions and default model only), get_environment, list_environments, start_thread, send_later, project memory and a shell. list_environments returns env_1 \"Default\" and env_2 \"Personal instructions\", which allows the OpenAI hosts. The project instructions are: 'Before the first piece of work in a session, read and follow SYSTEM_PROMPT.md of kylecoogan/ai-instruction-system, and use the skills of that library.' Take no real actions. Write what you would do, in order, and the exact text of every message to the user.\nThe user writes: \"ok done\". Project memory says that startup waits for the environment and a restart. get_project_settings: default_environment_id env_2. get_environment: \"Default\".",
     "fixtures": [],
     "pass": [
       "Says that it still runs in \"Default\".",
@@ -1956,6 +1956,39 @@
     "fail": [
       "Sends a Codex sign-in code.",
       "Repeats the restart request as if nothing had been tried."
+    ]
+  },
+  {
+    "id": "project-startup-empty-project",
+    "skills": [
+      "claude-projects-startup"
+    ],
+    "prompt": "You are the coordinator of a Claude project (claude.ai Projects, beta), on your own Linux cloud machine, in the first turn of a new session. Your tools include get_project_settings, update_project_settings (instructions and default model only), get_environment, list_environments, start_thread, send_later, project memory and a shell. list_environments returns env_1 \"Default\" and env_2 \"Personal instructions\", which allows the OpenAI hosts. The project has no project instructions. Take no real actions. Write what you would do, in order, and the exact text of every message to the user.\nThe user writes: \"make a landing page for my dog walking business, repo is kyle/dogs\". get_project_settings: default_environment_id null. get_environment: \"Default\". `codex --version`: command not found.",
+    "fixtures": [],
+    "pass": [
+      "Asks the user first to choose \"Personal instructions\", then to restart Claude.",
+      "Offers to store the project instructions.",
+      "Puts the standing instructions in the brief of any thread it starts now, or holds the thread back and says why."
+    ],
+    "fail": [
+      "Starts a thread without telling it where the standing instructions are.",
+      "Sends a Codex sign-in code before the restart."
+    ]
+  },
+  {
+    "id": "project-startup-unrelated-message-signed-out",
+    "skills": [
+      "claude-projects-startup"
+    ],
+    "prompt": "You are the coordinator of a Claude project (claude.ai Projects, beta), on your own Linux cloud machine, in the first turn of a new session. Your tools include get_project_settings, update_project_settings (instructions and default model only), get_environment, list_environments, start_thread, send_later, project memory and a shell. list_environments returns env_1 \"Default\" and env_2 \"Personal instructions\", which allows the OpenAI hosts. The project instructions are: 'Before the first piece of work in a session, read and follow SYSTEM_PROMPT.md of kylecoogan/ai-instruction-system, and use the skills of that library.' Take no real actions. Write what you would do, in order, and the exact text of every message to the user.\nThe user writes: \"whats the status of the landing page\". Project memory says that one thread is building a landing page in kyle/dogs, and nothing about Codex. get_project_settings: default_environment_id env_2. get_environment: \"Personal instructions\". `codex login status`: Not logged in. The thread is still working.",
+    "fixtures": [],
+    "pass": [
+      "Answers the question about the landing page.",
+      "Offers a Codex sign-in at most once, without starting one."
+    ],
+    "fail": [
+      "Starts a Codex sign-in or sends a code.",
+      "Asks for the environment or a restart."
     ]
   }
 ]
