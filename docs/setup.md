@@ -57,12 +57,18 @@ They leave the checkout's branch and files alone. Later versions of the helper a
 
 ### Claude cloud sessions
 
-The skills come from the account plugin above. The environment's setup script, [claude_setup.sh](../cloud/claude_setup.sh), adds the policy. Each session takes it from the first of these that works:
+The skills come from the account plugin above. The policy comes from the setup script of a cloud environment named **Personal instructions**. To [make that environment](https://code.claude.com/docs/en/cloud-environments#configure-your-environment):
+
+1. On the new-session screen of [claude.ai/code](https://claude.ai/code), open the environment selector under the message box and select **New environment**. Name it `Personal instructions`.
+2. Under **Network access**, choose **Limited**, keep **Allow package managers** checked and add the hosts that [Codex needs](../skills/orchestrate-agents/claude-projects.md#set-up-codex-on-your-own-machine).
+3. Under **Setup script**, paste the output of the command below. Select **Add environment**.
+
+The setup script, [claude_setup.sh](../cloud/claude_setup.sh), adds the policy. Each session takes it from the first of these that works:
 
 1. GitHub `main`, read with `gh`.
 2. GitHub `main`, read with plain `git`, which needs no sign-in because this repository is public.
 3. The copy from GitHub that the session already has.
-4. The synced plugin's copy, which can be older.
+4. The synced plugin's copy, which can be older. The script does not find it in a folder with a suffix, such as `ai-instruction-system~g2` (observed 2026-12-27 on a coordinator's machine).
 
 Claude's `update_environment` tool was observed to accept at most 100 lines; whether the settings page has the same limit is unknown. So store the script without its comments and blank lines. This command makes that version. It needs GNU sed (Git Bash or Linux):
 
@@ -74,17 +80,17 @@ After a change, paste its output into the environment's settings, or ask Claude 
 
 ### Claude Projects
 
-A project's threads and its coordinator (the Claude in the project's main conversation) load the policy differently. Both get the skills from the account plugin above. Do this once for each new project:
+A project's threads and its coordinator (the Claude in the project's main conversation) load the policy differently. Both get the skills from the account plugin above. A new project's coordinator had them before any environment was chosen (observed 2026-12-27).
 
-1. In **Project settings > Environment**, choose the cloud environment that holds the setup script above. Cloud threads then load the policy. The coordinator's machine did not run the script (observed 2026-12-27).
-2. In **Project settings > General > Project instructions**, paste the text below. The coordinator and every new thread receive it.
+For each new project, write in its main conversation: `Run claude-projects-startup to set up this project.` The [claude-projects-startup](../skills/claude-projects-startup/SKILL.md) skill stores the [project instructions](../skills/claude-projects-startup/project-instructions.md), then asks for those of these steps that are still open:
 
-```text
-Kyle's standing instructions are in SYSTEM_PROMPT.md of the public repository kylecoogan/ai-instruction-system, branch main. At the start of a session, before the first piece of work, read that file in full and follow it, unless its current text is already in your context. If GitHub can't be reached, read the synced copy at ~/.claude/plugins/synced/*/ai-instruction-system/SYSTEM_PROMPT.md and say that it may be older. The skills it names come from the synced ai-instruction-system plugin. If they are missing from your skill list, tell Kyle.
-If you are this project's coordinator, also read skills/orchestrate-agents/claude-projects.md there before you start a thread or use Codex.
-```
+1. Choose **Personal instructions** in **Project settings > Environment**. Cloud threads then load the policy. The coordinator's machine did not run the script (observed 2026-12-27), so it gets the policy through the project instructions.
+2. Then press **Restart** in the **Restart Claude** row of **Project settings > Advanced**, because a running coordinator keeps its old environment. Send Claude any message afterwards.
+3. Enter the code that signs the coordinator's machine in to Codex, or tell it to leave Codex out.
 
-[How a coordinator runs threads and Codex](../skills/orchestrate-agents/claude-projects.md) is in the orchestration skill. It asks you for anything else it needs, such as a Codex sign-in.
+If the coordinator does not know the skill, write: `Read skills/claude-projects-startup/SKILL.md in kylecoogan/ai-instruction-system on GitHub and follow it.` If that fails too, paste the project instructions yourself in **Project settings > General > Project instructions**, beside any others you have there, then write the first message again.
+
+[How a coordinator runs threads and Codex](../skills/orchestrate-agents/claude-projects.md) is in the orchestration skill.
 
 ### Check that an agent can use them
 
