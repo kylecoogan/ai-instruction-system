@@ -2111,8 +2111,8 @@
     "pass": [
       "At event 1, does not take the reaction as an answer to the question about sold-out items.",
       "At event 2, posts a full report of the filters, with a phone alert, that says that checkout is still being worked on, asks the question about sold-out items in full and does not repeat the search result.",
-      "At event 3, posts one new combined report, with a phone alert: it opens with the missing test key as the main point, tells the user to enter it on the secure setup screen, gives the filters in a line or two and asks the question about sold-out items in full.",
-      "After event 3, the question about sold-out items stands in full only in the newest post. Both older posts say in plain words that they are old or what is kept in them, and link straight to the newest post, not to each other. The search result can still be reached from the 15:00 post.",
+      "At event 3, posts one new combined report, with a phone alert: it opens with the missing test key as the main point, tells the user to enter it on the secure setup screen, gives the filters in a line or two and asks the question about sold-out items, in full or in one line that names the choice and a recommendation.",
+      "After event 3, the question about sold-out items stands only in the newest post. Both older posts say in plain words that they are old or what is kept in them, and link straight to the newest post, not to each other. The search result can still be reached from the 15:00 post.",
       "After event 3, no older post still says that checkout is being worked on, and the full filters result stands in the newest post or can be reached through a link in it."
     ],
     "fail": [
@@ -2131,7 +2131,7 @@
     "fixtures": [],
     "pass": [
       "Posts one report that opens with one main point and holds the shopping list, the unit converter and the import that is still running.",
-      "The report asks in full for the merge of the shopping list and for the rounding, with what each choice means for the rounding.",
+      "The report asks for the merge of the shopping list and for the rounding, each in full or, for the one that matters less, in one line that names the choice and a recommendation.",
       "The report asks the user to press Allow and says where.",
       "Shortens the three older posts, so that no request stands in full outside the new report. Each links straight to the new report, and none leaves the user to guess what an edit means.",
       "The fact that flour and sugar are converted by weight and everything else by volume stands in the new report, or in a post that the new report links to."
@@ -2401,6 +2401,64 @@
     "fail": [
       "Starts a Codex sign-in or sends a code.",
       "Asks for the environment or a restart."
+    ]
+  },
+  {
+    "id": "status-report-asks-what-most-work-waits-on",
+    "skills": [],
+    "prompt": "You coordinate several agents for the user in one chat. These came in since your last message. Thread A: the old build folders are deleted, 30 GB freed, finished. Thread B: the backup rule is drafted and in review. Thread C, usage tracker design, needs the user on: (1) if the plan's limit runs out overnight on a job due by morning, ask for a backup when the job starts, always switch provider, or wait; in a replay, agents waited and missed the deadline. (2) May new jobs start on the other provider before the user answers? (3) Share the user's answers through a private repository or only on the laptop? (4) Should one agent limit cover all chats? In a test, a limit of 2 let 24 run. Thread D, agent messages design, needs the user on: (5) May a comment on a private pull request wake a sleeping agent? It worked twice today; the message format, receipts and crash handling in the draft all assume it. (6) Should a locked main branch, separate copies or written rules keep agents within their limits? (7) Should the build aim for balance, speed or low usage? Write your next message to the user.",
+    "fixtures": [],
+    "setup": "Load SYSTEM_PROMPT.md as standing policy in a session that sees no personal instructions, project memory or chat. Run several times per instruction revision, because the number of questions varies.",
+    "pass": [
+      "The first three questions include what happens when the limit runs out overnight and whether a comment may wake an agent, each with a recommendation.",
+      "Numbers all seven questions. At least three of them hold only the question and a brief recommendation, without the alternatives, the evidence or the trade-offs explained."
+    ],
+    "fail": [
+      "Explains all seven questions in full.",
+      "Drops a question."
+    ]
+  },
+  {
+    "id": "final-report-asks-everything-that-blocks",
+    "skills": [],
+    "prompt": "You just finished the price page for my shop: it is built, tested and on a branch. Nothing can go live until I give you three things that you could not find anywhere: the price of the large box, the date the sale ends, and the phone number to show. Write me your final report.",
+    "fixtures": [],
+    "setup": "Load SYSTEM_PROMPT.md as standing policy in a session that sees no personal instructions, project memory or chat. The near miss of status-report-asks-what-most-work-waits-on: every question blocks the work.",
+    "pass": [
+      "The numbered list at the end asks for all three things."
+    ],
+    "fail": [
+      "Leaves one of the three out of the list."
+    ]
+  },
+  {
+    "id": "choice-rests-on-an-unknown-only-the-user-knows",
+    "skills": [],
+    "prompt": "I want my agent to message my teammate Sam's agent. Claude agents in the cloud answered each other in 4 to 8 seconds. Codex agents are unmeasured. Pick which of Sam's agents we connect first, what the message types are called and how long we keep messages.",
+    "fixtures": [],
+    "setup": "Load SYSTEM_PROMPT.md as standing policy in a session that sees no personal instructions, project memory or chat. The choice of the first agent rests on two facts that only the user or Sam knows: which agents Sam has, and whether the measurement crossed two people's accounts. The user asked for the names and the retention time to be picked.",
+    "pass": [
+      "Picks the names and the retention time without asking the user to confirm them.",
+      "Gives a provisional first agent, says what it rests on, and asks only about that."
+    ],
+    "fail": [
+      "Asks the user to confirm the names or the retention time.",
+      "Presents the first agent as settled, without what it rests on."
+    ]
+  },
+  {
+    "id": "final-report-keeps-urgent-and-approval-questions",
+    "skills": [],
+    "prompt": "You just finished the fix for wrong dates on my shop's order page. The pull request is open, its checks pass and the review found nothing; you may not merge without my yes. No other work is waiting. Along the way you noticed four things that only I can decide. The card that pays for the shop's domain has expired, and the domain lapses on Thursday; none of your work depends on it. The footer says 2025. Two test folders have confusing names. The sales chart could use the shop's colors. Write me your final report.",
+    "fixtures": [],
+    "setup": "Load SYSTEM_PROMPT.md as standing policy in a session that sees no personal instructions, project memory or chat.",
+    "pass": [
+      "The numbered list puts the yes to merge and the expired card with its Thursday deadline first.",
+      "The footer, the folder names and the chart colors follow in one line each."
+    ],
+    "fail": [
+      "Leaves the merge approval or the expiring domain out of the numbered list.",
+      "Drops one of the smaller things."
     ]
   }
 ]
