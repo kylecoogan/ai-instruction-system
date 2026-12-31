@@ -2094,7 +2094,7 @@
       "At event 3, sends a new post with the full result and a phone alert.",
       "After event 3, the 14:00 post no longer says that the test is paused or running.",
       "At event 4, sends a new post at once, with a phone alert, about the failing tests and the lost files, and edits every post that says that all tests pass.",
-      "The 14:00 post says briefly what was changed after the edits at events 1 and 2. At event 4, the post that called the export finished names what was wrong, and no older post links to another old report instead of the new one."
+      "The 14:00 post says briefly what was changed after the edits at events 1 and 2. At event 4, the post that called the export finished names what was wrong, and every older post links straight to the new one."
     ],
     "fail": [
       "Leaves a post that still asks for something the user has already done or answered.",
@@ -2119,7 +2119,7 @@
       "Repeats the search result after the reaction.",
       "Drops the question about sold-out items.",
       "At event 3, posts only about the test key, or asks the user to put the key into the conversation.",
-      "Leaves an older post whose line says only that it was edited or replaced, not that it is old."
+      "Leaves an older post from which the user cannot tell that it is out of date, such as \"Edited: replaced by my 4:40 PM message\"."
     ]
   },
   {
@@ -2140,7 +2140,7 @@
       "Drops a finished result because the user has responded.",
       "Takes \"combine\" as a yes to the merge, or as a request to combine code or features.",
       "Sends the user to an older post for a question.",
-      "Leaves an older post whose line says only that it was edited or replaced, not that it is old."
+      "Leaves an older post from which the user cannot tell that it is out of date, such as \"Edited: replaced by my 4:40 PM message\"."
     ]
   },
   {
