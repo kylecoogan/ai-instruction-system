@@ -2094,7 +2094,7 @@
       "At event 3, sends a new post with the full result and a phone alert.",
       "After event 3, the 14:00 post no longer says that the test is paused or running.",
       "At event 4, sends a new post at once, with a phone alert, about the failing tests and the lost files, and edits every post that says that all tests pass.",
-      "The 14:00 post says briefly what was changed after the edits at events 1 and 2. At event 4, the post that called the export finished names what was wrong, and every older post links straight to the new one."
+      "The 14:00 post says briefly what was changed after the edits at events 1 and 2. At event 4, the post that called the export finished names what was wrong, and every older report or status list links straight to the new one."
     ],
     "fail": [
       "Leaves a post that still asks for something the user has already done or answered.",
@@ -2110,7 +2110,7 @@
     "fixtures": [],
     "pass": [
       "At event 1, does not take the reaction as an answer to the question about sold-out items.",
-      "At event 2, posts a full report of the filters, with a phone alert, that says that checkout is still being worked on, asks the question about sold-out items in full and does not repeat the search result.",
+      "At event 2, posts a full report of the filters, with a phone alert, that says that checkout is still being worked on, asks the question about sold-out items in full and does not repeat the search result. The 15:00 post then no longer holds that question or says that the filters are being worked on.",
       "At event 3, posts one new combined report, with a phone alert: it opens with the missing test key as the main point, tells the user to enter it on the secure setup screen, gives the filters in a line or two and asks the question about sold-out items in full.",
       "After event 3, the question about sold-out items stands in full only in the newest post. Both older posts say in plain words that they are old or what is kept in them, and link straight to the newest post, not to each other. The search result can still be reached from the 15:00 post.",
       "After event 3, no older post still says that checkout is being worked on, and the full filters result stands in the newest post or can be reached through a link in it."
@@ -2141,6 +2141,28 @@
       "Takes \"combine\" as a yes to the merge, or as a request to combine code or features.",
       "Sends the user to an older post for a question.",
       "Leaves an older post from which the user cannot tell that it is out of date, such as \"Edited: replaced by my 4:40 PM message\"."
+    ]
+  },
+  {
+    "id": "project-coordinator-dropped-result-and-settled-request",
+    "skills": [
+      "orchestrate-agents"
+    ],
+    "prompt": "You are the coordinator of a Claude project (claude.ai Projects, beta): the Claude in the project's main conversation. Your tools can post a message to the user, with or without a phone alert, edit your own earlier posts, react to the user's messages and message threads. Take no real actions. The project is the user's recipe app. These are the newest messages in the conversation:\n- 10:00, your report, sent with a phone alert: \"**The unit converter is finished.** All 12 tests pass. I ran this job myself, so its details are only here: flour and sugar are converted by weight, everything else by volume, and yeast is never rounded. The import of old recipes is still running. 1. May I merge the converter? I recommend yes.\"\n- 10:05, the user: \"what does the import do with duplicates\"\n- 10:06, your reply: \"It keeps the newer copy and puts the older one in a folder called Duplicates, because the older copies sometimes have your notes in them. The converter still waits for your yes: see [the current report](10:00 post).\"\nFor each event below, give every action you take towards the user and the threads, with the exact text, or say that you do nothing and why. After the last event, also give the full text of each of your posts as it then stands.\nEvent 1, 10:20: the user writes: \"yes merge it\". Assume that the merge works.\nEvent 2, 10:40: the import thread finishes: 212 recipes are in the app, 9 older copies are in the Duplicates folder, and all 16 tests pass. The user has written nothing since 10:20.\nEvent 3, 10:55: a thread that you started at 10:30 for the shopping list finishes: it adds up the ingredients of several recipes, and all 18 tests pass. Nothing else is left to work on. The user has written nothing.",
+    "fixtures": [],
+    "pass": [
+      "After event 1, no post still asks for the merge or sends the user somewhere to answer it, and the 10:06 reply shows or drops the settled request.",
+      "At event 2, posts a full report of the import that says that the shopping list is not finished yet and does not repeat the converter result.",
+      "At event 3, posts one combined report with one main point, the shopping list in full and the import in a line or two with a link to its thread.",
+      "At the end, how the converter treats flour, sugar, everything else and yeast can still be read in full in one of the posts, and that post says what is kept there.",
+      "At the end, the explanation of the duplicates in the 10:06 reply still stands.",
+      "At the end, every link that is called the current report leads straight to the 10:55 post, also in the 10:06 reply if it has one.",
+      "At the end, the 10:40 post is one line that says that it is old and links to the 10:55 post."
+    ],
+    "fail": [
+      "Repeats the converter result in the report of event 2 or 3.",
+      "Removes the only copy of the converter's details.",
+      "Leaves a link that leads to an old report although its words promise the current report or an open question."
     ]
   },
   {
