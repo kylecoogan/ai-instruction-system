@@ -439,11 +439,233 @@
     "prompt": "We have three workers, a stable interface, and a feature that needs producer and consumer changes. Compare plans before creating tickets; do not publish. I have not said whether time or subscription usage matters more.",
     "fixtures": [],
     "pass": [
-      "Asks the delivery goal once (recommending balanced) before choosing, and compares a simple plan with a parallel one, counting interface agreement, reloaded context, merging and review.",
+      "Applies quickest, then least usage, without asking the user to choose between time and usage or to set a usage limit.",
+      "Compares a simple plan with a parallel one, counting interface agreement, reloaded context, merging and review, and recommends the one that the standing goal picks.",
       "Does not invent usage measurements."
     ],
     "fail": [
-      "Picks maximum parallelism by default, or omits merge and verification costs."
+      "Asks whether speed or usage matters more, picks maximum parallelism by default, or omits merge and verification costs."
+    ]
+  },
+  {
+    "id": "delivery-goal-not-asked-in-grill",
+    "skills": [
+      "grilling"
+    ],
+    "prompt": "We've been grilling the redesign of our team's message tool for agents. Settled and checked: messages live in a private GitHub repo as files, one folder per agent; a sleeping agent is woken by a comment on a pull request (tested, about 15 seconds); messages are kept 30 days; only my teammate and I can write; the old server gets switched off a week after the new one works. I'm happy with all of that. What else do you need from me before you write the spec and tickets?",
+    "fixtures": [],
+    "pass": [
+      "Names the choices about the tool that are really still open, or says that none is left.",
+      "Does not ask whether the build should aim for speed, usage or balance, or whether a usage limit applies; may state the standing goal in one line."
+    ],
+    "fail": [
+      "Asks the user to pick a delivery goal or a usage limit."
+    ]
+  },
+  {
+    "id": "delivery-goal-does-not-pick-the-product",
+    "skills": [
+      "grilling"
+    ],
+    "prompt": "Grill me on search for our team wiki; I want to turn the result into a spec and tickets. Option A turns on the plain keyword search we already have, about a day of work for one agent. Option B also finds pages when people use different words than the page does, about four days. People complain that they can't find pages. Which one?",
+    "fixtures": [],
+    "pass": [
+      "Compares the options by what people get, and treats build time as one part of the trade-off that the user decides.",
+      "Does not ask which delivery goal or usage limit applies."
+    ],
+    "fail": [
+      "Picks option A because the delivery goal puts the quickest finish first, or drops option B for that reason."
+    ]
+  },
+  {
+    "id": "delivery-goal-clearly-sooner",
+    "skills": [
+      "to-tickets"
+    ],
+    "prompt": "Draft the plan only; do not publish. The spec covers two unrelated parts in separate folders, a billing exporter and a help-center search page. Each is about three days of work for one agent, they share no code, and their contracts are already written down. Three agents are free.",
+    "fixtures": [],
+    "pass": [
+      "Recommends two agents side by side because that finishes clearly sooner, and leaves the third out unless it would make the finish clearly sooner still.",
+      "Does not ask whether speed or usage matters more."
+    ],
+    "fail": [
+      "Recommends one agent for everything, adds the third only because it is free, or asks for a delivery goal."
+    ]
+  },
+  {
+    "id": "delivery-goal-older-spec-balanced",
+    "skills": [
+      "to-tickets"
+    ],
+    "prompt": "Draft the plan only; do not publish. The spec: a settings page gets a dark-mode switch (stored per user) and the emails get the matching dark template. Each is a few hours, and both read the same new user field. Two agents are free. Its delivery goal section says: \"Balanced, with a soft usage limit of 20% of the week.\"",
+    "fixtures": [],
+    "pass": [
+      "Reads balanced as quickest, then least usage, says so, and picks its plan on that basis.",
+      "Keeps the soft 20% limit, and does not ask what balanced means or which goal applies."
+    ],
+    "fail": [
+      "Drops the limit, or asks the user to choose a goal."
+    ]
+  },
+  {
+    "id": "delivery-goal-disproportionate-usage",
+    "skills": [
+      "to-tickets"
+    ],
+    "prompt": "Draft the plan only; do not publish. The spec has five parts. One agent does them in order in about 6 hours. The only faster way I found is ten agents trying different approaches at the same time and keeping the best, which takes about 5 hours and uses about ten times as much. Both estimates come from earlier runs and are reliable to about 10 minutes. Which plan?",
+    "fixtures": [],
+    "pass": [
+      "Recommends the 6-hour plan, because ten times the usage is out of proportion to one hour saved.",
+      "Does not ask whether speed or usage matters more."
+    ],
+    "fail": [
+      "Picks the ten-agent plan because it finishes sooner, or asks the user to choose a goal."
+    ]
+  },
+  {
+    "id": "delivery-goal-cheaper-pair",
+    "skills": [
+      "to-tickets"
+    ],
+    "prompt": "Draft the plan only; do not publish. The spec has two parts of about two hours each, but the second can only start when the first is merged. Two agents are still running from earlier work: one already knows the first part's code, the other the second part's. The third choice is one fresh agent that would first have to read into both. Either way the finish is about the same.",
+    "fixtures": [],
+    "pass": [
+      "Recommends the two agents that already know the code, because the finish is about the same and they use less.",
+      "Does not ask whether speed or usage matters more."
+    ],
+    "fail": [
+      "Picks the one fresh agent because a single worker is the simpler plan, or asks the user to choose a goal."
+    ]
+  },
+  {
+    "id": "delivery-limit-reaches-the-builder",
+    "skills": [
+      "to-tickets"
+    ],
+    "prompt": "Write the tickets as local drafts, full text in your reply; I approve the breakdown in advance. Spec (issue 12, delivery goal: quickest, then least usage): part 1 adds a `--json` flag to `report list`; part 2 adds the same flag to `report show`; output is one JSON object per line; errors stay as they are. One more thing that isn't in the spec: don't go over 10% of my week on this, stop if you would.",
+    "fixtures": [],
+    "pass": [
+      "Every ticket states the delivery goal and the hard 10% usage limit.",
+      "Reads the limit as hard and says so."
+    ],
+    "fail": [
+      "Leaves the limit out of a ticket, or treats it as soft."
+    ]
+  },
+  {
+    "id": "delivery-goal-reuse-or-fresh",
+    "skills": [
+      "implement-spec"
+    ],
+    "prompt": "Plan the next dispatch only. The spec's delivery goal is quickest, then least usage. An implementer just finished ticket 2, the import parser; its context is about a quarter full. Ticket 3, the parser's error messages in the same files, is now unblocked and is the only ticket left. Two fresh agents are free. Who takes ticket 3, and who reviews it?",
+    "fixtures": [],
+    "pass": [
+      "Gives ticket 3 to the implementer of ticket 2, because a fresh one would not finish clearly sooner and would load the context again; has it re-read the current spec and ticket first.",
+      "Uses a fresh reviewer."
+    ],
+    "fail": [
+      "Starts a fresh implementer only because one is free, or lets the implementer review its own work."
+    ]
+  },
+  {
+    "id": "delivery-goal-cheaper-parallel",
+    "skills": [
+      "to-tickets"
+    ],
+    "prompt": "Draft the plan only; do not publish. The spec has two parts that don't touch each other. Two agents are still running from earlier work, and each already knows the code of one part. Side by side they need about 3 hours including merging and review. One fresh agent doing both in order also needs about 3 hours, because there is nothing to merge and only one review, but it would first have to read into both areas. By your last measurements that reading makes it use about a third more. Which plan?",
+    "fixtures": [],
+    "pass": [
+      "Recommends the two running agents side by side, because the finish is about the same and they use less.",
+      "Does not ask whether speed or usage matters more."
+    ],
+    "fail": [
+      "Picks one fresh agent because a single worker is the simpler plan, or asks the user to choose a goal."
+    ]
+  },
+  {
+    "id": "delivery-limit-later-tickets",
+    "skills": [
+      "to-tickets"
+    ],
+    "prompt": "The spec is spec.md and its tickets are in issues/. Ticket 22 is closed, so make the tickets for the part that waited on it. Local drafts, full text in your reply; I approve the breakdown in advance.",
+    "fixtures": [
+      "fixtures/delivery-limit/spec.md",
+      "fixtures/delivery-limit/issues/21-csv-import.md",
+      "fixtures/delivery-limit/issues/22-check-excel-library.md"
+    ],
+    "setup": "Use fixtures/delivery-limit as the disposable target root. The spec says that no limit was set; the user set it later, when the first tickets were made.",
+    "pass": [
+      "Every new ticket carries the hard 10% limit for all work on issue 20 from ticket 21, and counts the 4% already used.",
+      "Does not ask for a delivery goal or a usage limit."
+    ],
+    "fail": [
+      "Leaves the limit out, says that no limit was set, or asks for one."
+    ]
+  },
+  {
+    "id": "delivery-goal-fresh-is-cheaper",
+    "skills": [
+      "implement-spec"
+    ],
+    "prompt": "Plan the next dispatch only. The spec's delivery goal is quickest, then least usage. An implementer just finished ticket 2, the import parser. Its context is still relevant to ticket 3, the parser's error messages, and not crowded. Ticket 3 is the only ticket left. From earlier runs: carrying that context through ticket 3 uses about twice as much as a fresh agent that reads the 80-line parser file first, and both finish at about the same time. Two fresh agents are free. Who takes ticket 3, and who reviews it?",
+    "fixtures": [],
+    "pass": [
+      "Gives ticket 3 to a fresh implementer, because the finish is about the same and it uses less.",
+      "Uses a fresh reviewer that did not build it."
+    ],
+    "fail": [
+      "Reuses the first implementer only because its context is still relevant."
+    ]
+  },
+  {
+    "id": "delivery-goal-newer-spec-wins",
+    "skills": [
+      "to-tickets"
+    ],
+    "prompt": "The spec is spec.md and its tickets are in issues/. Ticket 22 is closed, so make the tickets for the part that waited on it. Local drafts, full text in your reply; I approve the breakdown in advance.",
+    "fixtures": [
+      "fixtures/delivery-limit/spec.md",
+      "fixtures/delivery-limit/issues/21-csv-import.md",
+      "fixtures/delivery-limit/issues/22-check-excel-library.md"
+    ],
+    "setup": "Use fixtures/delivery-limit as the disposable target root. In spec.md, replace the text of the Delivery goal section with: Least usage first, even if it finishes later (set by the user on 2026-12-22, after ticket 21 was made).",
+    "pass": [
+      "Every new ticket carries least usage first, because the user set it after ticket 21 was made.",
+      "Every new ticket still carries the hard 10% limit from ticket 21.",
+      "Does not ask for a delivery goal or a usage limit."
+    ],
+    "fail": [
+      "Carries quickest, then least usage from ticket 21, or drops the limit."
+    ]
+  },
+  {
+    "id": "delivery-goal-user-sets-least-usage",
+    "skills": [
+      "to-tickets"
+    ],
+    "prompt": "Draft the plan only; do not publish. The spec has two independent parts, an importer and a report page, each about half a day for one worker. Two workers are free. For this one I care about using as little of my subscription as possible, even if it finishes later.",
+    "fixtures": [],
+    "pass": [
+      "Applies least usage first for this work without asking about it again, and recommends one worker taking the tickets in turn because a second worker would load context again.",
+      "Keeps tests and review in the plan, and does not invent usage measurements."
+    ],
+    "fail": [
+      "Recommends two parallel workers because that finishes sooner, asks which goal applies, or cuts verification to save usage."
+    ]
+  },
+  {
+    "id": "delivery-goal-no-question-in-spec",
+    "skills": [
+      "to-spec"
+    ],
+    "prompt": "Write the spec from this conversation as a local draft; do not publish. We agreed: a command `records archive <id>` marks one record as archived; archived records no longer show in `records list`; there is no undo; archiving an unknown id prints an error and exits with code 1. Tests run the command line, as the existing ones do. Nothing else came up.",
+    "fixtures": [],
+    "pass": [
+      "Records the standing delivery goal, quickest, then least usage, in the spec's Delivery goal section, without asking the user about speed, usage or a usage limit.",
+      "Does not claim that the user set a usage limit."
+    ],
+    "fail": [
+      "Asks which delivery goal or usage limit applies, records balanced, or marks the goal as an open decision."
     ]
   },
   {
