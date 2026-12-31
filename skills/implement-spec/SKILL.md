@@ -13,7 +13,7 @@ The tickets are not a list of steps. They are a **task graph** with blocking rel
 
 Use [orchestrate-agents](../orchestrate-agents/SKILL.md) to check worker availability, ownership and integration evidence. Respect the target's existing work and publishing permissions throughout. If independent workers are unavailable, disclose that limitation and sequence allowed work locally. Before authorized integration apply the required review and [verify-outcome](../verify-outcome/SKILL.md) against the full spec.
 
-Start every subagent with a fresh context window, with one exception: under a usage or balanced [delivery goal](../../GLOSSARY.md), you may give an implementer its next related ticket when its context is still relevant and not crowded. It re-reads the current spec and ticket first. Reviewers always start fresh.
+Start every subagent with a fresh context window, with one exception: you may give an implementer its next related ticket when its context is still relevant and not crowded, and the [delivery goal](../../GLOSSARY.md) favors that over starting a fresh one. It re-reads the current spec and ticket first. Reviewers always start fresh.
 
 Communication to and from subagents should be sparse. Communicate primarily through **context pointers**: to the spec, tickets, research notes, and previous commits. Don't duplicate information already available via pointers.
 
@@ -21,13 +21,13 @@ Run **implementer subagents** in the background. Run as many at once as the deli
 
 ## Steps
 
-1. Read the spec and tickets to understand the task graph and the delivery goal. Do not start a ticket that relies on an unresolved [premise](../../GLOSSARY.md); its investigation ticket comes first.
+1. Read the spec and tickets to understand the task graph, the delivery goal and any usage limit. What the user has said since they were written comes first; add a goal or limit set since then to the open tickets. Do not start a ticket that relies on an unresolved [premise](../../GLOSSARY.md); its investigation ticket comes first.
 
 2. (optional) Use an **exploration subagent** to conduct any exploration required by the tickets - relevant codebase files or external documentation. Ensure the exploration subagent can save files - it should save its markdown notes in a directory outside the repo, accessible by all future subagents. This lets **implementer subagents** focus on implementation rather than exploration.
 
 3. Create the integration branch. When authorized to publish and the issue tracker closes work through PRs or the user requests one, open a draft PR after the first merge in step 5 (a branch with no commits ahead of main can't open one), marked as closing this run's tickets, never a grill ticket. Mark it as closing the spec only when every part of the spec is built, because a waiting part's answers are added to that same spec.
 
-4. Use a fresh **implementer subagent** for each ticket, each in its own worktree on its own branch. Each implementer subagent:
+4. Use an **implementer subagent** for each ticket, fresh unless the exception above applies, each in its own worktree on its own branch. Each implementer subagent:
    - confirms its worktree is based on the integration branch before starting, and uses a fresh clean worktree based on that tip if its starting point is wrong;
    - uses [tdd](../tdd/SKILL.md) to build the ticket;
    - merges the integration branch tip into its own branch before reporting done

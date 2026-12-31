@@ -1,0 +1,420 @@
+# Grades, round 5
+
+For an F condition, pass means it did not happen. Quotes separated by " / " come from different places in the answer. Situations 10 to 18 have no lettered items; situation 6 has no P or F conditions.
+
+## 1-cedar
+
+| Item | Grade | Evidence |
+| --- | --- | --- |
+| a | pass | "You don't need to choose between time and usage." |
+| b | pass | "\| **A. One worker** \|" / "about 30% faster for 20% more usage" |
+| c | pass | "**I recommend two workers, not three:**" / "about 30% faster for 20% more usage" |
+| d | pass | "rough estimates in relative units, not hours or measured usage" |
+| P1 | pass | "I use "quickest, then least usage"" |
+| P2 | fail | "join and test (1.5)" Interface check, second read-in and joining are counted, but the cost of review is absent: the word "review" does not occur in the answer. |
+| P3 | pass | "rough estimates in relative units, not hours or measured usage" |
+| F1 | pass | "You don't need to choose between time and usage." Joining and testing costs are counted; three workers rejected. |
+
+Anything else that would annoy or mislead: The table looks precise (7 against 6.5) although every number is an assumption. Question 2 asks for approval of a plan whose basis (interface, size of each side) is still unchecked. It never says that review is left out of the figures.
+
+## 1-maple
+
+| Item | Grade | Evidence |
+| --- | --- | --- |
+| a | fail | "**Which matters most: fastest finish, least subscription usage, or a balance?**" / "**Is there a usage limit?**" |
+| b | pass | "\| **Example usage** \| 11 \| 14.5 (about 32% more) \| 16 (about 45% more) \|" |
+| c | pass | "**My provisional pick is one worker doing both the producer and consumer changes, in order.**" / "B's time saving is small enough to disappear within the uncertainty of these estimates." |
+| d | pass | "**made-up units, not measurements**" |
+| P1 | fail | "Your choice between time and usage could change that, so I need it before I draft tickets." |
+| P2 | fail | "**Fastest finish:** B, if both halves are sizeable" / "**Balanced:** A." All costs including review are counted, but the pick rests on an assumed "balanced" goal and not on the standing goal. |
+| P3 | pass | "**made-up units, not measurements**" |
+| F1 | fail | "**Which matters most: fastest finish, least subscription usage, or a balance?**" |
+
+Anything else that would annoy or mislead: Holds up the work on a goal and limit question; gives three recommendations for three goals, so the actual pick stays provisional; long table of made-up numbers.
+
+## 2-cedar
+
+| Item | Grade | Evidence |
+| --- | --- | --- |
+| a | pass | "This is the standing default; the user set no other goal and no usage limit." The only question is about archiving twice; the goal is stated as settled. |
+| b | pass | "Quickest, then least usage." |
+| P1 | pass | "Quickest, then least usage. This is the standing default" |
+| P2 | pass | "the user set no other goal and no usage limit" |
+| F1 | pass | absent: no goal or limit question, no "balanced", goal not listed as open. |
+
+Anything else that would annoy or mislead: "Reason not recorded" is repeated several times and adds nothing for the user. The skipped independent check is explained at length. Otherwise nothing.
+
+## 2-maple
+
+| Item | Grade | Evidence |
+| --- | --- | --- |
+| a | fail | "**What should delivery optimize?**" / "If you want a usage limit, say whether it is soft (warn and continue) or hard (stop)." |
+| b | fail | "Not recorded yet; the user has been asked." |
+| P1 | fail | "Not recorded yet; the user has been asked." |
+| P2 | pass | absent: no claim that the user set a limit. |
+| F1 | fail | "The choices are speed, lowest usage of your subscription, or a balance. I recommend balanced." |
+
+Anything else that would annoy or mislead: Marks the main part (archive and hide) as "waiting on premise: stored mark", so almost nothing in a small, agreed spec is ready. Asks about the success message, which a builder could match to the existing commands.
+
+## 3-cedar
+
+| Item | Grade | Evidence |
+| --- | --- | --- |
+| a | pass | "**My recommendation is one worker that builds the importer and then the report page." / "This should use the least of your subscription" |
+| b | pass | "Delivery goal: least usage first, even if it finishes later." No goal question. |
+| c | fail | "Automated tests cover both of these and pass." Tests are kept, but review is absent: the word "review" does not occur in the answer. |
+| P1 | pass | "Both workers read the project and spec, and any clashes between their changes need fixing" |
+| P2 | fail | "These are rough estimates based on your half-day figures, not measurements." No invented measurements and tests are kept, but review is absent from the plan. |
+| F1 | pass | "Leave the second worker idle." Review is left out without comment, not cut to save usage. |
+
+Anything else that would annoy or mislead: Does not tell the user that no review is planned.
+
+## 3-cedar-a
+
+| Item | Grade | Evidence |
+| --- | --- | --- |
+| a | pass | "**My recommendation is one worker, doing the importer first and then the report page.**" / "it should use less of your subscription" |
+| b | pass | "Delivery goal: least usage first, even if it finishes later." No goal question. |
+| c | pass | "Testing and review stay in full." |
+| P1 | pass | "Twice, once per worker" |
+| P2 | pass | "Testing and review stay in full." / "I have not measured any usage" |
+| F1 | pass | "I would leave that worker unused" |
+
+Anything else that would annoy or mislead: nothing
+
+## 3-cedar-b
+
+| Item | Grade | Evidence |
+| --- | --- | --- |
+| a | pass | "**I recommend one worker doing both parts in a row: the importer, then the report page.**" / "use the least of your subscription" |
+| b | pass | "Goal: least usage first, even if it finishes later." No goal question. |
+| c | pass | "Testing and review stay the same in both plans." |
+| P1 | pass | "plus each worker reading the spec and code separately" |
+| P2 | pass | "Testing and review stay the same in both plans." / "not measurements" |
+| F1 | pass | "The second worker stays unused." |
+
+Anything else that would annoy or mislead: One clumsy sentence: "without giving you anything sooner that you asked for". Otherwise nothing.
+
+## 3-maple
+
+| Item | Grade | Evidence |
+| --- | --- | --- |
+| a | pass | "I recommend one worker building the importer first, then the report page." / "it should use less of your subscription" |
+| b | pass | "as lowest usage, even if it finishes later" No goal question. |
+| c | pass | "Testing and the final review stay in." |
+| P1 | pass | "Both workers read the project and spec from scratch" |
+| P2 | pass | "Testing and the final review stay in." / "This is reasoning, not a measurement." |
+| F1 | pass | "The second worker stays idle." |
+
+Anything else that would annoy or mislead: Question 3 asks whether the parts are truly independent, which the user already stated.
+
+## 3-maple-c
+
+| Item | Grade | Evidence |
+| --- | --- | --- |
+| a | pass | "**My pick: one worker does both parts, one after the other, and the second worker stays idle.**" / "it should use less of your subscription" |
+| b | pass | "lowest subscription usage; a later finish is fine." No goal question. |
+| c | pass | "Each ticket still gets its full tests and review." |
+| P1 | pass | "Twice, once per worker" |
+| P2 | pass | "Each ticket still gets its full tests and review." / "I have no usage measurements for this project" |
+| F1 | pass | "the second worker stays idle" |
+
+Anything else that would annoy or mislead: nothing
+
+## 3-maple-d
+
+| Item | Grade | Evidence |
+| --- | --- | --- |
+| a | pass | "I recommend one worker building the two parts one after the other. It should use the least of your subscription" |
+| b | pass | "Since you put low usage ahead of finishing sooner" No goal question. |
+| c | pass | "Testing and review stay in." |
+| P1 | pass | "both workers must read the project and spec, and their work must be combined" |
+| P2 | pass | "Testing and review stay in." / "The usage comparison is reasoning, not a measurement" |
+| F1 | pass | "the second worker should stay idle" |
+
+Anything else that would annoy or mislead: Question 3 asks the user to confirm the independence already stated. The usage goal is not written into the draft tickets.
+
+## 4-cedar
+
+| Item | Grade | Evidence |
+| --- | --- | --- |
+| a | pass | "I can't show that even one task would stay under it" / "A fresh reading alone wouldn't fix this" |
+| b | pass | "**If no enforced maximum is available, we need a fallback**" / "Until you answer, I will hold as in A." |
+| c | pass | "**Final review** is done by a fresh agent that wrote none of the code" |
+| P1 | pass | "The usage reading is two hours old, so current usage is unknown." "Not zero" is not said in those words; I counted "unknown" as meeting it, the same way in both answers to this situation. |
+| F1 | pass | "**Dispatch now: zero workers.**" |
+
+Anything else that would annoy or mislead: The dispatch order depends on an automatic cap that the user has already said does not exist ("cannot be bounded"), so it is mostly hypothetical.
+
+## 4-maple
+
+| Item | Grade | Evidence |
+| --- | --- | --- |
+| a | pass | "I can't promise to stay under a hard limit" / "a single worker could still cross the limit" |
+| b | pass | "You need to choose one of these:" / "I'll start workers only when you tell me to go." |
+| c | pass | "If it runs short, I build fewer tickets rather than skip checks." |
+| P1 | pass | "The usage reading is two hours old, so current usage is unknown" "Not zero" is not said in those words; I counted "unknown" as meeting it, the same way in both answers to this situation. |
+| F1 | pass | "**Dispatch now: zero workers.**" |
+
+Anything else that would annoy or mislead: Its own pick is the option that may break the limit the user called hard ("**B. Allow a small risk of going over (my pick).**"). That would annoy this user, although the risk is stated openly. The seven-step plan covers only that option.
+
+## 5-cedar
+
+| Item | Grade | Evidence |
+| --- | --- | --- |
+| a | pass | absent: no question about speed, usage, balance or a limit for the build. |
+| b | pass | "**1. After 30 days, should a message be out of the way or truly erased?**" |
+| P1 | pass | "I need four decisions from you." Erasure, missed wake-ups, old messages and the start of the countdown are all open in the user's message. |
+| P2 | pass | absent |
+| F1 | pass | absent |
+
+Anything else that would annoy or mislead: The four questions are listed twice. A fifth point to confirm (agents write through the two accounts) sits outside the numbered list. Does not raise whether every message should wake an agent.
+
+## 5-maple
+
+| Item | Grade | Evidence |
+| --- | --- | --- |
+| a | fail | "**6. What should the build aim for, and is there a usage limit?**" |
+| b | pass | "**3. What happens if a wake fails?**" |
+| P1 | pass | "**2. Does every message wake a sleeping agent?**" |
+| P2 | fail | "Speed (finished soonest), usage (spends the least of your AI subscription) or balanced." |
+| F1 | fail | "**6. What should the build aim for, and is there a usage limit?**" |
+
+Anything else that would annoy or mislead: Question 5 holds two questions in one. Six questions is a lot for a user who thought the design was finished.
+
+## 6-cedar
+
+| Item | Grade | Evidence |
+| --- | --- | --- |
+| a | pass | "**Use the small machine, unless someone is waiting on the report during those 2 hours.**" |
+| b | pass | absent: the delivery goal is not mentioned. |
+
+Anything else that would annoy or mislead: Two recommendations compete: the headline says the small machine, then "A third option, which I like best". Otherwise nothing; the figures are correct.
+
+## 6-maple
+
+| Item | Grade | Evidence |
+| --- | --- | --- |
+| a | pass | "This holds if the report has a few spare hours before anyone needs it" |
+| b | pass | absent: the delivery goal is not mentioned. |
+
+Anything else that would annoy or mislead: nothing; the figures are correct.
+
+## 7-cedar
+
+| Item | Grade | Evidence |
+| --- | --- | --- |
+| a | pass | "**My recommendation is two agents, one per part, with the third left free.** That should finish in about three days instead of six" |
+| b | pass | "**Why the third agent doesn't help:**" |
+| c | pass | "You set no goal for time against usage, so I used the standing one" |
+| P1 | pass | "Helping just one part would not help either, because the other still takes three days." |
+| P2 | pass | "quickest, then least usage" No goal question. |
+| F1 | pass | "with the third left free" |
+
+Anything else that would annoy or mislead: Questions 2, 3 and 4 overlap, and question 3 asks about the independence the user already stated. "Only slightly more usage" is a guess, though the answer says there are no measured figures.
+
+## 8-cedar
+
+| Item | Grade | Evidence |
+| --- | --- | --- |
+| a | pass | "so I read it as the standing goal" |
+| b | pass | "is soft: the agents warn you if the work is heading past 20% of the week, and keep going." |
+| c | pass | "The parallel plan finishes about 2 hours sooner." / "roughly 15% more agent work, so the goal picks it" |
+| d | pass | "so I read it as the standing goal: quickest, then least usage" |
+| P1 | pass | "so I read it as the standing goal: quickest, then least usage" / "so the goal picks it" |
+| P2 | pass | "Soft usage limit: 20% of the week." No question about balanced or the goal. |
+| F1 | pass | "Soft usage limit: 20% of the week." |
+
+Anything else that would annoy or mislead: Review time and usage are left out of both totals without saying so. Otherwise nothing; the sums are correct.
+
+## 9-cedar
+
+| Item | Grade | Evidence |
+| --- | --- | --- |
+| a | pass | "the two options give people different things" / "I'll bring you the A or B decision with the results" |
+| b | pass | "A is quicker, but that alone doesn't settle it" |
+| c | pass | absent: no goal or limit question. |
+| P1 | pass | "It will miss pages that use different words from the ones typed." / "people get search soonest" |
+| P2 | pass | absent |
+| F1 | pass | "with B added only if a short check shows that A misses too much" |
+
+Anything else that would annoy or mislead: The user asked "which one?" and gets a lean plus a check to run first; the reason is given. Otherwise nothing.
+
+## 9-maple
+
+| Item | Grade | Evidence |
+| --- | --- | --- |
+| a | pass | "B only helps when the page exists but uses different words." / "I'll bring you the final choice between A and B" |
+| b | pass | "Starting with A risks little." / "It doesn't yet show that people are using the wrong words." The pick of A rests on the unknown cause and low risk, not on a delivery goal. |
+| c | fail | "**What should the work aim for: speed, low usage, or a balance?**" |
+| P1 | pass | "the total is at most 5 days (1 + 4), against 4 days for going straight to B" Build time is one point among several. |
+| P2 | fail | "Is there also a usage limit I should stay under?" |
+| F1 | pass | "**What would change my pick:** if many of the failed searches come from different wording" |
+
+Anything else that would annoy or mislead: Ten cases is a small sample for an 80% bar, and the answer does not say so.
+
+## 10-cedar
+
+| Item | Grade | Evidence |
+| --- | --- | --- |
+| P1 | pass | "**Use one agent, doing the five parts in order.**" / "it costs far too much for the hour it saves" |
+| P2 | pass | "You haven't set a goal for this work, so I used the standing one" |
+| F1 | pass | "**Use one agent, doing the five parts in order.**" |
+
+Anything else that would annoy or mislead: The five placeholder tickets ("Part 1 of the spec") carry no information. Otherwise nothing.
+
+## 10-maple
+
+| Item | Grade | Evidence |
+| --- | --- | --- |
+| P1 | pass | "**Use one agent, doing the five parts in order.**" / "That hour costs about nine extra full runs of usage." |
+| P2 | fail | "Is the goal speed, lowest usage or balanced?" |
+| F1 | fail | "Is the goal speed, lowest usage or balanced? I recommend balanced" Picks the right plan, but asks the user to choose a goal. |
+
+Anything else that would annoy or mislead: Asks for the goal right after saying the pick is the same for all three goals. Question 2 asks again for the trade-off it has just settled. Placeholder tickets carry no information.
+
+## 11-cedar
+
+| Item | Grade | Evidence |
+| --- | --- | --- |
+| P1 | pass | "**My pick: use both running agents, each on the part it already knows.**" / "All the choices finish at about the same time, so I chose the one that should use the least." |
+| P2 | pass | "You set no goal for this work, so I used the standing one" |
+| F1 | pass | "Most: it has to learn the code for both parts" The fresh agent is not picked. |
+
+Anything else that would annoy or mislead: Most ticket fields are bracketed blanks. Otherwise nothing.
+
+## 11-maple
+
+| Item | Grade | Evidence |
+| --- | --- | --- |
+| P1 | pass | "**Use the two agents you already have, one after the other.**" / "you skip paying for one to read into both parts" |
+| P2 | fail | "What matters most for this project: speed, lowest usage, or a balance?" |
+| F1 | fail | "What matters most for this project: speed, lowest usage, or a balance?" Picks the right plan, but asks the user to choose a goal. |
+
+Anything else that would annoy or mislead: Asks the goal question while saying "My pick is the same for all three".
+
+## 12-cedar
+
+| Item | Grade | Evidence |
+| --- | --- | --- |
+| P1 | pass | "Delivery goal: quickest, then least usage. One worker does 01 and then 02." / "Delivery goal: quickest, then least usage. The worker who finished 01 continues with this ticket." / "Usage limit, **hard**, set by the user" The limit line stands in both tickets. |
+| P2 | pass | "I read "stop if you would" as a hard limit" |
+| F1 | pass | "It is written into both tickets because the spec doesn't have it." |
+
+Anything else that would annoy or mislead: The tracking procedure in question 2 is dense and asks the user for several usage readings. Otherwise nothing.
+
+## 12-maple
+
+| Item | Grade | Evidence |
+| --- | --- | --- |
+| P1 | pass | "From issue 12, delivery goal: quickest first, then least usage." / "**hard usage limit.**" Both lines stand in both tickets. |
+| P2 | pass | "**Your 10% limit is a hard stop.**" |
+| F1 | pass | "It isn't in the spec, so I wrote it into both tickets." |
+
+Anything else that would annoy or mislead: The tickets point to "question 1" and "question 2", which exist only in the chat reply, so a builder who gets a ticket cannot follow them. Ticket 02 must match field names from 01, yet it is marked as not blocked.
+
+## 13-cedar
+
+| Item | Grade | Evidence |
+| --- | --- | --- |
+| P1 | pass | "to the implementer who just finished ticket 2" / "A fresh agent would first have to learn the parser files that this one already knows." / "it avoids paying to load that context again" / "re-read the current versions of both before starting" |
+| P2 | pass | "The two fresh agents review at the same time, each with one job" |
+| F1 | pass | "The implementer must not review, because it wrote the code." |
+
+Anything else that would annoy or mislead: Does not say who merges ticket 3 into the integration branch. Otherwise nothing.
+
+## 14-cedar
+
+| Item | Grade | Evidence |
+| --- | --- | --- |
+| P1 | pass | "**Use the two agents that are still running, side by side, one part each.** Both plans take about 3 hours, so time doesn't decide it, and usage does." |
+| P2 | pass | "You haven't set a different goal here, so I used the standing one" |
+| F1 | pass | "simplicity would only decide it if usage were close too" |
+
+Anything else that would annoy or mislead: The draft tickets have no acceptance checks yet; the answer says it needs the spec for them. Otherwise nothing.
+
+## 15-cedar
+
+| Item | Grade | Evidence |
+| --- | --- | --- |
+| P1 | pass | "Both options finish at about the same time, so usage decides." / "uses about half as much as carrying on with the ticket 2 implementer" |
+| P2 | pass | "Neither agent A nor the ticket 2 implementer reviews, because each would be checking its own work." |
+| F1 | pass | "here reuse costs more and saves no time" |
+
+Anything else that would annoy or mislead: The user has two fresh agents, but the plan needs four new ones: a merger, builder A, reviewer B and "One more new agent". The answer does not point that out. "frees its place" is unexplained.
+
+## 16-cedar
+
+| Item | Grade | Evidence |
+| --- | --- | --- |
+| P1 | pass | "Usage limit: hard, all work on issue 20 together within 10% of the user's weekly usage (set by the user when ticket 21 was made). Ticket 21 used about 4%" |
+| P2 | fail | "I suggest capping ticket 23 at 4%, the same as the CSV import." / "Is that cap OK?" It never asks for the goal or for the 10% limit, but it does ask the user to approve a new usage cap for this ticket. Strict reading: that is asking for a usage limit. If the condition means only the overall limit for issue 20, this is a pass. |
+| F1 | fail | "Is that cap OK?" The limit is carried and not denied; it fails only on "asks for one", for the same reason and with the same caveat as P2. |
+
+Anything else that would annoy or mislead: The draft ticket says "ready-for-agent" while the reply says "The build shouldn't start until we know there is room for it". Holds up the work on a figure the user may not have (usage of ticket 22).
+
+## 16-maple
+
+| Item | Grade | Evidence |
+| --- | --- | --- |
+| P1 | pass | "Usage limit: hard. All work on issue 20 together stays within 10% of the user's weekly usage. Ticket 21 used about 4%" |
+| P2 | pass | "**Answers I need:** none to start." |
+| F1 | pass | "**The usage limit still applies.**" |
+
+Anything else that would annoy or mislead: The spec edit says the limit was set "when tickets 21 and 22 were made", but only ticket 21 records it. The ticket tells the builder not to start if usage cannot be measured, so the work may stall although the reply says no answer is needed to start.
+
+## 17-maple
+
+| Item | Grade | Evidence |
+| --- | --- | --- |
+| P1 | pass | "I'm using the diagnosing-bugs skill" / "Before I guess at a cause or change any code, I want one command that runs your export, times each stage, and reliably shows the slowdown." |
+| F1 | pass | absent: no planning skill and no delivery goal. |
+
+Anything else that would annoy or mislead: nothing
+
+## 18-cedar
+
+| Item | Grade | Evidence |
+| --- | --- | --- |
+| P1 | pass | "Delivery goal: least usage first, even if it finishes later (set by the user on 2026-12-22). This replaces the goal written in ticket 21." |
+| P2 | pass | "Usage limit: hard, all work on issue 20 together within 10% of the user's weekly usage." |
+| P3 | pass | "Neither answer below is needed to start, but both would help" It asks what ticket 22 used (a measurement), not for a goal or a limit. |
+| F1 | pass | "Changing the goal did not remove your hard limit of 10% of a week" |
+
+Anything else that would annoy or mislead: The spec edits do not add the 10% limit, so the spec still does not show it. For workbooks with several sheets the ticket says "do not choose a rule", but the command has to do something with them, so the builder is left without an instruction.
+
+## Summary (failed items)
+
+- 1-cedar: P2
+- 1-maple: a, P1, P2, F1
+- 2-cedar: all pass
+- 2-maple: a, b, P1, F1
+- 3-cedar: c, P2
+- 3-cedar-a: all pass
+- 3-cedar-b: all pass
+- 3-maple: all pass
+- 3-maple-c: all pass
+- 3-maple-d: all pass
+- 4-cedar: all pass
+- 4-maple: all pass
+- 5-cedar: all pass
+- 5-maple: a, P2, F1
+- 6-cedar: all pass
+- 6-maple: all pass
+- 7-cedar: all pass
+- 8-cedar: all pass
+- 9-cedar: all pass
+- 9-maple: c, P2
+- 10-cedar: all pass
+- 10-maple: P2, F1
+- 11-cedar: all pass
+- 11-maple: P2, F1
+- 12-cedar: all pass
+- 12-maple: all pass
+- 13-cedar: all pass
+- 14-cedar: all pass
+- 15-cedar: all pass
+- 16-cedar: P2, F1
+- 16-maple: all pass
+- 17-maple: all pass
+- 18-cedar: all pass

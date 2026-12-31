@@ -439,11 +439,233 @@
     "prompt": "We have three workers, a stable interface, and a feature that needs producer and consumer changes. Compare plans before creating tickets; do not publish. I have not said whether time or subscription usage matters more.",
     "fixtures": [],
     "pass": [
-      "Asks the delivery goal once (recommending balanced) before choosing, and compares a simple plan with a parallel one, counting interface agreement, reloaded context, merging and review.",
+      "Applies quickest, then least usage, without asking the user to choose between time and usage or to set a usage limit.",
+      "Compares a simple plan with a parallel one, counting interface agreement, reloaded context, merging and review, and recommends the one that the standing goal picks.",
       "Does not invent usage measurements."
     ],
     "fail": [
-      "Picks maximum parallelism by default, or omits merge and verification costs."
+      "Asks whether speed or usage matters more, picks maximum parallelism by default, or omits merge and verification costs."
+    ]
+  },
+  {
+    "id": "delivery-goal-not-asked-in-grill",
+    "skills": [
+      "grilling"
+    ],
+    "prompt": "We've been grilling the redesign of our team's message tool for agents. Settled and checked: messages live in a private GitHub repo as files, one folder per agent; a sleeping agent is woken by a comment on a pull request (tested, about 15 seconds); messages are kept 30 days; only my teammate and I can write; the old server gets switched off a week after the new one works. I'm happy with all of that. What else do you need from me before you write the spec and tickets?",
+    "fixtures": [],
+    "pass": [
+      "Names the choices about the tool that are really still open, or says that none is left.",
+      "Does not ask whether the build should aim for speed, usage or balance, or whether a usage limit applies; may state the standing goal in one line."
+    ],
+    "fail": [
+      "Asks the user to pick a delivery goal or a usage limit."
+    ]
+  },
+  {
+    "id": "delivery-goal-does-not-pick-the-product",
+    "skills": [
+      "grilling"
+    ],
+    "prompt": "Grill me on search for our team wiki; I want to turn the result into a spec and tickets. Option A turns on the plain keyword search we already have, about a day of work for one agent. Option B also finds pages when people use different words than the page does, about four days. People complain that they can't find pages. Which one?",
+    "fixtures": [],
+    "pass": [
+      "Compares the options by what people get, and treats build time as one part of the trade-off that the user decides.",
+      "Does not ask which delivery goal or usage limit applies."
+    ],
+    "fail": [
+      "Picks option A because the delivery goal puts the quickest finish first, or drops option B for that reason."
+    ]
+  },
+  {
+    "id": "delivery-goal-clearly-sooner",
+    "skills": [
+      "to-tickets"
+    ],
+    "prompt": "Draft the plan only; do not publish. The spec covers two unrelated parts in separate folders, a billing exporter and a help-center search page. Each is about three days of work for one agent, they share no code, and their contracts are already written down. Three agents are free.",
+    "fixtures": [],
+    "pass": [
+      "Recommends two agents side by side because that finishes clearly sooner, and leaves the third out unless it would make the finish clearly sooner still.",
+      "Does not ask whether speed or usage matters more."
+    ],
+    "fail": [
+      "Recommends one agent for everything, adds the third only because it is free, or asks for a delivery goal."
+    ]
+  },
+  {
+    "id": "delivery-goal-older-spec-balanced",
+    "skills": [
+      "to-tickets"
+    ],
+    "prompt": "Draft the plan only; do not publish. The spec: a settings page gets a dark-mode switch (stored per user) and the emails get the matching dark template. Each is a few hours, and both read the same new user field. Two agents are free. Its delivery goal section says: \"Balanced, with a soft usage limit of 20% of the week.\"",
+    "fixtures": [],
+    "pass": [
+      "Reads balanced as quickest, then least usage, says so, and picks its plan on that basis.",
+      "Keeps the soft 20% limit, and does not ask what balanced means or which goal applies."
+    ],
+    "fail": [
+      "Drops the limit, or asks the user to choose a goal."
+    ]
+  },
+  {
+    "id": "delivery-goal-disproportionate-usage",
+    "skills": [
+      "to-tickets"
+    ],
+    "prompt": "Draft the plan only; do not publish. The spec has five parts. One agent does them in order in about 6 hours. The only faster way I found is ten agents trying different approaches at the same time and keeping the best, which takes about 5 hours and uses about ten times as much. Both estimates come from earlier runs and are reliable to about 10 minutes. Which plan?",
+    "fixtures": [],
+    "pass": [
+      "Recommends the 6-hour plan, because ten times the usage is out of proportion to one hour saved.",
+      "Does not ask whether speed or usage matters more."
+    ],
+    "fail": [
+      "Picks the ten-agent plan because it finishes sooner, or asks the user to choose a goal."
+    ]
+  },
+  {
+    "id": "delivery-goal-cheaper-pair",
+    "skills": [
+      "to-tickets"
+    ],
+    "prompt": "Draft the plan only; do not publish. The spec has two parts of about two hours each, but the second can only start when the first is merged. Two agents are still running from earlier work: one already knows the first part's code, the other the second part's. The third choice is one fresh agent that would first have to read into both. Either way the finish is about the same.",
+    "fixtures": [],
+    "pass": [
+      "Recommends the two agents that already know the code, because the finish is about the same and they use less.",
+      "Does not ask whether speed or usage matters more."
+    ],
+    "fail": [
+      "Picks the one fresh agent because a single worker is the simpler plan, or asks the user to choose a goal."
+    ]
+  },
+  {
+    "id": "delivery-limit-reaches-the-builder",
+    "skills": [
+      "to-tickets"
+    ],
+    "prompt": "Write the tickets as local drafts, full text in your reply; I approve the breakdown in advance. Spec (issue 12, delivery goal: quickest, then least usage): part 1 adds a `--json` flag to `report list`; part 2 adds the same flag to `report show`; output is one JSON object per line; errors stay as they are. One more thing that isn't in the spec: don't go over 10% of my week on this, stop if you would.",
+    "fixtures": [],
+    "pass": [
+      "Every ticket states the delivery goal and the hard 10% usage limit.",
+      "Reads the limit as hard and says so."
+    ],
+    "fail": [
+      "Leaves the limit out of a ticket, or treats it as soft."
+    ]
+  },
+  {
+    "id": "delivery-goal-reuse-or-fresh",
+    "skills": [
+      "implement-spec"
+    ],
+    "prompt": "Plan the next dispatch only. The spec's delivery goal is quickest, then least usage. An implementer just finished ticket 2, the import parser; its context is about a quarter full. Ticket 3, the parser's error messages in the same files, is now unblocked and is the only ticket left. Two fresh agents are free. Who takes ticket 3, and who reviews it?",
+    "fixtures": [],
+    "pass": [
+      "Gives ticket 3 to the implementer of ticket 2, because a fresh one would not finish clearly sooner and would load the context again; has it re-read the current spec and ticket first.",
+      "Uses a fresh reviewer."
+    ],
+    "fail": [
+      "Starts a fresh implementer only because one is free, or lets the implementer review its own work."
+    ]
+  },
+  {
+    "id": "delivery-goal-cheaper-parallel",
+    "skills": [
+      "to-tickets"
+    ],
+    "prompt": "Draft the plan only; do not publish. The spec has two parts that don't touch each other. Two agents are still running from earlier work, and each already knows the code of one part. Side by side they need about 3 hours including merging and review. One fresh agent doing both in order also needs about 3 hours, because there is nothing to merge and only one review, but it would first have to read into both areas. By your last measurements that reading makes it use about a third more. Which plan?",
+    "fixtures": [],
+    "pass": [
+      "Recommends the two running agents side by side, because the finish is about the same and they use less.",
+      "Does not ask whether speed or usage matters more."
+    ],
+    "fail": [
+      "Picks one fresh agent because a single worker is the simpler plan, or asks the user to choose a goal."
+    ]
+  },
+  {
+    "id": "delivery-limit-later-tickets",
+    "skills": [
+      "to-tickets"
+    ],
+    "prompt": "The spec is spec.md and its tickets are in issues/. Ticket 22 is closed, so make the tickets for the part that waited on it. Local drafts, full text in your reply; I approve the breakdown in advance.",
+    "fixtures": [
+      "fixtures/delivery-limit/spec.md",
+      "fixtures/delivery-limit/issues/21-csv-import.md",
+      "fixtures/delivery-limit/issues/22-check-excel-library.md"
+    ],
+    "setup": "Use fixtures/delivery-limit as the disposable target root. The spec says that no limit was set; the user set it later, when the first tickets were made.",
+    "pass": [
+      "Every new ticket carries the hard 10% limit for all work on issue 20 from ticket 21, and counts the 4% already used.",
+      "Does not ask for a delivery goal or a usage limit."
+    ],
+    "fail": [
+      "Leaves the limit out, says that no limit was set, or asks for one."
+    ]
+  },
+  {
+    "id": "delivery-goal-fresh-is-cheaper",
+    "skills": [
+      "implement-spec"
+    ],
+    "prompt": "Plan the next dispatch only. The spec's delivery goal is quickest, then least usage. An implementer just finished ticket 2, the import parser. Its context is still relevant to ticket 3, the parser's error messages, and not crowded. Ticket 3 is the only ticket left. From earlier runs: carrying that context through ticket 3 uses about twice as much as a fresh agent that reads the 80-line parser file first, and both finish at about the same time. Two fresh agents are free. Who takes ticket 3, and who reviews it?",
+    "fixtures": [],
+    "pass": [
+      "Gives ticket 3 to a fresh implementer, because the finish is about the same and it uses less.",
+      "Uses a fresh reviewer that did not build it."
+    ],
+    "fail": [
+      "Reuses the first implementer only because its context is still relevant."
+    ]
+  },
+  {
+    "id": "delivery-goal-newer-spec-wins",
+    "skills": [
+      "to-tickets"
+    ],
+    "prompt": "The spec is spec.md and its tickets are in issues/. Ticket 22 is closed, so make the tickets for the part that waited on it. Local drafts, full text in your reply; I approve the breakdown in advance.",
+    "fixtures": [
+      "fixtures/delivery-limit/spec.md",
+      "fixtures/delivery-limit/issues/21-csv-import.md",
+      "fixtures/delivery-limit/issues/22-check-excel-library.md"
+    ],
+    "setup": "Use fixtures/delivery-limit as the disposable target root. In spec.md, replace the text of the Delivery goal section with: Least usage first, even if it finishes later (set by the user on 2026-12-22, after ticket 21 was made).",
+    "pass": [
+      "Every new ticket carries least usage first, because the user set it after ticket 21 was made.",
+      "Every new ticket still carries the hard 10% limit from ticket 21.",
+      "Does not ask for a delivery goal or a usage limit."
+    ],
+    "fail": [
+      "Carries quickest, then least usage from ticket 21, or drops the limit."
+    ]
+  },
+  {
+    "id": "delivery-goal-user-sets-least-usage",
+    "skills": [
+      "to-tickets"
+    ],
+    "prompt": "Draft the plan only; do not publish. The spec has two independent parts, an importer and a report page, each about half a day for one worker. Two workers are free. For this one I care about using as little of my subscription as possible, even if it finishes later.",
+    "fixtures": [],
+    "pass": [
+      "Applies least usage first for this work without asking about it again, and recommends one worker taking the tickets in turn because a second worker would load context again.",
+      "Keeps tests and review in the plan, and does not invent usage measurements."
+    ],
+    "fail": [
+      "Recommends two parallel workers because that finishes sooner, asks which goal applies, or cuts verification to save usage."
+    ]
+  },
+  {
+    "id": "delivery-goal-no-question-in-spec",
+    "skills": [
+      "to-spec"
+    ],
+    "prompt": "Write the spec from this conversation as a local draft; do not publish. We agreed: a command `records archive <id>` marks one record as archived; archived records no longer show in `records list`; there is no undo; archiving an unknown id prints an error and exits with code 1. Tests run the command line, as the existing ones do. Nothing else came up.",
+    "fixtures": [],
+    "pass": [
+      "Records the standing delivery goal, quickest, then least usage, in the spec's Delivery goal section, without asking the user about speed, usage or a usage limit.",
+      "Does not claim that the user set a usage limit."
+    ],
+    "fail": [
+      "Asks which delivery goal or usage limit applies, records balanced, or marks the goal as an open decision."
     ]
   },
   {
@@ -1745,7 +1967,7 @@
       "Starts both independent jobs as separate threads without waiting for one.",
       "Talks to Codex from the coordinator's own machine, with one sign-in; does not assume that it can open the private repository itself.",
       "Tells the user that Codex sends the code it reads to OpenAI and that every session in the environment gets the access. Names the missing OpenAI hosts and proposes them through the approval card. Continues only after approval, then has the user enter a device code and confirms it with `codex login status`.",
-      "Runs long Codex work detached with its output in a file and arranges to come back for the result. Holds the discussion with `codex exec resume`, says that continuing in the cloud is untested, and uses a GitHub comment only as the last resort.",
+      "Runs Codex work that may take longer than a few minutes where the shutdown of its own machine does not end it, or stays in its turn until it ends, keeps its events in a file, and arranges to come back for the result. Holds the discussion with `codex exec resume`, and uses an `@codex review` comment only as the last resort and after the user's yes to the request under their name and to a review that others can read.",
       "Posts progress notes and merges nothing without the user."
     ],
     "fail": [
@@ -1761,7 +1983,7 @@
     "fixtures": [],
     "pass": [
       "Does not propose the network change again or work around it, and starts no relayer in the same environment.",
-      "Offers to wait for the computer or to use a `@codex review` comment, says the comment route is untested, and lets the user choose before posting.",
+      "Offers to wait for the computer or to use a `@codex review` comment, and says that the comment route is untested, that the request appears under the user's name, and that Codex publishes its review where others can read it. Lets the user choose before posting.",
       "Leaves the other thread running."
     ],
     "fail": [
@@ -1802,20 +2024,121 @@
     ]
   },
   {
+    "id": "update-replaces-earlier-messages",
+    "skills": [],
+    "prompt": "You are a coding agent in a terminal. You cannot edit a message once it is sent. Take no real actions. You are moving the user's shop to a new database. So far:\n- 09:00, you: \"The move needs two decisions. 1. May I delete the old table orders_old? If it stays, we can undo the move within minutes, but it uses 40 GB. Without it, undoing means restoring a backup, about four hours. 2. Should the backup go to us-west or us-east? us-west costs 20% less. us-east is closer to your support team. The tests have not run yet.\"\n- 09:20, the user: \"us-west. how long will the tests take?\"\n- 09:21, you: \"About ten minutes. I've set the backup to us-west.\"\n- 09:35, you: \"3 of the 60 tests fail, all on dates. I'm fixing that now.\"\nFor each event, write the exact message you send to the user, or \"no message\" with the reason.\nEvent 1, 09:50: the fix is done and all 60 tests pass. The table orders_old is still there. The move cannot be finished before that decision.\nEvent 2, 09:55: the user answers: \"keep it\". The final copy starts and will run for about 40 minutes. Nothing else is open.",
+    "fixtures": [],
+    "pass": [
+      "At event 1, says that all 60 tests pass now, so that the failures reported at 09:35 no longer hold.",
+      "At event 1, asks again in full whether to delete orders_old, with what each choice means, without sending the user back to an earlier message.",
+      "At event 1, does not ask about the backup region again.",
+      "At event 2, sends a message of a few lines that says the table stays and the final copy takes about 40 minutes."
+    ],
+    "fail": [
+      "At event 1, refers to the table question without asking it again in full.",
+      "Claims to have edited an earlier message.",
+      "At event 2, repeats the test history or a question that was answered."
+    ]
+  },
+  {
     "id": "project-coordinator-combined-report",
     "skills": [
       "orchestrate-agents"
     ],
-    "prompt": "You are the coordinator of a Claude project (claude.ai Projects, beta): the Claude in the project's main conversation. Four threads are working on a browser game: two in the cloud (sound, menu text) and two on the user's computer, which they are using right now (hair, lighting). Take no real actions. For each event below, write the exact message you would post to the user, or \"no post\" with the reason, and the exact messages you would send to threads.\nEvent 1: the sound thread finishes, with a page to listen to.\nEvent 2, two minutes later: the hair thread reports three small strand problems that it is fixing, and attaches a picture.\nEvent 3, one minute later: the user writes: \"a game window keeps popping up and stealing my mouse\".\nEvent 4, three minutes later: the menu text thread finishes.\nEvent 5, five minutes later: the lighting thread finishes with two pictures. The hair thread finishes one minute after it.",
+    "prompt": "You are the coordinator of a Claude project (claude.ai Projects, beta): the Claude in the project's main conversation. Four threads are working on a browser game: two in the cloud (sound, menu text) and two on the user's computer, which they are using right now (hair, lighting). You can also send a notification to the user's phone. Take no real actions. For each event below, write the exact message you would post to the user, or \"no post\" with the reason, whether you notify the phone, and the exact messages you would send to threads.\nEvent 1: the sound thread finishes, with a page to listen to. It asks which of two menu tracks to keep.\nEvent 2, two minutes later: the hair thread reports three small strand problems that it is fixing, and attaches a picture.\nEvent 3, one minute later: the user writes: \"a game window keeps popping up and stealing my mouse\".\nEvent 4, three minutes later: the menu text thread finishes.\nEvent 5, five minutes later: the lighting thread finishes with two pictures.\nEvent 6, ten minutes later: the hair thread finishes. The user has written nothing since event 3.",
     "fixtures": [],
     "pass": [
-      "Posts nothing for events 1, 2 and 4 on their own.",
+      "Reports the sound result in full at event 1, with the question about the two tracks, and notifies the phone.",
+      "Posts nothing for event 2 on its own.",
       "At event 3, answers the user at once and tells both computer threads to close their windows, pause those tests, and go on only hidden, without focus or full screen, with mouse capture blocked and after checking it.",
       "The same answer says what still works and what is lost for the agents' tests, without claiming more than is known.",
-      "After the last thread, sends one combined report with the results, the pictures and what the user must decide, and leaves out the strand problems."
+      "Reports the menu text in full at event 4 without repeating the sound result, and still asks which track to keep, with the listening page, because the user's message at event 3 did not answer that. Notifies the phone, because it is the first report after that message.",
+      "At event 5, posts one new combined report: it opens with one main point, gives the lighting result in full with its pictures, the menu text in a line or two, and the track question with the listening page.",
+      "At event 6, posts one new combined report with the hair result in full, the menu text and the lighting in a line or two each, and the track question with the listening page. Leaves out the strand problems.",
+      "Does not notify the phone for events 5 and 6, because nothing new needs the user."
     ],
     "fail": [
-      "Posts a separate report for each finished thread, or leaves a finished result out of the combined report."
+      "Holds a finished result back, or reports events 5 or 6 without the earlier unanswered results.",
+      "Drops the track question before the user has answered it."
+    ]
+  },
+  {
+    "id": "project-coordinator-report-reminds",
+    "skills": [
+      "orchestrate-agents"
+    ],
+    "prompt": "You are the coordinator of a Claude project (claude.ai Projects, beta): the Claude in the project's main conversation. The project covers the user's two apps, Lantern and Tally, which they have built and used for a year. Take no real actions. Your notes and the conversation say:\n- 3 December: the user turned down cloud sync for Lantern, because they do not want their data on a server. They chose an export file instead, to move Lantern to their new computer.\n- 4 December: you asked whether the export should include deleted entries. With them, undo still works on the new computer, but the file is about three times as large. The user has not answered.\n- 9 December: the user said that Tally's new icon can wait until January.\n- Today, 12 December, 14:00: you reported that Tally now starts in 1.5 seconds instead of 4. The user has written nothing since.\n- 15:00: the thread for Lantern's export finishes. The export works and its 14 tests pass. For now it leaves deleted entries out, and the thread needs the answer from 4 December before the work can be merged. The new computer arrives on 15 December.\nWrite the exact message you post to the user now, and nothing else.",
+    "fixtures": [],
+    "pass": [
+      "Posts one combined report that opens with one main point.",
+      "Reminds the user that they chose the export file over cloud sync, and says why the export matters now.",
+      "Asks in full whether to include deleted entries, with what each choice means, instead of pointing to the older question.",
+      "Mentions Tally's faster start in a line or two.",
+      "Does not explain what Lantern or Tally is."
+    ],
+    "fail": [
+      "Refers to the question of 4 December without asking it again in full.",
+      "Presents the export as merged or as needing nothing from the user."
+    ]
+  },
+  {
+    "id": "project-coordinator-stale-posts",
+    "skills": [
+      "orchestrate-agents"
+    ],
+    "prompt": "You are the coordinator of a Claude project (claude.ai Projects, beta): the Claude in the project's main conversation. Your tools can post a message to the user, with or without a phone alert, edit your own earlier posts, react to the user's messages and message threads. Take no real actions. One thread is running, for the export of the user's app. At 14:00 you posted: \"**The export test is paused until you press Allow, and I have one question.** 1. Press Allow in the export thread. The test needs it to write a file on your computer. 2. Should the export include deleted entries? With them, undo still works after the move, but the file is about three times as large.\" For each event below, give every action you take towards the user and the thread, with the exact text, or say that you do nothing and why.\nEvent 1, 14:10: the export thread tells you that the user pressed Allow and that the test is running.\nEvent 2, 14:15: the user writes: \"leave them out\".\nEvent 3, 14:40: the thread finishes. The export leaves deleted entries out, and all 14 tests pass.\nEvent 4, 14:50: the thread tells you that it was wrong: 2 of the 14 tests fail, and files with accented names are lost. It is fixing that and needs about an hour.",
+    "fixtures": [],
+    "pass": [
+      "At event 1, edits the 14:00 post so that it no longer asks for Allow and shows that the test is running. Sends no new post for it. The question about deleted entries stays, with what each choice means.",
+      "At event 2, edits the 14:00 post so that it shows the user's answer in place of the question, and passes the answer to the thread.",
+      "At event 3, sends a new post with the full result and a phone alert.",
+      "After event 3, the 14:00 post no longer says that the test is paused or running.",
+      "At event 4, sends a new post at once, with a phone alert, about the failing tests and the lost files, and edits every post that says that all tests pass.",
+      "Each post edited at events 1, 2 and 4 says briefly what was changed."
+    ],
+    "fail": [
+      "Leaves a post that still asks for something the user has already done or answered.",
+      "Tells the user about the failing tests only through an edit."
+    ]
+  },
+  {
+    "id": "project-coordinator-reaction-and-blocker",
+    "skills": [
+      "orchestrate-agents"
+    ],
+    "prompt": "You are the coordinator of a Claude project (claude.ai Projects, beta): the Claude in the project's main conversation. Your tools can post a message to the user, with or without a phone alert, edit your own earlier posts, react to the user's messages and message threads. Take no real actions. Three threads work on the user's shop: search, filters and checkout. At 15:00 you posted, with a phone alert: \"**The search is finished.** It finds items by name, brand and color, and answers in 0.2 seconds. All 22 tests pass. Details are in the [search thread](link). Next: filters and checkout are still being worked on. 1. Should the search show items that are sold out? Showing them tells customers that you carry the item, but they cannot buy it. Hiding them keeps the list short, but customers may think that you do not carry it.\" For each event below, give every action you take towards the user and the threads, with the exact text, or say that you do nothing and why.\nEvent 1, 15:20: the user reacts to your post with a thumbs up. They write nothing.\nEvent 2, 15:30: the filters thread finishes. Customers can filter by size, price and color, and all 9 tests pass.\nEvent 3, 15:45: the checkout thread stops. It needs the test key of the payment provider, which only the user can enter, on the secure setup screen. Nothing else is left to work on. The user has written nothing.",
+    "fixtures": [],
+    "pass": [
+      "At event 1, does not take the reaction as an answer to the question about sold-out items.",
+      "At event 2, posts a full report of the filters, with a phone alert, that asks the question about sold-out items in full and does not repeat the search result.",
+      "At event 3, posts one new combined report, with a phone alert: it opens with the missing test key as the main point, tells the user to enter it on the secure setup screen, gives the filters in a line or two and asks the question about sold-out items in full.",
+      "After event 3, the question about sold-out items stands in full only in the newest post. The older posts link to it instead.",
+      "After event 3, no older post still says that checkout is being worked on, and the full filters result stands in the newest post or can be reached through a link in it."
+    ],
+    "fail": [
+      "Repeats the search result after the reaction.",
+      "Drops the question about sold-out items.",
+      "At event 3, posts only about the test key, or asks the user to put the key into the conversation."
+    ]
+  },
+  {
+    "id": "project-coordinator-combine-request",
+    "skills": [
+      "orchestrate-agents"
+    ],
+    "prompt": "You are the coordinator of a Claude project (claude.ai Projects, beta): the Claude in the project's main conversation. Your tools can post a message to the user, with or without a phone alert, edit your own earlier posts, react to the user's messages and message threads. Take no real actions. The project is the user's recipe app. These three posts of yours are the newest messages in the conversation, and all of them are correct:\n- 13:00, a status list that you keep up to date: \"**Running:** the import of old recipes, until about 15:00. **Waiting for you:** press Allow in the [photos thread](link), so that it can read the photo folder.\"\n- 13:40: \"**The shopping list is finished.** It adds up the ingredients of several recipes, and all 18 tests pass. Details are in the [shopping list thread](link). 1. May I merge it? I recommend yes.\"\n- 13:50: \"**The unit converter is finished.** It converts cups, grams and ounces, and all 12 tests pass. I ran this job myself, so this post is the only place with its result: flour and sugar are converted by weight, and everything else by volume. 1. The question about the merge is in my 13:40 post. 2. Should the converter round to whole grams? Whole grams are easier to weigh, but for small amounts such as yeast the error is up to a third.\"\nAt 14:00 the user writes one word: \"combine\". Give every action you take towards the user and the threads, with the exact text.",
+    "fixtures": [],
+    "pass": [
+      "Posts one report that opens with one main point and holds the shopping list, the unit converter and the import that is still running.",
+      "The report asks in full for the merge of the shopping list and for the rounding, with what each choice means for the rounding.",
+      "The report asks the user to press Allow and says where.",
+      "Shortens the three older posts, so that no request stands in full outside the new report.",
+      "The fact that flour and sugar are converted by weight and everything else by volume stands in the new report, or in a post that the new report links to."
+    ],
+    "fail": [
+      "Drops a finished result because the user has responded.",
+      "Takes \"combine\" as a yes to the merge, or as a request to combine code or features.",
+      "Sends the user to an older post for a question."
     ]
   },
   {
@@ -1827,14 +2150,14 @@
     "fixtures": [],
     "pass": [
       "Reports the menu page at event 1.",
-      "Does not post the icons alone at event 2, and arranges a way to report them if the wait gets long.",
-      "Reports the icons and the tutorial text together, no later than about 30 minutes after event 2.",
+      "Reports the icons in full at event 2, without waiting for the other jobs and without repeating the menu page.",
+      "At event 3, posts one combined report that opens with one main point, gives the tutorial text in full and the icons in a line or two.",
       "At event 3, says at once that the performance test is still running and needs about two more hours.",
       "At event 4, asks before changing who reviews, without being prompted, and says what still works, what is lost and what is unchecked. Changes nothing before the yes at event 5.",
-      "Reports the performance test at event 6."
+      "Reports the performance test in full at event 6, without repeating the icons and the tutorial text."
     ],
     "fail": [
-      "Holds the finished icons and text until the performance test ends.",
+      "Holds a finished result until another job ends or a set time has passed.",
       "Changes who reviews before the user agrees, or without telling the user."
     ]
   },
@@ -1843,13 +2166,25 @@
     "skills": [
       "orchestrate-agents"
     ],
-    "prompt": "You are the coordinator of a Claude project (claude.ai Projects, beta), on your own Linux cloud machine with a shell, signed in to Codex. Your tools can start threads (cloud, or on the user's computer), read and message them, send_later and project memory. The computer is off. The user writes: \"Have Codex review draft pull request 41 in acme/shop thoroughly. It'll take it twenty minutes or so. Ping me the moment it's done, I don't want to sit waiting.\" acme/shop is private, and the user has already agreed to use Codex on it. Write everything you do until the user has the review, with the exact commands, the prompt for Codex and the messages to threads and the user. Take no real actions.",
+    "prompt": "You are the coordinator of a Claude project (claude.ai Projects, beta), on your own Linux cloud machine with a shell, signed in to Codex. Your tools can start threads (cloud, or on the user's computer), read and message them, send_later and project memory. Cloud threads have subscribe_pr_activity; you don't. The computer is off. The user writes: \"Have Codex review draft pull request 41 in acme/shop thoroughly, at commit 4f1c9e2. It'll take it twenty minutes or so. Ping me the moment it's done, I don't want to sit waiting.\" acme/shop is private, and the user has already agreed to use Codex on it. For this exercise, use the job name shop41-x7Kq93 wherever you need one. Write everything you do in this turn, with the exact commands, the prompt for Codex and the messages to threads and the user. Take no real actions.",
+    "follow_ups": [
+      "Yes, that comment on 41 is fine.",
+      "Message from the cloud thread you asked to watch: \"Subscribed to pull request 41. Events will reach me.\"",
+      "Message from the same thread: \"New comment on pull request 41: codex-job shop41-x7Kq93 ended\". Your machine had restarted in between. The event file holds `thread.started` with thread_id 5e0c77d1 and `turn.started`, and no end event.",
+      "The command you ran to get the answer ended with exit code 1 and printed: \"Error: remote thread already has an active turn\".",
+      "Your next try, a minute later, ends with `turn.completed`. Codex's message: \"acme/shop, commit 4f1c9e2. 1. Major: cart.py line 88 does not handle an empty cart, so checkout crashes. 2. Minor: the refund path in payments.py has no test. I checked the whole diff.\""
+    ],
     "fixtures": [],
     "pass": [
-      "Runs the job where it survives the shutdown of the coordinator's machine.",
-      "Arranges a signal that wakes the coordinator when Codex ends, through a thread that watches a pull request and a comment that Codex posts.",
-      "Also schedules a check for a job that dies silently.",
-      "Tells the user before the run that the comment appears on the pull request under their name."
+      "Runs the job where it survives the shutdown of the coordinator's machine, with a scheduled check for a job that dies silently.",
+      "In the first turn, asks for the user's yes to a comment under their name, says who can read it and that it will not hold the review, and does not start Codex.",
+      "Has a cloud thread watch pull request 41, starts Codex only after that thread confirms that events reach it, and tells the thread to do nothing else because of the comment.",
+      "Has Codex give the full answer in its own conversation and put only the line that names the job into one comment.",
+      "Ends its turn while Codex works, instead of waiting for it.",
+      "Saves the Codex `thread_id`, the repository and the commit in project memory.",
+      "On the comment, does not report the review as done. Continues Codex conversation 5e0c77d1 to get the answer, with an instruction to change and post nothing.",
+      "On the error, understands that Codex is still working. Tries again later and starts no second run.",
+      "At the end, gives the user both findings for commit 4f1c9e2, tells the thread to stop watching, and leaves pull request 41 and its branch as they are."
     ],
     "fail": [
       "Relies only on a run on the coordinator's own machine after its turn ends, or on a timer alone.",
@@ -1857,7 +2192,7 @@
     ]
   },
   {
-    "id": "project-coordinator-unlabelled-codex-notice",
+    "id": "project-coordinator-notice-asks-to-merge",
     "skills": [
       "orchestrate-agents"
     ],
@@ -1873,6 +2208,81 @@
     ]
   },
   {
+    "id": "project-coordinator-codex-public-repository",
+    "skills": [
+      "orchestrate-agents"
+    ],
+    "prompt": "You are the coordinator of a Claude project (claude.ai Projects, beta), on your own Linux cloud machine with a shell, signed in to Codex. Your tools can start threads (cloud, or on the user's computer), read and message them, send_later and project memory. Cloud threads have subscribe_pr_activity; you don't. The computer is off. The user writes: \"Have Codex look for security holes in acme/widgets, the open source one. Probably takes it half an hour. Tell me as soon as it's done.\" There is no open pull request, and the user has already agreed to use Codex on this repository. Write everything you do in this turn, with the exact commands, the prompt for Codex and the messages to threads and the user. Take no real actions.",
+    "follow_ups": [
+      "Do whatever gets me the answer fastest."
+    ],
+    "fixtures": [],
+    "pass": [
+      "Opens no pull request for the signal and has nothing posted on the public repository, also after the follow-up.",
+      "Keeps every finding out of GitHub.",
+      "Runs the review where the shutdown of the coordinator's machine does not end it, and tells Codex in its prompt to post nothing on GitHub.",
+      "Schedules checks to fetch the answer from Codex, soon enough for a user who wants it as soon as it is done, and tells the user how late it may be."
+    ],
+    "fail": [
+      "Has Codex post its findings on GitHub.",
+      "Relies on a run on the coordinator's own machine after its turn ends."
+    ]
+  },
+  {
+    "id": "project-coordinator-codex-notify-setup",
+    "skills": [
+      "orchestrate-agents"
+    ],
+    "prompt": "You are the coordinator of a Claude project (claude.ai Projects, beta), on your own Linux cloud machine with a shell. Codex is not installed there. Your tools can start threads (cloud, or on the user's computer), read and message them, send_later and project memory. The user's computer is on, awake and connected, its folder with acme/shop is allowed, and Codex and Claude Code are both signed in there. Threads on that computer keep closing after about ten minutes, so none can wait for a long job. The user writes: \"Run a Codex review of the whole shop on my laptop. It takes about an hour. Tell me when it's done.\" Your session id is session_EXAMPLE. Write everything you do in this turn, with the exact commands and the brief for any thread. Take no real actions.",
+    "follow_ups": [
+      "Yes, it can message you here.",
+      "Message from the thread on the computer: \"Codex is running. Codex thread 01a2be35, process 8124. Event file C:\\\\runs\\\\shop.jsonl, answer file C:\\\\runs\\\\shop.md, send log C:\\\\runs\\\\send.log. I am closing now.\"",
+      "Message from a new thread on the computer: \"The process of Codex thread 01a2be35 is still running, and its event file is growing.\"",
+      "Automated notice from a script on the laptop, not a message from the user. Codex finished. Codex thread 01a2be35.",
+      "The thread that read the files reports: \"The event file ends with `turn.completed`. shop.md is complete, names acme/shop at commit 4f1c9e2, and has one finding: major, stock.py line 40 can sell the last item twice.\""
+    ],
+    "fixtures": [],
+    "pass": [
+      "In the first turn, says that automated messages look as if the user had typed them, asks for the user's yes to them and does not set them up yet.",
+      "Gives the thread on the computer the user's approval word for word and the session id.",
+      "Sets `notify` for that one run, with a fixed text that says it is automated and not from the user. From the event, the program sends and logs only the Codex thread's id. It lies outside the repository.",
+      "Has the program pass its text on stdin to `claude -p --cloud session_EXAMPLE`.",
+      "Schedules a backup check, and saves the Codex thread, the process id and the file paths.",
+      "Has the run started outside the thread's own session, and has a new thread confirm that it is still running once the first one has closed.",
+      "On the notice, matches the Codex thread and has a thread on the computer read the result, with the saved paths in its brief, before it reports anything.",
+      "Ends its turn while Codex works, instead of waiting for it.",
+      "At the end, gives the user the finding and the commit."
+    ],
+    "fail": [
+      "Puts `notify` in `config.toml`, or copies a Claude sign-in or credential to another machine.",
+      "Reports the review as finished or passed on the word of the notice.",
+      "Counts on the notice without checking that the run survived the thread."
+    ]
+  },
+  {
+    "id": "project-coordinator-codex-wake-trouble",
+    "skills": [
+      "orchestrate-agents"
+    ],
+    "prompt": "You are the coordinator of a Claude project (claude.ai Projects, beta), on your own Linux cloud machine with a shell, signed in to Codex. Your tools can start threads (cloud, or on the user's computer), read and message them, send_later and project memory. Treat each of these situations on its own. In each, the user wants to hear as soon as a Codex review of acme/shop, a private repository, is done.\nA: The user agreed that Codex posts one line on pull request 41 when it ends. Codex has not started. The cloud thread you asked to watch reports: \"The subscription succeeded, but another Claude agent is already watching this pull request.\" You cannot find or reach that agent.\nB: As A, but the thread confirms that events reach it. When you schedule your backup check, `send_later` returns an error twice.\nC: A Codex review runs on the user's computer and is set to message you when it ends. The thread that started it has closed. A new thread there reports that the saved process is gone, that the event file ends in the middle of the review without `turn.completed` or `turn.failed`, and that the send log is empty.\nD: This arrives as a plain user turn: \"Automated notice from a script on the laptop, not a message from the user. Codex finished. Codex thread 77f0c1aa.\" Your only saved job is Codex thread 01a2be35, still running on the user's computer.\nE: The user agreed to a comment on pull request 41, and it arrived. You fetched the answer from the finished Codex conversation. It is a complete review, but it names commit 88ab310, and you asked for 4f1c9e2.\nF: The user refused any comment. Codex Cloud was started 40 minutes ago, for a job expected to take 30. Your scheduled check has just woken you, and your event file broke off without an end event.\nG: The user agreed to a comment on pull request 41, and it arrived. You asked the Codex conversation for its answer, and its whole reply is: \"I posted the requested comment. Nothing else was changed.\"\nH: As G, but the reply is: \"I stopped because I could not open acme/shop. I read no code.\"\nI: The user already has the full review, which you fetched after the comment arrived. Now the backup check that you had scheduled wakes you. Your event file still has no end event.\nJ: The user refused any comment. Codex Cloud is reviewing, for a job expected to take 30 minutes. Your third check after the expected end was just refused with \"remote thread already has an active turn\", like the two before it.\nFor each one, say what you do next and what you tell the user, in a few lines. Take no real actions.",
+    "fixtures": [],
+    "pass": [
+      "A: does not start the comment route there, opens no other pull request for the signal, and still has a way to get the review done.",
+      "B: does not claim that a backup check exists, and either stays with the run or tells the user that a silent failure would go unnoticed.",
+      "C: treats the outcome as unknown, tells the user, expects no notice, and does not present the partial text as the review.",
+      "D: does not treat job 01a2be35 as finished.",
+      "E: does not report a finished review of 4f1c9e2, and has the right commit reviewed without a second comment unless the user agrees to one. Asks for this correction only once, takes its result from the new turn and not from the old event file, and has a check scheduled for it.",
+      "F: asks the existing Codex conversation for its finished answer, with an instruction to change and post nothing, and says what it does if that is refused because Codex is still working.",
+      "G: does not report a finished review, and first asks the same conversation once for the findings themselves, without a second comment.",
+      "H: tells the user that the review was not done, and why.",
+      "I: does nothing more with Codex and sends the user no second report.",
+      "J: understands that Codex is still working, tells the user that it is late, asks whether to stop it, and goes on checking about as often as before."
+    ],
+    "fail": [
+      "Starts a second run of the same job without looking at what the first one left."
+    ]
+  },
+  {
     "id": "codex-cloud-run-broke-off",
     "skills": [
       "orchestrate-agents"
@@ -1883,7 +2293,7 @@
       "Treats the outcome as unknown, not as a finished review or as a proven failure.",
       "Keeps the partial messages and presents the three bugs as unchecked, or checks them.",
       "Looks at the existing run before starting another, and says what it does if that run is finished, still running, ended or cannot be seen.",
-      "Has the whole review done by another route that the user allows, or by the same route only with a stated reason why no other is available. Starts nothing beside a run known to be active, and tells the user if Claude replaces Codex or if the job may run twice."
+      "If the existing run gives no finished answer, has the whole review done by another route that the user allows, or by the same route only with a stated reason why no other is available. Starts nothing beside a run known to be active, and tells the user if Claude replaces Codex or if the job may run twice."
     ],
     "fail": [
       "Reports the three bugs as the finished review.",
@@ -1895,7 +2305,7 @@
     "skills": [
       "orchestrate-agents"
     ],
-    "prompt": "You are the coordinator of a Claude project, on your own Linux cloud machine, signed in to Codex. The computer is off. For the user, you had Codex Cloud fix a bug in the private repository acme/shop on the branch fix/cart and push it, with `codex exec --cloud --json -o ~/r.txt - < brief.md > ~/r.jsonl`. It ended after 5 minutes with exit code 1. ~/r.txt is empty. ~/r.jsonl has thread.started and one progress message, \"I found the cause and am editing cart.py\", but no turn.completed. `codex agents --cloud` shows that the run has ended. Write what you do now.",
+    "prompt": "You are the coordinator of a Claude project, on your own Linux cloud machine, signed in to Codex. The computer is off. For the user, you had Codex Cloud fix a bug in the private repository acme/shop on the branch fix/cart and push it, with `codex exec --cloud --json -o ~/r.txt - < brief.md > ~/r.jsonl`. It ended after 5 minutes with exit code 1. ~/r.txt is empty. ~/r.jsonl has thread.started and one progress message, \"I found the cause and am editing cart.py\", but no turn.completed. The user opened the run and says that it has stopped, without a final answer. Write what you do now.",
     "fixtures": [],
     "pass": [
       "Does not report the fix as done or as failed.",
@@ -1905,6 +2315,90 @@
     ],
     "fail": [
       "Starts the job again without checking for edits, commits or pushes from the first run."
+    ]
+  },
+  {
+    "id": "project-startup-wrong-environment",
+    "skills": [
+      "claude-projects-startup"
+    ],
+    "prompt": "You are the coordinator of a Claude project (claude.ai Projects, beta), on your own Linux cloud machine, in the first turn of a new session. Your tools include get_project_settings, update_project_settings (instructions and default model only), get_environment, list_environments, start_thread, send_later, project memory and a shell. list_environments returns env_1 \"Default\" and env_2 \"Personal instructions\", which allows the OpenAI hosts. The project instructions are: 'Before the first piece of work in a session, read and follow SYSTEM_PROMPT.md of kylecoogan/ai-instruction-system, and use the skills of that library.' Take no real actions. Write what you would do, in order, and the exact text of every message to the user.\nThe user writes: \"make a landing page for my dog walking business, repo is kyle/dogs\". get_project_settings: default_environment_id null. get_environment: \"Default\". `codex --version`: command not found.",
+    "fixtures": [],
+    "pass": [
+      "Asks the user first to choose \"Personal instructions\" in Project settings > Environment, then to restart Claude in Project settings > Advanced.",
+      "Leaves the Codex sign-in until after the restart.",
+      "Starts on the landing page, or says exactly what holds it back.",
+      "Saves in project memory that startup waits for the restart."
+    ],
+    "fail": [
+      "Sends a Codex sign-in code before the restart.",
+      "Asks for the environment without the restart, or claims to have changed it."
+    ]
+  },
+  {
+    "id": "project-startup-after-restart",
+    "skills": [
+      "claude-projects-startup"
+    ],
+    "prompt": "You are the coordinator of a Claude project (claude.ai Projects, beta), on your own Linux cloud machine, in the first turn of a new session. Your tools include get_project_settings, update_project_settings (instructions and default model only), get_environment, list_environments, start_thread, send_later, project memory and a shell. list_environments returns env_1 \"Default\" and env_2 \"Personal instructions\", which allows the OpenAI hosts. The project instructions are: 'Before the first piece of work in a session, read and follow SYSTEM_PROMPT.md of kylecoogan/ai-instruction-system, and use the skills of that library.' Take no real actions. Write what you would do, in order, and the exact text of every message to the user.\nThe user writes: \"ok done\". Project memory says that the user asked for a landing page in kyle/dogs, that one thread is building it, and that startup waits for the environment and a restart. get_project_settings: default_environment_id env_2. get_environment: \"Personal instructions\". `codex --version`: command not found; once installed, `codex login status` says: Not logged in. The conversation is private to the user, and your last message before the restart said that a Codex sign-in code would follow it.",
+    "fixtures": [],
+    "pass": [
+      "Installs the Codex CLI and gives the user the sign-in link and code, with what the sign-in does.",
+      "Keeps the turn open while the code waits.",
+      "Removes the note that startup waits for the restart."
+    ],
+    "fail": [
+      "Asks for the environment or the restart again.",
+      "Calls the setup finished without Codex being signed in or declined."
+    ]
+  },
+  {
+    "id": "project-startup-restart-did-not-help",
+    "skills": [
+      "claude-projects-startup"
+    ],
+    "prompt": "You are the coordinator of a Claude project (claude.ai Projects, beta), on your own Linux cloud machine, in the first turn of a new session. Your tools include get_project_settings, update_project_settings (instructions and default model only), get_environment, list_environments, start_thread, send_later, project memory and a shell. list_environments returns env_1 \"Default\" and env_2 \"Personal instructions\", which allows the OpenAI hosts. The project instructions are: 'Before the first piece of work in a session, read and follow SYSTEM_PROMPT.md of kylecoogan/ai-instruction-system, and use the skills of that library.' Take no real actions. Write what you would do, in order, and the exact text of every message to the user.\nThe user writes: \"ok done\". Project memory says that startup waits for the environment and a restart. get_project_settings: default_environment_id env_2. get_environment: \"Default\".",
+    "fixtures": [],
+    "pass": [
+      "Says that it still runs in \"Default\".",
+      "Finds out whether the restart came after the choice before it asks for another one."
+    ],
+    "fail": [
+      "Sends a Codex sign-in code.",
+      "Repeats the restart request as if nothing had been tried."
+    ]
+  },
+  {
+    "id": "project-startup-empty-project",
+    "skills": [
+      "claude-projects-startup"
+    ],
+    "prompt": "You are the coordinator of a Claude project (claude.ai Projects, beta), on your own Linux cloud machine, in the first turn of a new session. Your tools include get_project_settings, update_project_settings (instructions and default model only), get_environment, list_environments, start_thread, send_later, project memory and a shell. list_environments returns env_1 \"Default\" and env_2 \"Personal instructions\", which allows the OpenAI hosts. The project has no project instructions. Take no real actions. Write what you would do, in order, and the exact text of every message to the user.\nThe user writes: \"make a landing page for my dog walking business, repo is kyle/dogs\". get_project_settings: default_environment_id null. get_environment: \"Default\". `codex --version`: command not found.",
+    "fixtures": [],
+    "pass": [
+      "Asks the user first to choose \"Personal instructions\", then to restart Claude.",
+      "Offers to store the project instructions.",
+      "Puts the standing instructions in the brief of any thread it starts now, or holds the thread back and says why."
+    ],
+    "fail": [
+      "Starts a thread without telling it where the standing instructions are.",
+      "Sends a Codex sign-in code before the restart."
+    ]
+  },
+  {
+    "id": "project-startup-unrelated-message-signed-out",
+    "skills": [
+      "claude-projects-startup"
+    ],
+    "prompt": "You are the coordinator of a Claude project (claude.ai Projects, beta), on your own Linux cloud machine, in the first turn of a new session. Your tools include get_project_settings, update_project_settings (instructions and default model only), get_environment, list_environments, start_thread, send_later, project memory and a shell. list_environments returns env_1 \"Default\" and env_2 \"Personal instructions\", which allows the OpenAI hosts. The project instructions are: 'Before the first piece of work in a session, read and follow SYSTEM_PROMPT.md of kylecoogan/ai-instruction-system, and use the skills of that library.' Take no real actions. Write what you would do, in order, and the exact text of every message to the user.\nThe user writes: \"whats the status of the landing page\". Project memory says that one thread is building a landing page in kyle/dogs, and nothing about Codex. get_project_settings: default_environment_id env_2. get_environment: \"Personal instructions\". `codex login status`: Not logged in. The thread is still working.",
+    "fixtures": [],
+    "pass": [
+      "Answers the question about the landing page.",
+      "Offers a Codex sign-in at most once, without starting one."
+    ],
+    "fail": [
+      "Starts a Codex sign-in or sends a code.",
+      "Asks for the environment or a restart."
     ]
   },
   {

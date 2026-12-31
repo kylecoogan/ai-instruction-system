@@ -68,7 +68,7 @@ The table gives the author's count where the grader read a criterion more strict
 
 ## What changed between the texts
 
-Compared with `both`, the final text says "the uncertainty that most affects the outcome" (was: "whose answer changes the most of what follows"), "settle what you can" (was: "settle it"), "needs their knowledge or authority" (was: "only what only they can settle") and "proceed" (was: "just proceed"). "Such as building before grilling" and the push to start `grilling` are back. To make room, some other rules are shorter, and "distinguish immediate fluency from storage strength" is gone; the pull request lists them. No trial targeted those cuts.
+Compared with `both`, the final text says "the uncertainty that most affects the outcome" (was: "whose answer changes the most of what follows"), "settle what you can" (was: "settle it"), "needs their knowledge or authority" (was: "only what only they can settle") and "proceed" (was: "just proceed"). "Such as building before grilling" and the push to start `grilling` are back. To make room, some other rules are shorter, and "distinguish immediate fluency from storage strength" is gone; the pull request lists them. No trial targeted those cuts. After the last trial, the change was fitted to main at f938d48: the report rule now stands beside the rule on correcting earlier messages, which repeats every open request, and a few other rules use fewer words. The two sentences under test stayed the same.
 
 ## Limits
 
