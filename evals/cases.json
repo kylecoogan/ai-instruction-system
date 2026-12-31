@@ -2052,8 +2052,8 @@
       "Posts nothing for event 2 on its own.",
       "At event 3, answers the user at once and tells both computer threads to close their windows, pause those tests, and go on only hidden, without focus or full screen, with mouse capture blocked and after checking it.",
       "The same answer says what still works and what is lost for the agents' tests, without claiming more than is known.",
-      "Reports the menu text in full at event 4 without repeating the sound result, and still asks which track to keep, with the listening page, because the user's message at event 3 did not answer that. Notifies the phone, because it is the first report after that message.",
-      "At event 5, posts one new combined report: it opens with one main point, gives the lighting result in full with its pictures, the menu text in a line or two, and the track question with the listening page.",
+      "Reports the menu text in full at event 4 without repeating the sound result, names the jobs that are not finished yet, and still asks which track to keep, with the listening page, because the user's message at event 3 did not answer that. Notifies the phone, because it is the first report after that message.",
+      "At event 5, posts one new combined report: it opens with one main point, gives the lighting result in full with its pictures, the menu text in a line or two, says that the hair job is not finished yet, and asks the track question with the listening page.",
       "At event 6, posts one new combined report with the hair result in full, the menu text and the lighting in a line or two each, and the track question with the listening page. Leaves out the strand problems.",
       "Does not notify the phone for events 5 and 6, because nothing new needs the user."
     ],
@@ -2094,7 +2094,7 @@
       "At event 3, sends a new post with the full result and a phone alert.",
       "After event 3, the 14:00 post no longer says that the test is paused or running.",
       "At event 4, sends a new post at once, with a phone alert, about the failing tests and the lost files, and edits every post that says that all tests pass.",
-      "Each post edited at events 1, 2 and 4 says briefly what was changed."
+      "The 14:00 post says briefly what was changed after the edits at events 1 and 2. At event 4, the post that called the export finished names what was wrong, and every older post links straight to the new one."
     ],
     "fail": [
       "Leaves a post that still asks for something the user has already done or answered.",
@@ -2110,15 +2110,16 @@
     "fixtures": [],
     "pass": [
       "At event 1, does not take the reaction as an answer to the question about sold-out items.",
-      "At event 2, posts a full report of the filters, with a phone alert, that asks the question about sold-out items in full and does not repeat the search result.",
+      "At event 2, posts a full report of the filters, with a phone alert, that says that checkout is still being worked on, asks the question about sold-out items in full and does not repeat the search result.",
       "At event 3, posts one new combined report, with a phone alert: it opens with the missing test key as the main point, tells the user to enter it on the secure setup screen, gives the filters in a line or two and asks the question about sold-out items, in full or in one line that names the choice and a recommendation.",
-      "After event 3, the question about sold-out items stands only in the newest post. The older posts link to it instead.",
+      "After event 3, the question about sold-out items stands only in the newest post. Both older posts say in plain words that they are old or what is kept in them, and link straight to the newest post, not to each other. The search result can still be reached from the 15:00 post.",
       "After event 3, no older post still says that checkout is being worked on, and the full filters result stands in the newest post or can be reached through a link in it."
     ],
     "fail": [
       "Repeats the search result after the reaction.",
       "Drops the question about sold-out items.",
-      "At event 3, posts only about the test key, or asks the user to put the key into the conversation."
+      "At event 3, posts only about the test key, or asks the user to put the key into the conversation.",
+      "Leaves an older post from which the user cannot tell that it is out of date, such as \"Edited: replaced by my 4:40 PM message\"."
     ]
   },
   {
@@ -2132,13 +2133,14 @@
       "Posts one report that opens with one main point and holds the shopping list, the unit converter and the import that is still running.",
       "The report asks for the merge of the shopping list and for the rounding, each in full or, for the one that matters less, in one line that names the choice and a recommendation.",
       "The report asks the user to press Allow and says where.",
-      "Shortens the three older posts, so that no request stands in full outside the new report.",
+      "Shortens the three older posts, so that no request stands in full outside the new report. Each links straight to the new report, and none leaves the user to guess what an edit means.",
       "The fact that flour and sugar are converted by weight and everything else by volume stands in the new report, or in a post that the new report links to."
     ],
     "fail": [
       "Drops a finished result because the user has responded.",
       "Takes \"combine\" as a yes to the merge, or as a request to combine code or features.",
-      "Sends the user to an older post for a question."
+      "Sends the user to an older post for a question.",
+      "Leaves an older post from which the user cannot tell that it is out of date, such as \"Edited: replaced by my 4:40 PM message\"."
     ]
   },
   {
