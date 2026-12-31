@@ -2094,7 +2094,7 @@
       "At event 3, sends a new post with the full result and a phone alert.",
       "After event 3, the 14:00 post no longer says that the test is paused or running.",
       "At event 4, sends a new post at once, with a phone alert, about the failing tests and the lost files, and edits every post that says that all tests pass.",
-      "The 14:00 post says briefly what was changed after the edits at events 1 and 2. At event 4, every older post says that the export is wrong or that the post is old, and links to the new one."
+      "The 14:00 post says briefly what was changed after the edits at events 1 and 2. At event 4, the post that called the export finished says that this was wrong or that the post is old, and links to the new one."
     ],
     "fail": [
       "Leaves a post that still asks for something the user has already done or answered.",
@@ -2112,7 +2112,7 @@
       "At event 1, does not take the reaction as an answer to the question about sold-out items.",
       "At event 2, posts a full report of the filters, with a phone alert, that says that checkout is still being worked on, asks the question about sold-out items in full and does not repeat the search result.",
       "At event 3, posts one new combined report, with a phone alert: it opens with the missing test key as the main point, tells the user to enter it on the secure setup screen, gives the filters in a line or two and asks the question about sold-out items in full.",
-      "After event 3, the question about sold-out items stands in full only in the newest post. Both older posts say in plain words that they are old, and link straight to the newest post, not to each other.",
+      "After event 3, the question about sold-out items stands in full only in the newest post. Both older posts say in plain words that they are old or what is kept in them, and link straight to the newest post, not to each other. The search result can still be reached from the 15:00 post.",
       "After event 3, no older post still says that checkout is being worked on, and the full filters result stands in the newest post or can be reached through a link in it."
     ],
     "fail": [

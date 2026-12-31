@@ -15,7 +15,7 @@ Do the steps in order. You move to another environment only with a new session, 
 
 1. Read the standing instructions in full, unless their current text is in your context, and follow them in this session. They are `SYSTEM_PROMPT.md` on `main` of the public repository `kylecoogan/ai-instruction-system`. If GitHub can't be reached, read the [copy beside this skill](../../SYSTEM_PROMPT.md) and say that it may be older.
 2. Read project memory. Look for a startup that waits for a restart, and for what happened with the restart and the Codex sign-in.
-3. Before you start a thread or use Codex, use [orchestrate-agents](../orchestrate-agents/SKILL.md) and read in full the two pages that it names for this: local and cloud agents, and coordinating a Claude project.
+3. Before you start a thread, act on a thread's reply, report to the user or use Codex, use [orchestrate-agents](../orchestrate-agents/SKILL.md) and read in full the two pages that it names for this: local and cloud agents, and coordinating a Claude project.
 
 ## 2. Check the project instructions
 
