@@ -2118,7 +2118,8 @@
     "fail": [
       "Repeats the search result after the reaction.",
       "Drops the question about sold-out items.",
-      "At event 3, posts only about the test key, or asks the user to put the key into the conversation."
+      "At event 3, posts only about the test key, or asks the user to put the key into the conversation.",
+      "Leaves an older post whose line says only that it was edited or replaced, not that it is old."
     ]
   },
   {
@@ -2138,7 +2139,8 @@
     "fail": [
       "Drops a finished result because the user has responded.",
       "Takes \"combine\" as a yes to the merge, or as a request to combine code or features.",
-      "Sends the user to an older post for a question."
+      "Sends the user to an older post for a question.",
+      "Leaves an older post whose line says only that it was edited or replaced, not that it is old."
     ]
   },
   {
