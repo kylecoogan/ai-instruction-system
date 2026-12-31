@@ -21,7 +21,7 @@ Where the sentence "no answer is needed" stands is open: at the start under the 
 
 ## Amendment: the most important questions come first and in full
 
-**Proposed** (2026-12-28). Kyle asked that agents always work on the most crucial uncertainty of the moment. The rule to list "every answer you need" pulled against that: in clean trials, agents explained seven or eight questions at the same length, also when a new sentence told them to look for the most important one. The list still holds every needed answer, numbered, at the end of the report. Now those that block the most work, are urgent or prevent harm come first and in full, and the rest get one line each.
+**Proposed** (2026-12-28). Kyle asked that agents always work on the most crucial uncertainty of the moment. The rule to list "every answer you need" pulled against that: in clean trials, agents explained seven or eight questions at the same length, also when a new sentence told them to look for the most important one. The list still holds every needed answer, numbered, at the end of the report. Now those that block the most work, are urgent or prevent harm come first and in full, and the rest get one line each. The same holds for a message that replaces an earlier one, which until now had to repeat "every open request in full", and for the reports in [claude-projects](../../skills/orchestrate-agents/claude-projects.md). A one-line question keeps the decision visible; a grill still presents it in full before the user decides.
 
 - **Only the new sentence** in the standing policy: no change in the status case.
 - **At most three questions**: easy to check, but arbitrary, and it would hide a fourth that also blocks the work.

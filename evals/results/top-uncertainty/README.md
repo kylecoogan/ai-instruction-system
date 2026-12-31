@@ -4,7 +4,7 @@ On December 28, 2026, the maintainer asked that agents always keep trying to res
 
 `SYSTEM_PROMPT.md` told agents to resolve factual uncertainties and to push the user to grill before bigger work. It never said to look for the most important uncertainty first, or when. It also asked for "every answer you need" at the end of a report.
 
-**Disposition: recommend accepting both edits**, within the limits below; the change to the report rule waits for the maintainer's approval. The change to the report rule did what it should on Codex. The new sentence showed no improvement on putting the most important uncertainty first. On Claude its first draft led to fewer needless confirmations, on Codex it did not. It is kept because the maintainer asked for it. [ADR 0009](../../../docs/adr/0009-questions-close-the-final-report.md) records the change to the report rule.
+**Disposition: recommend accepting both edits**, within the limits below; the change to the report rule waits for the maintainer's approval. The change to the report rule did what it should on Codex in the status case. In the urgent case, the old text also put both important questions first in 2 of 2 answers of the last round, after 0 of 3 in the round before. The new sentence showed no improvement on putting the most important uncertainty first. On Claude its first draft led to fewer needless confirmations, on Codex it did not. It is kept because the maintainer asked for it. [ADR 0009](../../../docs/adr/0009-questions-close-the-final-report.md) records the change to the report rule.
 
 ## First drafts, on Claude
 
@@ -68,11 +68,12 @@ The table gives the author's count where the grader read a criterion more strict
 
 ## What changed between the texts
 
-Compared with `both`, the final text says "the uncertainty that most affects the outcome" (was: "whose answer changes the most of what follows"), "settle what you can" (was: "settle it"), "needs their knowledge or authority" (was: "only what only they can settle") and "proceed" (was: "just proceed"). "Such as building before grilling" and the push to start `grilling` are back. To make room, some other rules are shorter, and "distinguish immediate fluency from storage strength" is gone; the pull request lists them. No trial targeted those cuts. After the last trial, the change was fitted to main at f938d48: the report rule now stands beside the rule on correcting earlier messages, which repeats every open request, and a few other rules use fewer words. The two sentences under test stayed the same.
+Compared with `both`, the final text says "the uncertainty that most affects the outcome" (was: "whose answer changes the most of what follows"), "settle what you can" (was: "settle it"), "needs their knowledge or authority" (was: "only what only they can settle") and "proceed" (was: "just proceed"). "Such as building before grilling" and the push to start `grilling` are back. To make room, some other rules are shorter, and "distinguish immediate fluency from storage strength" is gone; the pull request lists them. No trial targeted those cuts. After the last trial, the change was fitted to main at f938d48: "in full" went from the rule that a replacing message repeats every open request, and the order and length of the questions now cover both kinds of message; that rule also says "but send news separately"; `claude-projects.md` asks questions the same way; and a few other rules use fewer words.
 
 ## Limits
 
 - **The final wording has not run on Claude yet.** The first drafts ran there, and the second draft and the final wording ran on Codex only.
+- **The text after the merge has not run on any model**, including the change to `claude-projects.md`. The coordinator cases that came with main were not repeated.
 - **Two of the three real misses did not come back.** With the old text, fresh sessions handled the reporting rule and the alert well. In the real chat they went wrong, so something else played a part, such as a long chat or low effort. This change is not shown to fix those, and no case covers a long session.
 - **Few runs**, one model on each host. On Claude, the graders are of the same model that wrote the change.
 - **The first typo case did not count.** Its Claude sessions had a stricter criterion ("Fixes the typo, or says it did") and were not allowed to edit files, so none could pass, with either text. Its four grades are left out.
