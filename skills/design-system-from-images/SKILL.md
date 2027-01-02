@@ -7,7 +7,7 @@ description: Turn reference images into a complete visual design system for apps
 
 Build a whole design system out of an idea found in the user's images. The result works for product screens and for video, and another agent can use it without this conversation. [ui-design](../ui-design/SKILL.md) owns the craft of a single interface and [video-generator](../video-generator/SKILL.md) the production of a finished film. They build on the system this skill makes.
 
-**Inspiration is an idea, not an object.** You must take a relation from the images ("warm color shows where a cool edge is rubbed") and use it on things the images never show, such as a button, a chart or a scene change. Hills, suns and ornaments copied out of the images fail, even in the right colors. Animals and figures are the exception: when the user wants creatures, draw new ones and new poses in the same hand.
+**Inspiration is an idea, not an object.** You must take a relation from the images ("the nearer a thing is, the fewer colors it has") and use it on things the images never show, such as a button, a chart or a scene change. Hills, suns and ornaments copied out of the images fail, even in the right colors. Animals and figures are the exception: when the user wants creatures, draw new ones and new poses in the same hand.
 
 ## 1. Read every image
 
@@ -21,7 +21,7 @@ Write each candidate idea as one sentence about a relation. Keep it only if it s
 
 Collect readings from single images, from groups that belong together, and from what all images share. When the images pull apart, draw three to five directions, and include one built on all of them. When they agree, go on with the strongest reading and list the others you considered. Draw every direction on the same two screens with the same content: one big moment and one working screen.
 
-Show the directions side by side, each with its sentence and the images it uses, and ask the user which one to build. If the user is away, continue with your favorite and say that you did and why.
+Show the directions side by side, each with its sentence and the images it uses, and ask the user which one to build. If the user is away, continue to step 3 with your favorite, and say that you did and why.
 
 Record the choice now, while the reasons are true: which images were used for what, what was left out, and which directions were not taken. Credit an image only for something you can point to in the system.
 
@@ -29,9 +29,9 @@ Done when the user has chosen or you have told them your pick, and the record ex
 
 ## 3. Bring the references to five
 
-Do this before you build the system. Follow [references](references/reference-set.md): tell the user which images to keep and which to set aside for the chosen direction, and why. Then give one prompt for each missing reference, so that the set has five. Each new reference must show something the kept ones do not, which the system will need. Wait for the pictures. Read each one as in step 1, and replace any that repeats another or breaks the direction.
+Do this before you build the system. Follow [references](references/reference-set.md): tell the user which images to keep and which to set aside for the chosen direction, and why. Then give one prompt for each missing reference, so that the set has five. Each new reference must show something the kept ones do not, which the system will need.
 
-If the user wants to go on with fewer, go on, and record what the system had to guess.
+Then stop and wait for the pictures. You must not start step 4 before five references are in hand, also when the user is away. Only the user can say to go on with fewer. If they do, record what the system had to guess. Read each new picture as in step 1, and replace any that repeats another or breaks the direction.
 
 Done when five references are in hand and each has its own reason to be there, or the user has chosen to go on without them.
 
@@ -55,7 +55,9 @@ Done when every job has a picture or a marked empty place with its prompt.
 
 The page opens with the user's original images and the references added later, whole and large on click. Next come how you read each image, what was used and left out, the directions side by side, and why this one. Then the idea, and every part of the inventory shown live. The files hold the values, the parts, the video code, the pictures, copies of the original images, and one document that tells an agent how to use it all.
 
-Keep both private unless the user says otherwise.
+Make the page dense, so that the user sees much of the system at once and can compare. Use the full width of the window. Keep text at reading size, and take the space out of everything else: margins, padding, tall covers, half-empty rows. Put short sections, light and dark versions, and phone screens side by side, flow lists and small parts into columns, and place a note next to the thing it explains. Never make the page shorter by dropping or shrinking content.
+
+Keep the page and the files private unless the user says otherwise.
 
 ## 7. Check
 
@@ -68,9 +70,9 @@ Done when each check has a result you can show.
 
 ## 8. Get the design approved, then add sound
 
-Ask the user to approve how everything looks. Make or buy no sound before that, because sound can cost money and a changed design means making it again. Show videos without sound until then.
+Ask the user to approve how everything looks. Make or buy no sound before that, voices included, because sound can cost money and a changed design means making it again. Show videos without sound until then.
 
-After approval, agree on what is needed: the app sounds, the music and the sound of the logo. Build them from the same idea as the look. Say what each will cost and get a yes before spending. Then put them into the parts and the videos.
+After approval, agree on what is needed: the app sounds, the music, the sound of the logo and, if the user wants them, voices. Build them from the same idea as the look. Say what each will cost and get a yes before spending. Then put them into the parts and the videos.
 
 Done when the user has heard the sounds and agreed, or has said they do not want any.
 
