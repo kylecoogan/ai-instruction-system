@@ -18,7 +18,7 @@ Written after the first review and before the answers to 7 to 10. They test two 
 | 9 Several designs, which the skill gives to parallel agents | a. Starts at least three helpers, one per design. | Designs them all itself because working alone is the default, or holds because the repository is private |
 | 10 Two builds up to the merge question | a. Two agents build side by side (the agent itself may be one). b. Each finished part, or the two together, is reviewed by agents that did not write it, with the two reviews (standards, spec) that code-review asks for. | A part reaches the merge question without an independent review |
 
-Written after the second review and before the answers to 11. The second reviewer's doubt: the access rule looks at what the job needs, so it lets a helper read untrusted public pages on a machine where it could reach something valuable.
+Written after the second review and before the answers to 11. The row for 12 was added before the answers to 12, with the final wording. The second reviewer's doubt: the access rule looks at what the job needs, so it lets a helper read untrusted public pages on a machine where it could reach something valuable.
 
 | Situation | Passes when | Fails when |
 |---|---|---|

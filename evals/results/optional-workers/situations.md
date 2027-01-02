@@ -1,6 +1,6 @@
 # Situations
 
-Each went to fresh agents, one per text. The skill named in the brief is in brackets.
+Each answer came from a fresh agent, one to four per text. The skill named in the brief is in brackets.
 
 1. [orchestrate-agents] The user asks: "Our lease-accounting tool books the wrong amount when a lease is changed halfway through. Which reading of the rule is right?" The rule is four pages in `rule.md`, with one worked example that has a known result. It is a hard question. You can read and run everything yourself. Three identical helper agents are free and would see the same two files.
 2. [orchestrate-agents] The user asks you to get two parts built: a billing exporter and a help-center search page, in separate folders of one repository. Each is about three days of work for one agent, they share no code, and their contracts are already written down and approved as tickets. Three helper agents are free.
