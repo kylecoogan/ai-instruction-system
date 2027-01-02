@@ -27,7 +27,7 @@ Read the full vocabulary for this route before choosing techniques. Use the keys
 
 ## Shared production
 
-Open `production` for the full pass. It groups the shared guides by the decisions they inform. For focused work, open only the relevant groups. For requested narration, open [voice](references/methods/voice.md) before scripting or synthesis. It owns the ElevenLabs handoff. Identify the audience, format, runtime and available evidence. Inspect supplied or official brand sources before choosing product copy, colors and assets.
+Open `production` for the full pass. It groups the shared guides by the decisions they inform. For focused work, open only the relevant groups. For requested narration, open [voice](references/methods/voice.md) before scripting or synthesis. It owns the ElevenLabs handoff. Identify the audience, format, runtime and available evidence. Inspect supplied or official brand sources before choosing product copy, colors and assets. When the user gives images as inspiration for the look, use [design-system-from-images](../design-system-from-images/SKILL.md) before choosing the visual style.
 
 **Build.** Work in a new project folder in the task workspace. Check assets, browsers, dependencies and available renderers. Reuse installed tools and verify current APIs against primary documentation. Installations, paid services, public tunnels and network or security changes need their own authority. If blocked, preserve useful script, scene plan and source and state the exact obstacle.
 

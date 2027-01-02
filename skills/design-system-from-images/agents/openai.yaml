@@ -1,0 +1,5 @@
+interface:
+  display_name: "Design System from Images"
+  short_description: "Turn reference images into a full design system"
+policy:
+  allow_implicit_invocation: true
