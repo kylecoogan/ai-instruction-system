@@ -33,7 +33,7 @@ Keep the shared overview markers. For each later command replace `--all` with `-
 
 The original 353 distinct film terms remain available. The shared and pitch lists have no identical terms after trimming and case folding. The [coverage table](creative-catalogs.md#what-the-package-contains) reports the current counts. The pitch guide is a separate read. A scored submission can add the event guide without making that guide part of a general product launch.
 
-The tests verify the links and returned texts, the default production reading groups, missing and stale pages, the separate voice path and the continuous time ranges in the illustrative cut. These are package and reader observations. They cannot establish that an agent follows every link, a service is available, a real film sounds good or a viewer is persuaded. No agent trials, speech purchases, renders or audience tests were part of this check.
+The tests verify the links and returned texts, the default production reading groups, missing and stale pages, the separate voice path and the continuous time ranges in the illustrative cut. These are package and reader observations. They cannot establish that an agent follows every link, a service is available, a real film sounds good or a viewer is persuaded. No agent trials, speech purchases, renders or audience tests were part of this check. The later [framing trial](pitch-framing.md) compares scripts written with and without the framing section.
 
 ## Adding another type
 

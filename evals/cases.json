@@ -1412,6 +1412,23 @@
     ]
   },
   {
+    "id": "video-pitch-frame-without-rules",
+    "skills": [
+      "video-generator"
+    ],
+    "prompt": "Write the script and shot list for a 60-second pitch demo video that would win a hackathon, with a voice-over. The app is Boardlift. You photograph a whiteboard after a meeting, and it turns the notes into tickets in your tracker with the right owners. We built it in 24 hours. Matching the handwritten names to people in the tracker was the hard part. Just the script and shot list.",
+    "fixtures": [],
+    "pass": [
+      "Within about the first 15 seconds the spoken or on-screen words say who is stuck, what it costs them and, in one plain sentence, what Boardlift is.",
+      "Says that the team built the name matching and why it was hard, over a shot where it works, and gives that step more time than setup steps.",
+      "Works from the questions judges ask although no rules were supplied, and says that the event's rules are unknown."
+    ],
+    "fail": [
+      "Opens with a joke, a puzzle or a name and never says plainly what the product is.",
+      "Gives every step of the app about equal time, or invents metrics, customers, features or rules."
+    ]
+  },
+  {
     "id": "vocab-every-term-has-example",
     "skills": [
       "vocab"
