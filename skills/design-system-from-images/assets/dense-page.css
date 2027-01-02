@@ -1,0 +1,36 @@
+/* Dense page layout for a design system. Layout only: bring your own colors, type and edges.
+   Text stays at reading size. Space is taken out of margins, padding and half-empty rows.
+
+   <section><h2>Color</h2><p class="lead">One line beside the heading.</p> ...blocks... </section>
+   .flow     short text blocks, each in a <div>, flow into columns; .flow.two, .flow.three limit the number
+   .grid     equal cells; set --min to the narrowest useful cell
+   .side     two parts beside each other; set --a and --b, for example 2fr and 1fr
+   .phones   phone screens in one row, each figure 312px wide
+   .parts    small live parts packed in columns without gaps
+   .images   the reference images, whole, with their reading underneath */
+.dense{font-size:16px;line-height:1.4}
+.dense>section{padding:14px 20px 10px}
+.dense>section>*{margin:0 0 12px;max-width:none}
+.dense>section>h2{float:left;font-size:30px;line-height:1;margin:0 18px 4px 0}
+.dense>section>h2+.lead{min-height:32px;padding-top:5px}
+.dense>section>h2+:not(.lead),.dense>section>h2+.lead~*{clear:both}
+.dense h3{font-size:19px;line-height:1.25;margin:0 0 6px}
+.dense p{margin:0 0 6px;max-width:150ch}
+.dense ul.rules{margin:0;padding:0;list-style:none}
+.dense ul.rules li{padding:3px 0;break-inside:avoid}
+.dense figcaption{font-size:15px;line-height:1.35;margin-top:6px}
+.dense figure{margin:0}
+.dense .flow{columns:320px;column-gap:28px}
+.dense .flow.two{columns:400px 2}
+.dense .flow.three{columns:400px 3}
+.dense .flow>*{break-inside:avoid;margin-bottom:14px}
+.dense .grid{display:grid;gap:12px;align-items:start;grid-template-columns:repeat(auto-fit,minmax(min(100%,var(--min,220px)),1fr))}
+.dense .side{display:grid;gap:14px 28px;align-items:start;grid-template-columns:minmax(0,var(--a,1fr)) minmax(0,var(--b,1fr))}
+.dense .parts{columns:262px;column-gap:12px}
+.dense .parts>*{break-inside:avoid;margin-bottom:12px;padding:12px}
+.dense .phones{display:flex;flex-wrap:wrap;gap:12px;zoom:.86}
+.dense .phones>figure{width:312px}
+.dense .images{display:grid;gap:16px;grid-template-columns:repeat(5,minmax(0,1fr))}
+.dense .images img{height:300px;max-width:100%;object-fit:contain;object-position:0 50%}
+@media(max-width:1000px){.dense .side{grid-template-columns:minmax(0,1fr)}.dense .images{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}}
+@media(max-width:700px){.dense>section{padding:14px}.dense>section>h2{float:none}.dense .phones{zoom:1}.dense .phones>figure{width:100%}}

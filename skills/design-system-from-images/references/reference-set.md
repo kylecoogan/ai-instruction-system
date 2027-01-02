@@ -3,9 +3,9 @@
 The references decide the look of every picture made later, and much of the system. A good set agrees on how things are made and differs in what it shows.
 
 ## Sort what the user gave
-Judge each image against the chosen direction, and say one of these in plain words:
-- **Keep**: it shows the direction's idea, made by the same hand. Name what only this image brings.
-- **Set aside**: it is made in a different way, belongs to another direction, or repeats a kept image. Say which, and point to what you see. Setting an image aside is no judgment of its quality. Keep the file, because the user may change the direction.
+No direction is chosen yet, so do not pick one here. Find the largest group of images that one hand could have made, and judge each image against that group. Say one of these in plain words:
+- **Keep**: it fits the group. Name what only this image brings. If only part of an image fits, keep it and say which part to learn from.
+- **Set aside**: it is made in a clearly different way, or repeats a kept image. Say which, and point to what you see. Setting an image aside is no judgment of its quality. Keep the file, and let the user overrule you. When the images split into two equal groups, say so and ask which one they love more.
 
 Two kept images with the same subject, distance, light and colors count as one.
 
@@ -24,10 +24,10 @@ Compare the kept images with what the system must show. Use this list to see gap
 Choose the gaps that would make the system guess most. Put the product's subject and people first when none of the kept images shows them.
 
 ## Write one prompt for each
-- Fill up to five in all. With more than five good images, keep the five that differ most.
+- Fill up to five kept images in all. Five given images are not yet five kept ones. With more than five good images, keep the five that differ most.
 - Each prompt fills one gap. No two new references share subject, distance and light, with each other or with a kept image.
 - Name the kept images to attach as style references. Describe only the subject, the view, the light and the colors that change. Keep words about style out.
-- Change one or two things at a time. A prompt that changes subject, light, color and distance together usually leaves the look behind.
+- The subject may be new in every prompt. Beyond it, change only one or two of light, color and distance from the attached images, or the look usually gets lost.
 - Ask for a picture that stands alone, full frame, without words in it unless letters are the gap. This is a reference to learn from and not a part to cut out.
 - Under each prompt, say in one line what it will teach the system, and how to tell a good result from a bad one.
 

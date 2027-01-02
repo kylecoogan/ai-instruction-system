@@ -8,10 +8,10 @@ Everything here belongs in the system unless it does not apply to the product. R
 - **Type**: sizes and weights for apps, and a second set for video at 1080p.
 - **Space and layout**: spacing steps, columns and margins for phone, tablet and computer, and the areas to keep clear in each video format.
 - **Edges, surface and light**: how a shape ends, what the ground is made of, and what replaces shadows.
-- **Icons**: one set, with the rule for drawing more.
+- **Icons**: one set, adapted as in [marks](marks.md), with the rule for adding more.
 - **Words**: how the product talks, with examples for buttons, empty screens, errors, success, reminders and video.
 - **Sound**, only after the design is approved: taps, success, error, arrival and scene change, built from the same idea, and what music fits.
-- **Logo**: mark, word, app icon, smallest size, one-color version, and an animated ending in about 1.5, 3 and 5 seconds.
+- **Logo**, chosen by the user from several as in [marks](marks.md): mark, word, app icon, smallest size, one-color version, and an animated ending in about 1.5, 3 and 5 seconds.
 
 ## Illustration
 - Creatures or figures, each with a job. Small things. Scenes with room for words, wide and tall. A pattern.
