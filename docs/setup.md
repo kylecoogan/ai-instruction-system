@@ -82,10 +82,10 @@ After a change, paste its output into the environment's settings, or ask Claude 
 
 A project thread sees the user's messages only between its steps, and a helper agent or a foreground command is one step until it ends. The setup script therefore registers a hook, [step_limit.sh](../cloud/step_limit.sh), which Claude Code runs before every tool call. In project threads it:
 
-- tells a helper after 75 seconds to save its work, and after 120 seconds refuses every tool except handing back. The thread can then resume the helper, which keeps its context.
-- refuses a foreground command with a time limit above two minutes. A command that reaches its limit goes on in the background.
+- tells a helper after 75 seconds to save its work, and after 120 seconds refuses every tool except handing back and one last save. The thread can then resume the helper, which keeps its context.
+- refuses a foreground command with a time limit above two minutes, or above one minute from a helper that has been warned. A command that reaches its limit goes on in the background.
 
-It cannot stop one long tool call of another kind, such as a slow connector, or a long answer that the model is still writing. It does not run on a coordinator's machine, on the user's computer, in threads that started before the environment had it, or when the plugin is missing. The script comes from the synced plugin, so later changes to it arrive by themselves.
+A helper can still take about four minutes when its last command starts just before the limit. The hook cannot stop one long tool call of another kind, such as a slow connector, or a long answer that the model is still writing. It does not run on a coordinator's machine, on the user's computer, in threads that started before the environment had it, or when the plugin is missing. The script comes from the synced plugin, so later changes to it arrive by themselves.
 
 ### Claude Projects
 

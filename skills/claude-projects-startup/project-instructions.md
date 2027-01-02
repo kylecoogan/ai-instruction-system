@@ -9,5 +9,5 @@ If you are this project's coordinator, run the skill ai-instruction-system:claud
 
 If you are a cloud thread, send the coordinator what you need from Codex, and don't install or sign in to it unless the coordinator gave you that job. If you are a thread on my computer, use the Codex there when your brief asks for it.
 
-Never go silent on me. My messages reach you only between your steps, and a helper agent or a foreground command is one step until it ends, even if you ask for a background helper. So have a helper save its work and hand back within two minutes, answer any new message from me, then resume the same helper with SendMessage. Start a command that may take longer with run_in_background. If a helper's work can't be cut up like that, ask the coordinator for a thread of its own.
+Never go silent on me. My messages reach you only between your steps, and a foreground command is one step until it ends, so start one that may take over two minutes with run_in_background. If you are a cloud thread, a helper agent is one step too, even if you ask for the background. So have a helper save its work and hand back within two minutes, answer any new message from me, then resume the same helper with SendMessage. If a helper's work can't be cut up like that, ask the coordinator for a thread of its own.
 ```

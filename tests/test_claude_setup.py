@@ -117,15 +117,19 @@ jq -r "$2" '{self.home}/answer'
         hooks = json.loads((self.profile / "settings.json").read_text())["hooks"]
         call = json.dumps({"hook_event_name": "PreToolUse", "session_id": "s", "tool_name": "Bash", "tool_input": {"timeout": 600_000}})
 
-        def run():
-            return subprocess.run(["sh", "-c", hooks["PreToolUse"][0]["hooks"][0]["command"]], input=call, text=True, check=True,
+        def run(code=0):
+            done = subprocess.run(["sh", "-c", hooks["PreToolUse"][0]["hooks"][0]["command"]], input=call, text=True,
                                   capture_output=True, env=environment({"HOME": str(self.home), "PATH": os.environ["PATH"]},
-                                                                       CLAUDE_CODE_PROJECTS_SESSION="1")).stdout
+                                                                       CLAUDE_CODE_PROJECTS_SESSION="1"))
+            self.assertEqual(done.returncode, code, done.stderr)
+            return done.stdout
         self.assertEqual(run(), "")  # The plugin has not arrived yet.
         folder = self.profile / "plugins/synced/account/ai-instruction-system/cloud"
         folder.mkdir(parents=True)
         shutil.copy(ROOT / "cloud/step_limit.sh", folder)
         self.assertIn('"deny"', run())
+        (folder / "step_limit.sh").write_text("<<<<<<< HEAD\n")
+        self.assertEqual(run(code=1), "")  # Code 2 would block every tool.
         self.assertEqual(hooks["PreToolUse"], hooks["SubagentStart"])
 
     def test_github_wins_and_the_hook_points_to_the_whole_file(self):

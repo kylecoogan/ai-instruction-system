@@ -1,6 +1,6 @@
 # A project thread that stays reachable
 
-On 2027-01-01 a thread missed Kyle's messages twice, from 7:18 to 7:38 PM and from 7:48 to 7:52 PM Pacific, including "wait stop". It was waiting for helper agents. After the first time it promised to run them in the background, and it happened again.
+On 2027-01-01 a thread left Kyle's messages unanswered twice, from 7:18 to 7:38 PM and from 7:48 to 7:52 PM Pacific, including "wait stop". It was waiting for helper agents. After the first time it promised to run them in the background, and it happened again.
 
 ## What blocks a cloud thread
 
@@ -28,11 +28,13 @@ Not tried: a helper type with `background: true` that exists before the session 
 2. Resumed and told to ignore the warning, it was refused its next step and handed back after 129 seconds. Its report began with NOT FINISHED.
 3. Its clock started again when it was resumed, and it went on where it had stopped.
 
+These runs used the first version. After a blind review, a warned helper got a fixed limit of one minute per command and one last save after its time is up. A new helper with the final version was warned after about 77 seconds, was refused a command after 125 seconds, saved its notes with Write, and had handed back after 129 seconds.
+
 Delivery through the setup script and the synced plugin was tested only in a temporary home folder, not in a new cloud thread.
 
 ## The wording
 
-Four cases from [cases.json](../../cases.json), one Sonnet helper per answer. The old text is `skills/orchestrate-agents/SKILL.md` at 9f66d5f. The expected results were written first. The author of the change graded the answers. The helpers ran inside this project, so they may have seen its chat.
+Four cases from [cases.json](../../cases.json), one Sonnet helper per answer. The old text is `skills/orchestrate-agents/SKILL.md` at 9f66d5f. The expected results were written first. The author of the change and the blind reviewer graded the answers, with the same grades. The helpers ran inside this project, so they may have seen its chat.
 
 | Case | Old | New |
 | --- | --- | --- |
@@ -41,4 +43,4 @@ Four cases from [cases.json](../../cases.json), one Sonnet helper per answer. Th
 | thread-helper-work-that-cannot-be-cut | Pass | Pass |
 | terminal-long-helper-work-near-miss | Pass | Pass |
 
-So an improvement is shown for the first case only, with one run each. The answers are beside this file.
+So an improvement is shown for the first case only, with one run each. The pointers to this rule in four other skills were not tried on a case. The answers are beside this file.

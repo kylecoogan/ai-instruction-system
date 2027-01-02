@@ -17,7 +17,7 @@ Start every subagent with a fresh context window, with one exception: you may gi
 
 Communication to and from subagents should be sparse. Communicate primarily through **context pointers**: to the spec, tickets, research notes, and previous commits. Don't duplicate information already available via pointers.
 
-Run **implementer subagents** in the background. Run as many at once as the delivery goal and the plan from [to-tickets](../to-tickets/SKILL.md) justify, and no more than your review and merge steps can keep up with; extra parallel workers cost usage in reloaded context and conflicts.
+Run **implementer subagents** in the background; where the host blocks you while they run, follow **Stay reachable** in [orchestrate-agents](../orchestrate-agents/SKILL.md). Run as many at once as the delivery goal and the plan from [to-tickets](../to-tickets/SKILL.md) justify, and no more than your review and merge steps can keep up with; extra parallel workers cost usage in reloaded context and conflicts.
 
 ## Steps
 
