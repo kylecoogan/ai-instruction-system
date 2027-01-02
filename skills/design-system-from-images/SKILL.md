@@ -39,7 +39,7 @@ Done when each inventory line points to something rendered, or to its reason for
 
 Illustration carries much of what people like in reference images. List the jobs first, such as empty screen, error, success, loading, opening and scene for words. Then make one picture for each job. Draw with code where code reaches the quality. Where it does not, follow [pictures](references/pictures.md): write prompts for the picture tool the user has, or generate after the user has agreed to the cost. Do not upload the user's images to a service they have not chosen.
 
-The pictures in a system are examples. You must also leave the next agent a way to make more: the prompts that worked, templates, a long list of ideas, and what fits.
+The pictures in a system are examples. You must also leave the next agent full instructions for making any other picture that apps and videos need, with the references to use for each kind.
 
 Done when every job has a picture or a marked empty place with its prompt.
 
@@ -52,7 +52,7 @@ Keep both private unless the user says otherwise.
 ## 6. Check
 
 1. Run a contrast check over every text and ground pair in both themes, and over words that sit on pictures.
-2. Look at real renders: light, dark, phone width, and frames from a rendered video in each format, including one in the middle of a scene change. Look for text that covers a face, a cut-off subject, or a part that vanishes on one ground.
+2. Look at real renders: light, dark, phone width, a viewer that is itself set to dark, and frames from a rendered video in each format, including one in the middle of a scene change. Look for text that covers a face, a cut-off subject, or a part that vanishes on one ground.
 3. Look at every cut-out picture on three different grounds.
 4. Give the original images and your renders to an agent that did not make them, without your explanation. Ask which idea connects them, what was copied outright, and what the images have that the system lost. Fix what it finds, or tell the user why not. Without such an agent, say that this check is missing.
 

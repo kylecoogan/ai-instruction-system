@@ -8,16 +8,19 @@ Check the picture tool's current settings before you write prompts, because they
 - Ask for the subject whole, with wide empty space around it, on a plain ground that contrasts with it. Pale things on a pale ground lose their edges when cut out, subjects near the frame get cropped, and things that touch cannot be taken apart.
 - If an idea is still open, offer the same subject with different reference images, so that the user can compare readings.
 
-## Leave a way to make more
-Treat the pictures in the system as examples. Another agent may use them as they are, ask for new poses, or invent others. Give it, in the page and in a file:
-1. What fits: how a thing must look at small size, its one odd detail, which subjects belong to this world.
-2. The exact prompts behind the existing pictures, beside each picture.
-3. Templates with the changing parts in capitals, each with one filled-in example.
-4. Ready sheets of six to eight small things, grouped by use.
-5. Fifty or more ideas in groups, including objects from the product's own field and marks for video.
-6. What to do when pictures come back: pick by outline, cut out, check on three grounds, give it a job and a name in the files.
+## Leave instructions for making more
+The system must teach the next AI to write its own prompts. Write this part as plain instructions to that AI, in the page and in a file. Do not build a tool for the person to click through. Treat the pictures in the system as examples: the next AI may use them as they are, ask for new poses, or invent others.
 
-On a page, let the user pick ideas and copy the finished prompt.
+Creatures and small things are only a small part. Cover every kind of picture that apps, videos and pages need:
+- **Beings**: new creatures, known ones in new poses, pose sheets, faces, people in a place, people close up, hands, groups.
+- **Things**: one thing, a sheet of things, a large thing as the main picture, the inside of a thing, one thing growing in steps, an empty thing that will hold real content.
+- **Places**: wide and tall with room for words, rooms, towns, views from above, one place at several times, long strips, only color.
+- **Grounds and marks**: plain ground, rubbed or torn edge, pattern, border, frame, arrows and circles.
+- **Apps**: state pictures, sets for first steps, app icon, covers, paths, charts made of things, explaining a step.
+- **Videos**: opening shot, the same scene later, layers for depth, first and last picture, movement prompt, matching pictures for a cut, things that fly through, thumbnail, last picture, painted words.
+- **Beyond the screen**: poster, square post, stickers, seasons.
+
+For each kind, give when to use it, which reference images to attach, and one complete prompt. Show every reference with what it brings, and say which originals belong to other directions and when they may still help. Add how to write a prompt, what fits this world, words to mix, what to do when a picture comes back, the prompts that made the existing pictures, and what went wrong in them.
 
 ## Cut out and place
 Look at every cut-out at full size. Remove signatures and seals. Apply the system's idea to the picture too, so that it looks made with the rest. Check what words and controls cover at each width and in each video format.
