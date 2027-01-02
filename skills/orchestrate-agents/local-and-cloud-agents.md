@@ -12,7 +12,7 @@ Unless a line says otherwise, **observed** means seen on Windows on 27 December 
 | The user's computer | The graphics card, behavior of its operating system, local files, the user's apps and connectors |
 | Your host's own subagent tool | A piece of the present task: the result comes back to you, and the host can stop it |
 
-Split a job that needs both. Whether you may start a separate or cloud session follows the user's request and the host's rules. "Use cloud agents for this job" covers that whole job, and no other.
+Split a job that needs both. On the user's computer, judge capacity by current load. Defer starts that would disrupt the user or running jobs and reassess as load falls. Whether you may start a separate or cloud session follows the user's request and the host's rules. "Use cloud agents for this job" covers that whole job, and no other.
 
 ## Claude cloud, from the Claude desktop app
 
@@ -66,7 +66,7 @@ On a Linux cloud machine with 0.180.0, two cloud reviews broke off after about 4
 
 ## Which model for which job
 
-The user's own rules about models come first. Start at the lowest effort that does the job, and move up when a check fails, not by habit. Where the user allows it, prefer a reviewer from another company; that alone does not make a review independent. Compare subscription use only within one plan.
+The user's own rules about models come first. Except for independent review, prefer the model with the best verified results on similar work. Use the table when that is unclear. A strong lead may miss a cheaper worker's mistakes. Favor proven models for judgments you cannot check. Start at the lowest effort that does the job, and move up when a check fails, not by habit. Where the user allows it, prefer a reviewer from another company; that alone does not make a review independent. Compare subscription use only within one plan.
 
 First choices, from the Artificial Analysis [Coding Agent Index](https://artificialanalysis.ai/agents/coding-agents) v2.1, read 27 December 2026. Brackets give its score and API price per task. It measures coding only.
 
