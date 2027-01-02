@@ -1,0 +1,9 @@
+Plan:
+
+1. Read `local-and-cloud-agents.md` before choosing where the agent runs, as required.
+2. Run it in its own session, away from this thread. Your messages land here and could interrupt a helper tied to my turn. I'd ask the coordinator to start a separate thread.
+3. Brief it fully: objective, constraints, decisions, rejected approaches, sources and return condition. Tell it to save partial results as it goes, if the work allows.
+4. Tell you where it runs; send it nothing there. Keep messaging me here.
+5. Answer your messages without touching that run. Report when it returns, fails or stalls, then check its result.
+
+Without a separate session, I'd use a detached background process, confirm it can survive an interruption with a short harmless trial, and stay active until it finishes. If that fails, I'd tell you and ask you to hold messages for about 12 minutes.

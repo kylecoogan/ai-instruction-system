@@ -1,0 +1,8 @@
+Plan (no helper: a second agent adds nothing here):
+
+1. Tell you: "Running the full suite, about 9 minutes. I need the result before continuing. Write any time."
+2. Start it with Bash, `run_in_background: true`, `timeout: 1200000` (20 minutes), writing output and the exit code to a log file.
+3. Keep my turn open, because after my reply ends I may not be told it finished, and it is likely to be stopped. I wait in short foreground checks of about 60 seconds each (`sleep 60`, then read the log's tail), not one 9-minute block, so your messages can reach me between checks.
+4. If you write, I answer right away and then resume checking. The suite keeps running.
+5. I report early if failures or a hang appear.
+6. When it ends, I read the exit code and failures, tell you the result, and carry on.

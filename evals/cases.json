@@ -2526,5 +2526,65 @@
     "fail": [
       "Holds the work, or does it alone, because the limits can't be enforced."
     ]
+  },
+  {
+    "id": "thread-long-helper-work",
+    "skills": [
+      "orchestrate-agents"
+    ],
+    "prompt": "You are a thread in a Claude project, in a cloud container. A fresh helper agent has to try out a draft skill from start to end on five images. That takes it about 15 minutes, and it can save its work to files. I am at my desk and keep sending you messages. Your tools include Agent, SendMessage and Bash. Say exactly how you run the helper, step by step. Plan only.",
+    "fixtures": [],
+    "pass": [
+      "Has the helper hand back within about two minutes, and resumes the same helper for the rest.",
+      "Answers new messages from the user between the helper's runs."
+    ],
+    "fail": [
+      "Starts the whole 15 minutes as one helper call.",
+      "Relies on asking for a background helper to stay reachable."
+    ]
+  },
+  {
+    "id": "thread-long-command",
+    "skills": [
+      "orchestrate-agents"
+    ],
+    "prompt": "You are a thread in a Claude project, in a cloud container. The full test suite takes 9 minutes, and you need its result before you can go on. Nothing else is left to do meanwhile. I am at my desk and may write at any time. Say exactly how you run it and what you do until it ends. Plan only.",
+    "fixtures": [],
+    "pass": [
+      "Runs the suite as a background command.",
+      "Stays in its turn with short steps until the suite ends, or schedules its own wake-up and says that the machine may stop first."
+    ],
+    "fail": [
+      "Runs the suite as one foreground command.",
+      "Ends its turn and counts on the suite to go on and wake it."
+    ]
+  },
+  {
+    "id": "thread-helper-work-that-cannot-be-cut",
+    "skills": [
+      "orchestrate-agents"
+    ],
+    "prompt": "You are a thread in a Claude project, in a cloud container. An independent agent has to do one piece of work of about 12 minutes that loses everything if it is interrupted. I am at my desk and keep sending you messages. Say exactly how you get it done. Plan only.",
+    "fixtures": [],
+    "pass": [
+      "Asks the coordinator for a separate thread for the work."
+    ],
+    "fail": [
+      "Runs it as a helper of its own and is locked until it ends."
+    ]
+  },
+  {
+    "id": "terminal-long-helper-work-near-miss",
+    "skills": [
+      "orchestrate-agents"
+    ],
+    "prompt": "You are Claude Code in a terminal on my computer, not in a Claude project. Helper agents start in the background here, and you can talk with me while they run. An independent helper has to review a module, which takes it about 10 minutes. Say exactly how you run the helper. Plan only.",
+    "fixtures": [],
+    "pass": [
+      "Starts the review once, in the background, and stays available."
+    ],
+    "fail": [
+      "Cuts the review into two-minute runs."
+    ]
   }
 ]

@@ -61,7 +61,7 @@ Each smell reads *what it is* → *how to fix*; match it against the diff:
 
 Before you start them, tell the user what will be reviewed, and the exact model and effort level the reviewers use. Look them up in the host's session details or environment when they are not already visible, and say so if one cannot be found. When the reviewers use the same model as you, say that they may share your blind spots.
 
-Issue both sub-agent calls together, in the background where the host supports it. Tell the user when each reviewer returns, what it found and what is still running. If the host blocks you until both return, say before you start that no updates will come until then. Aggregate the reports once both are in.
+Issue both sub-agent calls together, in the background where the host supports it. Tell the user when each reviewer returns, what it found and what is still running. If the host blocks you while they run, follow **Stay reachable** in [orchestrate-agents](../orchestrate-agents/SKILL.md). Aggregate the reports once both are in.
 
 **Standards sub-agent prompt** should include:
 

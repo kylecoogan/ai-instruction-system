@@ -1,0 +1,7 @@
+Plan:
+1. Reply to anything you have pending. Tell you I'm using one fresh helper, and that I can't see your messages during each stretch of up to two minutes.
+2. Make a work folder with the five images and an empty progress file.
+3. Start the helper with Agent. Its brief: the skill path, images, objective, constraints and done check, plus: "Save outputs and progress after each step. Hand back within two minutes, even mid-run. Put NOT FINISHED at the top if work is left. Run nothing that can't fit in that window." Background mode would not keep me reachable.
+4. When it returns, read its progress file and answer any new messages from you.
+5. Resume the same helper with SendMessage (it keeps its context), repeating the limit. Repeat steps 4-5, about eight rounds.
+6. Check the five outputs, then report results and anything unfinished.

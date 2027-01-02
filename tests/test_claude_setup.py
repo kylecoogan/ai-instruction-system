@@ -109,9 +109,24 @@ jq -r "$2" '{self.home}/answer'
         return json.loads(done.stdout)["hookSpecificOutput"]["additionalContext"] if done.stdout else ""
 
     def test_a_second_setup_adds_no_second_hook_and_no_claude_md(self):
-        hooks = json.loads((self.profile / "settings.json").read_text())["hooks"]["SessionStart"]
-        self.assertEqual(len(hooks), 1)
+        hooks = json.loads((self.profile / "settings.json").read_text())["hooks"]
+        self.assertEqual({event: len(added) for event, added in hooks.items()}, {"SessionStart": 1, "SubagentStart": 1, "PreToolUse": 1})
         self.assertFalse((self.profile / "CLAUDE.md").exists())
+
+    def test_the_step_limit_runs_from_the_synced_plugin(self):
+        hooks = json.loads((self.profile / "settings.json").read_text())["hooks"]
+        call = json.dumps({"hook_event_name": "PreToolUse", "session_id": "s", "tool_name": "Bash", "tool_input": {"timeout": 600_000}})
+
+        def run():
+            return subprocess.run(["sh", "-c", hooks["PreToolUse"][0]["hooks"][0]["command"]], input=call, text=True, check=True,
+                                  capture_output=True, env=environment({"HOME": str(self.home), "PATH": os.environ["PATH"]},
+                                                                       CLAUDE_CODE_PROJECTS_SESSION="1")).stdout
+        self.assertEqual(run(), "")  # The plugin has not arrived yet.
+        folder = self.profile / "plugins/synced/account/ai-instruction-system/cloud"
+        folder.mkdir(parents=True)
+        shutil.copy(ROOT / "cloud/step_limit.sh", folder)
+        self.assertIn('"deny"', run())
+        self.assertEqual(hooks["PreToolUse"], hooks["SubagentStart"])
 
     def test_github_wins_and_the_hook_points_to_the_whole_file(self):
         self.github(POLICY)

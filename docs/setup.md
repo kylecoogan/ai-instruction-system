@@ -78,6 +78,15 @@ sed -E '/LOADER_RULE/,$!{/^$/d;/^ *# /d}' cloud/claude_setup.sh
 
 After a change, paste its output into the environment's settings, or ask Claude to propose the change: it shows an approval card, and you decide there.
 
+### The two-minute limit
+
+A project thread sees the user's messages only between its steps, and a helper agent or a foreground command is one step until it ends. The setup script therefore registers a hook, [step_limit.sh](../cloud/step_limit.sh), which Claude Code runs before every tool call. In project threads it:
+
+- tells a helper after 75 seconds to save its work, and after 120 seconds refuses every tool except handing back. The thread can then resume the helper, which keeps its context.
+- refuses a foreground command with a time limit above two minutes. A command that reaches its limit goes on in the background.
+
+It cannot stop one long tool call of another kind, such as a slow connector, or a long answer that the model is still writing. It does not run on a coordinator's machine, on the user's computer, in threads that started before the environment had it, or when the plugin is missing. The script comes from the synced plugin, so later changes to it arrive by themselves.
+
 ### Claude Projects
 
 A project's threads and its coordinator (the Claude in the project's main conversation) load the policy differently. Both get the skills from the account plugin above. A new project's coordinator had them before any environment was chosen (observed 2026-12-27).
