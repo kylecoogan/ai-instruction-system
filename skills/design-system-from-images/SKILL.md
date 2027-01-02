@@ -47,7 +47,7 @@ Done when each inventory line points to something rendered, or to its reason for
 
 Illustration carries much of what people like in reference images. List the jobs first, such as empty screen, error, success, loading, opening and scene for words. Then make one picture for each job. Draw with code where code reaches the quality. Where it does not, follow [pictures](references/pictures.md): write prompts for the picture tool the user has, or generate after the user has agreed to the cost. Do not upload the user's images to a service they have not chosen.
 
-The pictures in a system are examples. You must also leave the next agent full instructions for making any other picture that apps and videos need, with the references to use for each kind.
+The pictures in a system are examples. You must also leave the next agent a general method for writing the prompt of any other picture, including how to choose its references.
 
 Done when every job has a picture or a marked empty place with its prompt.
 

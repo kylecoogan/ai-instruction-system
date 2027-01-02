@@ -8,19 +8,18 @@ Check the picture tool's current settings before you write prompts, because they
 - Ask for the subject whole, with wide empty space around it, on a plain ground that contrasts with it. Pale things on a pale ground lose their edges when cut out, subjects near the frame get cropped, and things that touch cannot be taken apart.
 - If an idea is still open, offer the same subject with different reference images, so that the user can compare readings.
 
-## Leave instructions for making more
-The system must teach the next AI to write its own prompts. Write this part as plain instructions to that AI, in the page and in a file. Do not build a tool for the person to click through. Treat the pictures in the system as examples: the next AI may use them as they are, ask for new poses, or invent others.
+## Leave a method for making more
+The system must enable the next AI to write a good prompt for a picture nobody thought of. Teach it how to decide, in the page and in a file. A list of example prompts does not do that: the next AI picks from the list and stops at what is on it. Show one worked example at most, and keep the prompts that made the existing pictures as a record, apart from the method. Write plain instructions to that AI, without tools for the person to click through.
 
-Creatures and small things are only a small part. Cover every kind of picture that apps, videos and pages need:
-- **Beings**: new creatures, known ones in new poses, pose sheets, faces, people in a place, people close up, hands, groups.
-- **Things**: one thing, a sheet of things, a large thing as the main picture, the inside of a thing, one thing growing in steps, an empty thing that will hold real content.
-- **Places**: wide and tall with room for words, rooms, towns, views from above, one place at several times, long strips, only color.
-- **Grounds and marks**: plain ground, rubbed or torn edge, pattern, border, frame, arrows and circles.
-- **Apps**: state pictures, sets for first steps, app icon, covers, paths, charts made of things, explaining a step.
-- **Videos**: opening shot, the same scene later, layers for depth, first and last picture, movement prompt, matching pictures for a cut, things that fly through, thumbnail, last picture, painted words.
-- **Beyond the screen**: poster, square post, stickers, seasons.
+Write these steps for the system at hand, with its own references, colors and settings:
+1. **Ask what the picture is for**: what it must say without words, where it is shown and how small, what lies on top, what happens to it afterwards, and what it stands next to.
+2. **Let the answers decide the frame**: give the consequence of each answer, such as cut out, words on top, very small, cropped to several shapes, repeated, moving, part of a set, or showing something that already exists.
+3. **Find the subject**: put the message in one verb, find something that does that verb with its body or shape, prefer the user's product and daily life over the usual sign, add one odd detail that helps the meaning, and test it without its caption.
+4. **Choose the references**: show each reference with what it brings. Compare the new picture with them by subject, lightness, distance and fullness, and always keep one that holds the look. Say when to ask the user for a new kind of reference.
+5. **Write the prompt**: the order of its parts, its length, which words stay out and why.
+6. **Look and change one thing**: what each kind of failure looks like, and what to change for it.
 
-For each kind, give when to use it, which reference images to attach, and one complete prompt. Show every reference with what it brings, and say which originals belong to other directions and when they may still help. Add how to write a prompt, what fits this world, words to mix, what to do when a picture comes back, the prompts that made the existing pictures, and what went wrong in them.
+End with what fits this world and what does not. Then test the method: take two jobs that no existing picture covers, such as a machine and a crowd, and follow the steps as written. Repair the step where you had to guess.
 
 ## Cut out and place
 Look at every cut-out at full size. Remove signatures and seals. Apply the system's idea to the picture too, so that it looks made with the rest. Check what words and controls cover at each width and in each video format.
