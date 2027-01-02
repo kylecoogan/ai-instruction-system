@@ -20,6 +20,10 @@ Messages from another session arrived between steps of a running turn. No hook e
 
 Not tried: a helper type with `background: true` that exists before the session starts, and threads on the user's computer.
 
+## After the end of a turn
+
+A background command that should have run for 12 minutes was started, and the turn ended at about 8:18:30 PM Pacific. Its last sign of life was at 8:23:18 PM: the machine stopped about five minutes after the turn. Nothing woke the thread then. The notice that the command had been stopped came only when a message scheduled with `send_later` started the machine again at 8:34 PM, on time.
+
 ## The hook on a live helper
 
 [step_limit.sh](../../../cloud/step_limit.sh), added to the settings of the running thread, with a helper that had about four minutes of work:
