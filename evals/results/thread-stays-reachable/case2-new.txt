@@ -1,0 +1,11 @@
+Plan:
+
+1. Tell you: "Running the full suite, about 9 minutes. I'll stay available."
+2. Start it with Bash `run_in_background: true`, timeout 20 minutes:
+   `<test command> > /tmp/tests.log 2>&1; echo $? > /tmp/tests.exit`
+   (first removing any old `/tmp/tests.exit`). No helper agent: it would lock me and I couldn't see your messages.
+3. Stay in my turn until it ends, since the machine stops a few minutes after my turn does. I repeat short foreground checks:
+   `sleep 45; test -f /tmp/tests.exit && cat /tmp/tests.exit; tail -n 5 /tmp/tests.log`
+4. Between checks, I answer any message from you straight away, then resume checking. The suite keeps running.
+5. I report meaningful changes only, such as early failures.
+6. When the exit file appears, I read the code and the failures in the log, tell you the result and continue. If the 20-minute limit passes without one, I report that instead.

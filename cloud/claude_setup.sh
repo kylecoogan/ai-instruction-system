@@ -98,9 +98,13 @@ chmod 700 "$state/refresh" "$state/session-start"
 
 settings="$profile/settings.json"
 [[ -e "$settings" ]] || echo '{}' > "$settings"
-jq --arg c "$state/session-start" '
-  if [.hooks.SessionStart[]?.hooks[]?.command] | index($c) then . else
-  .hooks.SessionStart += [{hooks: [{type: "command", command: $c}]}] end' "$settings" > "$settings.tmp"
+# The step limit runs from the synced plugin, so it changes with the library. Until the plugin is on disk it does nothing.
+# Exit code 2, which Bash also gives for a damaged script, would block every tool, so each failure becomes 1.
+limit='for f in "${CLAUDE_CONFIG_DIR:-$HOME/.claude}"/plugins/synced/*/ai-instruction-system*/cloud/step_limit.sh; do [ ! -f "$f" ] || { bash "$f" || exit 1; exit 0; }; done'
+jq --arg c "$state/session-start" --arg l "$limit" '
+  def add($event; $c): if [.hooks[$event][]?.hooks[]?.command] | index($c) then . else
+    .hooks[$event] += [{hooks: [{type: "command", command: $c}]}] end;
+  add("SessionStart"; $c) | add("SubagentStart"; $l) | add("PreToolUse"; $l)' "$settings" > "$settings.tmp"
 mv -f -- "$settings.tmp" "$settings"
 
 cat > "$profile/rules/instruction-system-loader.md" <<'LOADER_RULE'

@@ -1,0 +1,10 @@
+I won't start it as a helper in this thread. A helper locks me until it ends, even in the background, so your messages would go unseen for 12 minutes. The two-minute handback doesn't work either, since interrupting this work loses everything.
+
+So it needs its own thread:
+
+1. I ask the coordinator for one, with a self-contained brief: objective, acceptance check, constraints, decisions made, rejected approaches, source pointers, tool and data limits, and what to return. It must run uninterrupted: I ask that nobody message it mid-run. If it runs a long command, it keeps its turn open until that ends.
+2. I tell you it's requested, and claim it started only once confirmed.
+3. I keep answering you here.
+4. When its result arrives, I check the evidence against the acceptance check and report, including any failure.
+
+If none is available, I tell you and ask.
