@@ -29,6 +29,22 @@ def markers(output):
     return re.findall(r"^--- END \d+/\d+ (\S+) ---$", output, re.M)
 
 
+def catalog_opened_before_draft(entry, pitch):
+    """Agents that read the shared Catalog before they had shots never went back to it."""
+    steps = entry.partition("## Draft first")[2].partition("\n## ")[0]
+    before, draft, after = steps.partition("2. **Write a plain draft.**")
+    problems = []
+    if not draft or "shots-draft.md" not in after:
+        problems.append("SKILL.md no longer asks for a saved plain draft. Restore that step.")
+    if "CATALOG.md" in before or "video-generator --all" in before:
+        problems.append("SKILL.md opens the shared Catalog before the draft. Move that to a later step.")
+    if "creative_catalog.py video-generator --all" not in after:
+        problems.append("SKILL.md no longer opens the shared Catalog after the draft. Restore the command.")
+    if "CATALOG.md" in pitch.partition("## Direct the pitch")[2]:
+        problems.append("pitch-demo.md sends the agent to the shared Catalog before the draft. Keep that in SKILL.md.")
+    return problems
+
+
 class VideoPitch(unittest.TestCase):
     def open(self, *keys):
         result = read(*keys, "--all")
@@ -132,6 +148,18 @@ class VideoPitch(unittest.TestCase):
         for term in ("match on action", "true peak", "earcon", "sound bridge",
                      "objection handling", "judging rubric", "end-frame check"):
             self.assertIn(term, owner)
+
+    def test_a_plain_draft_comes_before_the_shared_catalog(self):
+        entry = (VIDEO / "SKILL.md").read_text(encoding="utf-8")
+        pitch = (VIDEO / "references/pitch-demo.md").read_text(encoding="utf-8")
+        self.assertEqual([], catalog_opened_before_draft(entry, pitch))
+        draft = "2. **Write a plain draft.**"
+        early = entry.replace(draft, "Read the [shared film Catalog](CATALOG.md) now.\n" + draft)
+        undrafted = entry.replace("shots-draft.md", "notes.md")
+        unused = entry.replace("creative_catalog.py video-generator --all", "")
+        detour = pitch + "\nUse the [page instructions](../CATALOG.md#complete-reads) before scripting.\n"
+        for damaged in ((early, pitch), (undrafted, pitch), (unused, pitch), (entry, detour)):
+            self.assertEqual(1, len(catalog_opened_before_draft(*damaged)))
 
     def test_driver_connects_pitch_decisions_to_the_shared_guides(self):
         entry = (VIDEO / "SKILL.md").read_text(encoding="utf-8")

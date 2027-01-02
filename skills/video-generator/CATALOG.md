@@ -2,7 +2,7 @@
 
 Decide what will stay with the viewer when the screen goes dark. Give the strongest moment room to land. For a persuasive app demonstration, also read the [pitch demo Catalog](references/pitch-demo.md) with the key `pitch-demo`. Its vocabulary covers the argument, the product evidence and the audience's decision.
 
-These terms expand your awareness of possibilities. Read the whole list before choosing methods. Each guide explains selected techniques from its group. If a technique needs more detail, consult a suitable source or disclose the gap. Choose what fits the brief, including methods outside this list. You need not evaluate or apply every entry. The audio vocabulary applies within the requested sound scope. Reading it never authorizes adding a soundtrack.
+Bring a [plain draft](SKILL.md#draft-first-then-use-the-catalog-on-the-weak-moments) of your shots, and look for what would fix its weak moments. These terms expand your awareness of possibilities. Read the whole list before choosing methods. Each guide explains selected techniques from its group. If a technique needs more detail, consult a suitable source or disclose the gap. Choose what fits the brief, including methods outside this list. You need not evaluate or apply every entry. The audio vocabulary applies within the requested sound scope. Reading it never authorizes adding a soundtrack.
 
 ### Complete reads
 
