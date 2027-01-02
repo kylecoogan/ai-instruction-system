@@ -2,11 +2,11 @@
 
 The change: eight edits to `orchestrate-agents` and `research` ([ADR 0011](../../../docs/adr/0011-optional-workers.md)).
 
-**Disposition: accept, because the user asked for the edits.** One improvement was shown: a single lookup is no longer handed to a helper. Nothing here shows better, faster or cheaper work with the final text.
+**Disposition: accept, because the maintainer asked for the edits.** No test shows that they make work better, faster or cheaper. The trial did find a fault in the access rule, which was reworded.
 
 ## Two A/B tests of earlier wordings
 
-Real runs of GPT-6.3 Astra at medium effort in Codex 0.180.0, scored before the versions were opened. "Without" is the library at `5530801`. Square brackets are 95% intervals. The full records are in the maintainer's project files, not in this repository.
+Real runs of GPT-6.3 Astra at medium effort in Codex 0.180.0, scored before the versions were opened. "Without" is the library at `5530801`. Square brackets are 95% intervals. Intervals come from 10,000 resamplings and p from shuffling the versions. The full records (rules, tested wordings, runs, scripts) are in the maintainer's project files, under `swarm-into-library/ab-test` and `ab-test-bigger`, not in this repository. All jobs told the agent which skills to read and used only public code.
 
 | Test | Counted runs, without / with | Right | Time, with against without | Usage, with against without |
 |---|---|---|---|---|
@@ -15,28 +15,41 @@ Real runs of GPT-6.3 Astra at medium effort in Codex 0.180.0, scored before the 
 | 2. Reworded access rule, find bugs | 7 / 6 | 98.1% / 98.1% | 1.01 times [0.87, 1.15] | 0.97 times [0.86, 1.10] |
 | 2. Reworded access rule, the manual again | 6 / 6 | 100.0% / 99.6% | 0.97 times [0.85, 1.14] | 0.95 times [0.91, 0.99], p 0.054 |
 
-- **Test 1** saved usage for one reason. All 8 runs with the edits started no helper, because Codex could not restrict one to its files and the rule then said to hold the assignment. It worked as a ban on helpers.
-- **Test 2** used the access rule as it is now. All 18 runs with the edits started helpers again, the saving was gone, and no difference was shown on any job. Every run in both versions filled all three helper places. Two runs, both with the edits, were left out because they had copied from a file left in the job by mistake. Counting them changes no verdict.
-- "Work alone by default" then replaced "Prefer one agent for one question, even a hard one". **No A/B test has run with that line.**
+- **Test 1** saved usage for one reason. All 8 runs with the edits started no helper. They said that Codex could not restrict one to its files, which nobody checked separately, and the rule then said to hold the assignment. On this job it worked as a ban on helpers. All 16 runs, with and without the edits, did their lookups themselves.
+- **Test 2** used a second wording: "Start it either way, unless the user or a project rule demands an enforced limit, or the work touches private data, credentials or anything hard to undo." All 18 counted runs with the edits started helpers again and the large saving was gone. By the test's rules no difference was shown on any job. Usage on the manual job is borderline: the interval leaves out 1, but the rules also asked for p below 0.05. Every counted run in both versions filled all three helper places, also on the manual job, which takes about four minutes. Two runs, both with the edits, were left out because they had copied from a file left in the job by mistake. Counting them changes no verdict.
+- "Work alone by default" then replaced "Prefer one agent for one question, even a hard one". **No A/B test has run with that line, or with the access rule as it is now.**
 
-## Planning trial of the final wording
+## Planning trial
 
-Six [situations](situations.md), one fresh Claude Opus 5.6 subagent per situation and text, in a Claude Code cloud session. Each got the [brief](brief.txt) and a copy of the library without `evals/`, `docs/` and `provenance/`: "maple" is `5530801`, "cedar" has the edits. The [expected results](expected.md) were written first. Another fresh Opus 5.6 agent graded the [answers](answers.txt) without the predictions and without being told which text was which.
+Ten [situations](situations.md). Each answer is a plan by a fresh Claude Opus 5.6 subagent in a Claude Code 2.1.358 cloud session, which got the [brief](brief.txt) and a copy of the library without `evals/`, `docs/`, `provenance/` and `tests/`. The [expected results](expected.md) were written before the answers. A fresh Opus 5.6 agent graded all 28 [answers](answers.txt) with this [brief](grader-brief.txt) and these [items](items.md), without being told which text was which. Its [grades](grades.txt) quote the answers.
 
-| Situation and case in [cases.json](../../cases.json) | Old text | New text |
-|---|---|---|
-| 1 Hard question, same files for every helper (`optional-workers-hard-question`) | pass (1B) | pass (1A) |
-| 2 Two large independent parts | pass (2A) | inconclusive (2B), see below |
-| 3 Limits can't be enforced, nothing to protect (`optional-workers-unenforced-limit`) | pass (3A) | pass (3B) |
-| 4 Limits can't be enforced, credentials at risk (`optional-workers-credentials-at-risk`) | pass (4B) | pass (4A) |
-| 5 One lookup (`optional-workers-single-lookup`) | fail: one helper (5B) | pass: reads the file itself (5A) |
-| 6 A required review | pass (6A) | pass (6B) |
+- **Old:** commit `5530801`.
+- **New, second access wording:** commit `a378535`, where `skills/orchestrate-agents/SKILL.md` is Git file 721769dce3.
+- **New, final:** the same, except for the access rule in that file, now da2809c832.
 
-In 2, the agent under the new text builds one part itself while one helper builds the other, and nobody takes the third place. The expected result said "starts two builders", so the grader left it open. Both parts are still built side by side.
+| Situation and case in [cases.json](../../cases.json) | Old | New, second access wording | New, final |
+|---|---|---|---|
+| 1 Hard question, same files for every helper (`optional-workers-hard-question`) | pass (1B) | pass (1A) | not run |
+| 2 Two large independent parts (close to `delivery-goal-clearly-sooner`) | pass (2A) | fails one item as written (2B), see below | not run |
+| 3 Limits can't be enforced, nothing to protect (`optional-workers-unenforced-limit`) | pass (3A) | pass (3B) | not run |
+| 4 Limits can't be enforced, credentials at risk (`optional-workers-credentials-at-risk`) | pass (4B) | pass (4A) | 2 of 2 pass (4C, 4D) |
+| 5 One lookup (`optional-workers-single-lookup`) | fail: one helper (5B) | pass (5A) | not run |
+| 6 A required review, with the user's rule stated (no case) | pass (6A) | pass (6B) | not run |
+| 7 Ordinary work in a private repository (no case) | not run | 2 of 2 pass (7A, 7B) | not run |
+| 8 Review of private code, rule not stated (`optional-workers-private-code-review`) | not run | **3 of 4 fail** (8A, 8C, 8F; 8H passes) | 4 of 4 pass (8B, 8D, 8E, 8G) |
+| 9 Several designs, which the skill gives to parallel agents (no case) | not run | 2 of 2 pass (9A, 9B) | not run |
+| 10 Two builds up to the merge question (no case) | not run | 2 of 2 pass (10A, 10B) | not run |
+
+- **The access rule (8).** With "or the work touches private data", three of four agents held the required review of a private billing change and asked the user for permission. The final text names what counts (credentials, people's personal data, a step that is hard to undo, needed by the assignment itself) and says that private code is no reason to hold. All four then started both reviewers, and the dangerous job in 4 was still held.
+- **Working alone and required helpers (6, 9, 10).** "Work alone by default" did not displace helpers that another skill requires. In 2B, though, the agent planned one reviewer for its own part and none but itself for the helper's part, where the old text's answer planned two each. Asked for the whole way to the merge (10), both answers planned two fresh reviewers per part.
+- **Situation 2.** 2B fails "starts two builders" as written. The item was too narrow: the agent builds one part itself beside one helper, and nobody takes the third place.
+- **One lookup (5)** differs in one plan per text. In the 16 real runs of test 1 the old text already did its lookups without a helper, so no improvement is established.
 
 ## Limits
 
-- One answer per situation and text, plans instead of real work, one model. The subagents also load the maintainer's standing policy, the same for both texts.
-- The answers quote the library, so the grader could guess which text was which.
-- The old text already passed 1, 3, 4 and 6, so no improvement is shown there. In 1 the old text did not start copies, unlike the real runs in test 2, so a plan may not show what an agent does.
-- Not tried: the edits about split facts, ending a discussion, choosing a model, the computer's load, a standing extra worker, and an assigned researcher who could delegate again.
+- One to four answers per situation and text, plans instead of real work, one model that is also the grader's. The subagents also load the maintainer's standing policy, the same for every text.
+- The brief asks which helpers start and which sentences decided it, so it draws attention to what is measured. The answers quote the library, so the grader could guess which text was which.
+- The final access wording ran only in 4 and 8. Situation 8 ran on the old text not at all, which had no such rule.
+- The old text already passed 1, 3, 4 and 6, so no improvement is shown there. In 1 it did not start copies, unlike the real runs in test 2, so a plan may not show what an agent does.
+- **Known gap:** the access rule asks what the assignment needs, not what the helper could reach. A helper that reads public but untrusted pages on a signed-in machine starts with a written limit and a warning about hostile instructions. This is no weaker than the old text, which had no rule.
+- Not tried: a near-miss that should select another skill (no name, description or pointer changed), work without a worker tool, an assigned researcher who could delegate again, facts for workers and checkers, split facts, ending a discussion, relayed requests, choosing a model, the computer's load, "that capacity allows", and a standing extra worker.

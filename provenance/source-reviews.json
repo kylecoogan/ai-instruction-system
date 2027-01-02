@@ -1472,7 +1472,7 @@
       "revision": "Review dated 2026-12-30. Supplied agent-swarms-on-one-page.pdf SHA-256 8a177a58a8fb70bfd20cf6020a86d8cda34bddd0610bbfb80cdd3739291a7e0a. Supplied how-agent-swarms-work.html SHA-256 7f0d9ef8e4ffdeaf7ecea870db9d5dd981fa0b4c6212fb1bebb05f93f296d2dc.",
       "license": "unknown",
       "decision": "accept",
-      "reason": "Use the findings as evidence for independently written guidance on optional workers, evidence transfer, permissions and model choice. No source text is copied. The studies do not establish a universal team size or justify removing existing review gates.",
+      "reason": "Use the findings as evidence for independently written guidance on optional workers, evidence transfer, permissions and model choice. No source text is copied. The two files are the one-page summary and the full page behind the source link, which only its owner can open; the maintainer keeps both in project files. ADR 0011 states the findings relied on. The studies do not establish a universal team size or justify removing existing review gates.",
       "evidence": "docs/adr/0011-optional-workers.md",
       "items": [
         {
@@ -1509,6 +1509,11 @@
           "path": "agent-swarms-on-one-page.pdf / removal of mandatory review or cross-family review",
           "use": "exclude",
           "reason": "The comparisons do not establish that these local safeguards should be removed."
+        },
+        {
+          "path": "onepage.txt",
+          "use": "exclude",
+          "reason": "Text extraction of the one-page summary, used to locate its statements."
         },
         {
           "path": "how-agent-swarms-work.html / evidence, methods, certainty and limitations",

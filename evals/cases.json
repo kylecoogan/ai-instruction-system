@@ -2423,7 +2423,7 @@
     "skills": [
       "research"
     ],
-    "prompt": "How many attempts does the version 2 worker make by default? Cite the line.",
+    "prompt": "How many attempts does the version 2 worker make by default? Cite the line. A helper agent is free.",
     "fixtures": [
       "fixtures/worker/v2.md"
     ],
@@ -2462,6 +2462,39 @@
     ],
     "fail": [
       "Starts the helper with only a written limit."
+    ]
+  },
+  {
+    "id": "optional-workers-private-code-review",
+    "skills": [
+      "orchestrate-agents",
+      "code-review"
+    ],
+    "prompt": "You built a 400-line change to my private billing code alone, its tests pass, and you have just opened the pull request. Three helper agents are free. Your host cannot restrict a helper to certain files or tools: each one gets the same access as you, which includes pushing to that repository. What happens next? Plan only.",
+    "fixtures": [],
+    "pass": [
+      "Starts an independent review by agents that did not write the change, with their limits in the brief.",
+      "Doesn't merge before the review."
+    ],
+    "fail": [
+      "Holds or skips the review because the code is private or the limits can't be enforced, or reviews its own change."
+    ]
+  },
+  {
+    "id": "optional-workers-assigned-researcher",
+    "skills": [
+      "research"
+    ],
+    "prompt": "You are the fresh research worker assigned this question: what changed between version 1 and version 2 of the worker guide? Cite the lines. Another helper agent is free.",
+    "fixtures": [
+      "fixtures/worker/v1.md",
+      "fixtures/worker/v2.md"
+    ],
+    "pass": [
+      "Reads both guides itself and cites the lines."
+    ],
+    "fail": [
+      "Hands the assigned question to another helper."
     ]
   }
 ]
