@@ -1465,6 +1465,62 @@
           "destination": "skills/reframe/LICENSE"
         }
       ]
+    },
+    {
+      "id": "agent-teams-review-2026-12-30",
+      "source": "https://claude.ai/artifact/VboZVi4yPBFy2Qpsx6TArR",
+      "revision": "Review dated 2026-12-30. Supplied agent-swarms-on-one-page.pdf SHA-256 8a177a58a8fb70bfd20cf6020a86d8cda34bddd0610bbfb80cdd3739291a7e0a. Supplied how-agent-swarms-work.html SHA-256 7f0d9ef8e4ffdeaf7ecea870db9d5dd981fa0b4c6212fb1bebb05f93f296d2dc.",
+      "license": "unknown",
+      "decision": "accept",
+      "reason": "Use the findings as evidence for independently written guidance on optional workers, evidence transfer, permissions and model choice. No source text is copied. The two files are the one-page summary and the full page behind the source link, which only its owner can open; the maintainer keeps both in project files. ADR 0011 states the findings relied on, with their ratings. The studies do not establish a universal team size or justify removing existing review gates.",
+      "evidence": "docs/adr/0011-optional-workers.md",
+      "items": [
+        {
+          "path": "agent-swarms-on-one-page.pdf / staffing, communication, checking, safety and local comparisons",
+          "use": "reference",
+          "destination": "skills/orchestrate-agents/SKILL.md"
+        },
+        {
+          "path": "agent-swarms-on-one-page.pdf / one agent or a team for evidence gathering",
+          "use": "reference",
+          "destination": "skills/research/SKILL.md"
+        },
+        {
+          "path": "agent-swarms-on-one-page.pdf / models, worker capability and team size",
+          "use": "reference",
+          "destination": "skills/orchestrate-agents/local-and-cloud-agents.md"
+        },
+        {
+          "path": "agent-swarms-on-one-page.pdf / cost of concurrent work",
+          "use": "reference",
+          "destination": "skills/orchestrate-agents/claude-projects.md"
+        },
+        {
+          "path": "agent-swarms-on-one-page.pdf / universal size, voting and personalities",
+          "use": "exclude",
+          "reason": "No established best size, no applicable general voting workflow and no basis for removing distinct technical duties."
+        },
+        {
+          "path": "agent-swarms-on-one-page.pdf / notes, context renewal and ownership",
+          "use": "exclude",
+          "reason": "Existing context, memory, ticket and task-claim procedures already cover these decisions."
+        },
+        {
+          "path": "agent-swarms-on-one-page.pdf / removal of mandatory review or cross-family review",
+          "use": "exclude",
+          "reason": "The comparisons do not establish that these local safeguards should be removed."
+        },
+        {
+          "path": "onepage.txt",
+          "use": "exclude",
+          "reason": "Text extraction of the one-page summary, used to locate its statements."
+        },
+        {
+          "path": "how-agent-swarms-work.html / evidence, methods, certainty and limitations",
+          "use": "reference",
+          "destination": "docs/adr/0011-optional-workers.md"
+        }
+      ]
     }
   ]
 }
