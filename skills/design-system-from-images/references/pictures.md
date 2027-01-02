@@ -1,4 +1,4 @@
-# Pictures: prompts, and a way to make more
+# Pictures for the system: prompts, and instructions for making more
 
 Check the picture tool's current settings before you write prompts, because they change often. Say when you could not test a prompt.
 

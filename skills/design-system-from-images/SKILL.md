@@ -27,15 +27,23 @@ Record the choice now, while the reasons are true: which images were used for wh
 
 Done when the user has chosen or you have told them your pick, and the record exists.
 
-## 3. Build the whole system
+## 3. Bring the references to five
 
-Two screens are a sample, not a system. Build everything in the [inventory](references/inventory.md), for apps and for video, and name any part you leave out with the reason. Use a real example product in the user's field, with real content.
+Do this before you build the system. Follow [references](references/reference-set.md): tell the user which images to keep and which to set aside for the chosen direction, and why. Then give one prompt for each missing reference, so that the set has five. Each new reference must show something the kept ones do not, which the system will need. Wait for the pictures. Read each one as in step 1, and replace any that repeats another or breaks the direction.
+
+If the user wants to go on with fewer, go on, and record what the system had to guess.
+
+Done when five references are in hand and each has its own reason to be there, or the user has chosen to go on without them.
+
+## 4. Build the whole system
+
+Two screens are a sample, not a system. Build everything in the [inventory](references/inventory.md) except sound, for apps and for video, and name any part you leave out with the reason. Use a real example product in the user's field, with real content.
 
 Put the look at full strength on big moments: openings, success, empty screens, title cards. Keep working screens calm, with the idea in one or two places. Store every value once in a file that the page, the parts and the video all read.
 
 Done when each inventory line points to something rendered, or to its reason for being absent.
 
-## 4. Add pictures
+## 5. Add pictures
 
 Illustration carries much of what people like in reference images. List the jobs first, such as empty screen, error, success, loading, opening and scene for words. Then make one picture for each job. Draw with code where code reaches the quality. Where it does not, follow [pictures](references/pictures.md): write prompts for the picture tool the user has, or generate after the user has agreed to the cost. Do not upload the user's images to a service they have not chosen.
 
@@ -43,13 +51,13 @@ The pictures in a system are examples. You must also leave the next agent full i
 
 Done when every job has a picture or a marked empty place with its prompt.
 
-## 5. Make the page and the files
+## 6. Make the page and the files
 
-The page opens with the user's original images, whole and large on click. Next come how you read each image, what was used and left out, the directions side by side, and why this one. Then the idea, and every part of the inventory shown live. The files hold the values, the parts, the video code, the pictures, copies of the original images, and one document that tells an agent how to use it all.
+The page opens with the user's original images and the references added later, whole and large on click. Next come how you read each image, what was used and left out, the directions side by side, and why this one. Then the idea, and every part of the inventory shown live. The files hold the values, the parts, the video code, the pictures, copies of the original images, and one document that tells an agent how to use it all.
 
 Keep both private unless the user says otherwise.
 
-## 6. Check
+## 7. Check
 
 1. Run a contrast check over every text and ground pair in both themes, and over words that sit on pictures.
 2. Look at real renders: light, dark, phone width, a viewer that is itself set to dark, and frames from a rendered video in each format, including one in the middle of a scene change. Look for text that covers a face, a cut-off subject, or a part that vanishes on one ground.
@@ -58,6 +66,14 @@ Keep both private unless the user says otherwise.
 
 Done when each check has a result you can show.
 
-## 7. Hand over and keep building
+## 8. Get the design approved, then add sound
+
+Ask the user to approve how everything looks. Make or buy no sound before that, because sound can cost money and a changed design means making it again. Show videos without sound until then.
+
+After approval, agree on what is needed: the app sounds, the music and the sound of the logo. Build them from the same idea as the look. Say what each will cost and get a yes before spending. Then put them into the parts and the videos.
+
+Done when the user has heard the sounds and agreed, or has said they do not want any.
+
+## 9. Hand over and keep building
 
 Send the link with a short summary and the decision you need, if any. When the user reacts, change the system and its record together, so that the page never describes an older choice.

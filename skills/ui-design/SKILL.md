@@ -25,6 +25,7 @@ These are outcome criteria, not five separate stylistic requirements or a numeri
 | --- | --- |
 | New interface or substantial redesign | Run all five stages. An open visual brief needs two compact working studies, even when the user wants one final interface. An established design system or a prescribed layout limits exploration to the decisions still open. |
 | Reproduce an approved screenshot or mockup | Treat the visible reference as the target rather than inventing a new visual direction. Match its viewport, use real controls, then compare rendered pixels and correct discrepancies. Run relevant methods and explicitly scope out alternatives that would contradict the reference. |
+| Images given as inspiration for a whole look | Use [design-system-from-images](../design-system-from-images/SKILL.md) first. Then design with the system it makes, as an established one. |
 | Demo, showcase, full test, exploration, or “these all look the same” | Run all five stages and keep the matched renders available outside the product. Briefly state an invented demo prompt. Finish multiple alternatives only when requested. |
 | One bounded repair | Reproduce the failure, use the named methods that touch it, fix the existing component and repeat the failing check. |
 | Critique or design-system extraction | Inspect the supplied surface. Rank findings by consequence, or use the [design template](assets/DESIGN-template.md) to distinguish observed rules, exceptions and proposals. |
