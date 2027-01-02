@@ -1,5 +1,26 @@
 # Write a pitch someone will repeat
 
+## Frame the product
+
+Settle what the viewer believes they are looking at before you choose the shots. Write five short lines in plain words, using only facts from the brief and the build.
+
+1. **Who is stuck.** One person at one moment. “A producer about to publish an interview” works. “Content creators” does not.
+2. **What it costs them.** What goes wrong today, and what they lose when it does.
+3. **What it is.** “[Name] is a [kind of product] that [does what] for [whom].”
+4. **What is new.** The one thing it does that the usual way cannot. For judges, add the hard part your team built, and say it over the shot where it works.
+5. **What changes.** What that person can now do, or no longer has to fear.
+
+Say lines 1 to 3 outright in the opening, over the product where you can. If a surprising result opens the cut, say them straight after it. Use on-screen words, or speech when narration is requested. The problem or the product sentence can come first. A problem that goes first gets one or two short sentences. Leave other background for later. Prove line 4 with the strongest shot. End on line 5.
+
+**Illustrative rewrite**
+
+- Hook without a frame — “We ship Friday. Would you publish that? So we built Takeback.” The viewer knows a name and a puzzle.
+- Framed — “This goes live today. It makes a promise the speaker never made. Takeback is an editing app that shows producers what was said before the cut.” The viewer knows what to watch for.
+
+**Spend the time on line 4.** Giving every step equal time turns the pitch into a tour. Pass through the steps the viewer needs in a few words. Give the saved seconds to the step that proves what is new.
+
+**Check.** Take only the words and pictures from the opening, about the first fifteen seconds of a one-minute cut. Ask a reader who has not seen the product what it is, who it is for and what problem it solves. Without such a reader, quote the exact words that answer each question. If an answer is missing, rewrite the opening before building shots.
+
 ## Find the person
 
 Picture the person watching with a decision still to make. A hackathon judge has to defend a pick to the rest of the panel. A team lead has to decide whether trying this is worth disrupting tomorrow's work. The person using the app may be someone else. Let the audience see that person's problem through a specific action.
@@ -29,7 +50,7 @@ Write a line for a mouth and a shot for an eye. Read the line over the shot at n
 - Feature description — “The contextual transcript panel supports source navigation.”
 - Pitch — “Listen to the promise we almost published.” Play the short quote. Open the source. “Four words earlier, the speaker gave us a condition.” Let the longer quote play.
 
-Build excitement by deciding what to withhold for a beat, what to show in one uninterrupted move and where to let the audience catch up. Use a short sentence to change direction. Use the founder's natural words for the part that surprised them. A claim such as “first,” “instant” or “ten times faster” needs evidence at that strength. If you lack it, make the visible event the headline.
+Build excitement by deciding which outcome to withhold for a beat, what to show in one uninterrupted move and where to let the audience catch up. Use a short sentence to change direction. Use the founder's natural words for the part that surprised them. A claim such as “first,” “instant” or “ten times faster” needs evidence at that strength. If you lack it, make the visible event the headline.
 
 For the default cut, use [on-screen copy](methods/copy.md) and let timing carry the emphasis. For requested narration, keep delivery notes outside spoken copy and read the [voice guide](methods/voice.md) for performance, sentence timing and handoff.
 

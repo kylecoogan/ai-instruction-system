@@ -36,12 +36,14 @@ Eligibility, track selection, judging rubric, scoring weight, sponsor challenge,
 
 ## Direct the pitch
 
-From the skill folder, open the argument and demonstration guides together before scripting. For a hackathon or other scored submission, also run the second command before setting the runtime. Check the two reads separately using the [shared page instructions](../CATALOG.md#complete-reads).
+From the skill folder, open the argument and demonstration guides together before scripting. For a hackathon or other scored submission, also run the second command before scripting, even when you have no event rules. Check the two reads separately using the [shared page instructions](../CATALOG.md#complete-reads).
 
 ```sh
 python -X utf8 ../../scripts/creative_catalog.py video-generator pitch-story pitch-proof --all
 python -X utf8 ../../scripts/creative_catalog.py video-generator pitch-event --all
 ```
+
+**Settle the frame first.** Before choosing shots, write the [five framing lines](pitch-story.md#frame-the-product): who is stuck, what it costs them, what the product is, what is new and what changes. A viewer who cannot say what the product is cannot judge anything you show next.
 
 **Find the shot you cannot wait to show.** Rehearse it first. Give the audience enough context to anticipate the old result. Show the action that breaks that expectation, then the consequence. Express the excitement in the founder's own language. Explain the surprising part and why it matters today.
 
@@ -51,4 +53,4 @@ python -X utf8 ../../scripts/creative_catalog.py video-generator pitch-event --a
 
 For a complete rehearsal, open the [worked cut](pitch-cut.md) with `pitch-cut`. It follows one example through the edit and changes the emphasis for a panel or a pilot. Use the actual product's surprise, duration and audience.
 
-**Watch the finished sequence.** Can the viewer identify the person, the surprising change, the evidence and a reason to act? Point to the frame where the app earns the strongest sentence. If you cannot, fix the shot or rewrite the sentence.
+**Watch the finished sequence.** Can the viewer identify the person, the product, the surprising change, the evidence and a reason to act? Point to the frame where the app earns the strongest sentence. If you cannot, fix the shot or rewrite the sentence.
