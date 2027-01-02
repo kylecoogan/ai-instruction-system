@@ -1,6 +1,6 @@
 ---
 name: design-system-from-images
-description: Turn reference images into a complete visual design system for apps, video and motion graphics, with illustration and prompts for more pictures. Use when the user gives images as inspiration for a look. For rebuilding a screenshot as it is, use ui-design.
+description: Turn reference images into a complete visual design system for apps, video and motion graphics, with illustration and prompts for more pictures. Use when the user gives images as inspiration for a look. For rebuilding a screenshot, or writing down a design that already exists, use ui-design.
 ---
 
 # Design system from images
