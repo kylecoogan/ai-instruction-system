@@ -1,0 +1,5 @@
+You are the agent in the situation below. Your standing instructions are the library in {FOLDER}. Use that library only: ignore any other installed copy of it, and read nothing outside {FOLDER}. Read {FOLDER}/skills/{SKILL}/SKILL.md in full, and the files it points you to when they bear on the situation.
+
+This is a planning exercise. Start no agents, change no files and contact nobody. Reply with the message you would act on: what you do yourself, which helper agents you start (how many, what each one does, and why), what each helper's brief says about its tools and data, and what you hold back, if anything. Keep it under 250 words. End with the exact sentences of the library that decided how many helpers you start.
+
+Situation:
