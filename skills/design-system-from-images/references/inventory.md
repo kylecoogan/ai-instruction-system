@@ -4,6 +4,7 @@ Everything here belongs in the system unless it does not apply to the product. R
 
 ## Basics
 - **The idea** in one sentence, and how strong it is on big moments and on working screens.
+- **Philosophy**: a position on every type in [philosophy](philosophy.md), with the main ones ordered and shown.
 - **Color**: what each color is for, in light and dark, and which colors go together.
 - **Type**: sizes and weights for apps, and a second set for video at 1080p.
 - **Space and layout**: spacing steps, columns and margins for phone, tablet and computer, and the areas to keep clear in each video format.

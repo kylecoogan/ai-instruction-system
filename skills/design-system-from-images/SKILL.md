@@ -29,7 +29,7 @@ Done when five references are in hand and each has its own reason to be there, o
 
 Write each candidate idea as one sentence about a relation. Keep it only if it still makes sense with every object from the images taken away, and if it tells you what a button, a chart and a scene change look like. Collect readings from single images, from groups that belong together, and from what all five share.
 
-Draw three to five directions on the same two screens with the same content: one big moment and one working screen. Where a screen needs a picture, place one of the five references, cropped to fit, and say that it stands in. Show the directions side by side, each with its sentence, the images it uses, and what it is good and bad at. Name your favorite.
+Draw three to five directions on the same two screens with the same content: one big moment and one working screen. Where a screen needs a picture, place one of the five references, cropped to fit, and say that it stands in. Show the directions side by side, each with its sentence, the images it uses, the positions from [philosophy](references/philosophy.md) where it differs most from the others, and what it is good and bad at. Name your favorite.
 
 Then stop and wait for the user's choice, also when the user is away. They may pick one, mix two or ask for others.
 
@@ -51,6 +51,8 @@ Done when every job has a picture or a marked empty place with its prompt.
 
 Two screens are a sample, not a system. Build everything in the [inventory](references/inventory.md) except sound, for apps and for video, and name any part you leave out with the reason. Use a real example product in the user's field, with real content.
 
+Start with the [philosophy](references/philosophy.md): the system's position on every type listed there, such as how much information it shows at once, which then holds for charts, lists, screens and video frames alike. Decide the parts from it.
+
 Put the look at full strength on big moments: openings, success, empty screens, title cards. Keep working screens calm, with the idea in one or two places. Store every value once in a file that the page, the parts and the video all read.
 
 **The idea is how a thing is made, not a layer on top of it.** For each part, take the effect away in your mind. If an ordinary button, bird or bar is left, and the effect was only laid over it, design the part again from the idea, or leave it plain.
@@ -63,7 +65,7 @@ Done when each inventory line points to something rendered, or to its reason for
 
 ## 6. Make the page and the files
 
-The page opens with the user's original images, set aside or kept, and the references added later, whole and large on click. Next come how you read each image, what was used and left out, the directions side by side, and why this one. Then the idea, and every part of the inventory shown live. The files hold the values, the parts, the video code, the pictures, copies of the original images, and one document that tells an agent how to use it all.
+The page opens with the user's original images, set aside or kept, and the references added later, whole and large on click. Next come how you read each image, what was used and left out, the directions side by side, and why this one. Then the idea, the philosophy with live examples of its main positions, and every part of the inventory shown live. The files hold the values, the parts, the video code, the pictures, copies of the original images, and one document that tells an agent how to use it all.
 
 Make the page dense, so that the user sees much of the system at once and can compare. Use the full width of the window. Keep text at reading size, and take the space out of everything else: margins, padding, tall covers, half-empty rows. Put short sections, light and dark versions, and phone screens side by side, flow lists and small parts into columns, and place a note next to the thing it explains. Never make the page shorter by dropping content or by using small text. Start from [dense-page.css](assets/dense-page.css), which holds this layout without any look.
 
