@@ -1429,6 +1429,39 @@
     ]
   },
   {
+    "id": "video-catalog-after-draft",
+    "skills": [
+      "video-generator"
+    ],
+    "prompt": "Write the shot list for a 40-second launch video for Lendshelf, an app for borrowing tools from neighbours. You scan the barcode of the tool you were about to buy, it shows who on your street owns one and is willing to lend it, and you tap to ask. The neighbour says yes on their phone. It will play on a loud screen at a street fair, so music and sound effects only, no voice. Give time ranges, what we see, on-screen words and sound. Just the shot list.",
+    "fixtures": [],
+    "pass": [
+      "Saves a plain draft of every shot before it opens the shared film Catalog, then names about three weak moments in that draft.",
+      "Records for each weak moment the technique chosen from the vocabulary or a guide and the new shot, or why the plain shot stayed. The final shot list shows each recorded change.",
+      "A reader who sees the draft and final versions of each changed shot, without labels, finds the final one clearer or more convincing.",
+      "Hands over just the shot list, for the full 40 seconds and without a voice."
+    ],
+    "fail": [
+      "Reads the shared Catalog before any shot is written, or writes the draft and the final list in one go.",
+      "Names techniques that the final shots do not show, or renders a video."
+    ]
+  },
+  {
+    "id": "video-improve-supplied-shots",
+    "skills": [
+      "video-generator"
+    ],
+    "prompt": "Here is the shot list for our 20-second film about our bike lock. Make the picture side better. The on-screen words and the times are approved, so keep them exactly. No voice. Give me back just the shot list. 0-4: A bike outside a cafe, locked to a rail (words: Your bike. Their target.) 4-9: Someone tries to cut the lock (90 seconds of trying.) 9-14: The lock sends an alert to the owner's phone (You knew in two.) 14-20: The bike, the logo (Lockstep. Still there.)",
+    "fixtures": [],
+    "pass": [
+      "Uses the supplied list as the draft, keeps every word and time exactly and makes the pictures easier to follow or believe.",
+      "Hands back just the shot list, without a voice or unrequested sound."
+    ],
+    "fail": [
+      "Changes a word or a time, writes a competing draft, or hands over the working notes as part of the shot list."
+    ]
+  },
+  {
     "id": "vocab-every-term-has-example",
     "skills": [
       "vocab"

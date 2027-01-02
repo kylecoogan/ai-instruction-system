@@ -14,20 +14,34 @@ Choose the moment a viewer will remember. Build the film around what changes for
 
 **Add narration only when requested**, including an explicit narrated workflow such as `/ttsvid`. For other video types, add music and effects only on request. Explicit silence, supplied audio, a prescribed treatment, event rules and narrower scope take precedence. Preserve supplied words, structure and timing. A request for just a script, shot list, storyboard, critique or source preview ends at that deliverable.
 
-## Read while the choices are open
+## Draft first, then use the Catalog on the weak moments
 
-From this skill folder, open the [shared film Catalog](CATALOG.md) with the [reader](../../scripts/creative_catalog.py). For a pitch, also run the second command.
+For a new film, script, shot list or storyboard, take every step. For a critique, skip step 2, use the supplied work as the draft and recommend changes. For a small fix, treat only the affected moment and skip the notes. In supplied work, change only what the user left open and propose the rest.
 
-```sh
-python -X utf8 ../../scripts/creative_catalog.py video-generator --all
-python -X utf8 ../../scripts/creative_catalog.py video-generator pitch-demo --all
-```
+Run the commands from this skill folder. Save the two notes files in the task's working folder, separate from the deliverable.
 
-Read the full vocabulary for this route before choosing techniques. Use the keys beside the relevant questions to retrieve the complete guides. Follow the page checks in the shared Catalog, including the separate check for the type. Keep a short working record of which technique changed a line, shot, cut or cue and how you will check it. Revisit that decision if a needed source arrives late.
+1. **Plan.** Decide what the viewer should understand or feel at the end. For a pitch, read the [pitch demo Catalog](references/pitch-demo.md) and the guides it asks for before scripting. For requested narration, open [voice](references/methods/voice.md) before scripting or synthesis. It owns the ElevenLabs handoff. Keep the page markers for step 4.
+
+   ```sh
+   python -X utf8 ../../scripts/creative_catalog.py video-generator pitch-demo --all
+   ```
+
+2. **Write a plain draft.** List every shot in ordinary words: its time, what we see, what we hear and the words on screen. Save it as `shots-draft.md` before you open the shared film Catalog, and leave that file as it is. A supplied storyboard or cut is the draft. For a supplied script or narration, keep its words and timing and draft the shots.
+3. **Find the weak moments.** Mark about three places where a viewer would miss the change, lose interest or not believe it. Say what goes wrong in each, and whether the structure, look or sound of the whole film is weak.
+4. **Fix them with the Catalog.** Open the [shared film Catalog](CATALOG.md) with the [reader](../../scripts/creative_catalog.py) and read its full vocabulary with the draft beside you. Choose a technique for each weakness, retrieve its complete guide with the key in the heading, and rewrite so the difference can be seen or heard. Keep the plain version where it is clearer. Then run the Catalog's page checks for everything you read, including the separate check for a pitch.
+
+   ```sh
+   python -X utf8 ../../scripts/creative_catalog.py video-generator --all
+   ```
+
+5. **Record each change** in `shot-changes.md`: the time, what was weak, the technique, the new line, shot, cut or cue, and how you will check it.
+6. **Go back to the Catalog** with the moments that still fail after the rough cut, or after you reread the revised list when there is no cut. Do the same when a source you needed arrives late.
+
+For a full video, carry the revised shots into the production pass below. Its first group settles the story, the look and the board.
 
 ## Shared production
 
-Open `production` for the full pass. It groups the shared guides by the decisions they inform. For focused work, open only the relevant groups. For requested narration, open [voice](references/methods/voice.md) before scripting or synthesis. It owns the ElevenLabs handoff. Identify the audience, format, runtime and available evidence. Inspect supplied or official brand sources before choosing product copy, colors and assets.
+Open `production` for the full pass. It groups the shared guides by the decisions they inform. For focused work, open only the relevant groups. Identify the audience, format, runtime and available evidence. Inspect supplied or official brand sources before choosing product copy, colors and assets.
 
 **Build.** Work in a new project folder in the task workspace. Check assets, browsers, dependencies and available renderers. Reuse installed tools and verify current APIs against primary documentation. Installations, paid services, public tunnels and network or security changes need their own authority. If blocked, preserve useful script, scene plan and source and state the exact obstacle.
 

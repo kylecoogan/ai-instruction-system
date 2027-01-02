@@ -4,7 +4,7 @@
 
 Choose the belief the audience has to change. Show the app doing the hardest part of the job. Give the viewer a reason to care about the result and a next step that fits their role.
 
-These terms extend the [shared film Catalog](../CATALOG.md). Read both lists before selecting methods. They expand awareness. Combine, adapt or go beyond them. No entry is a requirement or a ranking. The guide names below are reader keys.
+These terms extend the [shared film Catalog](../CATALOG.md). Read this list before you draft and the shared one with the draft beside you, as the [steps](../SKILL.md#draft-first-then-use-the-catalog-on-the-weak-moments) say. They expand awareness. Combine, adapt or go beyond them. No entry is a requirement or a ranking. The guide names below are reader keys.
 
 ## [pitch-story · Who would fight to keep this product?](pitch-story.md#find-the-person)
 
@@ -36,7 +36,7 @@ Eligibility, track selection, judging rubric, scoring weight, sponsor challenge,
 
 ## Direct the pitch
 
-From the skill folder, open the argument and demonstration guides together before scripting. For a hackathon or other scored submission, also run the second command before scripting, even when you have no event rules. Check the two reads separately using the [shared page instructions](../CATALOG.md#complete-reads).
+From the skill folder, open the argument and demonstration guides together before scripting. For a hackathon or other scored submission, also run the second command before scripting, even when you have no event rules. Read every page through its END marker and keep the markers. The page check also needs the shared Catalog, so run it after the draft, separately for each command.
 
 ```sh
 python -X utf8 ../../scripts/creative_catalog.py video-generator pitch-story pitch-proof --all
